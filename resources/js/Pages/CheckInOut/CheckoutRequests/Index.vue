@@ -281,6 +281,38 @@ const submitCreate = () => {
     });
 };
 
+const directCheckoutOpen = ref(false);
+const directCheckingRequest = ref(null);
+const directCheckoutForm = useForm({
+    completion_notes: "Checked out directly by admin.",
+});
+
+const openDirectCheckout = (request) => {
+    directCheckingRequest.value = request;
+    directCheckoutForm.reset();
+    directCheckoutForm.completion_notes = "Checked out directly by admin.";
+    directCheckoutForm.clearErrors();
+    directCheckoutOpen.value = true;
+};
+
+const submitDirectCheckout = () => {
+    if (!directCheckingRequest.value) return;
+
+    directCheckoutForm.put(
+        route("checkout-requests.direct-checkout", {
+            checkoutRequest: directCheckingRequest.value.id,
+        }),
+        {
+            preserveScroll: true,
+            onSuccess: () => {
+                directCheckoutOpen.value = false;
+                directCheckingRequest.value = null;
+                directCheckoutForm.reset();
+            },
+        }
+    );
+};
+
 const openDetails = (request) => {
     selectedRequest.value = request;
     detailsOpen.value = true;
@@ -801,6 +833,21 @@ const submitSecurityDepositRefund = () => {
                                 </Link>
 
                                 <button
+                                    v-if="
+                                        ![
+                                            'completed',
+                                            'cancelled',
+                                            'admin_rejected',
+                                        ].includes(request.status)
+                                    "
+                                    type="button"
+                                    class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                                    @click="openDirectCheckout(request)"
+                                >
+                                    Direct Checkout
+                                </button>
+
+                                <button
                                     v-if="request.status === 'pending'"
                                     type="button"
                                     class="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700"
@@ -1156,6 +1203,47 @@ const submitSecurityDepositRefund = () => {
 
                     <PrimaryButton :disabled="assignForm.processing">
                         Assign Warden
+                    </PrimaryButton>
+                </div>
+            </form>
+        </Modal>
+
+        <!-- Direct checkout modal -->
+        <Modal :show="directCheckoutOpen" maxWidth="md" @close="directCheckoutOpen = false">
+            <form class="space-y-5 p-6" @submit.prevent="submitDirectCheckout">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Direct Checkout by Admin</h2>
+                        <p class="mt-1 text-sm text-slate-500">
+                            Bypass approval/inspection and immediately checkout this resident.
+                        </p>
+                    </div>
+                    <button type="button" @click="directCheckoutOpen = false">
+                        <X class="h-5 w-5" />
+                    </button>
+                </div>
+
+                <div>
+                    <InputLabel value="Completion Notes" />
+                    <textarea
+                        v-model="directCheckoutForm.completion_notes"
+                        rows="3"
+                        class="mt-1 w-full rounded-xl border-slate-300 text-sm"
+                        placeholder="Checked out directly by admin."
+                    ></textarea>
+                    <InputError :message="directCheckoutForm.errors.completion_notes" />
+                </div>
+
+                <div class="flex justify-end gap-3 border-t pt-4">
+                    <button
+                        type="button"
+                        class="rounded-xl border px-4 py-2.5 text-sm"
+                        @click="directCheckoutOpen = false"
+                    >
+                        Cancel
+                    </button>
+                    <PrimaryButton :disabled="directCheckoutForm.processing" class="bg-emerald-600 hover:bg-emerald-700">
+                        Confirm Direct Checkout
                     </PrimaryButton>
                 </div>
             </form>

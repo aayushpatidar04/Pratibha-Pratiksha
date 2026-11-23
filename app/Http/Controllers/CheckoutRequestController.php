@@ -9,6 +9,7 @@ use App\Models\Resident;
 use App\Models\ResidentStay;
 use App\Models\User;
 use App\Services\CheckoutApprovalService;
+use App\Services\CheckoutCompletionService;
 use App\Services\CheckoutRequestHistoryService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -974,6 +975,38 @@ class CheckoutRequestController extends Controller
             'success',
             'Checkout request rejected.'
         );
+    }
+
+    public function directCheckout(
+        Request $request,
+        CheckoutRequest $checkoutRequest,
+        CheckoutCompletionService $completionService
+    ): RedirectResponse {
+        $validated = $request->validate([
+            'completion_notes' => ['nullable', 'string', 'max:3000'],
+        ]);
+
+        if (in_array($checkoutRequest->status, [
+            CheckoutRequest::STATUS_COMPLETED,
+            CheckoutRequest::STATUS_CANCELLED,
+            CheckoutRequest::STATUS_ADMIN_REJECTED,
+        ], true)) {
+            return back()->with('error', 'This checkout request cannot be directly checked out.');
+        }
+
+        try {
+            $completionService->directCheckout(
+                $checkoutRequest,
+                $request->user(),
+                $validated
+            );
+        } catch (ValidationException $e) {
+            return back()->withErrors($e->errors());
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', 'Resident checked out directly by admin successfully.');
     }
 
     protected function eligibleResidents()

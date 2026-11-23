@@ -531,6 +531,110 @@ class CheckoutCompletionService
         }
     }
 
+    public function directCheckout(
+        CheckoutRequest $checkoutRequest,
+        User $admin,
+        array $data = []
+    ): CheckoutRequest {
+        return DB::transaction(function () use ($checkoutRequest, $admin, $data): CheckoutRequest {
+            $checkoutRequest =
+                CheckoutRequest::query()
+                    ->with(['resident'])
+                    ->lockForUpdate()
+                    ->findOrFail($checkoutRequest->id);
+
+            if (
+                in_array($checkoutRequest->status, [
+                    CheckoutRequest::STATUS_COMPLETED,
+                    CheckoutRequest::STATUS_CANCELLED,
+                    CheckoutRequest::STATUS_ADMIN_REJECTED,
+                ], true)
+            ) {
+                throw ValidationException::withMessages([
+                    'checkout_request' =>
+                        'Checkout has already been completed, cancelled, or rejected.',
+                ]);
+            }
+
+            $stay =
+                ResidentStay::query()
+                    ->with(['resident'])
+                    ->lockForUpdate()
+                    ->findOrFail($checkoutRequest->resident_stay_id);
+
+            if ($stay->status === 'active' && $stay->check_in_status) {
+                $this->releaseAccommodation($stay);
+            }
+
+            $notes = filled($data['completion_notes'] ?? null)
+                ? trim($data['completion_notes'])
+                : 'Checked out directly by admin.';
+
+            $checkoutRequest->update([
+                'status' =>
+                    CheckoutRequest::STATUS_COMPLETED,
+
+                'admin_review_status' =>
+                    'approved',
+
+                'admin_reviewed_by' =>
+                    $admin->id,
+
+                'admin_reviewed_at' =>
+                    now(),
+
+                'warden_review_status' =>
+                    'approved',
+
+                'final_approved_by' =>
+                    $admin->id,
+
+                'final_approved_at' =>
+                    now(),
+
+                'dues_clearance_status' =>
+                    'clear',
+
+                'actual_checkout_at' =>
+                    now(),
+
+                'completed_by' =>
+                    $admin->id,
+
+                'completion_notes' =>
+                    $notes,
+
+                'exit_token' =>
+                    null,
+            ]);
+
+            CheckoutRequestHistoryService::record(
+                checkoutRequest: $checkoutRequest,
+                action: 'direct_checkout_by_admin',
+                fromStatus: $checkoutRequest->getOriginal('status'),
+                toStatus: CheckoutRequest::STATUS_COMPLETED,
+                actor: $admin,
+                notes: $notes,
+                metadata: [
+                    'resident_id' => $checkoutRequest->resident_id,
+                    'resident_stay_id' => $stay->id,
+                    'room_id' => $stay->room_id,
+                    'bed_id' => $stay->bed_id,
+                    'actual_checkout_at' => now()->toDateTimeString(),
+                ]
+            );
+
+            return $checkoutRequest->fresh([
+                'resident',
+                'stay.building',
+                'stay.floor',
+                'stay.room',
+                'stay.bed',
+                'histories',
+            ]);
+        });
+    }
+
     protected function releaseAccommodation(
         ResidentStay $stay
     ): void {

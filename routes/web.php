@@ -134,6 +134,7 @@ Route::middleware(['auth', 'user.active'])->group(function () {
             Route::put('/{checkoutRequest}/final-hold', [CheckoutRequestController::class, 'finalHold'])->name('final-hold')->middleware('permission:checkout_requests,hold');
             Route::put('/{checkoutRequest}/final-reject', [CheckoutRequestController::class, 'finalReject'])->name('final-reject')->middleware('permission:checkout_requests,reject');
             Route::put('/{checkoutRequest}/regenerate-exit-token', [CheckoutRequestController::class, 'regenerateExitToken'])->name('regenerate-exit-token')->middleware('permission:checkout_requests,regenerate_exit_token');
+            Route::put('/{checkoutRequest}/direct-checkout', [CheckoutRequestController::class, 'directCheckout'])->name('direct-checkout')->middleware('permission:checkout_requests,edit');
 
             Route::get('/{checkoutRequest}/security-deposit/refund-details', [SecurityDepositRefundController::class, 'show'])->name('security-deposit.refund-details')->middleware('permission:billing,refund_security_deposit');
             Route::post('/{checkoutRequest}/security-deposit/refund', [SecurityDepositRefundController::class, 'store'])->name('security-deposit.refund')->middleware('permission:billing,refund_security_deposit');
