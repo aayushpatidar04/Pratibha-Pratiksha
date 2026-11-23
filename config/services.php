@@ -45,4 +45,43 @@ return [
         'token' => env('WHATSAPP_API_TOKEN'),
     ],
 
+    'meta_whatsapp' => [
+        'provider' => env('WHATSAPP_PROVIDER', 'meta'),
+
+        'graph_url' => env(
+            'META_WHATSAPP_GRAPH_URL',
+            'https://graph.facebook.com'
+        ),
+
+        'graph_api_version' => env(
+            'META_WHATSAPP_GRAPH_API_VERSION'
+        ),
+
+        'phone_number_id' => env(
+            'META_WHATSAPP_PHONE_NUMBER_ID'
+        ),
+
+        'access_token' => env(
+            'META_WHATSAPP_ACCESS_TOKEN'
+        ),
+
+        'template_name' => env(
+            'META_WHATSAPP_TEMPLATE_NAME',
+            'resident_leave_parent_approval'
+        ),
+
+        'template_language' => env(
+            'META_WHATSAPP_TEMPLATE_LANGUAGE',
+            'en_US'
+        ),
+
+        'verify_token' => env(
+            'META_WHATSAPP_VERIFY_TOKEN'
+        ),
+
+        'app_secret' => env(
+            'META_WHATSAPP_APP_SECRET'
+        ),
+    ],
+
 ];

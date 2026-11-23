@@ -35,6 +35,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\WardenCheckoutRequestController;
 use App\Http\Controllers\WhatsappController;
+use App\Http\Controllers\MetaWhatsAppWebhookController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -310,28 +311,31 @@ Route::prefix('register')->name('register.')->group(function () {
 Route::post('/razorpay/create-order', [RazorpayController::class, 'createOrder'])->name('razorpay.order');
 Route::post('/razorpay/verify', [RazorpayController::class, 'verifyPayment'])->name('razorpay.verify');
 
-Route::middleware([
-    'web',
-    'throttle:30,1',
-])->group(function () {
-    Route::get(
-        '/leave-approval/{token}',
-        [
-            ParentLeaveApprovalController::class,
-            'show',
-        ]
-    )
+Route::middleware(['web', 'throttle:30,1'])->group(function () {
+    Route::get('/leave-approval/{token}', [
+        ParentLeaveApprovalController::class,
+        'show',
+    ])
         ->name('leave.parent.review')
         ->middleware('signed');
 
-    Route::post(
-        '/leave-approval/{token}',
-        [
-            ParentLeaveApprovalController::class,
-            'respond',
-        ]
-    )->name('leave.parent.respond');
+    Route::post('/leave-approval/{token}', [
+        ParentLeaveApprovalController::class,
+        'respond',
+    ])
+        ->name('leave.parent.respond')
+        ->middleware('signed');
 });
+
+Route::get(
+    '/webhooks/meta/whatsapp',
+    [MetaWhatsAppWebhookController::class, 'verify']
+);
+
+Route::post(
+    '/webhooks/meta/whatsapp',
+    [MetaWhatsAppWebhookController::class, 'handle']
+);
 
 require __DIR__ . '/auth.php';
 require __DIR__ . '/resident.php';

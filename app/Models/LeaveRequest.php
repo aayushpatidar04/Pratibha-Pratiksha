@@ -119,6 +119,7 @@ class LeaveRequest extends Model
             'emergency_leave' => 'Emergency Leave',
             'day_out' => 'Day Out',
             'night_pass' => 'Night Pass',
+            'monthly_leave' => 'Monthly Leave',
             default => str($this->leave_type)
                 ->replace('_', ' ')
                 ->title()
@@ -152,14 +153,8 @@ class LeaveRequest extends Model
              * Business rule:
              * Parent approval automatically approves admin side.
              */
-            'admin_approval_status' => 'approved',
-            'final_status' => 'approved',
-
-            'approved_at' => now(),
-
-            'gate_pass_code' =>
-                $this->gate_pass_code
-                ?: static::generateGatePassCode(),
+            'admin_approval_status' => 'pending',
+            'final_status' => 'pending',
         ])->save();
     }
 

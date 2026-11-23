@@ -5,88 +5,203 @@ namespace App\Services;
 use App\Models\LeaveRequest;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\URL;
+use Throwable;
 
 class LeaveParentApprovalService
 {
-    public function send(
-        LeaveRequest $leave
-    ): bool {
+    public function send(LeaveRequest $leave): bool
+    {
         $leave->loadMissing('resident');
+
+        if (!$leave->resident) {
+            Log::warning('Leave approval has no resident.', [
+                'leave_id' => $leave->id,
+            ]);
+
+            return false;
+        }
+
+        $parentPhone = $leave->resident->father_phone
+            ?: $leave->resident->mother_phone;
+
+        if (!$parentPhone) {
+            Log::warning('No parent phone found for leave approval.', [
+                'leave_id' => $leave->id,
+                'resident_id' => $leave->resident_id,
+            ]);
+
+            return false;
+        }
+
+        $provider = config('services.meta_whatsapp.provider', 'meta');
+
+        if ($provider === 'meta') {
+            return $this->sendUsingMeta($leave, $parentPhone);
+        }
+
+        /*
+        // BAILEYS: enable only after a real Baileys gateway exists.
+        if ($provider === 'baileys') {
+            return $this->sendUsingBaileys($leave, $parentPhone);
+        }
+        */
+
+        Log::error('Unsupported WhatsApp provider.', [
+            'provider' => $provider,
+            'leave_id' => $leave->id,
+        ]);
+
+        return false;
+    }
+
+    private function sendUsingMeta(
+        LeaveRequest $leave,
+        string $parentPhone
+    ): bool {
+        $graphUrl = rtrim(
+            (string) config('services.meta_whatsapp.graph_url'),
+            '/'
+        );
+
+        $version = config(
+            'services.meta_whatsapp.graph_api_version'
+        );
+
+        $phoneNumberId = config(
+            'services.meta_whatsapp.phone_number_id'
+        );
+
+        $accessToken = config(
+            'services.meta_whatsapp.access_token'
+        );
+
+        $templateName = config(
+            'services.meta_whatsapp.template_name'
+        );
+
+        $language = config(
+            'services.meta_whatsapp.template_language',
+            'en_US'
+        );
+
+        if (
+            !$version ||
+            !$phoneNumberId ||
+            !$accessToken ||
+            !$templateName
+        ) {
+            Log::error('Meta WhatsApp configuration is incomplete.', [
+                'leave_id' => $leave->id,
+            ]);
+
+            return false;
+        }
+
+        $token = $leave->parent_approval_token;
+
+        if (!$token) {
+            Log::error('Leave request has no parent approval token.', [
+                'leave_id' => $leave->id,
+            ]);
+
+            return false;
+        }
 
         $resident = $leave->resident;
 
-        if (!$resident) {
-            return false;
-        }
+        $payload = [
+            'messaging_product' => 'whatsapp',
+            'recipient_type' => 'individual',
+            'to' => $this->normalisePhone($parentPhone),
+            'type' => 'template',
 
-        $parentPhone = $this->resolveParentPhone(
-            $resident
-        );
+            'template' => [
+                'name' => $templateName,
 
-        if (!$parentPhone) {
-            Log::warning(
-                'Parent leave approval not sent: phone unavailable.',
-                [
-                    'leave_id' => $leave->id,
-                    'resident_id' => $leave->resident_id,
-                ]
-            );
+                'language' => [
+                    'code' => $language,
+                ],
 
-            return false;
-        }
+                'components' => [
+                    [
+                        'type' => 'body',
 
-        $approvalUrl = URL::temporarySignedRoute(
-            'leave.parent.review',
-            now()->addDays(7),
-            [
-                'token' =>
-                    $leave->parent_approval_token,
-            ]
-        );
+                        'parameters' => [
+                            [
+                                'type' => 'text',
+                                'text' => (string) $resident->full_name,
+                            ],
+                            [
+                                'type' => 'text',
+                                'text' => (string) $leave->leave_type_label,
+                            ],
+                            [
+                                'type' => 'text',
+                                'text' => $leave->from_date->format('d-m-Y'),
+                            ],
+                            [
+                                'type' => 'text',
+                                'text' => $leave->to_date->format('d-m-Y'),
+                            ],
+                            [
+                                'type' => 'text',
+                                'text' => $leave->destination ?: '-',
+                            ],
+                            [
+                                'type' => 'text',
+                                'text' => $leave->reason,
+                            ],
+                        ],
+                    ],
 
-        $message = $this->buildMessage(
-            $leave,
-            $approvalUrl
-        );
+                    [
+                        'type' => 'button',
+                        'sub_type' => 'quick_reply',
+                        'index' => '0',
+
+                        'parameters' => [
+                            [
+                                'type' => 'payload',
+                                'payload' => '✓ स्वीकृत करें | ' . $token,
+                            ],
+                        ],
+                    ],
+
+                    [
+                        'type' => 'button',
+                        'sub_type' => 'quick_reply',
+                        'index' => '1',
+
+                        'parameters' => [
+                            [
+                                'type' => 'payload',
+                                'payload' => '✕ अस्वीकार करें | ' . $token,
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
 
         try {
-            $response = Http::withToken(
-                config(
-                    'services.whatsapp_gateway.token'
-                )
-            )
+            $response = Http::withToken($accessToken)
+                ->acceptJson()
+                ->asJson()
                 ->timeout(20)
                 ->post(
-                    config(
-                        'services.whatsapp_gateway.url'
-                    ),
-                    [
-                        /*
-                         * Update these keys if your gateway uses
-                         * phone/message/sessionId naming.
-                         */
-                        'session_id' => config(
-                            'services.whatsapp_gateway.session_id'
-                        ),
-
-                        'to' => $this->normalisePhone(
-                            $parentPhone
-                        ),
-
-                        'message' => $message,
-                    ]
+                    "{$graphUrl}/{$version}/{$phoneNumberId}/messages",
+                    $payload
                 );
 
-            if (!$response->successful()) {
-                Log::error(
-                    'Parent leave WhatsApp failed.',
-                    [
-                        'leave_id' => $leave->id,
-                        'status' => $response->status(),
-                        'response' => $response->body(),
-                    ]
-                );
+            if (
+                !$response->successful() ||
+                !data_get($response->json(), 'messages.0.id')
+            ) {
+                Log::error('Meta leave approval message failed.', [
+                    'leave_id' => $leave->id,
+                    'http_status' => $response->status(),
+                    'meta_error' => $response->json('error'),
+                ]);
 
                 return false;
             }
@@ -95,73 +210,47 @@ class LeaveParentApprovalService
                 'parent_approval_sent_at' => now(),
             ])->save();
 
+            Log::info('Meta leave approval template accepted.', [
+                'leave_id' => $leave->id,
+                'message_id' => data_get(
+                    $response->json(),
+                    'messages.0.id'
+                ),
+            ]);
+
             return true;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             report($e);
 
-            Log::error(
-                'Parent leave WhatsApp exception.',
-                [
-                    'leave_id' => $leave->id,
-                    'message' => $e->getMessage(),
-                ]
-            );
+            Log::error('Exception sending Meta leave approval.', [
+                'leave_id' => $leave->id,
+                'error' => $e->getMessage(),
+            ]);
 
             return false;
         }
     }
 
-    protected function resolveParentPhone(
-        $resident
-    ): ?string {
-        return $resident->father_phone
-            ?: $resident->mother_phone
-            ?: null;
-    }
+    private function normalisePhone(string $phone): string
+    {
+        $phone = preg_replace('/\D+/', '', $phone) ?? '';
 
-    protected function normalisePhone(
-        string $phone
-    ): string {
-        $phone = preg_replace(
-            '/\D+/',
-            '',
-            $phone
-        );
-
-        if (
-            strlen($phone) === 10
-        ) {
-            return '91' . $phone;
+        // Assumes Indian mobile numbers when the stored number is 10 digits.
+        if (strlen($phone) === 10) {
+            $phone = '91' . $phone;
         }
 
         return $phone;
     }
 
-    protected function buildMessage(
+    /*
+    private function sendUsingBaileys(
         LeaveRequest $leave,
-        string $approvalUrl
-    ): string {
-        $residentName = trim(
-            ($leave->resident->first_name ?? '')
-            . ' '
-            . ($leave->resident->last_name ?? '')
-        );
-
-        return implode("\n", [
-            '*Leave Approval Request*',
-            '',
-            "Resident: {$residentName}",
-            "Resident Code: {$leave->resident->resident_code}",
-            "Leave Type: {$leave->leave_type_label}",
-            'From: ' . $leave->from_date->format('d-m-Y'),
-            'To: ' . $leave->to_date->format('d-m-Y'),
-            "Destination: " . ($leave->destination ?: '-'),
-            "Reason: {$leave->reason}",
-            '',
-            'Please open the link below to approve or reject:',
-            $approvalUrl,
-            '',
-            'This approval link is valid for 7 days.',
-        ]);
+        string $parentPhone
+    ): bool {
+        // Implement only after your Baileys gateway endpoint and
+        // request/response format are available.
+        return false;
     }
+    */
 }

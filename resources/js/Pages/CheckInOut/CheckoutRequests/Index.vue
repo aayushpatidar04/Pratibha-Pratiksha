@@ -27,6 +27,7 @@ import {
     WalletCards,
     X,
     XCircle,
+    ChevronDown,
 } from "lucide-vue-next";
 import { computed, ref, watch } from "vue";
 import { usePermissions } from "@/Composables/usePermissions";
@@ -218,6 +219,42 @@ const statusMeta = {
     },
 };
 
+const residentSearch = ref("");
+const showResidentDropdown = ref(false);
+
+const filteredEligibleResidents = computed(() => {
+    if (!residentSearch.value) return props.eligibleResidents;
+    const q = residentSearch.value.toLowerCase();
+    return props.eligibleResidents.filter((item) =>
+        [
+            item.name,
+            item.resident_code,
+            item.building_name,
+            item.room_number,
+            item.bed_number,
+            item.phone,
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(q)
+    );
+});
+
+const selectedEligibleResidentLabel = computed(() => {
+    const item = props.eligibleResidents.find(
+        (i) => Number(i.resident_stay_id) === Number(createForm.resident_stay_id)
+    );
+    if (!item) return "";
+    return `${item.name} · ${item.resident_code} · ${item.building_name || '—'} / Room ${item.room_number || '—'} (Bed ${item.bed_number || '—'})`;
+});
+
+function selectEligibleResident(stayId) {
+    createForm.resident_stay_id = stayId;
+    showResidentDropdown.value = false;
+    residentSearch.value = "";
+}
+
 const openCreate = () => {
     createForm.reset();
     createForm.clearErrors();
@@ -225,6 +262,8 @@ const openCreate = () => {
     createForm.requested_checkout_date = props.policy.minimum_recommended_date;
 
     createForm.short_notice_warning_accepted = false;
+    residentSearch.value = "";
+    showResidentDropdown.value = false;
 
     createOpen.value = true;
 };
@@ -236,6 +275,8 @@ const submitCreate = () => {
         onSuccess: () => {
             createOpen.value = false;
             createForm.reset();
+            residentSearch.value = "";
+            showResidentDropdown.value = false;
         },
     });
 };
@@ -865,23 +906,56 @@ const submitSecurityDepositRefund = () => {
                 <div>
                     <InputLabel value="Resident Stay *" />
 
-                    <select
-                        v-model="createForm.resident_stay_id"
-                        required
-                        class="mt-1 w-full rounded-xl border-slate-300 text-sm"
-                    >
-                        <option value="">Select resident</option>
-
-                        <option
-                            v-for="item in eligibleResidents"
-                            :key="item.resident_stay_id"
-                            :value="item.resident_stay_id"
+                    <div class="relative">
+                        <button
+                            type="button"
+                            @click="showResidentDropdown = !showResidentDropdown"
+                            class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-left flex items-center justify-between"
                         >
-                            {{ item.name }} · {{ item.resident_code }} ·
-                            {{ item.building_name }} / Room
-                            {{ item.room_number }}
-                        </option>
-                    </select>
+                            <span :class="createForm.resident_stay_id ? 'text-slate-900' : 'text-slate-400'">
+                                {{ createForm.resident_stay_id ? selectedEligibleResidentLabel : 'Select resident' }}
+                            </span>
+                            <ChevronDown class="h-4 w-4 text-slate-500" />
+                        </button>
+
+                        <div
+                            v-if="showResidentDropdown"
+                            class="absolute z-50 mt-1 w-full bg-white rounded-xl shadow-xl border border-slate-200 max-h-96 flex flex-col"
+                        >
+                            <div class="p-2 border-b bg-white sticky top-0">
+                                <div class="relative">
+                                    <Search class="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                                    <input
+                                        v-model="residentSearch"
+                                        type="text"
+                                        placeholder="Search resident..."
+                                        class="w-full pl-9 pr-3 py-1.5 rounded-lg border-slate-300 text-xs"
+                                        @click.stop
+                                    />
+                                </div>
+                            </div>
+                            <div class="overflow-y-auto">
+                                <div
+                                    v-for="item in filteredEligibleResidents"
+                                    :key="item.resident_stay_id"
+                                    @click="selectEligibleResident(item.resident_stay_id)"
+                                    class="p-3 cursor-pointer hover:bg-rose-50 border-b border-slate-100 last:border-0 flex items-center justify-between"
+                                >
+                                    <div>
+                                        <p class="font-bold text-slate-900 text-sm">{{ item.name }}</p>
+                                        <p class="text-xs text-slate-500">{{ item.resident_code }} · {{ item.building_name }} / Room {{ item.room_number }} (Bed {{ item.bed_number }})</p>
+                                    </div>
+                                    <span v-if="Number(createForm.resident_stay_id) === Number(item.resident_stay_id)" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">Selected</span>
+                                </div>
+                                <div
+                                    v-if="!filteredEligibleResidents.length"
+                                    class="p-4 text-center text-slate-500 text-sm"
+                                >
+                                    No residents found
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     <InputError :message="createForm.errors.resident_stay_id" />
                 </div>

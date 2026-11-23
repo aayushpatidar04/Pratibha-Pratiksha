@@ -16,6 +16,8 @@ import {
     X,
     ArrowLeft,
     Eye,
+    ChevronDown,
+    Search,
 } from "lucide-vue-next";
 
 const props = defineProps({
@@ -69,11 +71,49 @@ const selectedRoom = computed(() =>
 const vacantBeds = computed(
     () => selectedRoom.value?.beds?.filter((b) => b.status === "vacant") || [],
 );
+const residentSearch = ref("");
+const showResidentDropdown = ref(false);
+
+const filteredResidents = computed(() => {
+    if (!residentSearch.value) return props.residents;
+    const q = residentSearch.value.toLowerCase();
+    return props.residents.filter((r) =>
+        [
+            r.name,
+            r.resident_code,
+            r.building_name,
+            r.floor_name,
+            r.room_name,
+            r.bed_name,
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(q)
+    );
+});
+
+const selectedResidentLabel = computed(() => {
+    const resident = props.residents.find(
+        (r) => r.id === createForm.resident_id
+    );
+    if (!resident) return "";
+    return `${resident.name} (${resident.resident_code} - ${resident.building_name || '—'} - ${resident.floor_name || '—'} - Room ${resident.room_name || '—'} - Bed ${resident.bed_name || '—'})`;
+});
+
+function selectResident(id) {
+    createForm.resident_id = id;
+    showResidentDropdown.value = false;
+    residentSearch.value = "";
+}
+
 const submitCreate = () =>
     createForm.post("/residents/room-change-requests", {
         onSuccess: () => {
             createOpen.value = false;
             createForm.reset();
+            residentSearch.value = "";
+            showResidentDropdown.value = false;
         },
     });
 
@@ -382,22 +422,57 @@ const submitReview = () => {
                 </h2>
                 <div>
                     <InputLabel value="Resident *" />
-                    <select
-                        v-model="createForm.resident_id"
-                        required
-                        class="w-full rounded-lg border-gray-300 text-sm"
-                    >
-                        <option value="" disabled>Select resident</option>
-                        <option
-                            v-for="r in residents"
-                            :key="r.id"
-                            :value="r.id"
+                    <div class="relative">
+                        <button
+                            type="button"
+                            @click="showResidentDropdown = !showResidentDropdown"
+                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-left flex items-center justify-between"
                         >
-                            {{ r.name }} ({{ r.resident_code }} -
-                            {{ r.building_name }} - {{ r.floor_name }} -
-                            {{ r.room_name }} - {{ r.bed_name }})
-                        </option>
-                    </select>
+                            <span :class="createForm.resident_id ? 'text-gray-900' : 'text-gray-400'">
+                                {{ createForm.resident_id ? selectedResidentLabel : 'Select resident' }}
+                            </span>
+                            <ChevronDown class="h-4 w-4 text-gray-500" />
+                        </button>
+
+                        <div
+                            v-if="showResidentDropdown"
+                            class="absolute z-50 mt-1 w-full bg-white rounded-lg shadow-xl border border-gray-200 max-h-96 flex flex-col"
+                        >
+                            <div class="p-2 border-b bg-white sticky top-0">
+                                <div class="relative">
+                                    <Search class="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
+                                    <input
+                                        v-model="residentSearch"
+                                        type="text"
+                                        placeholder="Search resident..."
+                                        class="w-full pl-8 pr-3 py-1.5 rounded-md border-gray-300 text-xs"
+                                        @click.stop
+                                    />
+                                </div>
+                            </div>
+                            <div class="overflow-y-auto">
+                                <div
+                                    v-for="r in filteredResidents"
+                                    :key="r.id"
+                                    @click="selectResident(r.id)"
+                                    class="p-3 cursor-pointer hover:bg-blue-50 border-b border-gray-50 last:border-0 flex items-center justify-between"
+                                >
+                                    <div>
+                                        <p class="font-medium text-gray-900 text-sm">{{ r.name }}</p>
+                                        <p class="text-xs text-gray-500">Code: {{ r.resident_code }} <span v-if="r.building_name">| {{ r.building_name }} - Room {{ r.room_name }} ({{ r.bed_name }})</span></p>
+                                    </div>
+                                    <Badge v-if="createForm.resident_id === r.id" color="blue">Selected</Badge>
+                                </div>
+                                <div
+                                    v-if="!filteredResidents.length"
+                                    class="p-4 text-center text-gray-500 text-sm"
+                                >
+                                    No residents found
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <InputError :message="createForm.errors.resident_id" />
                 </div>
                 <div>
                     <InputLabel value="Reason" /><textarea
