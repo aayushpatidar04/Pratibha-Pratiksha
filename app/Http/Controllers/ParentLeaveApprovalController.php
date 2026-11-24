@@ -126,4 +126,116 @@ class ParentLeaveApprovalController extends Controller
             : 'Leave request rejected successfully.'
         );
     }
+
+    public function directApprove(
+        Request $request,
+        string $token,
+        LeaveWorkflowNotificationService $notifications
+    ): View {
+        abort_unless(
+            $request->hasValidSignature(),
+            403,
+            'This approval link is invalid or expired.'
+        );
+
+        $result = DB::transaction(function () use ($token) {
+            $leave = LeaveRequest::query()
+                ->where('parent_approval_token', $token)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (
+                $leave->parent_approval_status !== 'pending' ||
+                $leave->final_status !== 'parent_approval_pending'
+            ) {
+                return ['status' => 'already_reviewed', 'leave_id' => $leave->id];
+            }
+
+            if (
+                in_array($leave->final_status, [
+                    'cancelled',
+                    'expired',
+                ], true)
+            ) {
+                return ['status' => 'unavailable', 'leave_id' => $leave->id];
+            }
+
+            $leave->markParentApproved();
+
+            return [
+                'status' => 'updated',
+                'leave_id' => $leave->id,
+            ];
+        });
+
+        $leave = LeaveRequest::with('resident')->findOrFail(
+            $result['leave_id']
+        );
+
+        if ($result['status'] === 'updated') {
+            $notifications->notifyStaffOfParentDecision($leave);
+        }
+
+        return view('leaves.parent-action-result', [
+            'leave' => $leave,
+            'action' => 'approve',
+            'status' => $result['status'],
+        ]);
+    }
+
+    public function directReject(
+        Request $request,
+        string $token,
+        LeaveWorkflowNotificationService $notifications
+    ): View {
+        abort_unless(
+            $request->hasValidSignature(),
+            403,
+            'This approval link is invalid or expired.'
+        );
+
+        $result = DB::transaction(function () use ($token) {
+            $leave = LeaveRequest::query()
+                ->where('parent_approval_token', $token)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (
+                $leave->parent_approval_status !== 'pending' ||
+                $leave->final_status !== 'parent_approval_pending'
+            ) {
+                return ['status' => 'already_reviewed', 'leave_id' => $leave->id];
+            }
+
+            if (
+                in_array($leave->final_status, [
+                    'cancelled',
+                    'expired',
+                ], true)
+            ) {
+                return ['status' => 'unavailable', 'leave_id' => $leave->id];
+            }
+
+            $leave->markParentRejected();
+
+            return [
+                'status' => 'updated',
+                'leave_id' => $leave->id,
+            ];
+        });
+
+        $leave = LeaveRequest::with('resident')->findOrFail(
+            $result['leave_id']
+        );
+
+        if ($result['status'] === 'updated') {
+            $notifications->notifyStaffOfParentDecision($leave);
+        }
+
+        return view('leaves.parent-action-result', [
+            'leave' => $leave,
+            'action' => 'reject',
+            'status' => $result['status'],
+        ]);
+    }
 }

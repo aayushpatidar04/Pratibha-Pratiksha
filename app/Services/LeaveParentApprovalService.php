@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\LeaveRequest;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\URL;
 use Throwable;
 
 class LeaveParentApprovalService
@@ -107,6 +108,18 @@ class LeaveParentApprovalService
             return false;
         }
 
+        $approveUrl = URL::signedRoute(
+            'leave.parent.direct-approve',
+            ['token' => $token],
+            now()->addDays(7)
+        );
+
+        $rejectUrl = URL::signedRoute(
+            'leave.parent.direct-reject',
+            ['token' => $token],
+            now()->addDays(7)
+        );
+
         $resident = $leave->resident;
 
         $payload = [
@@ -156,26 +169,26 @@ class LeaveParentApprovalService
 
                     [
                         'type' => 'button',
-                        'sub_type' => 'quick_reply',
+                        'sub_type' => 'url',
                         'index' => '0',
 
                         'parameters' => [
                             [
-                                'type' => 'payload',
-                                'payload' => '✓ स्वीकृत करें | ' . $token,
+                                'type' => 'text',
+                                'text' => $approveUrl,
                             ],
                         ],
                     ],
 
                     [
                         'type' => 'button',
-                        'sub_type' => 'quick_reply',
+                        'sub_type' => 'url',
                         'index' => '1',
 
                         'parameters' => [
                             [
-                                'type' => 'payload',
-                                'payload' => '✕ अस्वीकार करें | ' . $token,
+                                'type' => 'text',
+                                'text' => $rejectUrl,
                             ],
                         ],
                     ],

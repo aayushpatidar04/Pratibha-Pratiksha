@@ -326,6 +326,20 @@ Route::middleware(['web', 'throttle:30,1'])->group(function () {
     ])
         ->name('leave.parent.respond')
         ->middleware('signed');
+
+    Route::get('/leave-approval/{token}/approve', [
+        ParentLeaveApprovalController::class,
+        'directApprove',
+    ])
+        ->name('leave.parent.direct-approve')
+        ->middleware('signed');
+
+    Route::get('/leave-approval/{token}/reject', [
+        ParentLeaveApprovalController::class,
+        'directReject',
+    ])
+        ->name('leave.parent.direct-reject')
+        ->middleware('signed');
 });
 
 Route::get(
