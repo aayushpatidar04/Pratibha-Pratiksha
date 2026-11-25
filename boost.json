@@ -1,0 +1,16 @@
+{
+    "agents": [
+        "copilot"
+    ],
+    "cloud": true,
+    "skills": [
+        "infer-conventions",
+        "deploying-to-cloud",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "inertia-vue-development",
+        "echo-vue-development",
+        "echo-development",
+        "tailwindcss-development"
+    ]
+}
