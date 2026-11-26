@@ -115,7 +115,7 @@ const categories = [
         description:
             "Flooding, earthquake, structural damage or another major emergency.",
         icon: Waves,
-        className: "border-blue-200 bg-blue-50 text-blue-700",
+        className: "border-blue-200 bg-blue-50 text-brand-blue-700",
     },
     {
         value: "domestic_violence",
@@ -498,13 +498,13 @@ const activeAlert = computed(() => {
                 </div>
 
                 <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-                    <MapPin class="h-6 w-6 text-blue-700" />
+                    <MapPin class="h-6 w-6 text-brand-blue-700" />
 
-                    <h3 class="mt-3 text-sm font-bold text-blue-900">
+                    <h3 class="mt-3 text-sm font-bold text-brand-blue-900">
                         Mention your exact location
                     </h3>
 
-                    <p class="mt-1 text-xs leading-5 text-blue-700">
+                    <p class="mt-1 text-xs leading-5 text-brand-blue-700">
                         Update the location field if you are not currently in
                         your assigned room.
                     </p>
@@ -806,38 +806,17 @@ const activeAlert = computed(() => {
         </div>
 
         <!-- Create SOS modal -->
-        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false">
+        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false" title="Raise Emergency Alert">
             <form
                 class="flex max-h-[90vh] flex-col overflow-hidden"
                 @submit.prevent="requestSubmitConfirmation"
             >
-                <div
-                    class="flex shrink-0 items-start justify-between border-b border-red-100 bg-red-50 px-6 py-5"
-                >
-                    <div>
-                        <h2
-                            class="flex items-center gap-2 text-lg font-bold text-red-900"
-                        >
-                            <Siren class="h-5 w-5" />
-                            Raise Emergency Alert
-                        </h2>
+                <p class="mt-1 text-xs text-red-700">
+                    Select the emergency type and give your exact
+                    location.
+                </p>
 
-                        <p class="mt-1 text-xs text-red-700">
-                            Select the emergency type and give your exact
-                            location.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-red-400 hover:bg-red-100"
-                        @click="createOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
+                <div class="min-h-0 flex-1 space-y-3 overflow-y-auto p-2">
                     <div>
                         <InputLabel value="Emergency Category *" />
 
@@ -966,25 +945,15 @@ const activeAlert = computed(() => {
         </Modal>
 
         <!-- Final confirmation -->
-        <Modal :show="confirmOpen" maxWidth="md" @close="confirmOpen = false">
-            <div class="p-6">
-                <div
-                    class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-red-700"
-                >
-                    <Siren class="h-8 w-8" />
-                </div>
-
-                <h2 class="mt-5 text-center text-xl font-bold text-slate-900">
-                    Confirm Emergency Alert
-                </h2>
-
+        <Modal :show="confirmOpen" maxWidth="md" @close="confirmOpen = false" title="Confirm Emergency Alert">
+            <div class="p-2">
                 <p class="mt-2 text-center text-sm leading-6 text-slate-500">
                     You are about to send an urgent emergency notification to
                     hostel staff.
                 </p>
 
                 <div
-                    class="mt-5 rounded-2xl border border-red-200 bg-red-50 p-4"
+                    class="mt-2 rounded-2xl border border-red-200 bg-red-50 p-2"
                 >
                     <p
                         class="text-xs font-semibold uppercase tracking-wide text-red-500"

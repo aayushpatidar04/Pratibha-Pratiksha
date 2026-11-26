@@ -166,11 +166,8 @@ const resolve = (a) =>
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Raise Emergency Alert
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Raise Emergency Alert">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Resident *" />
                     <select

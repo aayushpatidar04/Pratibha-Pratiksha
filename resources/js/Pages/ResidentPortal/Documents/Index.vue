@@ -76,19 +76,19 @@ const uploadForm = useForm({
 let searchTimer = null;
 
 const statusClasses = {
-    pending: "border-amber-200 bg-amber-50 text-amber-700",
+    pending: "clay-badge-amber",
 
-    verified: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    verified: "clay-badge-green",
 
-    rejected: "border-red-200 bg-red-50 text-red-700",
+    rejected: "clay-badge-red",
 };
 
 const kycStatusClasses = {
-    complete: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    complete: "clay-badge-green",
 
-    pending_verification: "border-amber-200 bg-amber-50 text-amber-700",
+    pending_verification: "clay-badge-amber",
 
-    incomplete: "border-red-200 bg-red-50 text-red-700",
+    incomplete: "clay-badge-red",
 };
 
 const kycStatusLabel = computed(() => {
@@ -271,7 +271,8 @@ const documentIcon = (document) => {
         <div class="space-y-6">
             <!-- Hero -->
             <section
-                class="overflow-hidden rounded-3xl border border-blue-200 bg-[linear-gradient(135deg,#172554_0%,#1d4ed8_52%,#3b82f6_100%)] text-white shadow-xl"
+                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg"
+                style="background: linear-gradient(135deg, #172554 0%, #1d4ed8 52%, #3b82f6 100%);"
             >
                 <div
                     class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8"
@@ -279,7 +280,7 @@ const documentIcon = (document) => {
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-black/10"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-clay-xl border border-white/20 bg-black/10"
                             >
                                 <FolderOpen class="h-7 w-7" />
                             </div>
@@ -309,7 +310,7 @@ const documentIcon = (document) => {
                     </div>
 
                     <div
-                        class="min-w-64 rounded-2xl border border-white/20 bg-black/10 p-5"
+                        class="min-w-64 rounded-clay-xl border border-white/20 bg-black/10 p-5"
                     >
                         <div class="flex items-center justify-between gap-3">
                             <div>
@@ -348,28 +349,28 @@ const documentIcon = (document) => {
 
             <!-- Status -->
             <section
-                class="flex flex-col gap-4 rounded-2xl border bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-4 rounded-clay-xl clay-card p-5 sm:flex-row sm:items-center sm:justify-between"
                 :class="kycStatusClasses[stats.kyc_status]"
             >
                 <div class="flex items-start gap-3">
                     <CheckCircle2
                         v-if="stats.kyc_status === 'complete'"
-                        class="mt-0.5 h-5 w-5 shrink-0"
+                        class="mt-0.5 h-5 w-5 shrink-0 text-brand-green-600"
                     />
 
                     <Clock3
                         v-else-if="stats.kyc_status === 'pending_verification'"
-                        class="mt-0.5 h-5 w-5 shrink-0"
+                        class="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
                     />
 
-                    <AlertTriangle v-else class="mt-0.5 h-5 w-5 shrink-0" />
+                    <AlertTriangle v-else class="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
 
                     <div>
-                        <p class="text-sm font-bold">
+                        <p class="text-sm font-bold text-clay-900">
                             {{ kycStatusLabel }}
                         </p>
 
-                        <p class="mt-1 text-xs leading-5 opacity-90">
+                        <p class="mt-1 text-xs leading-5 text-clay-600">
                             <template v-if="stats.kyc_status === 'complete'">
                                 All required documents have been uploaded and
                                 verified.
@@ -395,7 +396,7 @@ const documentIcon = (document) => {
                 <button
                     v-if="Number(stats.missing_required || 0) > 0"
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-clay-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                     @click="activeTab = 'kyc'"
                 >
                     <Upload class="h-4 w-4" />
@@ -407,29 +408,23 @@ const documentIcon = (document) => {
             <section
                 class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6"
             >
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                >
-                    <p class="text-2xl font-bold text-slate-900">
+                <div class="rounded-clay-xl clay-card p-4">
+                    <p class="text-2xl font-bold text-clay-900">
                         {{ stats.required_count || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">Required</p>
+                    <p class="mt-1 text-xs text-clay-500">Required</p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
-                >
-                    <p class="text-2xl font-bold text-emerald-700">
+                <div class="rounded-clay-xl clay-card-brand border-brand-green-200 p-4">
+                    <p class="text-2xl font-bold text-brand-green-700">
                         {{ stats.verified_required || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-emerald-600">Verified</p>
+                    <p class="mt-1 text-xs text-brand-green-600">Verified</p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-amber-200 bg-amber-50 p-4"
-                >
+                <div class="rounded-clay-xl clay-card-brand border-amber-200 p-4">
                     <p class="text-2xl font-bold text-amber-700">
                         {{ stats.pending_required || 0 }}
                     </p>
@@ -437,7 +432,7 @@ const documentIcon = (document) => {
                     <p class="mt-1 text-xs text-amber-600">Pending</p>
                 </div>
 
-                <div class="rounded-2xl border border-red-200 bg-red-50 p-4">
+                <div class="rounded-clay-xl clay-card-brand border-red-200 p-4">
                     <p class="text-2xl font-bold text-red-700">
                         {{ stats.rejected_required || 0 }}
                     </p>
@@ -445,37 +440,35 @@ const documentIcon = (document) => {
                     <p class="mt-1 text-xs text-red-600">Rejected</p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                >
-                    <p class="text-2xl font-bold text-slate-900">
+                <div class="rounded-clay-xl clay-card p-4">
+                    <p class="text-2xl font-bold text-clay-900">
                         {{ stats.missing_required || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">Missing</p>
+                    <p class="mt-1 text-xs text-clay-500">Missing</p>
                 </div>
 
-                <div class="rounded-2xl border border-blue-200 bg-blue-50 p-4">
-                    <p class="text-2xl font-bold text-blue-700">
+                <div class="rounded-clay-xl clay-card-brand border-brand-blue-200 p-4">
+                    <p class="text-2xl font-bold text-brand-blue-700">
                         {{ stats.additional_count || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-blue-600">Additional</p>
+                    <p class="mt-1 text-xs text-brand-blue-600">Additional</p>
                 </div>
             </section>
 
             <!-- Tabs -->
             <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                class="overflow-hidden rounded-clay-xl clay-card"
             >
-                <div class="flex overflow-x-auto border-b border-slate-100">
+                <div class="flex overflow-x-auto border-b border-clay-200">
                     <button
                         type="button"
                         class="inline-flex min-w-fit items-center gap-2 border-b-2 px-5 py-4 text-sm font-semibold"
                         :class="
                             activeTab === 'kyc'
-                                ? 'border-indigo-600 text-indigo-700'
-                                : 'border-transparent text-slate-500'
+                                ? 'border-brand-blue-600 text-brand-blue-700'
+                                : 'border-transparent text-clay-500'
                         "
                         @click="activeTab = 'kyc'"
                     >
@@ -488,8 +481,8 @@ const documentIcon = (document) => {
                         class="inline-flex min-w-fit items-center gap-2 border-b-2 px-5 py-4 text-sm font-semibold"
                         :class="
                             activeTab === 'additional'
-                                ? 'border-indigo-600 text-indigo-700'
-                                : 'border-transparent text-slate-500'
+                                ? 'border-brand-blue-600 text-brand-blue-700'
+                                : 'border-transparent text-clay-500'
                         "
                         @click="activeTab = 'additional'"
                     >
@@ -501,11 +494,11 @@ const documentIcon = (document) => {
                 <!-- KYC -->
                 <div v-if="activeTab === 'kyc'" class="space-y-6 p-5">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900">
+                        <h2 class="text-base font-bold text-clay-900">
                             Required Documents
                         </h2>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-clay-500">
                             Documents marked required must be verified before
                             KYC is completed.
                         </p>
@@ -518,23 +511,23 @@ const documentIcon = (document) => {
                         <article
                             v-for="item in requiredDocuments"
                             :key="item.document_type"
-                            class="rounded-2xl border bg-white p-5 shadow-sm"
+                            class="rounded-clay-xl clay-card p-5"
                             :class="
                                 item.document?.verification_status ===
                                 'verified'
-                                    ? 'border-emerald-200'
+                                    ? 'border-brand-green-200'
                                     : item.document?.verification_status ===
                                         'rejected'
                                       ? 'border-red-200'
                                       : item.document
                                         ? 'border-amber-200'
-                                        : 'border-slate-200'
+                                        : 'border-clay-200'
                             "
                         >
                             <div class="flex items-start justify-between gap-4">
                                 <div class="flex min-w-0 items-start gap-3">
                                     <div
-                                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                     >
                                         <FileText class="h-5 w-5" />
                                     </div>
@@ -544,13 +537,13 @@ const documentIcon = (document) => {
                                             class="flex flex-wrap items-center gap-2"
                                         >
                                             <h3
-                                                class="text-sm font-bold text-slate-900"
+                                                class="text-sm font-bold text-clay-900"
                                             >
                                                 {{ item.label }}
                                             </h3>
 
                                             <span
-                                                class="rounded-full bg-red-50 px-2 py-0.5 text-[9px] font-bold text-red-600"
+                                                class="rounded-full clay-badge-red px-2 py-0.5 text-[9px] font-bold"
                                             >
                                                 Required
                                             </span>
@@ -558,7 +551,7 @@ const documentIcon = (document) => {
 
                                         <p
                                             v-if="item.document"
-                                            class="mt-1 truncate text-xs text-slate-500"
+                                            class="mt-1 truncate text-xs text-clay-500"
                                         >
                                             {{ item.document.file_name }}
                                         </p>
@@ -587,7 +580,7 @@ const documentIcon = (document) => {
 
                             <div
                                 v-if="item.document"
-                                class="mt-4 rounded-xl bg-slate-50 p-3 text-xs text-slate-500"
+                                class="mt-4 rounded-clay-lg clay-card p-3 text-xs text-clay-500"
                             >
                                 Uploaded
                                 {{ formatDateTime(item.document.uploaded_at) }}
@@ -616,7 +609,7 @@ const documentIcon = (document) => {
                                 <template v-if="item.document">
                                     <button
                                         type="button"
-                                        class="inline-flex items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50"
+                                        class="inline-flex items-center gap-2 rounded-clay-lg border border-brand-blue-200 px-3 py-2 text-xs font-semibold text-brand-blue-700 clay-btn-secondary hover:bg-brand-blue-50"
                                         @click="openPreview(item.document)"
                                     >
                                         <Eye class="h-4 w-4" />
@@ -632,7 +625,7 @@ const documentIcon = (document) => {
                                                 },
                                             )
                                         "
-                                        class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                                        class="inline-flex items-center gap-2 rounded-clay-lg border border-clay-200 px-3 py-2 text-xs font-semibold text-clay-700 clay-btn-secondary hover:bg-clay-50"
                                     >
                                         <Download class="h-4 w-4" />
                                         Download
@@ -641,7 +634,7 @@ const documentIcon = (document) => {
 
                                 <button
                                     type="button"
-                                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                                    class="inline-flex items-center gap-2 rounded-clay-lg bg-brand-blue-600 px-3 py-2 text-xs font-semibold text-white clay-btn-primary hover:bg-brand-blue-700"
                                     @click="openKycUpload(item)"
                                 >
                                     <RefreshCcw
@@ -659,20 +652,20 @@ const documentIcon = (document) => {
 
                     <div
                         v-else
-                        class="rounded-2xl border border-dashed border-slate-300 p-10 text-center"
+                        class="rounded-clay-xl border-2 border-dashed border-clay-300 clay-card p-10 text-center"
                     >
                         <CircleCheck
-                            class="mx-auto h-10 w-10 text-emerald-500"
+                            class="mx-auto h-10 w-10 text-brand-green-500"
                         />
 
-                        <p class="mt-3 text-sm font-bold text-slate-700">
+                        <p class="mt-3 text-sm font-bold text-clay-700">
                             No required documents configured
                         </p>
                     </div>
 
                     <template v-if="optionalKycDocuments.length">
-                        <div class="border-t border-slate-100 pt-6">
-                            <h2 class="text-base font-bold text-slate-900">
+                        <div class="border-t border-clay-200 pt-6">
+                            <h2 class="text-base font-bold text-clay-900">
                                 Optional KYC Documents
                             </h2>
                         </div>
@@ -681,19 +674,19 @@ const documentIcon = (document) => {
                             <article
                                 v-for="item in optionalKycDocuments"
                                 :key="item.document_type"
-                                class="rounded-2xl border border-slate-200 p-5"
+                                class="rounded-clay-xl clay-card border-clay-200 p-5"
                             >
                                 <div
                                     class="flex items-start justify-between gap-4"
                                 >
                                     <div>
                                         <h3
-                                            class="text-sm font-bold text-slate-900"
+                                            class="text-sm font-bold text-clay-900"
                                         >
                                             {{ item.label }}
                                         </h3>
 
-                                        <p class="mt-1 text-xs text-slate-500">
+                                        <p class="mt-1 text-xs text-clay-500">
                                             {{
                                                 item.document
                                                     ? item.document.file_name
@@ -720,7 +713,7 @@ const documentIcon = (document) => {
                                     <button
                                         v-if="item.document"
                                         type="button"
-                                        class="rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700"
+                                        class="rounded-clay-lg border border-brand-blue-200 px-3 py-2 text-xs font-semibold text-brand-blue-700 clay-btn-secondary"
                                         @click="openPreview(item.document)"
                                     >
                                         View
@@ -728,7 +721,7 @@ const documentIcon = (document) => {
 
                                     <button
                                         type="button"
-                                        class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white"
+                                        class="rounded-clay-lg bg-brand-blue-600 px-3 py-2 text-xs font-semibold text-white clay-btn-primary"
                                         @click="openKycUpload(item)"
                                     >
                                         {{
@@ -747,11 +740,11 @@ const documentIcon = (document) => {
                         class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
                     >
                         <div>
-                            <h2 class="text-base font-bold text-slate-900">
+                            <h2 class="text-base font-bold text-clay-900">
                                 Additional Documents
                             </h2>
 
-                            <p class="mt-1 text-xs text-slate-500">
+                            <p class="mt-1 text-xs text-clay-500">
                                 Upload other personal records such as college
                                 ID, passport, fee receipt or driving licence.
                             </p>
@@ -759,7 +752,7 @@ const documentIcon = (document) => {
 
                         <button
                             type="button"
-                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                            class="inline-flex items-center justify-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                             @click="openAdditionalUpload"
                         >
                             <Plus class="h-4 w-4" />
@@ -768,24 +761,24 @@ const documentIcon = (document) => {
                     </div>
 
                     <div
-                        class="flex flex-col gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row"
+                        class="flex flex-col gap-3 rounded-clay-lg bg-clay-50 p-4 sm:flex-row"
                     >
                         <div class="relative flex-1">
                             <Search
-                                class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                                class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-clay-400"
                             />
 
                             <input
                                 v-model="filterForm.search"
                                 type="text"
-                                class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm"
+                                class="w-full rounded-clay-lg border-clay-300 py-2.5 pl-10 text-sm clay-input"
                                 placeholder="Search additional documents"
                             />
                         </div>
 
                         <select
                             v-model="filterForm.status"
-                            class="rounded-xl border-slate-300 text-sm"
+                            class="rounded-clay-lg border-clay-300 text-sm clay-input"
                             @change="applyFilters"
                         >
                             <option value="all">All Statuses</option>
@@ -802,7 +795,7 @@ const documentIcon = (document) => {
                                 filterForm.search || filterForm.status !== 'all'
                             "
                             type="button"
-                            class="rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600"
+                            class="rounded-clay-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 clay-btn-secondary hover:bg-red-50"
                             @click="clearFilters"
                         >
                             Clear
@@ -816,12 +809,12 @@ const documentIcon = (document) => {
                         <article
                             v-for="document in additionalDocuments.data"
                             :key="document.id"
-                            class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                            class="rounded-clay-xl clay-card border-clay-200 p-5"
                         >
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex min-w-0 items-start gap-3">
                                     <div
-                                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                     >
                                         <component
                                             :is="documentIcon(document)"
@@ -831,13 +824,13 @@ const documentIcon = (document) => {
 
                                     <div class="min-w-0">
                                         <h3
-                                            class="truncate text-sm font-bold text-slate-900"
+                                            class="truncate text-sm font-bold text-clay-900"
                                         >
                                             {{ document.document_label }}
                                         </h3>
 
                                         <p
-                                            class="mt-1 truncate text-xs text-slate-500"
+                                            class="mt-1 truncate text-xs text-clay-500"
                                         >
                                             {{ document.file_name }}
                                         </p>
@@ -856,17 +849,17 @@ const documentIcon = (document) => {
                                 </span>
                             </div>
 
-                            <p class="mt-4 text-xs text-slate-500">
+                            <p class="mt-4 text-xs text-clay-500">
                                 Uploaded
                                 {{ formatDateTime(document.uploaded_at) }}
                             </p>
 
                             <div
-                                class="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-4"
+                                class="mt-5 flex justify-end gap-2 border-t border-clay-200 pt-4"
                             >
                                 <button
                                     type="button"
-                                    class="rounded-lg border border-blue-200 p-2 text-blue-600 hover:bg-blue-50"
+                                    class="rounded-clay-lg border border-brand-blue-200 p-2 text-brand-blue-600 clay-btn-secondary hover:bg-brand-blue-50"
                                     title="View"
                                     @click="openPreview(document)"
                                 >
@@ -879,7 +872,7 @@ const documentIcon = (document) => {
                                             document: document.id,
                                         })
                                     "
-                                    class="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+                                    class="rounded-clay-lg border border-clay-200 p-2 text-clay-600 clay-btn-secondary hover:bg-clay-50"
                                     title="Download"
                                 >
                                     <Download class="h-4 w-4" />
@@ -887,7 +880,7 @@ const documentIcon = (document) => {
 
                                 <button
                                     type="button"
-                                    class="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                                    class="rounded-clay-lg border border-red-200 p-2 text-red-600 clay-btn-secondary hover:bg-red-50"
                                     title="Delete"
                                     @click="deleteAdditionalDocument(document)"
                                 >
@@ -899,15 +892,15 @@ const documentIcon = (document) => {
 
                     <div
                         v-else
-                        class="rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center"
+                        class="rounded-clay-xl border-2 border-dashed border-clay-300 clay-card px-6 py-14 text-center"
                     >
-                        <FolderOpen class="mx-auto h-11 w-11 text-slate-300" />
+                        <FolderOpen class="mx-auto h-11 w-11 text-clay-300" />
 
-                        <h3 class="mt-3 text-sm font-bold text-slate-700">
+                        <h3 class="mt-3 text-sm font-bold text-clay-700">
                             No additional documents
                         </h3>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-clay-500">
                             Upload optional records you want to keep in your
                             portal.
                         </p>
@@ -925,11 +918,11 @@ const documentIcon = (document) => {
                                 v-if="link.url"
                                 :href="link.url"
                                 v-html="link.label"
-                                class="rounded-lg px-3 py-2 text-xs"
+                                class="rounded-clay-lg px-3 py-2 text-xs"
                                 :class="
                                     link.active
-                                        ? 'bg-indigo-600 text-white'
-                                        : 'bg-slate-50 text-slate-600'
+                                        ? 'bg-brand-blue-600 text-white'
+                                        : 'clay-btn-secondary'
                                 "
                                 preserve-scroll
                             />
@@ -937,7 +930,7 @@ const documentIcon = (document) => {
                             <span
                                 v-else
                                 v-html="link.label"
-                                class="rounded-lg px-3 py-2 text-xs text-slate-300"
+                                class="rounded-clay-lg clay-btn-secondary px-3 py-2 text-xs text-clay-400"
                             />
                         </template>
                     </div>
@@ -945,16 +938,16 @@ const documentIcon = (document) => {
             </section>
 
             <section
-                class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-brand-blue-200 p-5"
             >
-                <AlertCircle class="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
+                <AlertCircle class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700" />
 
                 <div>
-                    <p class="text-sm font-bold text-blue-900">
+                    <p class="text-sm font-bold text-brand-blue-900">
                         Document verification
                     </p>
 
-                    <p class="mt-1 text-xs leading-5 text-blue-700">
+                    <p class="mt-1 text-xs leading-5 text-brand-blue-700">
                         Replacing an existing document resets its verification
                         status to pending. KYC documents cannot be deleted
                         directly; upload a replacement instead.
@@ -964,35 +957,13 @@ const documentIcon = (document) => {
         </div>
 
         <!-- Upload modal -->
-        <Modal :show="uploadOpen" maxWidth="lg" @close="uploadOpen = false">
-            <form class="p-6" @submit.prevent="submitUpload">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            {{
-                                uploadForm.document_type === "other"
-                                    ? "Upload Additional Document"
-                                    : uploadingRequirement?.document
-                                      ? `Replace ${uploadingRequirement.label}`
-                                      : `Upload ${uploadingRequirement?.label || "Document"}`
-                            }}
-                        </h2>
+        <Modal :show="uploadOpen" maxWidth="lg" @close="uploadOpen = false" :title="`${uploadForm.document_type === 'other' ? 'Upload Additional Document' : uploadingRequirement?.document ? 'Replace Document' : 'Upload Document'}`">
+            <form class="p-62" @submit.prevent="submitUpload">
+                <p class="mt-1 text-sm text-clay-500">
+                    JPG, PNG, WEBP or PDF. Maximum file size 8 MB.
+                </p>
 
-                        <p class="mt-1 text-sm text-slate-500">
-                            JPG, PNG, WEBP or PDF. Maximum file size 8 MB.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="uploadOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div v-if="uploadForm.document_type === 'other'" class="mt-5">
+                <div v-if="uploadForm.document_type === 'other'" class="mt-2">
                     <InputLabel value="Document Title *" />
 
                     <input
@@ -1000,7 +971,7 @@ const documentIcon = (document) => {
                         type="text"
                         required
                         maxlength="255"
-                        class="mt-1 w-full rounded-xl border-slate-300 text-sm"
+                        class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         placeholder="Example: College ID Card"
                     />
 
@@ -1014,15 +985,15 @@ const documentIcon = (document) => {
                     <InputLabel value="Select File *" />
 
                     <label
-                        class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center hover:border-indigo-400 hover:bg-indigo-50"
+                        class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-clay-xl border-2 border-dashed border-clay-300 p-8 text-center hover:border-brand-blue-400 hover:bg-brand-blue-50"
                     >
-                        <Upload class="h-8 w-8 text-indigo-500" />
+                        <Upload class="h-8 w-8 text-brand-blue-500" />
 
-                        <p class="mt-3 text-sm font-semibold text-slate-800">
+                        <p class="mt-3 text-sm font-semibold text-clay-800">
                             {{ selectedFileName || "Choose document file" }}
                         </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-clay-500">
                             JPG, JPEG, PNG, WEBP or PDF
                         </p>
 
@@ -1043,7 +1014,7 @@ const documentIcon = (document) => {
 
                 <div
                     v-if="uploadingRequirement?.document"
-                    class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4"
+                    class="mt-5 rounded-clay-xl clay-card-brand border-amber-200 p-4"
                 >
                     <p class="text-xs leading-5 text-amber-700">
                         The existing file will be replaced and its verification
@@ -1052,11 +1023,11 @@ const documentIcon = (document) => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 border-t border-clay-200 pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-clay-lg border border-clay-300 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                         @click="uploadOpen = false"
                     >
                         Cancel
@@ -1074,30 +1045,14 @@ const documentIcon = (document) => {
         </Modal>
 
         <!-- Preview modal -->
-        <Modal :show="previewOpen" maxWidth="4xl" @close="previewOpen = false">
-            <div v-if="previewDocument" class="p-6">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            {{ previewDocument.document_label }}
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            {{ previewDocument.file_name }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="previewOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+        <Modal :show="previewOpen" maxWidth="4xl" @close="previewOpen = false" :title="`${previewDocument.document_label}`">
+            <div v-if="previewDocument" class="p-2">
+                <p class="mt-1 text-sm text-clay-500">
+                    {{ previewDocument.file_name }}
+                </p>
 
                 <div
-                    class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
+                    class="mt-2 overflow-hidden rounded-clay-xl border border-clay-200 bg-clay-50"
                 >
                     <img
                         v-if="previewDocument.is_image"
@@ -1112,14 +1067,14 @@ const documentIcon = (document) => {
                     >
                         <FileText class="h-14 w-14 text-red-500" />
 
-                        <p class="mt-4 text-sm font-bold text-slate-800">
+                        <p class="mt-4 text-sm font-bold text-clay-800">
                             Open this document to preview it.
                         </p>
 
                         <a
                             :href="previewDocument.file_url"
                             target="_blank"
-                            class="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                            class="mt-4 inline-flex items-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                         >
                             <Eye class="h-4 w-4" />
                             Open Document
@@ -1134,7 +1089,7 @@ const documentIcon = (document) => {
                                 document: previewDocument.id,
                             })
                         "
-                        class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                        class="inline-flex items-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                     >
                         <Download class="h-4 w-4" />
                         Download

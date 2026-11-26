@@ -343,7 +343,7 @@ const statusClasses = {
         "border-violet-200 bg-violet-50 text-violet-700",
 
     warden_review_in_progress:
-        "border-blue-200 bg-blue-50 text-blue-700",
+        "border-blue-200 bg-blue-50 text-brand-blue-700",
 
     warden_approved:
         "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -357,7 +357,7 @@ const statusClasses = {
 
 const conditionClasses = {
     new:
-        "border-blue-200 bg-blue-50 text-blue-700",
+        "border-blue-200 bg-blue-50 text-brand-blue-700",
 
     good:
         "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -504,17 +504,17 @@ const conditionClasses = {
                     class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
                 >
                     <CalendarDays
-                        class="h-5 w-5 text-blue-700"
+                        class="h-5 w-5 text-brand-blue-700"
                     />
 
                     <p
-                        class="mt-3 text-xs text-blue-600"
+                        class="mt-3 text-xs text-brand-blue-600"
                     >
                         Requested Checkout
                     </p>
 
                     <p
-                        class="mt-1 text-sm font-bold text-blue-900"
+                        class="mt-1 text-sm font-bold text-brand-blue-900"
                     >
                         {{
                             formatDate(
@@ -724,13 +724,13 @@ const conditionClasses = {
                                 class="rounded-xl border border-blue-200 bg-blue-50 p-4"
                             >
                                 <p
-                                    class="text-[10px] font-bold uppercase tracking-wide text-blue-700"
+                                    class="text-[10px] font-bold uppercase tracking-wide text-brand-blue-700"
                                 >
                                     Resident Notes
                                 </p>
 
                                 <p
-                                    class="mt-1 whitespace-pre-line text-xs leading-5 text-blue-800"
+                                    class="mt-1 whitespace-pre-line text-xs leading-5 text-brand-blue-800"
                                 >
                                     {{
                                         checkoutRequest
@@ -901,13 +901,13 @@ const conditionClasses = {
                                     class="mt-4 rounded-xl border border-blue-100 bg-blue-50 p-3"
                                 >
                                     <p
-                                        class="text-[10px] font-bold uppercase tracking-wide text-blue-700"
+                                        class="text-[10px] font-bold uppercase tracking-wide text-brand-blue-700"
                                     >
                                         Issue Notes
                                     </p>
 
                                     <p
-                                        class="mt-1 text-xs text-blue-800"
+                                        class="mt-1 text-xs text-brand-blue-800"
                                     >
                                         {{
                                             review.issue_notes

@@ -63,12 +63,10 @@ const cell = (row, col) => {
 
         <div class="space-y-5">
             <div>
-                <h1
-                    class="text-2xl font-bold text-gray-900 flex items-center gap-2"
-                >
-                    <FileText class="h-6 w-6 text-blue-600" /> Reports
+                <h1 class="text-2xl font-bold text-clay-900 flex items-center gap-2">
+                    <FileText class="h-6 w-6 text-brand-blue-600" /> Reports
                 </h1>
-                <p class="text-sm text-gray-700 mt-0.5">
+                <p class="text-sm text-clay-700 mt-0.5">
                     Generate quick operational reports
                 </p>
             </div>
@@ -78,22 +76,20 @@ const cell = (row, col) => {
                     v-for="t in types"
                     :key="t.id"
                     @click="switchType(t.id)"
-                    class="px-3 py-1.5 text-sm rounded-lg border"
+                    class="px-3 py-1.5 text-sm rounded-clay-lg border"
                     :class="
                         type === t.id
-                            ? 'bg-blue-600 text-white border-blue-600'
-                            : 'border-gray-300 text-gray-600'
+                            ? 'bg-brand-blue-600 text-white border-brand-blue-600 clay-btn-primary'
+                            : 'border-clay-300 text-clay-600 clay-btn-secondary'
                     "
                 >
                     {{ t.label }}
                 </button>
             </div>
 
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto"
-            >
+            <div class="clay-card overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-100 text-clay-700 text-xs uppercase">
                         <tr>
                             <th
                                 v-for="c in columns()"
@@ -104,12 +100,12 @@ const cell = (row, col) => {
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y divide-clay-200">
                         <tr v-for="(row, i) in rows" :key="i">
                             <td
                                 v-for="c in columns()"
                                 :key="c"
-                                class="px-4 py-2.5 text-gray-700"
+                                class="px-4 py-2.5 text-clay-700"
                             >
                                 {{ cell(row, c) }}
                             </td>
@@ -117,7 +113,7 @@ const cell = (row, col) => {
                         <tr v-if="!rows.length">
                             <td
                                 :colspan="columns().length"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No data for this report
                             </td>

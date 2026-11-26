@@ -709,7 +709,7 @@ const total = computed(() => {
                                     amount: 0,
                                 })
                             "
-                            class="mt-2 text-sm text-blue-600 hover:text-blue-700 font-medium"
+                            class="mt-2 text-sm text-brand-blue-600 hover:text-brand-blue-700 font-medium"
                         >
                             + Add another line
                         </button>

@@ -40,7 +40,7 @@ const ratingForm = useForm({
 
 const statusClasses = {
     open: "border-amber-200 bg-amber-50 text-amber-700",
-    in_progress: "border-blue-200 bg-blue-50 text-blue-700",
+    in_progress: "border-blue-200 bg-blue-50 text-brand-blue-700",
     resolved: "border-emerald-200 bg-emerald-50 text-emerald-700",
     escalated: "border-red-200 bg-red-50 text-red-700",
     rejected: "border-slate-200 bg-slate-100 text-slate-600",
@@ -48,7 +48,7 @@ const statusClasses = {
 
 const priorityClasses = {
     low: "border-slate-200 bg-slate-50 text-slate-700",
-    medium: "border-blue-200 bg-blue-50 text-blue-700",
+    medium: "border-blue-200 bg-blue-50 text-brand-blue-700",
     high: "border-amber-200 bg-amber-50 text-amber-700",
     urgent: "border-red-200 bg-red-50 text-red-700",
 };
@@ -95,7 +95,7 @@ const updateIconClass = (status) => {
     }
 
     if (status === "in_progress") {
-        return "bg-blue-100 text-blue-700";
+        return "bg-blue-100 text-brand-blue-700";
     }
 
     return "bg-amber-100 text-amber-700";
@@ -691,31 +691,15 @@ const copyComplaintId = async () => {
         </div>
 
         <!-- Rating modal -->
-        <Modal :show="ratingOpen" maxWidth="md" @close="ratingOpen = false">
-            <form class="p-6" @submit.prevent="submitRating">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Rate Resolution
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            How satisfied are you with the resolution of this
-                            complaint?
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="ratingOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+        <Modal :show="ratingOpen" maxWidth="md" @close="ratingOpen = false" title="Rate Resolution">
+            <form class="p-2" @submit.prevent="submitRating">
+                <p class="mt-1 text-sm text-slate-500">
+                    How satisfied are you with the resolution of this
+                    complaint?
+                </p>
 
                 <div
-                    class="mt-6 flex items-center justify-center gap-2"
+                    class="mt-2 flex items-center justify-center gap-2"
                     @mouseleave="hoveredStar = 0"
                 >
                     <button

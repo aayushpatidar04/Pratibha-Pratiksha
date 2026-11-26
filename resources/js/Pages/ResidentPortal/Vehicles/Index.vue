@@ -80,13 +80,13 @@ const editForm = useForm({
 });
 
 const typeClasses = {
-    two_wheeler: "border-blue-200 bg-blue-50 text-blue-700",
+    two_wheeler: "clay-badge-blue",
 
-    four_wheeler: "border-purple-200 bg-purple-50 text-purple-700",
+    four_wheeler: "clay-badge-purple",
 
-    bicycle: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    bicycle: "clay-badge-green",
 
-    other: "border-slate-200 bg-slate-50 text-slate-700",
+    other: "clay-badge-gray",
 };
 
 const vehicleIcon = (type) => {
@@ -235,7 +235,8 @@ const totalVehicles = computed(() => {
     <ResidentLayout title="My Vehicles">
         <div class="space-y-6">
             <section
-                class="overflow-hidden rounded-3xl border border-cyan-200 bg-[linear-gradient(135deg,#164e63_0%,#0891b2_52%,#22d3ee_100%)] text-white shadow-xl"
+                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-cyan-200 text-white shadow-clay-raised-lg"
+                style="background: linear-gradient(135deg, #164e63 0%, #0891b2 52%, #22d3ee 100%);"
             >
                 <div
                     class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8"
@@ -243,7 +244,7 @@ const totalVehicles = computed(() => {
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-black/10"
+                                class="flex h-14 w-14 items-center justify-center rounded-clay-xl border border-white/20 bg-black/10"
                             >
                                 <Bike class="h-7 w-7" />
                             </div>
@@ -272,7 +273,7 @@ const totalVehicles = computed(() => {
                     </div>
 
                     <div
-                        class="flex items-center gap-4 rounded-2xl border border-white/20 bg-black/10 p-5"
+                        class="flex items-center gap-4 rounded-clay-xl border border-white/20 bg-black/10 p-5"
                     >
                         <div>
                             <p class="text-3xl font-black text-white">
@@ -292,17 +293,15 @@ const totalVehicles = computed(() => {
             </section>
 
             <section class="grid grid-cols-2 gap-4 md:grid-cols-4">
-                <div class="rounded-2xl border border-blue-200 bg-blue-50 p-4">
-                    <p class="text-2xl font-bold text-blue-700">
+                <div class="rounded-clay-xl clay-card-brand border-brand-blue-200 p-4">
+                    <p class="text-2xl font-bold text-brand-blue-700">
                         {{ stats.two_wheeler || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-blue-600">Two Wheelers</p>
+                    <p class="mt-1 text-xs text-brand-blue-600">Two Wheelers</p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-purple-200 bg-purple-50 p-4"
-                >
+                <div class="rounded-clay-xl clay-card-brand border-purple-200 p-4">
                     <p class="text-2xl font-bold text-purple-700">
                         {{ stats.four_wheeler || 0 }}
                     </p>
@@ -310,39 +309,35 @@ const totalVehicles = computed(() => {
                     <p class="mt-1 text-xs text-purple-600">Four Wheelers</p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
-                >
-                    <p class="text-2xl font-bold text-emerald-700">
+                <div class="rounded-clay-xl clay-card-brand border-brand-green-200 p-4">
+                    <p class="text-2xl font-bold text-brand-green-700">
                         {{ stats.bicycle || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-emerald-600">Bicycles</p>
+                    <p class="mt-1 text-xs text-brand-green-600">Bicycles</p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                >
-                    <p class="text-2xl font-bold text-slate-800">
+                <div class="rounded-clay-xl clay-card p-4">
+                    <p class="text-2xl font-bold text-clay-800">
                         {{ stats.other || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">Other</p>
+                    <p class="mt-1 text-xs text-clay-500">Other</p>
                 </div>
             </section>
 
             <section
-                class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                class="rounded-clay-xl clay-card"
             >
                 <div
                     class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                     <div>
-                        <h2 class="text-base font-bold text-slate-900">
+                        <h2 class="text-base font-bold text-clay-900">
                             Registered Vehicles
                         </h2>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-clay-500">
                             Add and maintain your vehicle details.
                         </p>
                     </div>
@@ -360,12 +355,12 @@ const totalVehicles = computed(() => {
                     <article
                         v-for="vehicle in vehicles"
                         :key="vehicle.id"
-                        class="rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:shadow-md"
+                        class="rounded-clay-xl clay-card border-clay-200 p-5 transition hover:shadow-clay-raised-lg"
                     >
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-lg"
                                     :class="typeClasses[vehicle.vehicle_type]"
                                 >
                                     <component
@@ -376,7 +371,7 @@ const totalVehicles = computed(() => {
 
                                 <div>
                                     <p
-                                        class="text-base font-black uppercase tracking-wide text-slate-900"
+                                        class="text-base font-black uppercase tracking-wide text-clay-900"
                                     >
                                         {{ vehicle.vehicle_number }}
                                     </p>
@@ -394,220 +389,204 @@ const totalVehicles = computed(() => {
                         </div>
 
                         <div class="mt-5 grid grid-cols-2 gap-3">
-                            <div class="rounded-xl bg-slate-50 p-3">
+                            <div class="rounded-clay-lg clay-card p-3">
                                 <p
-                                    class="text-[10px] uppercase tracking-wide text-slate-400"
+                                    class="text-[10px] uppercase tracking-wide text-clay-400"
                                 >
                                     Model
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold text-slate-800"
-                                >
-                                    {{ vehicle.model || "Not added" }}
-                                </p>
-                            </div>
-
-                            <div class="rounded-xl bg-slate-50 p-3">
-                                <p
-                                    class="text-[10px] uppercase tracking-wide text-slate-400"
-                                >
-                                    Color
-                                </p>
-
-                                <p
-                                    class="mt-1 text-sm font-semibold text-slate-800"
-                                >
-                                    {{ vehicle.color || "Not added" }}
-                                </p>
-                            </div>
+class="mt-1 text-sm font-semibold text-clay-800"
+                            >
+                                {{ vehicle.model || "Not added" }}
+                            </p>
                         </div>
 
-                        <div
-                            class="mt-5 flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-4"
+                        <div class="rounded-clay-lg clay-card p-3">
+                            <p
+                                class="text-[10px] uppercase tracking-wide text-clay-400"
+                            >
+                                Color
+                            </p>
+
+                            <p
+                                class="mt-1 text-sm font-semibold text-clay-800"
+                            >
+                                {{ vehicle.color || "Not added" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mt-5 flex flex-wrap justify-end gap-2 border-t border-clay-200 pt-4"
+                    >
+                        <button
+                            v-if="vehicle.rc_file_url"
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-brand-blue-200 text-brand-blue-600 clay-btn-secondary hover:bg-brand-blue-50"
+                            title="View RC"
+                            @click="openRc(vehicle)"
                         >
-                            <button
-                                v-if="vehicle.rc_file_url"
-                                type="button"
-                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50"
-                                title="View RC"
-                                @click="openRc(vehicle)"
-                            >
-                                <Eye class="h-4 w-4" />
-                            </button>
+                            <Eye class="h-4 w-4" />
+                        </button>
 
-                            <a
-                                v-if="vehicle.rc_file_url"
-                                :href="
-                                    route('resident.vehicles.rc.download', {
-                                        vehicle: vehicle.id,
-                                    })
-                                "
-                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
-                                title="Download RC"
-                            >
-                                <Download class="h-4 w-4" />
-                            </a>
+                        <a
+                            v-if="vehicle.rc_file_url"
+                            :href="
+                                route('resident.vehicles.rc.download', {
+                                    vehicle: vehicle.id,
+                                })
+                            "
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-600 clay-btn-secondary hover:bg-clay-50"
+                            title="Download RC"
+                        >
+                            <Download class="h-4 w-4" />
+                        </a>
 
-                            <button
-                                type="button"
-                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200 text-amber-600 hover:bg-amber-50"
-                                title="Edit"
-                                @click="openEdit(vehicle)"
-                            >
-                                <Pencil class="h-4 w-4" />
-                            </button>
+                        <button
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-amber-200 text-amber-600 clay-btn-secondary hover:bg-amber-50"
+                            title="Edit"
+                            @click="openEdit(vehicle)"
+                        >
+                            <Pencil class="h-4 w-4" />
+                        </button>
 
-                            <button
-                                type="button"
-                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
-                                title="Delete"
-                                @click="destroyVehicle(vehicle)"
-                            >
-                                <Trash2 class="h-4 w-4" />
-                            </button>
-                        </div>
-                    </article>
-                </div>
+                        <button
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-red-200 text-red-600 clay-btn-secondary hover:bg-red-50"
+                            title="Delete"
+                            @click="destroyVehicle(vehicle)"
+                        >
+                            <Trash2 class="h-4 w-4" />
+                        </button>
+                    </div>
+                </article>
+            </div>
 
-                <div
-                    v-else
-                    class="mt-5 rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center"
+            <div
+                v-else
+                class="mt-5 rounded-clay-xl border-2 border-dashed border-clay-300 clay-card px-6 py-14 text-center"
+            >
+                <Bike class="mx-auto h-12 w-12 text-clay-300" />
+
+                <h3 class="mt-4 text-sm font-bold text-clay-700">
+                    No vehicles registered
+                </h3>
+
+                <p class="mt-1 text-xs text-clay-500">
+                    Add your first vehicle record.
+                </p>
+
+                <button
+                    type="button"
+                    class="mt-5 inline-flex items-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
+                    @click="openCreate"
                 >
-                    <Bike class="mx-auto h-12 w-12 text-slate-300" />
+                    <Plus class="h-4 w-4" />
+                    Add Vehicle
+                </button>
+            </div>
+        </section>
+    </div>
 
-                    <h3 class="mt-4 text-sm font-bold text-slate-700">
-                        No vehicles registered
-                    </h3>
+    <Modal :show="createOpen" maxWidth="lg" @close="createOpen = false" title="Add Vehicle">
+        <form class="space-y-3 p-2" @submit.prevent="submitCreate">
+            <p class="mt-1 text-sm text-clay-500">
+                Enter the basic vehicle details.
+            </p>
 
-                    <p class="mt-1 text-xs text-slate-500">
-                        Add your first vehicle record.
-                    </p>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <InputLabel value="Vehicle Type *" />
 
-                    <button
-                        type="button"
-                        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
-                        @click="openCreate"
+                    <select
+                        v-model="createForm.vehicle_type"
+                        required
+                        class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                     >
-                        <Plus class="h-4 w-4" />
-                        Add Vehicle
-                    </button>
-                </div>
-            </section>
-        </div>
-
-        <Modal :show="createOpen" maxWidth="lg" @close="createOpen = false">
-            <form class="space-y-5 p-6" @submit.prevent="submitCreate">
-                <div class="flex justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Add Vehicle
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Enter the basic vehicle details.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="createOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                        <InputLabel value="Vehicle Type *" />
-
-                        <select
-                            v-model="createForm.vehicle_type"
-                            required
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm"
+                        <option
+                            v-for="type in vehicleTypes"
+                            :key="type.value"
+                            :value="type.value"
                         >
-                            <option
-                                v-for="type in vehicleTypes"
-                                :key="type.value"
-                                :value="type.value"
-                            >
-                                {{ type.label }}
-                            </option>
-                        </select>
+                            {{ type.label }}
+                        </option>
+                    </select>
 
-                        <InputError
-                            class="mt-1"
-                            :message="createForm.errors.vehicle_type"
-                        />
-                    </div>
-
-                    <div>
-                        <InputLabel value="Vehicle Number *" />
-
-                        <input
-                            v-model="createForm.vehicle_number"
-                            type="text"
-                            required
-                            maxlength="30"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm uppercase"
-                            placeholder="RJ09AB1234"
-                        />
-
-                        <InputError
-                            class="mt-1"
-                            :message="createForm.errors.vehicle_number"
-                        />
-                    </div>
-
-                    <div>
-                        <InputLabel value="Model" />
-
-                        <input
-                            v-model="createForm.model"
-                            type="text"
-                            maxlength="100"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm"
-                            placeholder="Example: Activa 6G"
-                        />
-
-                        <InputError
-                            class="mt-1"
-                            :message="createForm.errors.model"
-                        />
-                    </div>
-
-                    <div>
-                        <InputLabel value="Color" />
-
-                        <input
-                            v-model="createForm.color"
-                            type="text"
-                            maxlength="50"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm"
-                            placeholder="Example: White"
-                        />
-
-                        <InputError
-                            class="mt-1"
-                            :message="createForm.errors.color"
-                        />
-                    </div>
+                    <InputError
+                        class="mt-1"
+                        :message="createForm.errors.vehicle_type"
+                    />
                 </div>
 
                 <div>
-                    <InputLabel value="RC File (Optional)" />
+                    <InputLabel value="Vehicle Number *" />
 
-                    <label
-                        class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center hover:border-indigo-400 hover:bg-indigo-50"
-                    >
-                        <Upload class="h-7 w-7 text-indigo-500" />
+                    <input
+                        v-model="createForm.vehicle_number"
+                        type="text"
+                        required
+                        maxlength="30"
+                        class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm uppercase clay-input"
+                        placeholder="RJ09AB1234"
+                    />
 
-                        <p class="mt-2 text-sm font-semibold text-slate-800">
+                    <InputError
+                        class="mt-1"
+                        :message="createForm.errors.vehicle_number"
+                    />
+                </div>
+
+                <div>
+                    <InputLabel value="Model" />
+
+                    <input
+                        v-model="createForm.model"
+                        type="text"
+                        maxlength="100"
+                        class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
+                        placeholder="Example: Activa 6G"
+                    />
+
+                    <InputError
+                        class="mt-1"
+                        :message="createForm.errors.model"
+                    />
+                </div>
+
+                <div>
+                    <InputLabel value="Color" />
+
+                    <input
+                        v-model="createForm.color"
+                        type="text"
+                        maxlength="50"
+                        class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
+                        placeholder="Example: White"
+                    />
+
+                    <InputError
+                        class="mt-1"
+                        :message="createForm.errors.color"
+                    />
+                </div>
+            </div>
+
+            <div>
+                <InputLabel value="RC File (Optional)" />
+
+                <label
+                    class="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-clay-xl border-2 border-dashed border-clay-300 p-6 text-center hover:border-brand-blue-400 hover:bg-brand-blue-50"
+                >
+                    <Upload class="h-7 w-7 text-brand-blue-500" />
+
+                        <p class="mt-2 text-sm font-semibold text-clay-800">
                             {{ createFileName || "Choose RC document" }}
                         </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-clay-500">
                             JPG, PNG, WEBP or PDF · Max 8 MB
                         </p>
 
@@ -626,11 +605,11 @@ const totalVehicles = computed(() => {
                 </div>
 
                 <div
-                    class="flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="flex justify-end gap-3 border-t border-clay-200 pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-clay-lg border border-clay-300 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -645,27 +624,11 @@ const totalVehicles = computed(() => {
             </form>
         </Modal>
 
-        <Modal :show="editOpen" maxWidth="lg" @close="editOpen = false">
-            <form class="space-y-5 p-6" @submit.prevent="submitEdit">
-                <div class="flex justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Edit Vehicle
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Update the vehicle record.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="editOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+        <Modal :show="editOpen" maxWidth="lg" @close="editOpen = false" title="Edit Vehicle">
+            <form class="space-y-2 p-2" @submit.prevent="submitEdit">
+                <p class="mt-1 text-sm text-clay-500">
+                    Update the vehicle record.
+                </p>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
@@ -674,7 +637,7 @@ const totalVehicles = computed(() => {
                         <select
                             v-model="editForm.vehicle_type"
                             required
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         >
                             <option
                                 v-for="type in vehicleTypes"
@@ -694,7 +657,7 @@ const totalVehicles = computed(() => {
                             type="text"
                             required
                             maxlength="30"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm uppercase"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm uppercase clay-input"
                         />
 
                         <InputError
@@ -710,7 +673,7 @@ const totalVehicles = computed(() => {
                             v-model="editForm.model"
                             type="text"
                             maxlength="100"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         />
                     </div>
 
@@ -721,7 +684,7 @@ const totalVehicles = computed(() => {
                             v-model="editForm.color"
                             type="text"
                             maxlength="50"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         />
                     </div>
                 </div>
@@ -730,11 +693,11 @@ const totalVehicles = computed(() => {
                     <InputLabel value="Replace RC File" />
 
                     <label
-                        class="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-slate-300 p-4"
+                        class="mt-2 flex cursor-pointer items-center gap-3 rounded-clay-lg border border-clay-300 p-4 clay-btn-secondary"
                     >
-                        <Upload class="h-5 w-5 text-indigo-600" />
+                        <Upload class="h-5 w-5 text-brand-blue-600" />
 
-                        <span class="truncate text-sm text-slate-700">
+                        <span class="truncate text-sm text-clay-700">
                             {{ editFileName || "Choose replacement RC file" }}
                         </span>
 
@@ -753,7 +716,7 @@ const totalVehicles = computed(() => {
                         <input
                             v-model="editForm.remove_rc_file"
                             type="checkbox"
-                            class="rounded border-slate-300 text-red-600"
+                            class="rounded border-clay-300 text-red-600"
                         />
 
                         Remove existing RC file
@@ -766,11 +729,11 @@ const totalVehicles = computed(() => {
                 </div>
 
                 <div
-                    class="flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="flex justify-end gap-3 border-t border-clay-200 pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-clay-lg border border-clay-300 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                         @click="editOpen = false"
                     >
                         Cancel
@@ -783,30 +746,14 @@ const totalVehicles = computed(() => {
             </form>
         </Modal>
 
-        <Modal :show="previewOpen" maxWidth="4xl" @close="previewOpen = false">
-            <div class="p-6">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Vehicle RC
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            {{ selectedVehicle?.vehicle_number }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="previewOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+        <Modal :show="previewOpen" maxWidth="4xl" @close="previewOpen = false" title="Vehicle RC">
+            <div class="p-2">
+                <p class="mt-1 text-sm text-clay-500">
+                    {{ selectedVehicle?.vehicle_number }}
+                </p>
 
                 <div
-                    class="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
+                    class="mt-2 overflow-hidden rounded-clay-xl border border-clay-200 bg-clay-50"
                 >
                     <img
                         v-if="selectedVehicle?.rc_is_image"
@@ -821,14 +768,14 @@ const totalVehicles = computed(() => {
                     >
                         <FileText class="h-14 w-14 text-red-500" />
 
-                        <p class="mt-4 text-sm font-bold text-slate-800">
+                        <p class="mt-4 text-sm font-bold text-clay-800">
                             Open the RC document to preview it.
                         </p>
 
                         <a
                             :href="selectedVehicle?.rc_file_url"
                             target="_blank"
-                            class="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                            class="mt-4 inline-flex items-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                         >
                             <Eye class="h-4 w-4" />
                             Open Document

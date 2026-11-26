@@ -265,11 +265,11 @@ const humanize = (value) =>
                 <article
                     class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
                 >
-                    <CalendarDays class="h-5 w-5 text-blue-700" />
+                    <CalendarDays class="h-5 w-5 text-brand-blue-700" />
 
-                    <p class="mt-3 text-xs text-blue-600">Checkout Date</p>
+                    <p class="mt-3 text-xs text-brand-blue-600">Checkout Date</p>
 
-                    <p class="mt-1 text-sm font-bold text-blue-900">
+                    <p class="mt-1 text-sm font-bold text-brand-blue-900">
                         {{
                             formatDate(checkoutRequest.requested_checkout_date)
                         }}
@@ -735,12 +735,9 @@ const humanize = (value) =>
             </section>
         </div>
 
-        <Modal :show="approveOpen" maxWidth="md" @close="approveOpen = false">
+        <Modal :show="approveOpen" maxWidth="md" @close="approveOpen = false" title="Confirm Final Approval">
             <div class="p-6">
-                <h2 class="text-lg font-bold text-slate-900">
-                    Confirm Final Approval
-                </h2>
-
+                
                 <p class="mt-2 text-sm text-slate-500">
                     This will generate the resident’s exit authorization. The
                     stay will remain active until guard verification.
@@ -778,11 +775,8 @@ const humanize = (value) =>
             </div>
         </Modal>
 
-        <Modal :show="holdOpen" maxWidth="md" @close="holdOpen = false">
+        <Modal :show="holdOpen" maxWidth="md" @close="holdOpen = false" title="Put Checkout on Hold">
             <form class="p-6" @submit.prevent="submitHold">
-                <h2 class="text-lg font-bold text-slate-900">
-                    Put Checkout on Hold
-                </h2>
 
                 <div class="mt-5">
                     <InputLabel value="Hold Reason *" />
@@ -818,11 +812,8 @@ const humanize = (value) =>
             </form>
         </Modal>
 
-        <Modal :show="rejectOpen" maxWidth="md" @close="rejectOpen = false">
+        <Modal :show="rejectOpen" maxWidth="md" @close="rejectOpen = false" title="Reject Checkout Request">
             <form class="p-6" @submit.prevent="submitReject">
-                <h2 class="text-lg font-bold text-slate-900">
-                    Reject Checkout
-                </h2>
 
                 <div class="mt-5">
                     <InputLabel value="Rejection Reason *" />

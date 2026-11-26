@@ -504,8 +504,8 @@ function selectApplication(id) {
         <template #header>
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-xl font-semibold text-gray-900">Billing</h1>
-                    <p class="text-sm text-gray-700">
+                    <h1 class="text-xl font-semibold text-clay-900">Billing</h1>
+                    <p class="text-sm text-clay-600">
                         Fee invoices and payment collection
                     </p>
                 </div>
@@ -515,7 +515,7 @@ function selectApplication(id) {
             <div class="flex gap-2 justify-end">
                 <Link
                     :href="route('billing.config.index')"
-                    class="px-3 py-2 text-sm rounded-lg border border-gray-300 flex items-center gap-1.5 text-gray-600 hover:bg-gray-50"
+                    class="px-3 py-2 text-sm rounded-clay-sm border border-clay-200 flex items-center gap-1.5 text-clay-600 hover:bg-clay-100 clay-btn-secondary"
                 >
                     <Settings class="h-4 w-4" /> Monthly Config
                 </Link>
@@ -528,7 +528,7 @@ function selectApplication(id) {
         <div class="space-y-5">
             <!-- Billing Tabs -->
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-1 flex"
+                class="clay-card p-1 flex rounded-clay-lg"
             >
                 <button
                     type="button"
@@ -536,11 +536,11 @@ function selectApplication(id) {
                         filters.tab = 'current';
                         applyFilters();
                     "
-                    class="flex-1 px-4 py-2.5 text-sm font-medium rounded-lg transition"
+                    class="flex-1 px-4 py-2.5 text-sm font-medium rounded-clay-lg transition"
                     :class="
                         filters.tab === 'current'
-                            ? 'bg-blue-600 text-white shadow-sm'
-                            : 'text-gray-600 hover:bg-gray-50'
+                            ? 'bg-brand-blue-600 text-white'
+                            : 'text-clay-600 hover:bg-clay-100'
                     "
                 >
                     Current Bills
@@ -552,11 +552,11 @@ function selectApplication(id) {
                         filters.tab = 'refunded';
                         applyFilters();
                     "
-                    class="flex-1 px-4 py-2.5 text-sm font-medium rounded-lg transition"
+                    class="flex-1 px-4 py-2.5 text-sm font-medium rounded-clay-lg transition"
                     :class="
                         filters.tab === 'refunded'
-                            ? 'bg-purple-600 text-white shadow-sm'
-                            : 'text-gray-600 hover:bg-gray-50'
+                            ? 'bg-purple-600 text-white'
+                            : 'text-clay-600 hover:bg-clay-100'
                     "
                 >
                     Refunded Bills
@@ -576,52 +576,52 @@ function selectApplication(id) {
             <!-- Enhanced Stats -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold">
+                    <p class="text-lg font-bold text-clay-900">
                         {{ formatCurrency(stats.totalBilled) }}
                     </p>
-                    <p class="text-xs text-gray-600">Total Billed</p>
+                    <p class="text-xs text-clay-600">Total Billed</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-green-600">
+                    <p class="text-lg font-bold text-brand-green-600">
                         {{ formatCurrency(stats.paidAmount) }}
                     </p>
-                    <p class="text-xs text-gray-600">Collected</p>
+                    <p class="text-xs text-clay-600">Collected</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.pendingCount }}
                     </p>
-                    <p class="text-xs text-gray-600">Pending</p>
+                    <p class="text-xs text-clay-600">Pending</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-blue-600">
+                    <p class="text-lg font-bold text-brand-blue-600">
                         {{ stats.partialCount }}
                     </p>
-                    <p class="text-xs text-gray-600">Partial</p>
+                    <p class="text-xs text-clay-600">Partial</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-purple-600">
                         {{ stats.lateFeePendingCount }}
                     </p>
-                    <p class="text-xs text-gray-600">Late Fee Pending</p>
+                    <p class="text-xs text-clay-600">Late Fee Pending</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-red-600">
                         {{ stats.overdueCount }}
                     </p>
-                    <p class="text-xs text-gray-600">Overdue</p>
+                    <p class="text-xs text-clay-600">Overdue</p>
                 </div>
             </div>
 
@@ -629,37 +629,34 @@ function selectApplication(id) {
             <div class="space-y-3">
                 <!-- Search Bar -->
                 <div class="relative">
-                    <div
-                        class="flex items-center bg-white rounded-lg border border-gray-300"
+                    <TextInput
+                        v-model="filters.search"
+                        @keyup.enter="applyFilters"
+                        type="text"
+                        placeholder="Search by resident name, invoice number, code..."
+                        class="flex-1 text-sm outline-none bg-transparent"
+                        :icon="Search"
+                    />
+                    <button
+                        v-if="filters.search"
+                        @click="clearSearch"
+                        class="p-3 text-clay-400 hover:text-clay-600"
+                        title="Clear search"
                     >
-                        <Search class="h-5 w-5 text-gray-400 mx-3" />
-                        <TextInput
-                            v-model="filters.search"
-                            @keyup.enter="applyFilters"
-                            type="text"
-                            placeholder="Search by resident name, invoice number, code..."
-                            class="flex-1 px-3 py-2.5 text-sm outline-none bg-transparent"
-                        />
-                        <button
-                            v-if="filters.search"
-                            @click="clearSearch"
-                            class="p-3 text-gray-400 hover:text-gray-600"
-                            title="Clear search"
-                        >
-                            <X class="h-4 w-4" />
-                        </button>
-                    </div>
-                    <p class="text-xs text-gray-500 mt-1">
+                        <X class="h-4 w-4" />
+                    </button>
+
+                    <p class="text-xs text-clay-500 mt-1">
                         Press Enter to search or use the filters below
                     </p>
                 </div>
 
                 <!-- Filters -->
-                <div class="flex flex-wrap gap-3">
+                <div class="flex flex-col sm:flex-row gap-3">
                     <select
                         v-model="filters.status"
                         @change="applyFilters"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="all">All Status</option>
                         <option value="pending">Pending</option>
@@ -674,7 +671,7 @@ function selectApplication(id) {
                     <select
                         v-model="filters.month"
                         @change="applyFilters"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input pr-8"
                     >
                         <option value="">All Months</option>
                         <option v-for="m in 12" :key="m" :value="m">
@@ -691,7 +688,7 @@ function selectApplication(id) {
                     <select
                         v-model="filters.year"
                         @change="applyFilters"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input pr-8"
                     >
                         <option value="">All Years</option>
                         <option value="2026">2026</option>
@@ -700,7 +697,7 @@ function selectApplication(id) {
                     <select
                         v-model="filters.deleted"
                         @change="applyFilters"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="active">Active Invoices</option>
                         <option value="only">
@@ -711,7 +708,7 @@ function selectApplication(id) {
                     <select
                         v-model="filters.fee_type"
                         @change="applyFilters"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="all">All Fee Types</option>
 
@@ -734,11 +731,11 @@ function selectApplication(id) {
 
             <!-- Table -->
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <div class="flex items-center justify-between mb-3">
-                    <div>
-                        <h2 class="text-base font-semibold text-gray-900">
+                    <div class="p-2">
+                        <h2 class="text-base font-semibold text-clay-900">
                             {{
                                 filters.tab === "refunded"
                                     ? "Refunded Bills"
@@ -746,7 +743,7 @@ function selectApplication(id) {
                             }}
                         </h2>
 
-                        <p class="text-xs text-gray-500 mt-0.5">
+                        <p class="text-xs text-clay-500 mt-0.5">
                             {{
                                 filters.tab === "refunded"
                                     ? "Security deposits and other refunded invoices"
@@ -764,7 +761,7 @@ function selectApplication(id) {
                 </div>
 
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Invoice</th>
                             <th class="text-left px-4 py-3">Resident</th>
@@ -784,7 +781,7 @@ function selectApplication(id) {
                             }"
                         >
                             <td class="px-4 py-3">
-                                <p class="font-medium text-gray-900">
+                                <p class="font-medium text-clay-900">
                                     {{ inv.invoice_number }}
                                 </p>
                                 <Badge
@@ -808,14 +805,14 @@ function selectApplication(id) {
                                 </span>
                                 <p
                                     v-if="inv.month_label"
-                                    class="text-xs text-gray-600"
+                                    class="text-xs text-clay-600"
                                 >
                                     {{ inv.month_label }}
                                 </p>
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-2">
-                                    <div class="text-gray-600">
+                                    <div class="text-clay-600">
                                         <template v-if="inv.resident">
                                             {{ inv.resident.first_name }}
                                             {{ inv.resident.last_name }}
@@ -833,7 +830,7 @@ function selectApplication(id) {
                                                 inv.resident_id,
                                             )
                                         "
-                                        class="p-1 rounded hover:bg-gray-100 text-gray-600 hover:text-blue-600"
+                                        class="p-1 rounded hover:bg-clay-100 text-clay-600 hover:text-brand-blue-600"
                                         title="View Payment History"
                                     >
                                         <History class="h-3.5 w-3.5" />
@@ -841,7 +838,7 @@ function selectApplication(id) {
                                 </div>
                                 <div>
                                     <p
-                                        class="text-xs text-gray-900"
+                                        class="text-xs text-clay-900"
                                         v-if="inv.resident?.current_stay"
                                     >
                                         Room no. -
@@ -852,7 +849,7 @@ function selectApplication(id) {
                                     </p>
                                 </div>
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 <div class="space-y-1">
                                     <div
                                         v-for="item in inv.items"
@@ -861,7 +858,7 @@ function selectApplication(id) {
                                         :class="
                                             item.is_late_fee
                                                 ? 'text-red-600 font-medium'
-                                                : 'text-gray-600'
+                                                : 'text-clay-600'
                                         "
                                     >
                                         {{ item.title }}:
@@ -876,7 +873,7 @@ function selectApplication(id) {
                                 </div>
                             </td>
                             <td class="px-4 py-3">
-                                <p class="text-gray-900 font-medium">
+                                <p class="text-clay-900 font-medium">
                                     {{ formatCurrency(inv.amount) }}
                                 </p>
                                 <p
@@ -896,7 +893,7 @@ function selectApplication(id) {
                                         Number(inv.late_fee_amount) > 0 &&
                                         !inv.late_fee_waived
                                     "
-                                    class="text-xs text-gray-600"
+                                    class="text-xs text-clay-600"
                                 >
                                     Late fee after due date:
                                     {{ formatCurrency(inv.late_fee_amount) }}
@@ -908,11 +905,11 @@ function selectApplication(id) {
                                     {{ formatCurrency(inv.late_fee_amount) }}
                                     waived
                                 </p>
-                                <p class="text-xs text-gray-600">
+                                <p class="text-xs text-clay-600">
                                     Paid: {{ formatCurrency(inv.paid_amount) }}
                                 </p>
                             </td>
-                            <td class="px-4 py-3 text-gray-600 text-xs">
+                            <td class="px-4 py-3 text-clay-600 text-xs">
                                 <div class="flex items-center gap-1">
                                     <Calendar class="h-3 w-3" />
                                     {{ inv.due_date }}
@@ -1113,7 +1110,7 @@ function selectApplication(id) {
                                                         payment.id
                                                     "
                                                     type="button"
-                                                    class="text-xs text-blue-600 hover:text-blue-800 hover:underline"
+                                                    class="text-xs text-brand-blue-600 hover:text-brand-blue-800 hover:underline"
                                                     @click="
                                                         startEditPaymentMode(
                                                             payment,
@@ -1194,7 +1191,7 @@ function selectApplication(id) {
                         <tr v-if="!invoices.data.length">
                             <td
                                 colspan="7"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No invoices found
                             </td>
@@ -1203,24 +1200,24 @@ function selectApplication(id) {
                 </table>
                 <div
                     v-if="invoices.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in invoices.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-clay-lg"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600 hover:bg-clay-100'
                             "
                         />
                         <span
                             v-else
                             v-html="link.label"
-                            class="px-3 py-1 text-xs text-gray-300"
+                            class="px-3 py-1 text-xs text-clay-400"
                         />
                     </template>
                 </div>
@@ -1228,10 +1225,8 @@ function selectApplication(id) {
         </div>
 
         <!-- Create Modal -->
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">New Invoice</h2>
-
+        <Modal :show="createOpen" @close="createOpen = false" title="New Invoice">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <!-- Global Errors -->
                 <div
                     v-if="Object.keys(createForm.errors).length > 0"
@@ -1256,7 +1251,7 @@ function selectApplication(id) {
 
                     <select
                         v-model="createForm.invoice_for"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                     >
                         <option value="resident">Existing Resident</option>
                         <option value="application">
@@ -1305,7 +1300,7 @@ function selectApplication(id) {
                             @click="
                                 showResidentDropdown = !showResidentDropdown
                             "
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-left bg-white flex justify-between items-center"
+                            class="w-full border border-clay-200 rounded-clay-sm px-3 py-2 text-left bg-white flex justify-between items-center clay-btn-secondary"
                         >
                             <span>
                                 {{ selectedResidentLabel || "Select Resident" }}
@@ -1328,14 +1323,14 @@ function selectApplication(id) {
 
                         <div
                             v-if="showResidentDropdown"
-                            class="absolute z-50 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-xl max-h-96 flex flex-col"
+                            class="absolute z-50 mt-1 w-full bg-white border border-clay-200 rounded-clay-sm shadow-clay-raised-lg max-h-96 flex flex-col"
                         >
-                            <div class="p-2 border-b">
+                            <div class="p-2 border-b border-clay-200">
                                 <input
                                     v-model="residentSearch"
                                     type="text"
                                     placeholder="Search resident..."
-                                    class="w-full border rounded px-3 py-2 text-sm"
+                                    class="w-full border border-clay-200 rounded-clay-lg px-3 py-2 text-sm clay-input"
                                 />
                             </div>
 
@@ -1344,14 +1339,14 @@ function selectApplication(id) {
                                     v-for="resident in filteredResidents"
                                     :key="resident.id"
                                     @click="selectResident(resident.id)"
-                                    class="p-3 cursor-pointer hover:bg-gray-50 border-b"
+                                    class="p-3 cursor-pointer hover:bg-clay-50 border-b border-clay-200"
                                 >
                                     <div class="font-medium">
                                         {{ resident.first_name }}
                                         {{ resident.last_name }}
                                     </div>
 
-                                    <div class="text-xs text-gray-500">
+                                    <div class="text-xs text-clay-500">
                                         {{ resident.resident_code }}
                                     </div>
 
@@ -1380,7 +1375,7 @@ function selectApplication(id) {
 
                                 <div
                                     v-if="!filteredResidents.length"
-                                    class="text-center py-4 text-gray-500 text-sm"
+                                    class="text-center py-4 text-clay-500 text-sm"
                                 >
                                     No residents found
                                 </div>
@@ -1427,7 +1422,7 @@ function selectApplication(id) {
                                 showApplicationDropdown =
                                     !showApplicationDropdown
                             "
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-left bg-white flex justify-between items-center"
+                            class="w-full border border-clay-200 rounded-clay-sm px-3 py-2 text-left bg-white flex justify-between items-center clay-btn-secondary"
                         >
                             <span>
                                 {{
@@ -1453,14 +1448,14 @@ function selectApplication(id) {
 
                         <div
                             v-if="showApplicationDropdown"
-                            class="absolute z-50 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-xl max-h-96 flex flex-col"
+                            class="absolute z-50 mt-1 w-full bg-white border border-clay-200 rounded-clay-sm shadow-clay-raised-lg max-h-96 flex flex-col"
                         >
-                            <div class="p-2 border-b">
+                            <div class="p-2 border-b border-clay-200">
                                 <input
                                     v-model="applicationSearch"
                                     type="text"
                                     placeholder="Search application..."
-                                    class="w-full border rounded px-3 py-2 text-sm"
+                                    class="w-full border border-clay-200 rounded-clay-lg px-3 py-2 text-sm clay-input"
                                 />
                             </div>
 
@@ -1469,13 +1464,13 @@ function selectApplication(id) {
                                     v-for="application in filteredApplications"
                                     :key="application.id"
                                     @click="selectApplication(application.id)"
-                                    class="p-3 cursor-pointer hover:bg-gray-50 border-b"
+                                    class="p-3 cursor-pointer hover:bg-clay-50 border-b border-clay-200"
                                 >
                                     <div class="font-medium">
                                         {{ application.application_no }}
                                     </div>
 
-                                    <div class="text-sm text-gray-600">
+                                    <div class="text-sm text-clay-600">
                                         {{ application.student_name }}
                                     </div>
 
@@ -1486,7 +1481,7 @@ function selectApplication(id) {
 
                                 <div
                                     v-if="!filteredApplications.length"
-                                    class="text-center py-4 text-gray-500 text-sm"
+                                    class="text-center py-4 text-clay-500 text-sm"
                                 >
                                     No applications found
                                 </div>
@@ -1501,7 +1496,7 @@ function selectApplication(id) {
                     <InputLabel value="Fee Type *" />
                     <select
                         v-model="createForm.fee_type"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         required
                     >
                         <option value="hostel_fee">Hostel Fee</option>
@@ -1575,7 +1570,7 @@ function selectApplication(id) {
                         min="0.01"
                         step="0.01"
                     />
-                    <p class="text-xs text-gray-500 mt-1">
+                    <p class="text-xs text-clay-500 mt-1">
                         Refundable security deposit for this stay.
                     </p>
                     <InputError :message="createForm.errors.deposit_amount" />
@@ -1593,7 +1588,7 @@ function selectApplication(id) {
                         min="0.01"
                         step="0.01"
                     />
-                    <p class="text-xs text-gray-500 mt-1">
+                    <p class="text-xs text-clay-500 mt-1">
                         One-time registration fee.
                     </p>
                     <InputError
@@ -1613,7 +1608,7 @@ function selectApplication(id) {
                         min="0.01"
                         step="0.01"
                     />
-                    <p class="text-xs text-gray-500 mt-1">
+                    <p class="text-xs text-clay-500 mt-1">
                         Accommodation charge for the short stay period.
                     </p>
                     <InputError
@@ -1626,7 +1621,7 @@ function selectApplication(id) {
                 <!-- ═══════════════════════════════════════════════ -->
 
                 <div v-if="createForm.fee_type === 'donation'">
-                    <p class="text-sm font-medium text-gray-700 mb-2">
+                    <p class="text-sm font-medium text-clay-700 mb-2">
                         Donation Items *
                     </p>
 
@@ -1654,7 +1649,7 @@ function selectApplication(id) {
                                 @click="
                                     createForm.donation_items.splice(index, 1)
                                 "
-                                class="p-2 text-red-600 hover:bg-red-50 rounded flex-shrink-0"
+                                class="p-2 text-red-600 hover:bg-red-50 hover:bg-clay-100 rounded flex-shrink-0"
                                 title="Remove"
                             >
                                 <Trash2 class="w-4 h-4" />
@@ -1670,7 +1665,7 @@ function selectApplication(id) {
                                 amount: 0,
                             })
                         "
-                        class="mt-2 text-sm text-blue-600 hover:text-blue-700 font-medium"
+                        class="mt-2 text-sm text-brand-blue-600 hover:text-brand-blue-700 font-medium"
                     >
                         + Add another line
                     </button>
@@ -1726,7 +1721,7 @@ function selectApplication(id) {
                         placeholder="e.g. 50"
                     />
 
-                    <p class="text-xs text-gray-600 mt-1">
+                    <p class="text-xs text-clay-600 mt-1">
                         Charged for every day the invoice remains unpaid after
                         the due date.
                     </p>
@@ -1738,13 +1733,13 @@ function selectApplication(id) {
                     <textarea
                         v-model="createForm.description"
                         rows="2"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                     ></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -1757,23 +1752,16 @@ function selectApplication(id) {
         </Modal>
 
         <!-- Payment Modal with Proof Upload -->
-        <Modal :show="payOpen" @close="payOpen = false">
+        <Modal :show="payOpen" @close="payOpen = false" :title="`₹ Record Payment — ${ payingInvoice?.invoice_number }`">
             <form
                 @submit.prevent="submitPay"
-                class="p-6 space-y-4"
+                class="p-2 space-y-3"
                 v-if="payingInvoice"
             >
-                <h2
-                    class="text-lg font-semibold text-gray-900 flex items-center gap-2"
-                >
-                    <IndianRupee class="h-4 w-4" /> Record Payment —
-                    {{ payingInvoice.invoice_number }}
-                </h2>
-
                 <!-- Global Errors -->
                 <div
                     v-if="Object.keys(payForm.errors).length > 0"
-                    class="p-3 bg-red-50 border border-red-200 rounded-lg"
+                    class="p-3 bg-red-50 border border-red-200 rounded-sm"
                 >
                     <p class="text-sm text-red-700 font-medium">
                         Please fix the following errors:
@@ -1788,7 +1776,7 @@ function selectApplication(id) {
                     </ul>
                 </div>
 
-                <div class="bg-gray-50 rounded-lg p-3 text-sm">
+                <div class="bg-clay-50 rounded-clay-sm p-3 text-sm clay-card">
                     <p>
                         Core Amount:
                         <span class="font-bold">{{
@@ -1810,17 +1798,15 @@ function selectApplication(id) {
                         </span>
                     </p>
 
-                    <p
-                        v-else-if="
-                            Number(payingInvoice.late_fee_amount) > 0 &&
-                            !payingInvoice.late_fee_waived
-                        "
-                    >
-                        Late Fee if paid after {{ payingInvoice.due_date }}:
-                        <span class="font-medium text-gray-700">
-                            {{ formatCurrency(payingInvoice.late_fee_amount) }}
-                        </span>
-                    </p>
+<p
+                            v-if="Number(payingInvoice.late_fee_amount) > 0 &&
+                            !payingInvoice.late_fee_waived"
+                        >
+                            Late Fee if paid after {{ payingInvoice.due_date }}:
+                            <span class="font-medium text-clay-700">
+                                {{ formatCurrency(payingInvoice.late_fee_amount) }}
+                            </span>
+                        </p>
 
                     <p>
                         Total Payable:
@@ -1853,7 +1839,7 @@ function selectApplication(id) {
                         <InputLabel value="Mode *" />
                         <select
                             v-model="payForm.payment_mode"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="cash">Cash</option>
                             <option value="upi">UPI</option>
@@ -1889,7 +1875,7 @@ function selectApplication(id) {
                         multiple
                         accept="image/*"
                         @change="handleProofUpload"
-                        class="w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100"
+                        class="w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-brand-blue-600 hover:file:bg-blue-100"
                     />
                     <div v-if="paymentProofs.length" class="flex gap-2 mt-2">
                         <img
@@ -1908,7 +1894,7 @@ function selectApplication(id) {
                     <textarea
                         v-model="payForm.notes"
                         rows="2"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                     ></textarea>
                     <InputError :message="payForm.errors.notes" />
                 </div>
@@ -1916,7 +1902,7 @@ function selectApplication(id) {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="payOpen = false"
                     >
                         Cancel
@@ -1947,18 +1933,12 @@ function selectApplication(id) {
         </Modal>
 
         <!-- Waive Late Fee Modal -->
-        <Modal :show="waiveOpen" @close="waiveOpen = false">
+        <Modal :show="waiveOpen" @close="waiveOpen = false" title="Waive Late Fee">
             <form
                 @submit.prevent="submitWaive"
-                class="p-6 space-y-4"
+                class="p-2 space-y-3"
                 v-if="waivingInvoice"
             >
-                <h2
-                    class="text-lg font-semibold text-gray-900 flex items-center gap-2 text-amber-600"
-                >
-                    <Ban class="h-5 w-5" /> Waive Late Fee
-                </h2>
-
                 <!-- Global Errors -->
                 <div
                     v-if="Object.keys(waiveForm.errors).length > 0"
@@ -1977,7 +1957,7 @@ function selectApplication(id) {
                     </ul>
                 </div>
 
-                <div class="bg-amber-50 rounded-lg p-3">
+                <div class="bg-amber-50 rounded-clay-sm p-3 clay-card">
                     <p class="text-sm text-amber-800">
                         Invoice: {{ waivingInvoice.invoice_number }}
                     </p>
@@ -1996,7 +1976,7 @@ function selectApplication(id) {
                         v-model="waiveForm.reason"
                         rows="3"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         placeholder="Enter reason for waiving late fee..."
                     ></textarea>
                     <InputError :message="waiveForm.errors.reason" />
@@ -2005,7 +1985,7 @@ function selectApplication(id) {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="waiveOpen = false"
                     >
                         Cancel

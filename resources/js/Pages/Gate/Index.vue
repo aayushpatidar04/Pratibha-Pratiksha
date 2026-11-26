@@ -65,12 +65,12 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
             >
                 <div>
                     <h1
-                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                        class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                     >
-                        <ShieldCheck class="h-6 w-6 text-blue-600" /> Gate
+                        <ShieldCheck class="h-6 w-6 text-brand-blue-600" /> Gate
                         Passes
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">
+                    <p class="text-sm text-clay-600 mt-0.5">
                         Day outs, night passes, visitor entries and late entries
                     </p>
                 </div>
@@ -81,7 +81,7 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
 
             <div class="grid grid-cols-3 gap-3">
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.pending }}
@@ -89,27 +89,27 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                     <p class="text-xs text-gray-600">Pending</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-green-600">
                         {{ stats.approved }}
                     </p>
-                    <p class="text-xs text-gray-600">Approved</p>
+                    <p class="text-xs text-clay-600">Approved</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-blue-600">
+                    <p class="text-lg font-bold text-brand-blue-600">
                         {{ stats.used }}
                     </p>
-                    <p class="text-xs text-gray-600">Used</p>
+                    <p class="text-xs text-clay-600">Used</p>
                 </div>
             </div>
 
             <select
                 v-model="filters.status"
                 @change="applyFilters"
-                class="rounded-lg border-gray-300 text-sm w-52"
+                class="rounded-clay-lg border-clay-200 text-sm w-52 clay-input"
             >
                 <option value="all">All Status</option>
                 <option value="pending">Pending</option>
@@ -121,10 +121,10 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
             </select>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Type</th>
@@ -135,14 +135,14 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="p in passes.data" :key="p.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">
+                            <td class="px-4 py-3 font-medium text-clay-900">
                                 {{ p.resident?.first_name }}
                                 {{ p.resident?.last_name }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600 capitalize">
+                            <td class="px-4 py-3 text-clay-600 capitalize">
                                 {{ p.pass_type.replace("_", " ") }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600 text-xs">
+                            <td class="px-4 py-3 text-clay-600 text-xs">
                                 {{ new Date(p.from_time).toLocaleString() }} →
                                 {{ new Date(p.to_time).toLocaleString() }}
                             </td>
@@ -170,7 +170,7 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                                 </template>
                                 <button
                                     v-if="p.status === 'approved'"
-                                    class="text-xs font-medium text-blue-600 hover:underline"
+                                    class="text-xs font-medium text-brand-blue-600 hover:underline"
                                     @click="setStatus(p, 'used')"
                                 >
                                     Mark Used
@@ -180,7 +180,7 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                         <tr v-if="!passes.data.length">
                             <td
                                 colspan="5"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No gate passes found
                             </td>
@@ -189,41 +189,38 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                 </table>
                 <div
                     v-if="passes.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in passes.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-clay-lg"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600 hover:bg-clay-100'
                             "
                         />
                         <span
                             v-else
                             v-html="link.label"
-                            class="px-3 py-1 text-xs text-gray-300"
+                            class="px-3 py-1 text-xs text-clay-400"
                         />
                     </template>
                 </div>
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    New Gate Pass
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="New Gate Pass">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Resident *" />
                     <select
                         v-model="createForm.resident_id"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="" disabled>Select resident</option>
                         <option
@@ -239,7 +236,7 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                     <InputLabel value="Pass Type *" />
                     <select
                         v-model="createForm.pass_type"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="day_out">Day Out</option>
                         <option value="night_pass">Night Pass</option>
@@ -282,13 +279,13 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                     <InputLabel value="Purpose" /><textarea
                         v-model="createForm.purpose"
                         rows="2"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     ></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-lg border border-clay-200 clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel

@@ -327,7 +327,7 @@ const formatDateTime = (value) => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <ShieldCheck class="h-6 w-6 text-blue-600" /> KYC
+                        <ShieldCheck class="h-6 w-6 text-brand-blue-600" /> KYC
                         Verification
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
@@ -439,7 +439,7 @@ const formatDateTime = (value) => {
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <button
-                                    class="text-xs font-medium text-blue-600 hover:underline inline-flex items-center gap-1"
+                                    class="text-xs font-medium text-brand-blue-600 hover:underline inline-flex items-center gap-1"
                                     @click="openChecklist(r)"
                                 >
                                     <FileText class="h-3.5 w-3.5" /> Manage
@@ -695,7 +695,7 @@ const formatDateTime = (value) => {
                                                     ).file_url
                                                 "
                                                 target="_blank"
-                                                class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50"
+                                                class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-brand-blue-700 hover:bg-blue-50"
                                             >
                                                 <Eye
                                                     class="h-3.5 w-3.5"
@@ -834,7 +834,7 @@ const formatDateTime = (value) => {
                                     class="flex items-center gap-2 text-base font-bold text-gray-900"
                                 >
                                     <FolderOpen
-                                        class="h-5 w-5 text-blue-600"
+                                        class="h-5 w-5 text-brand-blue-600"
                                     />
 
                                     Additional Documents
@@ -848,7 +848,7 @@ const formatDateTime = (value) => {
                             </div>
 
                             <span
-                                class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700"
+                                class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-blue-700"
                             >
                                 {{ additionalDocuments.length }}
                                 document{{
@@ -900,7 +900,7 @@ const formatDateTime = (value) => {
                                         class="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700"
                                     >
                                         <Upload
-                                            class="h-4 w-4 text-blue-600"
+                                            class="h-4 w-4 text-brand-blue-600"
                                         />
 
                                         <span class="truncate">
@@ -965,7 +965,7 @@ const formatDateTime = (value) => {
                                         class="flex min-w-0 items-start gap-3"
                                     >
                                         <div
-                                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-blue-600"
                                         >
                                             <FileText
                                                 class="h-5 w-5"
@@ -1023,7 +1023,7 @@ const formatDateTime = (value) => {
                                     <a
                                         :href="document.file_url"
                                         target="_blank"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 text-blue-600 hover:bg-blue-50"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 text-brand-blue-600 hover:bg-blue-50"
                                         title="View"
                                     >
                                         <Eye
@@ -1253,7 +1253,7 @@ const formatDateTime = (value) => {
                     class="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4"
                 >
                     <p
-                        class="text-xs leading-5 text-blue-700"
+                        class="text-xs leading-5 text-brand-blue-700"
                     >
                         Additional document titles are stored in
                         the notes field, so the title will be

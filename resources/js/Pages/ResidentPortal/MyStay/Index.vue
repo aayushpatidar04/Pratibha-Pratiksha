@@ -76,7 +76,7 @@ const formatDateTime = (value) => {
 };
 
 const conditionClasses = {
-    new: "border-blue-200 bg-blue-50 text-blue-700",
+    new: "border-blue-200 bg-blue-50 text-brand-blue-700",
     good: "border-emerald-200 bg-emerald-50 text-emerald-700",
     fair: "border-amber-200 bg-amber-50 text-amber-700",
     damaged: "border-red-200 bg-red-50 text-red-700",
@@ -118,7 +118,7 @@ const assetStatus = (asset) => {
 
     return {
         label: "Assigned",
-        classes: "border-blue-200 bg-blue-50 text-blue-700",
+        classes: "border-blue-200 bg-blue-50 text-brand-blue-700",
     };
 };
 
@@ -200,7 +200,7 @@ const humanize = (value) => {
                 <div
                     class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                 >
-                    <DoorOpen class="h-6 w-6 text-blue-600" />
+                    <DoorOpen class="h-6 w-6 text-brand-blue-600" />
 
                     <p class="mt-3 text-xs text-slate-400">Room</p>
 
@@ -280,7 +280,7 @@ const humanize = (value) => {
 
                         <div class="flex items-start gap-3">
                             <div
-                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-blue-600"
                             >
                                 <CalendarClock class="h-5 w-5" />
                             </div>
@@ -450,11 +450,11 @@ const humanize = (value) => {
                         <div
                             class="rounded-xl border border-blue-200 bg-blue-50 p-4"
                         >
-                            <p class="text-2xl font-bold text-blue-700">
+                            <p class="text-2xl font-bold text-brand-blue-700">
                                 {{ assetSummary.total_quantity || 0 }}
                             </p>
 
-                            <p class="mt-1 text-xs text-blue-600">
+                            <p class="mt-1 text-xs text-brand-blue-600">
                                 Issued Quantity
                             </p>
                         </div>
@@ -630,12 +630,12 @@ const humanize = (value) => {
                                 class="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-3"
                             >
                                 <p
-                                    class="text-[10px] font-bold uppercase tracking-wide text-blue-700"
+                                    class="text-[10px] font-bold uppercase tracking-wide text-brand-blue-700"
                                 >
                                     Issue Notes
                                 </p>
 
-                                <p class="mt-1 text-xs leading-5 text-blue-800">
+                                <p class="mt-1 text-xs leading-5 text-brand-blue-800">
                                     {{ asset.issue_notes }}
                                 </p>
                             </div>

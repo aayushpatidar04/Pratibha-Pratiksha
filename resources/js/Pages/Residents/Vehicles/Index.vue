@@ -90,11 +90,11 @@ const destroy = (v) => {
             <div class="flex items-center justify-between">
                 <div>
                     <h1
-                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                        class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                     >
-                        <Bike class="h-6 w-6 text-blue-600" /> Student Vehicles
+                        <Bike class="h-6 w-6 text-brand-blue-600" /> Student Vehicles
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">
+                    <p class="text-sm text-clay-600 mt-0.5">
                         Registered vehicles per resident
                     </p>
                 </div>
@@ -103,17 +103,17 @@ const destroy = (v) => {
                 >
             </div>
 
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-col sm:flex-row gap-3">
                 <input
                     v-model="filters.search"
                     @input="applyFilters(true)"
                     placeholder="Search by number or resident..."
-                    class="rounded-lg border-gray-300 text-sm flex-1 min-w-[220px]"
+                    class="rounded-clay-sm border-clay-200 text-sm flex-1 min-w-[220px] clay-input"
                 />
                 <select
                     v-model="filters.vehicle_type"
                     @change="applyFilters()"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="w-auto rounded-clay-sm border-clay-200 text-sm clay-input"
                 >
                     <option value="">All Types</option>
                     <option value="two_wheeler">Two Wheeler</option>
@@ -124,10 +124,10 @@ const destroy = (v) => {
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Vehicle No.</th>
@@ -138,11 +138,11 @@ const destroy = (v) => {
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="v in vehicles.data" :key="v.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">
+                            <td class="px-4 py-3 font-medium text-clay-900">
                                 {{ v.resident?.first_name }}
                                 {{ v.resident?.last_name }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 {{ v.vehicle_number }}
                             </td>
                             <td class="px-4 py-3">
@@ -150,29 +150,29 @@ const destroy = (v) => {
                                     v.vehicle_type.replace("_", " ")
                                 }}</Badge>
                             </td>
-                            <td class="px-4 py-3 text-gray-600 text-xs">
+                            <td class="px-4 py-3 text-clay-600 text-xs">
                                 {{ v.model || "—" }}
                                 <span v-if="v.color">· {{ v.color }}</span>
                             </td>
                             <td class="px-4 py-3 text-right">
-                                <button
-                                    class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-gray-100"
-                                    @click="openEdit(v)"
-                                >
-                                    <Pencil class="h-3.5 w-3.5 text-gray-600" />
-                                </button>
-                                <button
-                                    class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-red-50"
-                                    @click="destroy(v)"
-                                >
-                                    <Trash2 class="h-3.5 w-3.5 text-red-500" />
-                                </button>
+<button
+                                class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-clay-100"
+                                @click="openEdit(v)"
+                            >
+                                <Pencil class="h-3.5 w-3.5 text-clay-600" />
+                            </button>
+                            <button
+                                class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-red-50"
+                                @click="destroy(v)"
+                            >
+                                <Trash2 class="h-3.5 w-3.5 text-red-500" />
+                            </button>
                             </td>
                         </tr>
                         <tr v-if="!vehicles.data.length">
                             <td
                                 colspan="5"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No vehicles registered yet
                             </td>
@@ -181,39 +181,38 @@ const destroy = (v) => {
                 </table>
                 <div
                     v-if="vehicles.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in vehicles.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-clay-lg"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600 hover:bg-clay-100'
                             "
                         />
                         <span
                             v-else
                             v-html="link.label"
-                            class="px-3 py-1 text-xs text-gray-300"
+                            class="px-3 py-1 text-xs text-clay-400"
                         />
                     </template>
                 </div>
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">Add Vehicle</h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Add Vehicle">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Resident *" />
                     <select
                         v-model="createForm.resident_id"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                     >
                         <option value="" disabled>Select resident</option>
                         <option
@@ -232,7 +231,7 @@ const destroy = (v) => {
                         <InputLabel value="Type *" />
                         <select
                             v-model="createForm.vehicle_type"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="two_wheeler">Two Wheeler</option>
                             <option value="four_wheeler">Four Wheeler</option>
@@ -262,7 +261,7 @@ const destroy = (v) => {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -274,17 +273,14 @@ const destroy = (v) => {
             </form>
         </Modal>
 
-        <Modal :show="editOpen" @close="editOpen = false">
-            <form @submit.prevent="submitEdit" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Edit Vehicle
-                </h2>
+        <Modal :show="editOpen" @close="editOpen = false" title="Edit Vehicle">
+            <form @submit.prevent="submitEdit" class="p-2 space-y-3">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <InputLabel value="Type" />
                         <select
                             v-model="editForm.vehicle_type"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="two_wheeler">Two Wheeler</option>
                             <option value="four_wheeler">Four Wheeler</option>
@@ -313,7 +309,7 @@ const destroy = (v) => {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="editOpen = false"
                     >
                         Cancel

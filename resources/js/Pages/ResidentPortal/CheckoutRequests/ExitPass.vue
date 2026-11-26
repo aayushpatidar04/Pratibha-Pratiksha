@@ -350,7 +350,7 @@ const humanize = (value) =>
                                         :class="
                                             tokenIsExpired
                                                 ? 'text-red-500'
-                                                : 'text-blue-500'
+                                                : 'text-brand-blue-500'
                                         "
                                     >
                                         Valid Until
@@ -361,7 +361,7 @@ const humanize = (value) =>
                                         :class="
                                             tokenIsExpired
                                                 ? 'text-red-800'
-                                                : 'text-blue-800'
+                                                : 'text-brand-blue-800'
                                         "
                                     >
                                         {{
@@ -425,13 +425,13 @@ const humanize = (value) =>
                         class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
                     >
                         <p
-                            class="text-xs font-bold uppercase tracking-wide text-blue-600"
+                            class="text-xs font-bold uppercase tracking-wide text-brand-blue-600"
                         >
                             Administration Notes
                         </p>
 
                         <p
-                            class="mt-2 whitespace-pre-line text-sm leading-6 text-blue-900"
+                            class="mt-2 whitespace-pre-line text-sm leading-6 text-brand-blue-900"
                         >
                             {{ exitPass.final_approval_notes }}
                         </p>

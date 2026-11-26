@@ -159,7 +159,7 @@ const submit = () => form.post(route("billing.config.store"));
                             <input
                                 type="checkbox"
                                 v-model="form.rent_enabled"
-                                class="rounded text-blue-600"
+                                class="rounded text-brand-blue-600"
                             />
                             <span class="text-sm font-medium">Room Rent</span>
                         </label>
@@ -235,7 +235,7 @@ const submit = () => form.post(route("billing.config.store"));
                         <button
                             type="button"
                             @click="addCustomCharge"
-                            class="text-sm text-blue-600 flex items-center gap-1 hover:text-blue-700"
+                            class="text-sm text-brand-blue-600 flex items-center gap-1 hover:text-brand-blue-700"
                         >
                             <Plus class="h-4 w-4" /> Add Charge
                         </button>

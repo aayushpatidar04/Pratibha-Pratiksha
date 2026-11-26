@@ -99,11 +99,11 @@ const destroy = (item) => {
             >
                 <div>
                     <h1
-                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                        class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                     >
-                        <Boxes class="h-6 w-6 text-blue-600" /> Inventory
+                        <Boxes class="h-6 w-6 text-brand-blue-600" /> Inventory
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">
+                    <p class="text-sm text-clay-600 mt-0.5">
                         Track furniture and equipment across the hostel
                     </p>
                 </div>
@@ -113,10 +113,10 @@ const destroy = (item) => {
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-xs uppercase text-gray-700">
+                    <thead class="bg-clay-50 text-xs uppercase text-clay-700">
                         <tr>
                             <th class="px-4 py-3 text-left">Item</th>
                             <th class="px-4 py-3 text-left">Category</th>
@@ -130,17 +130,17 @@ const destroy = (item) => {
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="item in items" :key="item.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">
+                            <td class="px-4 py-3 font-medium text-clay-900">
                                 {{ item.item_name }}
 
                                 <p
-                                    class="mt-0.5 text-xs font-normal text-gray-600"
+                                    class="mt-0.5 text-xs font-normal text-clay-600"
                                 >
                                     {{ item.unit }}
                                 </p>
                             </td>
 
-                            <td class="px-4 py-3 capitalize text-gray-600">
+                            <td class="px-4 py-3 capitalize text-clay-600">
                                 {{ item.category }}
                             </td>
 
@@ -152,7 +152,7 @@ const destroy = (item) => {
                                     "
                                     type="number"
                                     min="0"
-                                    class="w-24 rounded-lg border-gray-300 text-sm"
+                                    class="w-24 rounded-clay-sm border-clay-200 text-sm clay-input"
                                 />
                             </td>
 
@@ -164,7 +164,7 @@ const destroy = (item) => {
                                     "
                                     type="number"
                                     min="0"
-                                    class="w-24 rounded-lg border-gray-300 text-sm"
+                                    class="w-24 rounded-clay-sm border-clay-200 text-sm clay-input"
                                 />
                             </td>
 
@@ -182,7 +182,7 @@ const destroy = (item) => {
                                     "
                                     type="number"
                                     min="0"
-                                    class="w-24 rounded-lg border-gray-300 text-sm"
+                                    class="w-24 rounded-clay-sm border-clay-200 text-sm clay-input"
                                 />
                             </td>
 
@@ -198,7 +198,7 @@ const destroy = (item) => {
                                         class="inline-flex h-8 w-8 items-center justify-center rounded-lg transition"
                                         :class="
                                             inventoryChanged(item)
-                                                ? 'bg-blue-50 text-blue-600 hover:bg-blue-100'
+                                                ? 'bg-blue-50 text-brand-blue-600 hover:bg-blue-100'
                                                 : 'cursor-not-allowed text-gray-300'
                                         "
                                         :disabled="!inventoryChanged(item)"
@@ -224,7 +224,7 @@ const destroy = (item) => {
                         <tr v-if="!items.length">
                             <td
                                 colspan="8"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No inventory items yet
                             </td>
@@ -234,11 +234,8 @@ const destroy = (item) => {
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Add Inventory Item
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Add Inventory Item">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Item Name *" /><TextInput
                         v-model="createForm.item_name"
@@ -250,7 +247,7 @@ const destroy = (item) => {
                         <InputLabel value="Category *" />
                         <select
                             v-model="createForm.category"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="room">Room</option>
                             <option value="student">Student</option>
@@ -274,7 +271,7 @@ const destroy = (item) => {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="createOpen = false"
                     >
                         Cancel

@@ -136,7 +136,7 @@ const labelize = (value) => {
 const paymentModeClasses = {
     cash: "bg-emerald-100 text-emerald-700",
     card: "bg-indigo-100 text-indigo-700",
-    razorpay: "bg-blue-100 text-blue-700",
+    razorpay: "bg-blue-100 text-brand-blue-700",
     upi: "bg-purple-100 text-purple-700",
     bank_transfer: "bg-cyan-100 text-cyan-700",
     online: "bg-sky-100 text-sky-700",
@@ -149,7 +149,7 @@ const paymentModeClass = (mode) => {
 const invoiceStatusClasses = {
     paid: "bg-emerald-100 text-emerald-700",
     unpaid: "bg-amber-100 text-amber-700",
-    partial: "bg-blue-100 text-blue-700",
+    partial: "bg-blue-100 text-brand-blue-700",
     overdue: "bg-red-100 text-red-700",
 };
 
@@ -299,7 +299,7 @@ const invoiceStatusClass = (status) => {
                         </div>
 
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700"
+                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-brand-blue-700"
                         >
                             <CalendarDays class="h-5 w-5" />
                         </div>

@@ -293,7 +293,7 @@ const activeFilterCount = computed(() => {
 const statusClasses = {
     draft: "border-slate-200 bg-slate-100 text-slate-700",
 
-    scheduled: "border-blue-200 bg-blue-50 text-blue-700",
+    scheduled: "border-blue-200 bg-blue-50 text-brand-blue-700",
 
     published: "border-emerald-200 bg-emerald-50 text-emerald-700",
 
@@ -914,7 +914,7 @@ const fileSize = (bytes) => {
 
                             <span
                                 v-if="notice.requires_acknowledgement"
-                                class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-blue-700"
+                                class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-brand-blue-700"
                             >
                                 <CheckCircle2 class="h-3 w-3" />
                                 Acknowledgement required
@@ -1003,7 +1003,7 @@ const fileSize = (bytes) => {
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-white text-blue-600 hover:bg-blue-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-white text-brand-blue-600 hover:bg-blue-50"
                             title="Edit notice"
                             @click="openEdit(notice)"
                         >
@@ -1072,34 +1072,17 @@ const fileSize = (bytes) => {
         </div>
 
         <!-- Create modal -->
-        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false">
+        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false" title="Create Notice">
             <form
                 class="flex flex-col overflow-hidden"
                 @submit.prevent="submitCreate"
             >
-                <div
-                    class="flex shrink-0 items-start justify-between border-b border-gray-100 px-6 py-5"
-                >
-                    <div>
-                        <h2 class="text-lg font-bold text-gray-900">
-                            Create Notice
-                        </h2>
+                    
+                <p class="mt-1 text-xs text-gray-500">
+                    Publish or schedule a notice for residents.
+                </p>
 
-                        <p class="mt-1 text-xs text-gray-500">
-                            Publish or schedule a notice for residents.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-                        @click="createOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
+                <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-2">
                     <!-- Basic fields -->
                     <div>
                         <InputLabel value="Title *" />
@@ -1585,35 +1568,14 @@ const fileSize = (bytes) => {
         </Modal>
 
         <!-- Edit modal -->
-        <Modal :show="editOpen" maxWidth="2xl" @close="editOpen = false">
+        <Modal :show="editOpen" maxWidth="2xl" @close="editOpen = false" :title="`Edit Notice — ${editingNotice?.title}`">
             <form
                 v-if="editingNotice"
                 class="flex flex-col overflow-hidden"
                 @submit.prevent="submitEdit"
             >
-                <div
-                    class="flex shrink-0 items-start justify-between border-b border-gray-100 px-6 py-5"
-                >
-                    <div>
-                        <h2 class="text-lg font-bold text-gray-900">
-                            Edit Notice
-                        </h2>
 
-                        <p class="mt-1 text-xs text-gray-500">
-                            {{ editingNotice.title }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-                        @click="editOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
+                <div class="min-h-0 flex-1 space-y-2 overflow-y-auto p-2">
                     <div>
                         <InputLabel value="Title *" />
 
@@ -1984,7 +1946,7 @@ const fileSize = (bytes) => {
                                     <a
                                         :href="attachment.file_url"
                                         target="_blank"
-                                        class="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                                        class="rounded-lg p-2 text-brand-blue-600 hover:bg-blue-50"
                                     >
                                         <Download class="h-4 w-4" />
                                     </a>
@@ -2085,49 +2047,34 @@ const fileSize = (bytes) => {
         </Modal>
 
         <!-- View modal -->
-        <Modal :show="viewOpen" maxWidth="2xl" @close="viewOpen = false">
+        <Modal :show="viewOpen" maxWidth="2xl" @close="viewOpen = false" title="Notice Details">
             <div v-if="viewingNotice" class="overflow-y-auto">
-                <div
-                    class="border-b border-gray-100 bg-indigo-600 px-6 py-6 text-white"
-                >
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <Pin
-                                    v-if="viewingNotice.is_pinned"
-                                    class="h-4 w-4"
-                                />
 
-                                <span
-                                    class="text-xs font-semibold uppercase tracking-wider text-indigo-100"
-                                >
-                                    {{ viewingNotice.category_label }}
-                                </span>
-                            </div>
+                <div class="flex items-center gap-2">
+                    <Pin
+                        v-if="viewingNotice.is_pinned"
+                        class="h-4 w-4"
+                    />
 
-                            <h2 class="mt-2 text-2xl font-bold">
-                                {{ viewingNotice.title }}
-                            </h2>
-
-                            <p class="mt-2 text-xs text-indigo-100">
-                                Created by
-                                {{ viewingNotice.created_by || "System" }}
-                                ·
-                                {{ formatDateTime(viewingNotice.created_at) }}
-                            </p>
-                        </div>
-
-                        <button
-                            type="button"
-                            class="rounded-lg p-2 text-white/80 hover:bg-white/10"
-                            @click="viewOpen = false"
-                        >
-                            <X class="h-5 w-5" />
-                        </button>
-                    </div>
+                    <span
+                        class="text-xs font-semibold uppercase tracking-wider text-indigo-100"
+                    >
+                        {{ viewingNotice.category_label }}
+                    </span>
                 </div>
 
-                <div class="space-y-6 p-6">
+                <h2 class="mt-2 text-2xl font-bold">
+                    {{ viewingNotice.title }}
+                </h2>
+
+                <p class="mt-2 text-xs text-indigo-100">
+                    Created by
+                    {{ viewingNotice.created_by || "System" }}
+                    ·
+                    {{ formatDateTime(viewingNotice.created_at) }}
+                </p>
+
+                <div class="space-y-2 p-2">
                     <div class="flex flex-wrap gap-2">
                         <span
                             class="rounded-full border px-2.5 py-1 text-xs font-semibold"
@@ -2146,7 +2093,7 @@ const fileSize = (bytes) => {
 
                     <div
                         v-if="viewingNotice.summary"
-                        class="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-medium leading-6 text-blue-800"
+                        class="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-medium leading-6 text-brand-blue-800"
                     >
                         {{ viewingNotice.summary }}
                     </div>

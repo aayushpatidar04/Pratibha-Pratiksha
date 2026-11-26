@@ -97,7 +97,7 @@ const destroyRequirement = (id) => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <Settings class="h-6 w-6 text-blue-600" /> KYC
+                        <Settings class="h-6 w-6 text-brand-blue-600" /> KYC
                         Requirements
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
@@ -132,7 +132,7 @@ const destroyRequirement = (id) => {
                 <h3
                     class="text-sm font-semibold text-gray-900 flex items-center gap-2"
                 >
-                    <Plus class="h-4 w-4 text-blue-600" /> Add New Document
+                    <Plus class="h-4 w-4 text-brand-blue-600" /> Add New Document
                     Requirement
                 </h3>
 
@@ -182,7 +182,7 @@ const destroyRequirement = (id) => {
                     <input
                         type="checkbox"
                         v-model="newRequirement.is_required"
-                        class="rounded border-gray-300 text-blue-600"
+                        class="rounded border-gray-300 text-brand-blue-600"
                     />
                     <span class="text-sm text-gray-700"
                         >Required by default</span
@@ -313,7 +313,7 @@ const destroyRequirement = (id) => {
                                 type="checkbox"
                                 :checked="req.is_required"
                                 @change="toggleRequired(i)"
-                                class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                class="h-4 w-4 rounded border-gray-300 text-brand-blue-600 focus:ring-blue-500"
                             />
                             <span class="text-xs text-gray-700">Required</span>
                         </label>

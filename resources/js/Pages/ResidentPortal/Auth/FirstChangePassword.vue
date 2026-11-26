@@ -35,7 +35,7 @@ const submit = () => {
                     <div
                         class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-4"
                     >
-                        <LockKeyhole class="w-6 h-6 text-blue-600" />
+                        <LockKeyhole class="w-6 h-6 text-brand-blue-600" />
                     </div>
 
                     <h1 class="text-xl font-bold text-gray-900">

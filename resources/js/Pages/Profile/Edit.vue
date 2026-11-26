@@ -81,9 +81,8 @@ const deleteAccount = () => deleteForm.delete('/profile', { onFinish: () => (con
             </div>
         </div>
 
-        <Modal :show="confirmingDeletion" @close="confirmingDeletion = false">
-            <div class="p-6">
-                <h2 class="text-lg font-semibold text-gray-900">Are you sure?</h2>
+        <Modal :show="confirmingDeletion" @close="confirmingDeletion = false" title="Are you sure?">
+            <div class="p-2">
                 <p class="text-sm text-gray-700 mt-1 mb-4">Enter your password to confirm account deletion.</p>
                 <TextInput type="password" v-model="deleteForm.password" placeholder="Password" />
                 <InputError :message="deleteForm.errors.password" />

@@ -89,9 +89,9 @@ const meals = [
         cardClass:
             "border-blue-200 bg-blue-50",
         iconClass:
-            "bg-blue-100 text-blue-700",
+            "bg-blue-100 text-brand-blue-700",
         titleClass:
-            "text-blue-900",
+            "text-brand-blue-900",
     },
 ];
 
@@ -1020,18 +1020,18 @@ const splitItems = (items) => {
                 class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"
             >
                 <AlertCircle
-                    class="mt-0.5 h-5 w-5 shrink-0 text-blue-700"
+                    class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700"
                 />
 
                 <div>
                     <p
-                        class="text-sm font-bold text-blue-900"
+                        class="text-sm font-bold text-brand-blue-900"
                     >
                         Menu changes
                     </p>
 
                     <p
-                        class="mt-1 text-xs leading-5 text-blue-700"
+                        class="mt-1 text-xs leading-5 text-brand-blue-700"
                     >
                         The administration may update meal
                         items or special notes based on

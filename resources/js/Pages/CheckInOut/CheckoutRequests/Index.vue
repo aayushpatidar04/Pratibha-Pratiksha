@@ -165,7 +165,7 @@ const statusMeta = {
 
     under_admin_review: {
         label: "Under Admin Review",
-        classes: "border-blue-200 bg-blue-50 text-blue-700",
+        classes: "border-blue-200 bg-blue-50 text-brand-blue-700",
     },
 
     assigned_to_warden: {
@@ -850,7 +850,7 @@ const submitSecurityDepositRefund = () => {
                                 <button
                                     v-if="request.status === 'pending'"
                                     type="button"
-                                    class="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700"
+                                    class="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-brand-blue-700"
                                     @click="startReview(request)"
                                 >
                                     Start Review
@@ -932,13 +932,10 @@ const submitSecurityDepositRefund = () => {
         </div>
 
         <!-- Create modal -->
-        <Modal :show="createOpen" maxWidth="lg" @close="createOpen = false">
+        <Modal :show="createOpen" @close="createOpen = false" title="Create Checkout Request">
             <form class="space-y-5 p-6" @submit.prevent="submitCreate">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Create Checkout Request
-                        </h2>
 
                         <p class="mt-1 text-sm text-slate-500">
                             Create a request on behalf of a resident.
@@ -1100,11 +1097,10 @@ const submitSecurityDepositRefund = () => {
         </Modal>
 
         <!-- Assign warden modal -->
-        <Modal :show="assignOpen" maxWidth="lg" @close="assignOpen = false">
+        <Modal :show="assignOpen" maxWidth="lg" @close="assignOpen = false" title="Assign Warden">
             <form class="space-y-5 p-6" @submit.prevent="submitAssign">
                 <div class="flex items-start justify-between">
                     <div>
-                        <h2 class="text-lg font-bold">Assign Warden</h2>
 
                         <p class="mt-1 text-sm text-slate-500">
                             Approve preliminary review and assign room and asset
@@ -1209,11 +1205,10 @@ const submitSecurityDepositRefund = () => {
         </Modal>
 
         <!-- Direct checkout modal -->
-        <Modal :show="directCheckoutOpen" maxWidth="md" @close="directCheckoutOpen = false">
+        <Modal :show="directCheckoutOpen" maxWidth="md" @close="directCheckoutOpen = false" title="Direct Checkout by Admin">
             <form class="space-y-5 p-6" @submit.prevent="submitDirectCheckout">
                 <div class="flex items-start justify-between">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900">Direct Checkout by Admin</h2>
                         <p class="mt-1 text-sm text-slate-500">
                             Bypass approval/inspection and immediately checkout this resident.
                         </p>
@@ -1250,9 +1245,8 @@ const submitSecurityDepositRefund = () => {
         </Modal>
 
         <!-- Hold modal -->
-        <Modal :show="holdOpen" maxWidth="md" @close="holdOpen = false">
+        <Modal :show="holdOpen" maxWidth="md" @close="holdOpen = false" title="Put Request on Hold">
             <form class="p-6" @submit.prevent="submitHold">
-                <h2 class="text-lg font-bold">Put Request on Hold</h2>
 
                 <div class="mt-5">
                     <InputLabel value="Reason *" />
@@ -1287,9 +1281,8 @@ const submitSecurityDepositRefund = () => {
         </Modal>
 
         <!-- Reject modal -->
-        <Modal :show="rejectOpen" maxWidth="md" @close="rejectOpen = false">
+        <Modal :show="rejectOpen" maxWidth="md" @close="rejectOpen = false" title="Reject Checkout Request">
             <form class="p-6" @submit.prevent="submitReject">
-                <h2 class="text-lg font-bold">Reject Checkout Request</h2>
 
                 <div class="mt-5">
                     <InputLabel value="Rejection Reason *" />
@@ -1325,17 +1318,14 @@ const submitSecurityDepositRefund = () => {
             </form>
         </Modal>
 
-        <!-- Details modal -->
-        <Modal :show="detailsOpen" maxWidth="2xl" @close="detailsOpen = false">
+        <!-- Details modal --> 
+        <Modal :show="detailsOpen" @close="detailsOpen = false" title="Checkout Request Details">
             <div
                 v-if="selectedRequest"
                 class="max-h-[90vh] overflow-y-auto p-6"
             >
                 <div class="flex items-start justify-between">
                     <div>
-                        <h2 class="text-lg font-bold">
-                            Checkout Request Details
-                        </h2>
 
                         <p class="mt-1 text-sm text-slate-500">
                             {{ selectedRequest.resident.name }}

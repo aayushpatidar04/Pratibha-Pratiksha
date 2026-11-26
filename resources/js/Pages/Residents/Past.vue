@@ -33,7 +33,7 @@ const onSearch = () => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <History class="h-6 w-6 text-blue-600" /> Past Residents
+                        <History class="h-6 w-6 text-brand-blue-600" /> Past Residents
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
                         Residents whose stay has ended (checked out)

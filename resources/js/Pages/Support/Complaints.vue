@@ -126,7 +126,7 @@ const openHistory = (complaint) => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <MessageSquareWarning class="h-6 w-6 text-blue-600" />
+                        <MessageSquareWarning class="h-6 w-6 text-brand-blue-600" />
                         Complaints
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
@@ -150,7 +150,7 @@ const openHistory = (complaint) => {
                 <div
                     class="bg-white rounded-xl border border-gray-100 p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-blue-600">
+                    <p class="text-lg font-bold text-brand-blue-600">
                         {{ stats.inProgress }}
                     </p>
                     <p class="text-xs text-gray-600">In Progress</p>
@@ -234,7 +234,7 @@ const openHistory = (complaint) => {
                             <td class="px-4 py-3">
                                 <button
                                     type="button"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-brand-blue-700"
                                     @click="openStatusUpdate(c)"
                                 >
                                     <span
@@ -268,7 +268,7 @@ const openHistory = (complaint) => {
                                     title="View update history"
                                     @click="openHistory(c)"
                                 >
-                                    <History class="h-4 w-4 text-blue-600" />
+                                    <History class="h-4 w-4 text-brand-blue-600" />
                                 </button>
 
                                 <button
@@ -318,11 +318,8 @@ const openHistory = (complaint) => {
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Log Complaint
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Log Complaint">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Resident *" />
                     <select
@@ -399,30 +396,23 @@ const openHistory = (complaint) => {
             </form>
         </Modal>
 
-        <Modal :show="reviewOpen" maxWidth="lg" @close="reviewOpen = false">
+        <Modal :show="reviewOpen" maxWidth="lg" @close="reviewOpen = false" title="Update Complaint Status">
             <form
                 v-if="reviewingComplaint"
-                class="p-6"
+                class="p-2"
                 @submit.prevent="submitStatusUpdate"
             >
-                <div class="mb-5">
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        Update Complaint Status
-                    </h2>
-
-                    <p class="mt-1 text-sm text-gray-600">
-                        {{ reviewingComplaint.title }}
-                    </p>
-
-                    <p class="mt-1 text-xs text-gray-500">
-                        Resident:
-                        {{ reviewingComplaint.resident?.first_name }}
-                        {{ reviewingComplaint.resident?.last_name }}
-                    </p>
-                </div>
+                <p class="mt-1 text-sm text-gray-600">
+                    {{ reviewingComplaint.title }}
+                </p>
+                <p class="mt-1 text-xs text-gray-500">
+                    Resident:
+                    {{ reviewingComplaint.resident?.first_name }}
+                    {{ reviewingComplaint.resident?.last_name }}
+                </p>
 
                 <div
-                    class="mb-5 rounded-xl border border-gray-100 bg-gray-50 p-4"
+                    class="my-5 rounded-xl border border-gray-100 bg-gray-50 p-4"
                 >
                     <div class="grid grid-cols-2 gap-4 text-sm">
                         <div>
@@ -580,17 +570,11 @@ const openHistory = (complaint) => {
             </form>
         </Modal>
 
-        <Modal :show="historyOpen" maxWidth="lg" @close="historyOpen = false">
-            <div v-if="historyComplaint" class="p-6">
-                <div class="mb-5">
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        Complaint History
-                    </h2>
-
-                    <p class="mt-1 text-sm text-gray-600">
-                        {{ historyComplaint.title }}
-                    </p>
-                </div>
+        <Modal :show="historyOpen" maxWidth="lg" @close="historyOpen = false" title="Complaint History">
+            <div v-if="historyComplaint" class="p-2">
+                <p class="mt-1 text-sm text-gray-600">
+                    {{ historyComplaint.title }}
+                </p>
 
                 <div v-if="historyComplaint.updates?.length" class="space-y-4">
                     <div

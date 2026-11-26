@@ -127,7 +127,7 @@ const statusMeta = {
 
     under_admin_review: {
         label: "Under Admin Review",
-        classes: "border-blue-200 bg-blue-50 text-blue-700",
+        classes: "border-blue-200 bg-blue-50 text-brand-blue-700",
     },
 
     assigned_to_warden: {
@@ -384,17 +384,17 @@ const historyIcon = (action) => {
                 </div>
 
                 <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-                    <CalendarDays class="h-5 w-5 text-blue-700" />
+                    <CalendarDays class="h-5 w-5 text-brand-blue-700" />
 
-                    <p class="mt-3 text-xs text-blue-600">
+                    <p class="mt-3 text-xs text-brand-blue-600">
                         Recommended Checkout Date
                     </p>
 
-                    <p class="mt-1 text-sm font-bold text-blue-900">
+                    <p class="mt-1 text-sm font-bold text-brand-blue-900">
                         {{ formatDate(policy.minimum_recommended_date) }}
                     </p>
 
-                    <p class="mt-1 text-[10px] text-blue-600">
+                    <p class="mt-1 text-[10px] text-brand-blue-600">
                         Minimum 30 days from today
                     </p>
                 </div>
@@ -456,12 +456,12 @@ const historyIcon = (action) => {
                 >
                     <div>
                         <p
-                            class="text-xs font-bold uppercase tracking-wide text-blue-600"
+                            class="text-xs font-bold uppercase tracking-wide text-brand-blue-600"
                         >
                             Active Checkout Request
                         </p>
 
-                        <h2 class="mt-1 text-lg font-bold text-blue-900">
+                        <h2 class="mt-1 text-lg font-bold text-brand-blue-900">
                             Planned checkout:
                             {{
                                 formatDate(
@@ -470,7 +470,7 @@ const historyIcon = (action) => {
                             }}
                         </h2>
 
-                        <p class="mt-2 text-sm text-blue-700">
+                        <p class="mt-2 text-sm text-brand-blue-700">
                             {{
                                 statusMeta[activeRequest.status]?.label ||
                                 humanize(activeRequest.status)
@@ -659,30 +659,14 @@ const historyIcon = (action) => {
         </div>
 
         <!-- Create modal -->
-        <Modal :show="createOpen" maxWidth="lg" @close="createOpen = false">
-            <form class="p-6" @submit.prevent="submitRequest">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Create Checkout Request
-                        </h2>
+        <Modal :show="createOpen" maxWidth="lg" @close="createOpen = false" title="Create Checkout Request">
+            <form class="p-2" @submit.prevent="submitRequest">
+                <p class="mt-1 text-sm text-slate-500">
+                    Select your planned departure date and provide a
+                    reason.
+                </p>
 
-                        <p class="mt-1 text-sm text-slate-500">
-                            Select your planned departure date and provide a
-                            reason.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="createOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="mt-6 space-y-5">
+                <div class="space-y-2">
                     <div>
                         <InputLabel value="Requested Checkout Date *" />
 
@@ -852,37 +836,19 @@ const historyIcon = (action) => {
         </Modal>
 
         <!-- Details modal -->
-        <Modal :show="detailsOpen" maxWidth="2xl" @close="detailsOpen = false">
+        <Modal :show="detailsOpen" maxWidth="2xl" @close="detailsOpen = false" title="Checkout Request Details">
             <div
                 v-if="selectedRequest"
                 class="flex max-h-[92vh] flex-col overflow-hidden"
             >
-                <div
-                    class="flex items-start justify-between border-b border-slate-100 px-6 py-5"
-                >
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Checkout Request Details
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Planned departure:
-                            {{
-                                formatDate(
-                                    selectedRequest.requested_checkout_date,
-                                )
-                            }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="detailsOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+                <p class="mt-1 text-sm text-slate-500">
+                    Planned departure:
+                    {{
+                        formatDate(
+                            selectedRequest.requested_checkout_date,
+                        )
+                    }}
+                </p>
 
                 <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1073,29 +1039,13 @@ const historyIcon = (action) => {
         </Modal>
 
         <!-- Cancel modal -->
-        <Modal :show="cancelOpen" maxWidth="md" @close="cancelOpen = false">
-            <form class="p-6" @submit.prevent="submitCancel">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Cancel Checkout Request
-                        </h2>
+        <Modal :show="cancelOpen" maxWidth="md" @close="cancelOpen = false" title="Cancel Checkout Request">
+            <form class="p-2" @submit.prevent="submitCancel">
+                <p class="mt-1 text-sm text-slate-500">
+                    Explain why you are withdrawing this request.
+                </p>
 
-                        <p class="mt-1 text-sm text-slate-500">
-                            Explain why you are withdrawing this request.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="cancelOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="mt-6">
+                <div class="mt-2">
                     <InputLabel value="Cancellation Reason *" />
 
                     <textarea

@@ -137,45 +137,45 @@ const readStatuses = [
 
 const priorityClasses = {
     normal:
-        "border-slate-200 bg-slate-50 text-slate-600",
+        "clay-badge-gray",
 
     important:
-        "border-amber-200 bg-amber-50 text-amber-700",
+        "clay-badge-amber",
 
     urgent:
-        "border-red-200 bg-red-50 text-red-700",
+        "clay-badge-red",
 };
 
 const categoryClasses = {
     general:
-        "bg-slate-100 text-slate-700",
+        "clay-badge-gray",
 
     academic:
-        "bg-blue-100 text-blue-700",
+        "clay-badge-blue",
 
     hostel:
-        "bg-indigo-100 text-indigo-700",
+        "clay-badge-blue",
 
     mess:
-        "bg-orange-100 text-orange-700",
+        "clay-badge-amber",
 
     maintenance:
-        "bg-yellow-100 text-yellow-700",
+        "clay-badge-amber",
 
     event:
-        "bg-purple-100 text-purple-700",
+        "clay-badge-purple",
 
     payment:
-        "bg-emerald-100 text-emerald-700",
+        "clay-badge-green",
 
     emergency:
-        "bg-red-100 text-red-700",
+        "clay-badge-red",
 
     policy:
-        "bg-cyan-100 text-cyan-700",
+        "clay-badge-cyan",
 
     other:
-        "bg-gray-100 text-gray-700",
+        "clay-badge-gray",
 };
 
 const applyFilters = () => {
@@ -300,7 +300,8 @@ const publishedDate = (notice) => {
         <div class="space-y-6">
             <!-- Header -->
             <section
-                class="overflow-hidden rounded-3xl border border-indigo-200 bg-[linear-gradient(135deg,#312e81_0%,#4f46e5_55%,#6366f1_100%)] text-white shadow-xl"
+                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg"
+                style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);"
             >
                 <div
                     class="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8"
@@ -308,7 +309,7 @@ const publishedDate = (notice) => {
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-black/10"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-clay-xl border border-white/20 bg-black/10"
                             >
                                 <Megaphone class="h-7 w-7" />
                             </div>
@@ -338,7 +339,7 @@ const publishedDate = (notice) => {
                     </div>
 
                     <div
-                        class="grid grid-cols-2 gap-3 rounded-2xl border border-white/20 bg-black/10 p-4"
+                        class="grid grid-cols-2 gap-3 rounded-clay-xl border border-white/20 bg-black/10 p-4"
                     >
                         <div class="text-center">
                             <p
@@ -381,7 +382,7 @@ const publishedDate = (notice) => {
                         stats.acknowledgement_pending || 0,
                     ) > 0
                 "
-                class="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-4 rounded-clay-xl clay-card-brand border-amber-200 p-5 sm:flex-row sm:items-center sm:justify-between"
             >
                 <div class="flex items-start gap-3">
                     <AlertTriangle
@@ -416,7 +417,7 @@ const publishedDate = (notice) => {
 
                 <button
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-clay-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary hover:bg-amber-700"
                     @click="
                         setReadFilter(
                             'acknowledgement_pending',
@@ -434,28 +435,28 @@ const publishedDate = (notice) => {
             >
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.read_status === 'all'
-                            ? 'border-indigo-400 ring-2 ring-indigo-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : 'border-clay-200'
                     "
                     @click="setReadFilter('all')"
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-blue"
                     >
                         <Megaphone class="h-5 w-5" />
                     </div>
 
                     <p
-                        class="mt-3 text-2xl font-bold text-slate-900"
+                        class="mt-3 text-2xl font-bold text-clay-900"
                     >
                         {{ stats.total || 0 }}
                     </p>
 
                     <p
-                        class="mt-1 text-xs text-slate-500"
+                        class="mt-1 text-xs text-clay-500"
                     >
                         Total Notices
                     </p>
@@ -463,29 +464,29 @@ const publishedDate = (notice) => {
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.read_status ===
                         'unread'
-                            ? 'border-blue-400 ring-2 ring-blue-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : 'border-clay-200'
                     "
                     @click="setReadFilter('unread')"
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-blue"
                     >
                         <BellRing class="h-5 w-5" />
                     </div>
 
                     <p
-                        class="mt-3 text-2xl font-bold text-blue-700"
+                        class="mt-3 text-2xl font-bold text-brand-blue-700"
                     >
                         {{ stats.unread || 0 }}
                     </p>
 
                     <p
-                        class="mt-1 text-xs text-slate-500"
+                        class="mt-1 text-xs text-clay-500"
                     >
                         Unread
                     </p>
@@ -493,12 +494,12 @@ const publishedDate = (notice) => {
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.priority ===
                         'important'
                             ? 'border-amber-400 ring-2 ring-amber-100'
-                            : 'border-slate-200'
+                            : 'border-clay-200'
                     "
                     @click="
                         filterForm.priority =
@@ -507,7 +508,7 @@ const publishedDate = (notice) => {
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-amber"
                     >
                         <AlertTriangle class="h-5 w-5" />
                     </div>
@@ -519,7 +520,7 @@ const publishedDate = (notice) => {
                     </p>
 
                     <p
-                        class="mt-1 text-xs text-slate-500"
+                        class="mt-1 text-xs text-clay-500"
                     >
                         Important
                     </p>
@@ -527,12 +528,12 @@ const publishedDate = (notice) => {
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.read_status ===
                         'acknowledgement_pending'
                             ? 'border-red-400 ring-2 ring-red-100'
-                            : 'border-slate-200'
+                            : 'border-clay-200'
                     "
                     @click="
                         setReadFilter(
@@ -541,7 +542,7 @@ const publishedDate = (notice) => {
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-red"
                     >
                         <Clock3 class="h-5 w-5" />
                     </div>
@@ -556,7 +557,7 @@ const publishedDate = (notice) => {
                     </p>
 
                     <p
-                        class="mt-1 text-xs text-slate-500"
+                        class="mt-1 text-xs text-clay-500"
                     >
                         Pending Action
                     </p>
@@ -564,31 +565,31 @@ const publishedDate = (notice) => {
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.read_status ===
                         'acknowledged'
-                            ? 'border-emerald-400 ring-2 ring-emerald-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-green-400 ring-2 ring-brand-green-100'
+                            : 'border-clay-200'
                     "
                     @click="
                         setReadFilter('acknowledged')
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-green"
                     >
                         <CircleCheck class="h-5 w-5" />
                     </div>
 
                     <p
-                        class="mt-3 text-2xl font-bold text-emerald-700"
+                        class="mt-3 text-2xl font-bold text-brand-green-700"
                     >
                         {{ stats.acknowledged || 0 }}
                     </p>
 
                     <p
-                        class="mt-1 text-xs text-slate-500"
+                        class="mt-1 text-xs text-clay-500"
                     >
                         Acknowledged
                     </p>
@@ -597,27 +598,27 @@ const publishedDate = (notice) => {
 
             <!-- Search and filters -->
             <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                class="overflow-hidden rounded-clay-xl clay-card"
             >
                 <div
                     class="flex flex-col gap-3 p-4 lg:flex-row lg:items-center"
                 >
                     <div class="relative flex-1">
                         <Search
-                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-clay-400"
                         />
 
                         <input
                             v-model="filterForm.search"
                             type="text"
-                            class="w-full rounded-xl border-slate-300 py-2.5 pl-10 pr-4 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 py-2.5 pl-10 pr-4 text-sm clay-input"
                             placeholder="Search notice title, summary or content"
                         />
                     </div>
 
                     <select
                         v-model="filterForm.read_status"
-                        class="rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="rounded-clay-lg border-clay-300 text-sm clay-input"
                         @change="applyFilters"
                     >
                         <option
@@ -631,7 +632,7 @@ const publishedDate = (notice) => {
 
                     <button
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-clay-lg border border-clay-200 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                         @click="
                             filterOpen = !filterOpen
                         "
@@ -651,7 +652,7 @@ const publishedDate = (notice) => {
                                 'all'
                         "
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-clay-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 clay-btn-secondary hover:bg-red-50"
                         @click="clearFilters"
                     >
                         <X class="h-4 w-4" />
@@ -661,18 +662,18 @@ const publishedDate = (notice) => {
 
                 <div
                     v-if="filterOpen"
-                    class="grid grid-cols-1 gap-4 border-t border-slate-100 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-3"
+                    class="grid grid-cols-1 gap-4 border-t border-clay-200 bg-clay-50 p-4 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     <div>
                         <label
-                            class="mb-1.5 block text-xs font-semibold text-slate-500"
+                            class="mb-1.5 block text-xs font-semibold text-clay-500"
                         >
                             Category
                         </label>
 
                         <select
                             v-model="filterForm.category"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         >
                             <option
                                 v-for="category in categories"
@@ -686,14 +687,14 @@ const publishedDate = (notice) => {
 
                     <div>
                         <label
-                            class="mb-1.5 block text-xs font-semibold text-slate-500"
+                            class="mb-1.5 block text-xs font-semibold text-clay-500"
                         >
                             Priority
                         </label>
 
                         <select
                             v-model="filterForm.priority"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         >
                             <option
                                 v-for="priority in priorities"
@@ -708,7 +709,7 @@ const publishedDate = (notice) => {
                     <div class="flex items-end">
                         <button
                             type="button"
-                            class="inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                            class="inline-flex w-full items-center justify-center rounded-clay-lg bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary hover:bg-brand-blue-700"
                             @click="applyFilters"
                         >
                             Apply Filters
@@ -733,23 +734,23 @@ const publishedDate = (notice) => {
                             },
                         )
                     "
-                    class="group overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="group overflow-hidden rounded-clay-xl clay-card transition hover:shadow-clay-raised-lg"
                     :class="[
                         notice.priority === 'urgent'
                             ? 'border-red-300'
                             : notice.priority ===
                                 'important'
                               ? 'border-amber-300'
-                              : 'border-slate-200',
+                              : 'border-clay-200',
 
                         !notice.is_read
-                            ? 'ring-2 ring-indigo-100'
+                            ? 'ring-2 ring-brand-blue-100'
                             : '',
                     ]"
                 >
                     <div
                         v-if="!notice.is_read"
-                        class="h-1 bg-indigo-600"
+                        class="h-1 bg-brand-blue-600"
                     ></div>
 
                     <div class="p-5">
@@ -760,7 +761,7 @@ const publishedDate = (notice) => {
                                 class="flex min-w-0 items-start gap-3"
                             >
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                 >
                                     <Megaphone
                                         class="h-5 w-5"
@@ -775,18 +776,18 @@ const publishedDate = (notice) => {
                                             v-if="
                                                 notice.is_pinned
                                             "
-                                            class="h-4 w-4 shrink-0 text-indigo-600"
+                                            class="h-4 w-4 shrink-0 text-brand-blue-600"
                                         />
 
                                         <h2
-                                            class="truncate text-base font-bold text-slate-900 transition group-hover:text-indigo-700"
+                                            class="truncate text-base font-bold text-clay-900 transition group-hover:text-brand-blue-700"
                                         >
                                             {{ notice.title }}
                                         </h2>
                                     </div>
 
                                     <p
-                                        class="mt-1 text-xs text-slate-500"
+                                        class="mt-1 text-xs text-clay-500"
                                     >
                                         Published
                                         {{
@@ -802,7 +803,7 @@ const publishedDate = (notice) => {
 
                             <span
                                 v-if="!notice.is_read"
-                                class="inline-flex shrink-0 rounded-full bg-indigo-600 px-2.5 py-1 text-[10px] font-bold text-white"
+                                class="inline-flex shrink-0 rounded-full bg-brand-blue-600 px-2.5 py-1 text-[10px] font-bold text-white"
                             >
                                 New
                             </span>
@@ -811,7 +812,7 @@ const publishedDate = (notice) => {
                                 v-else-if="
                                     notice.is_acknowledged
                                 "
-                                class="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700"
+                                class="inline-flex shrink-0 items-center gap-1 rounded-full clay-badge-green"
                             >
                                 <CheckCircle2
                                     class="h-3 w-3"
@@ -850,7 +851,7 @@ const publishedDate = (notice) => {
                                     notice.requires_acknowledgement &&
                                     !notice.is_acknowledged
                                 "
-                                class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-bold text-red-700"
+                                class="inline-flex items-center gap-1 rounded-full clay-badge-red"
                             >
                                 <Clock3 class="h-3 w-3" />
                                 Confirmation required
@@ -859,23 +860,23 @@ const publishedDate = (notice) => {
 
                         <p
                             v-if="notice.summary"
-                            class="mt-4 line-clamp-3 text-sm leading-6 text-slate-600"
+                            class="mt-4 line-clamp-3 text-sm leading-6 text-clay-600"
                         >
                             {{ notice.summary }}
                         </p>
 
                         <p
                             v-else
-                            class="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-6 text-slate-600"
+                            class="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-6 text-clay-600"
                         >
                             {{ notice.content }}
                         </p>
 
                         <div
-                            class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4"
+                            class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-clay-200 pt-4"
                         >
                             <div
-                                class="flex flex-wrap items-center gap-3 text-[10px] text-slate-400"
+                                class="flex flex-wrap items-center gap-3 text-[10px] text-clay-400"
                             >
                                 <span
                                     v-if="
@@ -913,7 +914,7 @@ const publishedDate = (notice) => {
                             </div>
 
                             <span
-                                class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600"
+                                class="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue-600"
                             >
                                 Read Notice
                                 <ChevronRight
@@ -928,20 +929,20 @@ const publishedDate = (notice) => {
             <!-- Empty state -->
             <section
                 v-else
-                class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+                class="rounded-clay-xl border-2 border-dashed border-clay-300 clay-card px-6 py-16 text-center"
             >
                 <FileText
-                    class="mx-auto h-12 w-12 text-slate-300"
+                    class="mx-auto h-12 w-12 text-clay-300"
                 />
 
                 <h3
-                    class="mt-4 text-base font-bold text-slate-700"
+                    class="mt-4 text-base font-bold text-clay-700"
                 >
                     No notices found
                 </h3>
 
                 <p
-                    class="mt-1 text-sm text-slate-500"
+                    class="mt-1 text-sm text-clay-500"
                 >
                     There are no notices matching the
                     selected filters.
@@ -958,7 +959,7 @@ const publishedDate = (notice) => {
                             'all'
                     "
                     type="button"
-                    class="mt-5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                    class="mt-5 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                     @click="clearFilters"
                 >
                     Clear Filters
@@ -978,11 +979,11 @@ const publishedDate = (notice) => {
                         v-if="link.url"
                         :href="link.url"
                         v-html="link.label"
-                        class="rounded-lg px-3 py-2 text-xs font-medium"
+                        class="rounded-clay-lg px-3 py-2 text-xs font-medium"
                         :class="
                             link.active
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-white text-slate-600 hover:bg-slate-100'
+                                ? 'bg-brand-blue-600 text-white'
+                                : 'clay-btn-secondary'
                         "
                         preserve-scroll
                     />
@@ -990,7 +991,7 @@ const publishedDate = (notice) => {
                     <span
                         v-else
                         v-html="link.label"
-                        class="cursor-not-allowed rounded-lg bg-white px-3 py-2 text-xs text-slate-300"
+                        class="cursor-not-allowed rounded-clay-lg clay-btn-secondary px-3 py-2 text-xs text-clay-400"
                     />
                 </template>
             </div>

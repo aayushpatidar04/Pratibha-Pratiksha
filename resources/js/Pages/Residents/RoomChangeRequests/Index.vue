@@ -240,7 +240,7 @@ const submitReview = () => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <ArrowRightLeft class="h-6 w-6 text-blue-600" /> Room
+                        <ArrowRightLeft class="h-6 w-6 text-brand-blue-600" /> Room
                         Change Requests
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
@@ -358,7 +358,7 @@ const submitReview = () => {
                                     title="View request"
                                     @click="openView(r)"
                                 >
-                                    <Eye class="h-3.5 w-3.5 text-blue-600" />
+                                    <Eye class="h-3.5 w-3.5 text-brand-blue-600" />
                                 </button>
                                 <template v-if="r.status === 'pending'">
                                     <button
@@ -416,7 +416,7 @@ const submitReview = () => {
 
         <!-- New request -->
         <Modal :show="createOpen" @close="createOpen = false" maxWidth="lg">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <h2 class="text-lg font-semibold text-gray-900">
                     New Room Change Request
                 </h2>
@@ -644,7 +644,7 @@ const submitReview = () => {
 
                                 <p
                                     v-if="reviewing.requested_bed"
-                                    class="mt-1 text-sm font-semibold text-blue-700"
+                                    class="mt-1 text-sm font-semibold text-brand-blue-700"
                                 >
                                     {{
                                         reviewing.requested_building?.name ||
@@ -683,11 +683,11 @@ const submitReview = () => {
                         <div
                             class="rounded-xl border border-blue-100 bg-blue-50 p-4"
                         >
-                            <p class="text-sm font-semibold text-blue-900">
+                            <p class="text-sm font-semibold text-brand-blue-900">
                                 Student assets will remain assigned
                             </p>
 
-                            <p class="mt-1 text-xs text-blue-700">
+                            <p class="mt-1 text-xs text-brand-blue-700">
                                 This is an internal room transfer, not a hostel
                                 checkout. Student inventory will continue under
                                 the new active stay.
@@ -879,7 +879,7 @@ const submitReview = () => {
                                     class="h-9 w-9 rounded-lg bg-blue-50 flex items-center justify-center"
                                 >
                                     <ArrowRightLeft
-                                        class="h-4 w-4 text-blue-600"
+                                        class="h-4 w-4 text-brand-blue-600"
                                     />
                                 </div>
 
@@ -984,7 +984,7 @@ const submitReview = () => {
                             class="rounded-xl border border-blue-100 bg-blue-50/50 p-4"
                         >
                             <p
-                                class="text-xs font-medium uppercase tracking-wide text-blue-600"
+                                class="text-xs font-medium uppercase tracking-wide text-brand-blue-600"
                             >
                                 Requested Room
                             </p>

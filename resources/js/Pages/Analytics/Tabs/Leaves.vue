@@ -136,9 +136,7 @@ const toggleBuilding = (id) => {
 <template>
     <div class="space-y-6">
         <!-- Date range -->
-        <section
-            class="rounded-xl border border-gray-100 bg-white p-4 shadow-sm"
-        >
+        <section class="clay-card p-4">
             <div class="flex flex-wrap items-center gap-2">
                 <button
                     v-for="preset in presets"
@@ -147,8 +145,8 @@ const toggleBuilding = (id) => {
                     class="rounded-full border px-3 py-1.5 text-xs font-medium transition"
                     :class="
                         active === preset.key
-                            ? 'border-blue-600 bg-blue-600 text-white'
-                            : 'border-gray-300 text-gray-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700'
+                            ? 'border-brand-blue-600 bg-brand-blue-600 text-white'
+                            : 'border-clay-300 text-clay-600 hover:border-brand-blue-300 hover:bg-brand-blue-50 hover:text-brand-blue-700'
                     "
                     @click="selectPreset(preset.key)"
                 >
@@ -158,44 +156,31 @@ const toggleBuilding = (id) => {
 
             <div
                 v-if="active === 'custom'"
-                class="mt-4 flex flex-wrap items-end gap-3 border-t border-gray-100 pt-4"
+                class="mt-4 flex flex-wrap items-end gap-3 border-t border-clay-200 pt-4"
             >
                 <div>
-                    <label
-                        class="mb-1 block text-xs font-medium text-gray-700"
-                    >
-                        From
-                    </label>
-
+                    <label class="mb-1 block text-xs font-medium text-clay-700">From</label>
                     <input
                         v-model="customFrom"
                         type="date"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="rounded-clay-lg border-clay-300 text-sm clay-input"
                     />
                 </div>
 
                 <div>
-                    <label
-                        class="mb-1 block text-xs font-medium text-gray-700"
-                    >
-                        To
-                    </label>
-
+                    <label class="mb-1 block text-xs font-medium text-clay-700">To</label>
                     <input
                         v-model="customTo"
                         type="date"
                         :min="customFrom"
-                        class="rounded-lg border-gray-300 text-sm"
+                        class="rounded-clay-lg border-clay-300 text-sm clay-input"
                     />
                 </div>
 
                 <button
                     type="button"
-                    :disabled="
-                        !customFrom ||
-                        !customTo
-                    "
-                    class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    :disabled="!customFrom || !customTo"
+                    class="rounded-clay-lg bg-brand-blue-600 px-4 py-2 text-sm font-semibold text-white clay-btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     @click="applyCustom"
                 >
                     Apply
@@ -204,59 +189,45 @@ const toggleBuilding = (id) => {
         </section>
 
         <!-- Summary cards -->
-        <section
-            class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5"
-        >
-            <div
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-                >
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <div class="clay-card p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-brand-blue-100 text-brand-blue-600">
                     <CalendarCheck class="h-5 w-5" />
                 </div>
 
-                <p class="mt-4 text-2xl font-bold text-gray-900">
+                <p class="mt-4 text-2xl font-bold text-clay-900">
                     {{ leaves.total_requests || 0 }}
                 </p>
 
-                <p class="mt-1 text-xs font-medium text-gray-600">
+                <p class="mt-1 text-xs font-medium text-clay-600">
                     Total Requests
                 </p>
 
-                <p class="mt-1 text-[10px] text-gray-400">
+                <p class="mt-1 text-[10px] text-clay-400">
                     Submitted in selected period
                 </p>
             </div>
 
-            <div
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-600"
-                >
+            <div class="clay-card p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-brand-green-100 text-brand-green-600">
                     <CheckCircle2 class="h-5 w-5" />
                 </div>
 
-                <p class="mt-4 text-2xl font-bold text-green-700">
+                <p class="mt-4 text-2xl font-bold text-brand-green-700">
                     {{ leaves.approved_leaves || 0 }}
                 </p>
 
-                <p class="mt-1 text-xs font-medium text-gray-600">
+                <p class="mt-1 text-xs font-medium text-clay-600">
                     Approved Leaves
                 </p>
 
-                <p class="mt-1 text-[10px] text-gray-400">
+                <p class="mt-1 text-[10px] text-clay-400">
                     Successful leave requests
                 </p>
             </div>
 
-            <div
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
-                >
+            <div class="clay-card p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-amber-100 text-amber-600">
                     <Clock3 class="h-5 w-5" />
                 </div>
 
@@ -264,21 +235,17 @@ const toggleBuilding = (id) => {
                     {{ leaves.pending_requests || 0 }}
                 </p>
 
-                <p class="mt-1 text-xs font-medium text-gray-600">
+                <p class="mt-1 text-xs font-medium text-clay-600">
                     Pending Requests
                 </p>
 
-                <p class="mt-1 text-[10px] text-gray-400">
+                <p class="mt-1 text-[10px] text-clay-400">
                     Parent or admin decision pending
                 </p>
             </div>
 
-            <div
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600"
-                >
+            <div class="clay-card p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-purple-100 text-purple-600">
                     <UserRoundCheck class="h-5 w-5" />
                 </div>
 
@@ -286,21 +253,17 @@ const toggleBuilding = (id) => {
                     {{ leaves.currently_on_leave || 0 }}
                 </p>
 
-                <p class="mt-1 text-xs font-medium text-gray-600">
+                <p class="mt-1 text-xs font-medium text-clay-600">
                     Currently on Leave
                 </p>
 
-                <p class="mt-1 text-[10px] text-gray-400">
+                <p class="mt-1 text-[10px] text-clay-400">
                     Approved leaves active today
                 </p>
             </div>
 
-            <div
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
-                >
+            <div class="clay-card p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-indigo-100 text-indigo-600">
                     <Percent class="h-5 w-5" />
                 </div>
 
@@ -308,26 +271,20 @@ const toggleBuilding = (id) => {
                     {{ leaves.approval_rate || 0 }}%
                 </p>
 
-                <p class="mt-1 text-xs font-medium text-gray-600">
+                <p class="mt-1 text-xs font-medium text-clay-600">
                     Approval Rate
                 </p>
 
-                <p class="mt-1 text-[10px] text-gray-400">
+                <p class="mt-1 text-[10px] text-clay-400">
                     Approved among resolved requests
                 </p>
             </div>
         </section>
 
         <!-- Request status breakdown -->
-        <section
-            class="grid grid-cols-1 gap-4 sm:grid-cols-3"
-        >
-            <div
-                class="flex items-center gap-4 rounded-xl border border-red-100 bg-red-50 p-4"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-red-600"
-                >
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="flex items-center gap-4 rounded-clay-sm border border-red-100 bg-red-50 p-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-white text-red-600">
                     <XCircle class="h-5 w-5" />
                 </div>
 
@@ -342,32 +299,24 @@ const toggleBuilding = (id) => {
                 </div>
             </div>
 
-            <div
-                class="flex items-center gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-gray-600"
-                >
+            <div class="flex items-center gap-4 rounded-clay-sm border border-clay-200 bg-clay-100 p-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-white text-clay-600">
                     <XCircle class="h-5 w-5" />
                 </div>
 
                 <div>
-                    <p class="text-xl font-bold text-gray-700">
+                    <p class="text-xl font-bold text-clay-700">
                         {{ leaves.cancelled_requests || 0 }}
                     </p>
 
-                    <p class="text-xs text-gray-600">
+                    <p class="text-xs text-clay-600">
                         Cancelled requests
                     </p>
                 </div>
             </div>
 
-            <div
-                class="flex items-center gap-4 rounded-xl border border-orange-100 bg-orange-50 p-4"
-            >
-                <div
-                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-orange-600"
-                >
+            <div class="flex items-center gap-4 rounded-clay-sm border border-orange-100 bg-orange-50 p-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-white text-orange-600">
                     <Clock3 class="h-5 w-5" />
                 </div>
 
@@ -384,61 +333,47 @@ const toggleBuilding = (id) => {
         </section>
 
         <!-- Hostel-wise analytics -->
-        <section
-            class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-        >
+        <section class="clay-card p-5">
             <div class="mb-4">
-                <h2 class="text-sm font-semibold text-gray-900">
+                <h2 class="text-sm font-semibold text-clay-900">
                     Hostel-wise Leave Analytics
                 </h2>
 
-                <p class="mt-1 text-xs text-gray-500">
+                <p class="mt-1 text-xs text-clay-500">
                     Requests and approved leaves in the selected period.
                     Currently-on-leave counts always represent today.
                 </p>
             </div>
 
-            <div
-                class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
-            >
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                 <div
                     v-for="building in leaves.hostel_wise"
                     :key="building.building_id"
-                    class="overflow-hidden rounded-xl border"
+                    class="overflow-hidden rounded-clay-sm border clay-card"
                     :class="
                         expandedBuilding ===
                         building.building_id
-                            ? 'border-blue-300 bg-blue-50'
-                            : 'border-gray-100 bg-white'
+                            ? 'border-brand-blue-300 bg-brand-blue-50'
+                            : 'border-clay-200'
                     "
                 >
                     <button
                         type="button"
                         class="flex w-full items-center justify-between gap-4 p-4 text-left"
-                        @click="
-                            toggleBuilding(
-                                building.building_id,
-                            )
-                        "
+                        @click="toggleBuilding(building.building_id)"
                     >
                         <div class="flex items-center gap-3">
-                            <div
-                                class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
-                            >
+                            <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-brand-blue-100 text-brand-blue-600">
                                 <Building2 class="h-5 w-5" />
                             </div>
 
                             <div>
-                                <p
-                                    class="text-sm font-semibold text-gray-900"
-                                >
+                                <p class="text-sm font-semibold text-clay-900">
                                     {{ building.name }}
                                 </p>
 
-                                <p class="mt-1 text-xs text-gray-500">
-                                    {{
-                                        building.total_requests
-                                    }}
+                                <p class="mt-1 text-xs text-clay-500">
+                                    {{ building.total_requests }}
                                     requests
                                 </p>
                             </div>
@@ -451,61 +386,40 @@ const toggleBuilding = (id) => {
                                     ? ChevronUp
                                     : ChevronDown
                             "
-                            class="h-4 w-4 text-gray-500"
+                            class="h-4 w-4 text-clay-500"
                         />
                     </button>
 
                     <div
-                        v-if="
-                            expandedBuilding ===
-                            building.building_id
-                        "
-                        class="grid grid-cols-3 gap-2 border-t border-blue-100 p-4"
+                        v-if="expandedBuilding === building.building_id"
+                        class="grid grid-cols-3 gap-2 border-t border-brand-blue-100 p-4"
                     >
-                        <div
-                            class="rounded-lg bg-white p-3 text-center"
-                        >
-                            <p
-                                class="text-lg font-bold text-green-700"
-                            >
-                                {{
-                                    building.approved_leaves
-                                }}
+                        <div class="rounded-clay-sm clay-card p-3 text-center">
+                            <p class="text-lg font-bold text-brand-green-700">
+                                {{ building.approved_leaves }}
                             </p>
 
-                            <p class="text-[10px] text-gray-500">
+                            <p class="text-[10px] text-clay-500">
                                 Approved
                             </p>
                         </div>
 
-                        <div
-                            class="rounded-lg bg-white p-3 text-center"
-                        >
-                            <p
-                                class="text-lg font-bold text-amber-700"
-                            >
-                                {{
-                                    building.pending_requests
-                                }}
+                        <div class="rounded-clay-sm clay-card p-3 text-center">
+                            <p class="text-lg font-bold text-amber-700">
+                                {{ building.pending_requests }}
                             </p>
 
-                            <p class="text-[10px] text-gray-500">
+                            <p class="text-[10px] text-clay-500">
                                 Pending
                             </p>
                         </div>
 
-                        <div
-                            class="rounded-lg bg-white p-3 text-center"
-                        >
-                            <p
-                                class="text-lg font-bold text-purple-700"
-                            >
-                                {{
-                                    building.currently_on_leave
-                                }}
+                        <div class="rounded-clay-sm clay-card p-3 text-center">
+                            <p class="text-lg font-bold text-purple-700">
+                                {{ building.currently_on_leave }}
                             </p>
 
-                            <p class="text-[10px] text-gray-500">
+                            <p class="text-[10px] text-clay-500">
                                 On leave today
                             </p>
                         </div>
@@ -513,56 +427,38 @@ const toggleBuilding = (id) => {
                 </div>
             </div>
 
-            <p
-                v-if="!leaves.hostel_wise?.length"
-                class="py-8 text-center text-sm text-gray-500"
-            >
+            <p v-if="!leaves.hostel_wise?.length" class="py-8 text-center text-sm text-clay-500">
                 No leave activity found for this period.
             </p>
         </section>
 
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <!-- Approved leave frequency -->
-            <section
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <h2 class="text-sm font-semibold text-gray-900">
+            <section class="clay-card p-5">
+                <h2 class="text-sm font-semibold text-clay-900">
                     Approved Leave Frequency
                 </h2>
 
-                <p class="mt-1 text-xs text-gray-500">
+                <p class="mt-1 text-xs text-clay-500">
                     Day on which approved leaves start.
                 </p>
 
                 <div class="mt-5 space-y-3">
-                    <div
-                        v-for="day in leaves.frequency"
-                        :key="day.day"
-                        class="flex items-center gap-3"
-                    >
-                        <span
-                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold"
-                        >
+                    <div v-for="day in leaves.frequency" :key="day.day" class="flex items-center gap-3">
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-clay-100 text-xs font-semibold">
                             {{ day.count }}
                         </span>
 
-                        <span
-                            class="w-20 shrink-0 text-sm text-gray-600"
-                        >
+                        <span class="w-20 shrink-0 text-sm text-clay-600">
                             {{ day.day }}
                         </span>
 
-                        <div
-                            class="h-2 flex-1 overflow-hidden rounded-full bg-gray-100"
-                        >
+                        <div class="h-2 flex-1 overflow-hidden rounded-full bg-clay-100">
                             <div
-                                class="h-full rounded-full bg-blue-500"
+                                class="h-full rounded-full bg-brand-blue-500"
                                 :style="{
                                     width:
-                                        (day.count /
-                                            frequencyMax) *
-                                            100 +
-                                        '%',
+                                        (day.count / frequencyMax) * 100 + '%',
                                 }"
                             ></div>
                         </div>
@@ -571,14 +467,12 @@ const toggleBuilding = (id) => {
             </section>
 
             <!-- Leave type breakdown -->
-            <section
-                class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-            >
-                <h2 class="text-sm font-semibold text-gray-900">
+            <section class="clay-card p-5">
+                <h2 class="text-sm font-semibold text-clay-900">
                     Approved Leaves by Type
                 </h2>
 
-                <p class="mt-1 text-xs text-gray-500">
+                <p class="mt-1 text-xs text-clay-500">
                     Only successful approved leaves are counted.
                 </p>
 
@@ -588,29 +482,20 @@ const toggleBuilding = (id) => {
                         :key="type.type"
                         class="flex items-center gap-3"
                     >
-                        <span
-                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-indigo-700"
-                        >
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700">
                             {{ type.count }}
                         </span>
 
-                        <span
-                            class="w-32 shrink-0 text-sm text-gray-600"
-                        >
+                        <span class="w-32 shrink-0 text-sm text-clay-600">
                             {{ type.label }}
                         </span>
 
-                        <div
-                            class="h-2 flex-1 overflow-hidden rounded-full bg-gray-100"
-                        >
+                        <div class="h-2 flex-1 overflow-hidden rounded-full bg-clay-100">
                             <div
                                 class="h-full rounded-full bg-indigo-500"
                                 :style="{
                                     width:
-                                        (type.count /
-                                            leaveTypeMax) *
-                                            100 +
-                                        '%',
+                                        (type.count / leaveTypeMax) * 100 + '%',
                                 }"
                             ></div>
                         </div>

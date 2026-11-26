@@ -130,13 +130,13 @@ const priorities = [
         value: "low",
         label: "Low",
         description: "Can be handled when convenient",
-        className: "border-slate-200 bg-slate-50 text-slate-700",
+        className: "border-clay-200 bg-clay-50 text-clay-700",
     },
     {
         value: "medium",
         label: "Medium",
         description: "Needs attention within normal working time",
-        className: "border-blue-200 bg-blue-50 text-blue-700",
+        className: "border-brand-blue-200 bg-brand-blue-50 text-brand-blue-700",
     },
     {
         value: "high",
@@ -180,18 +180,18 @@ const statusOptions = [
 ];
 
 const statusClasses = {
-    open: "border-amber-200 bg-amber-50 text-amber-700",
-    in_progress: "border-blue-200 bg-blue-50 text-blue-700",
-    resolved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    escalated: "border-red-200 bg-red-50 text-red-700",
-    rejected: "border-slate-200 bg-slate-100 text-slate-600",
+    open: "clay-badge-amber",
+    in_progress: "clay-badge-blue",
+    resolved: "clay-badge-green",
+    escalated: "clay-badge-red",
+    rejected: "clay-badge-gray",
 };
 
 const priorityClasses = {
-    low: "bg-slate-100 text-slate-600",
-    medium: "bg-blue-100 text-blue-700",
-    high: "bg-amber-100 text-amber-700",
-    urgent: "bg-red-100 text-red-700",
+    low: "clay-badge-gray",
+    medium: "clay-badge-blue",
+    high: "clay-badge-amber",
+    urgent: "clay-badge-red",
 };
 
 const statusIcon = (status) => {
@@ -382,21 +382,22 @@ const complaintLocation = (complaint) => {
 
     <ResidentLayout title="Complaints">
         <div class="space-y-6">
-            <!-- Header -->
+<!-- Header -->
             <section
-                class="overflow-hidden rounded-3xl border border-orange-200 bg-[linear-gradient(135deg,#9a3412_0%,#ea580c_55%,#fb923c_100%)] p-6 text-white shadow-xl"
+                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-amber-200 p-6 text-white shadow-clay-raised-lg"
+                style="background: linear-gradient(135deg, #9a3412 0%, #ea580c 55%, #fb923c 100%);"
             >
                 <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
 
                     <div>
                         <div class="flex items-center gap-3">
 
-                            <div class="rounded-2xl bg-white/15 p-3">
+                            <div class="rounded-clay-xl bg-white/15 p-3">
                                 <MessageSquareWarning class="h-7 w-7" />
                             </div>
 
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-orange-100">
+                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-100">
                                     Complaint Portal
                                 </p>
 
@@ -407,7 +408,7 @@ const complaintLocation = (complaint) => {
 
                         </div>
 
-                        <p class="mt-4 max-w-2xl text-sm leading-6 text-orange-50">
+                        <p class="mt-4 max-w-2xl text-sm leading-6 text-amber-50">
                             Report maintenance issues, cleanliness problems,
                             electrical faults and track their resolution.
                         </p>
@@ -416,7 +417,7 @@ const complaintLocation = (complaint) => {
 
                     <button
                         type="button"
-                        class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-orange-700 shadow-lg transition hover:scale-105"
+                        class="inline-flex items-center gap-2 rounded-clay-xl bg-white px-5 py-3 text-sm font-bold text-amber-700 shadow-clay-raised transition hover:scale-105"
                         @click="createOpen = true"
                     >
                         <Plus class="h-4 w-4" />
@@ -425,25 +426,24 @@ const complaintLocation = (complaint) => {
 
                 </div>
             </section>
-
             <!-- Current stay notice -->
             <section
                 v-if="currentStay"
-                class="flex flex-col gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-3 rounded-clay-xl clay-card-brand border-brand-blue-200 p-4 sm:flex-row sm:items-center sm:justify-between"
             >
                 <div class="flex items-start gap-3">
                     <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600"
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                     >
                         <MapPin class="h-5 w-5" />
                     </div>
 
                     <div>
-                        <p class="text-sm font-bold text-blue-900">
+                        <p class="text-sm font-bold text-brand-blue-900">
                             Complaint location
                         </p>
 
-                        <p class="mt-1 text-xs text-blue-700">
+                        <p class="mt-1 text-xs text-brand-blue-700">
                             {{ currentStay.building_name || "Building" }}
                             · Room
                             {{ currentStay.room_number || "—" }}
@@ -453,7 +453,7 @@ const complaintLocation = (complaint) => {
                     </div>
                 </div>
 
-                <p class="text-xs text-blue-700">
+                <p class="text-xs text-brand-blue-700">
                     Your current building and room will be attached
                     automatically.
                 </p>
@@ -461,7 +461,7 @@ const complaintLocation = (complaint) => {
 
             <section
                 v-else
-                class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4"
+                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-amber-200 p-4"
             >
                 <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
 
@@ -481,11 +481,11 @@ const complaintLocation = (complaint) => {
             <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.status === 'all'
-                            ? 'border-indigo-400 ring-2 ring-indigo-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : 'border-clay-200'
                     "
                     @click="
                         filterForm.status = 'all';
@@ -493,25 +493,25 @@ const complaintLocation = (complaint) => {
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-blue"
                     >
                         <MessageSquareWarning class="h-5 w-5" />
                     </div>
 
-                    <p class="mt-3 text-2xl font-bold text-slate-900">
+                    <p class="mt-3 text-2xl font-bold text-clay-900">
                         {{ stats.total || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">Total Complaints</p>
+                    <p class="mt-1 text-xs text-clay-500">Total Complaints</p>
                 </button>
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.status === 'open'
                             ? 'border-amber-400 ring-2 ring-amber-100'
-                            : 'border-slate-200'
+                            : 'border-clay-200'
                     "
                     @click="
                         filterForm.status = 'open';
@@ -519,7 +519,7 @@ const complaintLocation = (complaint) => {
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-amber"
                     >
                         <CircleAlert class="h-5 w-5" />
                     </div>
@@ -528,16 +528,16 @@ const complaintLocation = (complaint) => {
                         {{ stats.open || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">Open</p>
+                    <p class="mt-1 text-xs text-clay-500">Open</p>
                 </button>
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.status === 'in_progress'
-                            ? 'border-blue-400 ring-2 ring-blue-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : 'border-clay-200'
                     "
                     @click="
                         filterForm.status = 'in_progress';
@@ -545,25 +545,25 @@ const complaintLocation = (complaint) => {
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-blue"
                     >
                         <Clock3 class="h-5 w-5" />
                     </div>
 
-                    <p class="mt-3 text-2xl font-bold text-blue-700">
+                    <p class="mt-3 text-2xl font-bold text-brand-blue-700">
                         {{ stats.in_progress || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">In Progress</p>
+                    <p class="mt-1 text-xs text-clay-500">In Progress</p>
                 </button>
 
                 <button
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filterForm.status === 'resolved'
-                            ? 'border-emerald-400 ring-2 ring-emerald-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-green-400 ring-2 ring-brand-green-100'
+                            : 'border-clay-200'
                     "
                     @click="
                         filterForm.status = 'resolved';
@@ -571,23 +571,23 @@ const complaintLocation = (complaint) => {
                     "
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-clay-lg clay-badge-green"
                     >
                         <CheckCircle2 class="h-5 w-5" />
                     </div>
 
-                    <p class="mt-3 text-2xl font-bold text-emerald-700">
+                    <p class="mt-3 text-2xl font-bold text-brand-green-700">
                         {{ stats.resolved || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">Resolved</p>
+                    <p class="mt-1 text-xs text-clay-500">Resolved</p>
                 </button>
             </section>
 
             <!-- Urgent warning -->
             <section
                 v-if="Number(stats.urgent_active || 0) > 0"
-                class="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4"
+                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-red-200 p-4"
             >
                 <Flame class="mt-0.5 h-5 w-5 shrink-0 text-red-700" />
 
@@ -608,20 +608,20 @@ const complaintLocation = (complaint) => {
 
             <!-- Filters -->
             <section
-                class="rounded-2xl border border-slate-200 bg-white shadow-sm"
+                class="rounded-clay-xl clay-card"
             >
                 <div
                     class="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between"
                 >
                     <div class="relative w-full md:max-w-md">
                         <Search
-                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-clay-400"
                         />
 
                         <input
                             v-model="filterForm.search"
                             type="text"
-                            class="w-full rounded-xl border-slate-300 py-2.5 pl-10 pr-4 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 py-2.5 pl-10 pr-4 text-sm clay-input"
                             placeholder="Search title, description or resolution"
                         />
                     </div>
@@ -629,7 +629,7 @@ const complaintLocation = (complaint) => {
                     <div class="flex flex-wrap items-center gap-2">
                         <select
                             v-model="filterForm.status"
-                            class="rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="rounded-clay-lg border-clay-300 text-sm clay-input"
                             @change="applyFilters"
                         >
                             <option
@@ -643,7 +643,7 @@ const complaintLocation = (complaint) => {
 
                         <button
                             type="button"
-                            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                            class="inline-flex items-center gap-2 rounded-clay-lg border border-clay-200 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                             @click="filterOpen = !filterOpen"
                         >
                             <Filter class="h-4 w-4" />
@@ -651,7 +651,7 @@ const complaintLocation = (complaint) => {
 
                             <span
                                 v-if="activeFiltersCount > 0"
-                                class="flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-100 px-1.5 text-[10px] font-bold text-indigo-700"
+                                class="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-blue-100 px-1.5 text-[10px] font-bold text-brand-blue-700"
                             >
                                 {{ activeFiltersCount }}
                             </span>
@@ -660,7 +660,7 @@ const complaintLocation = (complaint) => {
                         <button
                             v-if="filterForm.search || activeFiltersCount > 0"
                             type="button"
-                            class="inline-flex items-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                            class="inline-flex items-center gap-2 rounded-clay-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 clay-btn-secondary hover:bg-red-50"
                             @click="clearFilters"
                         >
                             <X class="h-4 w-4" />
@@ -671,18 +671,18 @@ const complaintLocation = (complaint) => {
 
                 <div
                     v-if="filterOpen"
-                    class="grid grid-cols-1 gap-4 border-t border-slate-100 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-3"
+                    class="grid grid-cols-1 gap-4 border-t border-clay-200 bg-clay-50 p-4 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     <div>
                         <label
-                            class="mb-1.5 block text-xs font-semibold text-slate-500"
+                            class="mb-1.5 block text-xs font-semibold text-clay-500"
                         >
                             Priority
                         </label>
 
                         <select
                             v-model="filterForm.priority"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         >
                             <option value="all">All Priorities</option>
 
@@ -698,14 +698,14 @@ const complaintLocation = (complaint) => {
 
                     <div>
                         <label
-                            class="mb-1.5 block text-xs font-semibold text-slate-500"
+                            class="mb-1.5 block text-xs font-semibold text-clay-500"
                         >
                             Category
                         </label>
 
                         <select
                             v-model="filterForm.category"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                         >
                             <option value="all">All Categories</option>
 
@@ -722,7 +722,7 @@ const complaintLocation = (complaint) => {
                     <div class="flex items-end">
                         <button
                             type="button"
-                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-clay-lg bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary hover:bg-brand-blue-700"
                             @click="applyFilters"
                         >
                             Apply Filters
@@ -739,19 +739,19 @@ const complaintLocation = (complaint) => {
                 <article
                     v-for="complaint in complaints.data"
                     :key="complaint.id"
-                    class="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="overflow-hidden rounded-clay-xl clay-card transition hover:shadow-clay-raised-lg"
                     :class="
                         complaint.priority === 'urgent' &&
                         !['resolved', 'rejected'].includes(complaint.status)
                             ? 'border-red-300'
-                            : 'border-slate-200'
+                            : 'border-clay-200'
                     "
                 >
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex min-w-0 items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                 >
                                     <component
                                         :is="categoryIcon(complaint.category)"
@@ -761,12 +761,12 @@ const complaintLocation = (complaint) => {
 
                                 <div class="min-w-0">
                                     <h3
-                                        class="truncate text-base font-bold text-slate-900"
+                                        class="truncate text-base font-bold text-clay-900"
                                     >
                                         {{ complaint.title }}
                                     </h3>
 
-                                    <p class="mt-1 text-xs text-slate-500">
+                                    <p class="mt-1 text-xs text-clay-500">
                                         {{ complaint.category_label }}
                                         ·
                                         {{
@@ -799,7 +799,7 @@ const complaintLocation = (complaint) => {
                             </span>
 
                             <span
-                                class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600"
+                                class="inline-flex items-center gap-1 rounded-full bg-clay-100 px-2.5 py-1 text-[10px] font-semibold text-clay-600"
                             >
                                 <MapPin class="h-3 w-3" />
 
@@ -808,18 +808,18 @@ const complaintLocation = (complaint) => {
                         </div>
 
                         <p
-                            class="mt-4 line-clamp-3 text-sm leading-6 text-slate-600"
+                            class="mt-4 line-clamp-3 text-sm leading-6 text-clay-600"
                         >
                             {{ complaint.description }}
                         </p>
 
                         <div
                             v-if="complaint.assigned_to"
-                            class="mt-4 rounded-xl bg-blue-50 px-4 py-3"
+                            class="mt-4 rounded-clay-lg clay-badge-blue p-4"
                         >
-                            <p class="text-xs text-blue-500">Assigned To</p>
+                            <p class="text-xs text-brand-blue-500">Assigned To</p>
 
-                            <p class="mt-1 text-sm font-semibold text-blue-900">
+                            <p class="mt-1 text-sm font-semibold text-brand-blue-900">
                                 {{ complaint.assigned_to.name }}
                             </p>
                         </div>
@@ -829,16 +829,16 @@ const complaintLocation = (complaint) => {
                                 complaint.status === 'resolved' &&
                                 complaint.resolution_notes
                             "
-                            class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3"
+                            class="mt-4 rounded-clay-lg clay-badge-green p-4"
                         >
                             <p
-                                class="text-xs font-semibold uppercase tracking-wide text-emerald-600"
+                                class="text-xs font-semibold uppercase tracking-wide text-brand-green-600"
                             >
                                 Resolution
                             </p>
 
                             <p
-                                class="mt-1 line-clamp-2 text-sm text-emerald-800"
+                                class="mt-1 line-clamp-2 text-sm text-brand-green-800"
                             >
                                 {{ complaint.resolution_notes }}
                             </p>
@@ -855,16 +855,16 @@ const complaintLocation = (complaint) => {
                                 :class="
                                     star <= complaint.rating
                                         ? 'fill-amber-400 text-amber-400'
-                                        : 'text-slate-300'
+                                        : 'text-clay-300'
                                 "
                             />
                         </div>
                     </div>
 
                     <div
-                        class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-3"
+                        class="flex items-center justify-between gap-3 border-t border-clay-200 bg-clay-50 px-5 py-3"
                     >
-                        <p class="text-[10px] text-slate-400">
+                        <p class="text-[10px] text-clay-400">
                             Last updated
                             {{ formatDate(complaint.updated_at) }}
                         </p>
@@ -873,7 +873,7 @@ const complaintLocation = (complaint) => {
                             <button
                                 v-if="complaint.can_delete"
                                 type="button"
-                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50"
+                                class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-red-200 clay-btn-secondary text-red-600 hover:bg-red-50"
                                 title="Delete complaint"
                                 @click="destroyComplaint(complaint)"
                             >
@@ -886,7 +886,7 @@ const complaintLocation = (complaint) => {
                                         complaint: complaint.id,
                                     })
                                 "
-                                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+                                class="inline-flex items-center gap-2 rounded-clay-lg border border-clay-200 clay-btn-secondary px-3 py-2 text-xs font-semibold text-clay-700 hover:border-brand-blue-300 hover:text-brand-blue-700"
                             >
                                 <Eye class="h-4 w-4" />
                                 View Details
@@ -899,23 +899,23 @@ const complaintLocation = (complaint) => {
             <!-- Empty state -->
             <section
                 v-else
-                class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+                class="rounded-clay-xl border-2 border-dashed border-clay-300 clay-card px-6 py-16 text-center"
             >
                 <MessageSquareWarning
-                    class="mx-auto h-12 w-12 text-slate-300"
+                    class="mx-auto h-12 w-12 text-clay-300"
                 />
 
-                <h3 class="mt-4 text-base font-bold text-slate-700">
+                <h3 class="mt-4 text-base font-bold text-clay-700">
                     No complaints found
                 </h3>
 
-                <p class="mt-1 text-sm text-slate-500">
+                <p class="mt-1 text-sm text-clay-500">
                     Raise a complaint whenever you need hostel assistance.
                 </p>
 
                 <button
                     type="button"
-                    class="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                    class="mt-5 inline-flex items-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                     @click="createOpen = true"
                 >
                     <Plus class="h-4 w-4" />
@@ -933,11 +933,11 @@ const complaintLocation = (complaint) => {
                         v-if="link.url"
                         :href="link.url"
                         v-html="link.label"
-                        class="rounded-lg px-3 py-2 text-xs font-medium"
+                        class="rounded-clay-lg px-3 py-2 text-xs font-medium"
                         :class="
                             link.active
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-white text-slate-600 hover:bg-slate-100'
+                                ? 'bg-brand-blue-600 text-white'
+                                : 'clay-btn-secondary'
                         "
                         preserve-scroll
                     />
@@ -945,54 +945,36 @@ const complaintLocation = (complaint) => {
                     <span
                         v-else
                         v-html="link.label"
-                        class="cursor-not-allowed rounded-lg bg-white px-3 py-2 text-xs text-slate-300"
+                        class="cursor-not-allowed rounded-clay-lg clay-btn-secondary px-3 py-2 text-xs text-clay-400"
                     />
                 </template>
             </div>
         </div>
 
         <!-- Create complaint modal -->
-        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false">
+        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false" title="Raise Complaint">
             <form
                 class="overflow-y-auto"
                 @submit.prevent="submitComplaint"
             >
-                <div
-                    class="sticky top-0 z-10 flex items-start justify-between border-b border-slate-100 bg-white px-6 py-5"
-                >
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Raise Complaint
-                        </h2>
+                <p class="mt-1 text-xs text-clay-500">
+                    Describe the problem clearly so the support team can
+                    resolve it quickly.
+                </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
-                            Describe the problem clearly so the support team can
-                            resolve it quickly.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="createOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="space-y-6 p-6">
+                <div class="space-y-3 p-2">
                     <div
                         v-if="currentStay"
-                        class="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4"
+                        class="flex items-start gap-3 rounded-clay-lg clay-card-brand border-brand-blue-200 p-4"
                     >
-                        <MapPin class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                        <MapPin class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-600" />
 
                         <div>
-                            <p class="text-sm font-bold text-blue-900">
+                            <p class="text-sm font-bold text-brand-blue-900">
                                 Complaint will be linked to
                             </p>
 
-                            <p class="mt-1 text-xs text-blue-700">
+                            <p class="mt-1 text-xs text-brand-blue-700">
                                 {{ currentStay.building_name }}
                                 · Room
                                 {{ currentStay.room_number }}
@@ -1010,11 +992,11 @@ const complaintLocation = (complaint) => {
                             <label
                                 v-for="category in categories"
                                 :key="category.value"
-                                class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition"
+                                class="flex cursor-pointer items-start gap-3 rounded-clay-lg clay-card transition"
                                 :class="
                                     createForm.category === category.value
-                                        ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-100'
-                                        : 'border-slate-200 hover:border-indigo-200'
+                                        ? 'border-brand-blue-500 clay-badge-blue ring-2 ring-brand-blue-100'
+                                        : 'border-clay-200 hover:border-brand-blue-200'
                                 "
                             >
                                 <input
@@ -1025,7 +1007,7 @@ const complaintLocation = (complaint) => {
                                 />
 
                                 <div
-                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-indigo-600 shadow-sm"
+                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                 >
                                     <component
                                         :is="category.icon"
@@ -1035,13 +1017,13 @@ const complaintLocation = (complaint) => {
 
                                 <div>
                                     <p
-                                        class="text-sm font-semibold text-slate-900"
+                                        class="text-sm font-semibold text-clay-900"
                                     >
                                         {{ category.label }}
                                     </p>
 
                                     <p
-                                        class="mt-1 text-xs leading-4 text-slate-500"
+                                        class="mt-1 text-xs leading-4 text-clay-500"
                                     >
                                         {{ category.description }}
                                     </p>
@@ -1063,11 +1045,11 @@ const complaintLocation = (complaint) => {
                             <label
                                 v-for="priority in priorities"
                                 :key="priority.value"
-                                class="cursor-pointer rounded-xl border p-4 transition"
+                                class="cursor-pointer rounded-clay-lg clay-card transition"
                                 :class="
                                     createForm.priority === priority.value
                                         ? `${priority.className} ring-2 ring-offset-1`
-                                        : 'border-slate-200 bg-white hover:border-indigo-200'
+                                        : 'border-clay-200 hover:border-brand-blue-200'
                                 "
                             >
                                 <input
@@ -1102,14 +1084,14 @@ const complaintLocation = (complaint) => {
                             type="text"
                             required
                             maxlength="200"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                             placeholder="Example: Ceiling fan is not working"
                         />
 
                         <div class="mt-1 flex items-center justify-between">
                             <InputError :message="createForm.errors.title" />
 
-                            <span class="text-[10px] text-slate-400">
+                            <span class="text-[10px] text-clay-400">
                                 {{ createForm.title.length }}/200
                             </span>
                         </div>
@@ -1124,7 +1106,7 @@ const complaintLocation = (complaint) => {
                             rows="6"
                             required
                             maxlength="5000"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                             placeholder="Explain the problem, when it started, and any other useful details"
                         ></textarea>
 
@@ -1133,14 +1115,14 @@ const complaintLocation = (complaint) => {
                                 :message="createForm.errors.description"
                             />
 
-                            <span class="text-[10px] text-slate-400">
+                            <span class="text-[10px] text-clay-400">
                                 {{ createForm.description.length }}/5000
                             </span>
                         </div>
                     </div>
 
                     <div
-                        class="rounded-xl border border-amber-200 bg-amber-50 p-4"
+                        class="rounded-clay-lg clay-card-brand border-amber-200 p-4"
                     >
                         <p class="text-xs leading-5 text-amber-700">
                             Use
@@ -1153,11 +1135,11 @@ const complaintLocation = (complaint) => {
                 </div>
 
                 <div
-                    class="sticky bottom-0 flex justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4"
+                    class="sticky bottom-0 flex justify-end gap-3 border-t border-clay-200 clay-card px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-clay-lg border border-clay-300 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel

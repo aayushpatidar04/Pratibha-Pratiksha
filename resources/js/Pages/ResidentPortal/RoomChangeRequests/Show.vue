@@ -581,7 +581,7 @@ const cancelRequest = () => {
                                 class="mt-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"
                             >
                                 <p
-                                    class="whitespace-pre-line text-sm leading-7 text-blue-800"
+                                    class="whitespace-pre-line text-sm leading-7 text-brand-blue-800"
                                 >
                                     {{ request.admin_notes }}
                                 </p>
@@ -684,7 +684,7 @@ const cancelRequest = () => {
                                     class="flex items-start gap-3"
                                 >
                                     <div
-                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-blue-700"
                                     >
                                         <UserCheck class="h-4 w-4" />
                                     </div>

@@ -545,14 +545,14 @@ const requestedRoomLabel = (requestItem) => {
                 v-if="hasPendingRequest"
                 class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4"
             >
-                <Clock3 class="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
+                <Clock3 class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700" />
 
                 <div>
-                    <p class="text-sm font-bold text-blue-900">
+                    <p class="text-sm font-bold text-brand-blue-900">
                         You already have a pending request
                     </p>
 
-                    <p class="mt-1 text-xs text-blue-700">
+                    <p class="mt-1 text-xs text-brand-blue-700">
                         A second request cannot be submitted until the current
                         request is approved, rejected or cancelled.
                     </p>
@@ -852,7 +852,7 @@ const requestedRoomLabel = (requestItem) => {
                                 :class="
                                     requestItem.status === 'rejected'
                                         ? 'text-red-600'
-                                        : 'text-blue-600'
+                                        : 'text-brand-blue-600'
                                 "
                             >
                                 Admin Notes
@@ -863,7 +863,7 @@ const requestedRoomLabel = (requestItem) => {
                                 :class="
                                     requestItem.status === 'rejected'
                                         ? 'text-red-800'
-                                        : 'text-blue-800'
+                                        : 'text-brand-blue-800'
                                 "
                             >
                                 {{ requestItem.admin_notes }}
@@ -964,35 +964,17 @@ const requestedRoomLabel = (requestItem) => {
         </div>
 
         <!-- Create request modal -->
-        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false">
+        <Modal :show="createOpen" maxWidth="2xl" @close="createOpen = false" title="Request Room Change">
             <form
                 class="flex max-h-[90vh] flex-col overflow-hidden"
                 @submit.prevent="submitRequest"
             >
-                <div
-                    class="flex shrink-0 items-start justify-between border-b border-slate-100 px-6 py-5"
-                >
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Request Room Change
-                        </h2>
+                <p class="mt-1 text-xs text-slate-500">
+                    Choose a vacant bed and explain why you would like
+                    to move.
+                </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
-                            Choose a vacant bed and explain why you would like
-                            to move.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="createOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
+                <div class="min-h-0 flex-1 space-y-3 overflow-y-auto p-2">
                     <!-- Current room preview -->
                     <div
                         v-if="currentStay"

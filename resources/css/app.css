@@ -113,12 +113,12 @@
     }
 
     .clay-btn-ghost:hover {
-        @apply bg-clay-100 text-clay-900;
+        @apply bg-red-200 text-clay-900;
         box-shadow: 2px 2px 4px #cbd5e1, -2px -2px 4px #ffffff;
     }
 
     .clay-btn-ghost:active {
-        @apply bg-clay-200;
+        @apply bg-red-300;
         box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff;
     }
 
@@ -149,7 +149,7 @@
     /* Claymorphism input */
     .clay-input {
         @apply w-full rounded-clay-sm bg-white border border-clay-200 px-4 py-3 text-clay-900 placeholder-clay-400 transition-all duration-200 ease-clay;
-        box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff;
+        box-shadow: inset 1px 1px 2px #cbd5e1, inset -2px -2px 4px #ffffff;
     }
 
     .clay-input:focus {

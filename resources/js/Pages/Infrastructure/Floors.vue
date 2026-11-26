@@ -49,24 +49,24 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
         <div class="space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                        <Layers class="h-6 w-6 text-blue-600" /> Floors
+                    <h1 class="text-2xl font-bold text-clay-900 flex items-center gap-2">
+                        <Layers class="h-6 w-6 text-brand-blue-600" /> Floors
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">Manage floors within each building</p>
+                    <p class="text-sm text-clay-600 mt-0.5">Manage floors within each building</p>
                 </div>
                 <PrimaryButton type="button" @click="createOpen = true">
                     <Plus class="h-4 w-4" /> Add Floor
                 </PrimaryButton>
             </div>
 
-            <select v-model="buildingFilter" @change="applyFilter" class="rounded-lg border-gray-300 text-sm w-56">
+            <select v-model="buildingFilter" @change="applyFilter" class="rounded-clay-lg border-clay-200 text-sm w-56 clay-input">
                 <option value="">All Buildings</option>
                 <option v-for="b in buildings" :key="b.id" :value="b.id">{{ b.name }}</option>
             </select>
 
-            <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+            <div class="clay-card overflow-hidden">
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Floor</th>
                             <th class="text-left px-4 py-3">Building</th>
@@ -76,40 +76,39 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="f in floors" :key="f.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">{{ f.name }} <span
-                                    class="text-gray-600">(#{{
+                            <td class="px-4 py-3 font-medium text-clay-900">{{ f.name }} <span
+                                    class="text-clay-600">(#{{
                                     f.floor_number }})</span></td>
-                            <td class="px-4 py-3 text-gray-600 flex items-center gap-1.5">
-                                <Building2 class="h-3.5 w-3.5 text-gray-600" />{{ buildingName(f.building_id) }}
+                            <td class="px-4 py-3 text-clay-600 flex items-center gap-1.5">
+                                <Building2 class="h-3.5 w-3.5 text-clay-600" />{{ buildingName(f.building_id) }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600">{{ f.total_rooms }}</td>
+                            <td class="px-4 py-3 text-clay-600">{{ f.total_rooms }}</td>
                             <td class="px-4 py-3 text-right">
                                 <button
-                                    class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-gray-100"
+                                    class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-clay-100"
                                     @click="openEdit(f)">
-                                    <Pencil class="h-3.5 w-3.5 text-gray-600" />
+                                    <Pencil class="h-3.5 w-3.5 text-clay-600" />
                                 </button>
                                 <button
-                                    class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-red-50"
+                                    class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-red-50"
                                     @click="destroy(f)">
                                     <Trash2 class="h-3.5 w-3.5 text-red-500" />
                                 </button>
                             </td>
                         </tr>
                         <tr v-if="!floors.length">
-                            <td colspan="4" class="px-4 py-10 text-center text-gray-600">No floors found</td>
+                            <td colspan="4" class="px-4 py-10 text-center text-clay-600">No floors found</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">Add New Floor</h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Add New Floor">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Building *" />
-                    <select v-model="createForm.building_id" required class="w-full rounded-lg border-gray-300 text-sm">
+                    <select v-model="createForm.building_id" required class="w-full rounded-clay-sm border-clay-200 text-sm clay-input">
                         <option value="" disabled>Select building</option>
                         <option v-for="b in buildings" :key="b.id" :value="b.id">{{ b.name }}</option>
                     </select>
@@ -126,16 +125,15 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                    <button type="button" class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="createOpen = false">Cancel</button>
                     <PrimaryButton :disabled="createForm.processing" type="submit">Create Floor</PrimaryButton>
                 </div>
             </form>
         </Modal>
 
-        <Modal :show="editOpen" @close="editOpen = false">
-            <form @submit.prevent="submitEdit" class="p-6 space-y-4" v-if="editing">
-                <h2 class="text-lg font-semibold text-gray-900">Edit Floor</h2>
+        <Modal :show="editOpen" @close="editOpen = false" title="Edit Floor">
+            <form @submit.prevent="submitEdit" class="p-2 space-y-3" v-if="editing">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <InputLabel value="Floor Number" />
@@ -146,8 +144,8 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
                         <TextInput v-model="editForm.name" />
                     </div>
                 </div>
-                <div s="flex justify-end gap-2 pt-2">
-                    <button type="button" class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="editOpen = false">Cancel</button>
                     <PrimaryButton :disabled="editForm.processing" type="submit">Save Changes</PrimaryButton>
                 </div>

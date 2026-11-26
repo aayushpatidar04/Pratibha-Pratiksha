@@ -65,33 +65,33 @@ const submitEdit = () =>
         <div class="space-y-5">
             <div>
                 <h1
-                    class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                    class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                 >
-                    <GraduationCap class="h-6 w-6 text-blue-600" /> Academic
+                    <GraduationCap class="h-6 w-6 text-brand-blue-600" /> Academic
                     Details
                 </h1>
-                <p class="text-sm text-gray-700 mt-0.5">
+                <p class="text-sm text-clay-600 mt-0.5">
                     Course, institute, batch, year and roll number — kept
                     separate from the main resident profile
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1 min-w-[220px]">
                     <Search
-                        class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-clay-600"
                     />
                     <input
                         v-model="filters.search"
                         @input="applyFilters(true)"
                         placeholder="Search by name or roll no..."
-                        class="w-full pl-9 rounded-lg border-gray-300 text-sm"
+                        class="w-full pl-9 rounded-clay-sm border-clay-200 text-sm clay-input"
                     />
                 </div>
                 <select
                     v-model="filters.course"
                     @change="applyFilters()"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="w-auto rounded-clay-sm border-clay-200 text-sm clay-input"
                 >
                     <option value="">All Courses</option>
                     <option
@@ -105,7 +105,7 @@ const submitEdit = () =>
                 <select
                     v-model="filters.batch"
                     @change="applyFilters()"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="w-auto rounded-clay-sm border-clay-200 text-sm clay-input pr-8"
                 >
                     <option value="">All Batches</option>
                     <option
@@ -119,10 +119,10 @@ const submitEdit = () =>
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Course</th>
@@ -149,43 +149,43 @@ const submitEdit = () =>
                                         {{ r.first_name?.charAt(0) }}
                                     </div>
                                     <div>
-                                        <p class="font-medium text-gray-900">
+                                        <p class="font-medium text-clay-900">
                                             {{ r.first_name }} {{ r.last_name }}
                                         </p>
-                                        <p class="text-xs text-gray-600">
+                                        <p class="text-xs text-clay-600">
                                             {{ r.resident_code }}
                                         </p>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 {{ r.course || "—" }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 {{ r.institute || "—" }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 {{ r.batch || "—" }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 {{ r.year || "—" }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600">
+                            <td class="px-4 py-3 text-clay-600">
                                 {{ r.roll_number || "—" }}
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <button
-                                    class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-gray-100"
+                                    class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-clay-100"
                                     @click="openEdit(r)"
                                 >
-                                    <Pencil class="h-3.5 w-3.5 text-gray-600" />
+                                    <Pencil class="h-3.5 w-3.5 text-clay-600" />
                                 </button>
                             </td>
                         </tr>
                         <tr v-if="!residents.data.length">
                             <td
                                 colspan="7"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No residents found
                             </td>
@@ -194,35 +194,32 @@ const submitEdit = () =>
                 </table>
                 <div
                     v-if="residents.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in residents.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-clay-lg"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600 hover:bg-clay-100'
                             "
                         />
                         <span
                             v-else
                             v-html="link.label"
-                            class="px-3 py-1 text-xs text-gray-300"
+                            class="px-3 py-1 text-xs text-clay-400"
                         />
                     </template>
                 </div>
             </div>
         </div>
 
-        <Modal :show="editOpen" @close="editOpen = false">
-            <form @submit.prevent="submitEdit" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Edit Academic Details
-                </h2>
+        <Modal :show="editOpen" @close="editOpen = false" title="Edit Academic Details">
+            <form @submit.prevent="submitEdit" class="p-2 space-y-3">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <InputLabel value="Course" /><TextInput
@@ -256,7 +253,7 @@ const submitEdit = () =>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="editOpen = false"
                     >
                         Cancel

@@ -591,7 +591,7 @@ const locationLabel = computed(() => {
                                         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
                                         :class="
                                             alert.acknowledged_at
-                                                ? 'bg-blue-100 text-blue-700'
+                                                ? 'bg-blue-100 text-brand-blue-700'
                                                 : 'bg-slate-100 text-slate-500'
                                         "
                                     >
@@ -710,15 +710,15 @@ const locationLabel = computed(() => {
                             v-if="alert.assigned_to"
                             class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
                         >
-                            <h2 class="text-sm font-bold text-blue-900">
+                            <h2 class="text-sm font-bold text-brand-blue-900">
                                 Assigned Responder
                             </h2>
 
-                            <p class="mt-2 text-sm font-semibold text-blue-800">
+                            <p class="mt-2 text-sm font-semibold text-brand-blue-800">
                                 {{ alert.assigned_to }}
                             </p>
 
-                            <p class="mt-1 text-xs text-blue-600">
+                            <p class="mt-1 text-xs text-brand-blue-600">
                                 This person has been assigned to respond to the
                                 emergency.
                             </p>

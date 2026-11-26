@@ -66,7 +66,7 @@ const submit = () => {
                         <input
                             type="checkbox"
                             v-model="form.rent_enabled"
-                            class="rounded text-blue-600"
+                            class="rounded text-brand-blue-600"
                         />
                         <span class="text-sm font-medium">Room Rent</span>
                     </label>

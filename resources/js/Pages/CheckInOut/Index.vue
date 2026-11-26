@@ -572,7 +572,7 @@ const residentPhotoUrl = (value) => {
                     <h1
                         class="flex items-center gap-2 text-2xl font-bold text-gray-900"
                     >
-                        <DoorOpen class="h-6 w-6 text-blue-600" />
+                        <DoorOpen class="h-6 w-6 text-brand-blue-600" />
                         Check-In / Check-Out
                     </h1>
 
@@ -584,7 +584,7 @@ const residentPhotoUrl = (value) => {
 
                 <div class="flex flex-wrap gap-2 text-xs">
                     <span
-                        class="rounded-full bg-blue-50 px-3 py-1.5 font-medium text-blue-700"
+                        class="rounded-full bg-blue-50 px-3 py-1.5 font-medium text-brand-blue-700"
                     >
                         {{ unassignedResidents.length }} unassigned
                     </span>
@@ -600,7 +600,7 @@ const residentPhotoUrl = (value) => {
                     >
                         {{ checkedInStays.length }} checked in
                     </span>
-                    <a :href="route('checkout-requests.index')" class="border border-blue-600 text-blue-600 hover:bg-blue-100 focus:ring-blue-500 rounded p-2 flex items-center gap-2">
+                    <a :href="route('checkout-requests.index')" class="border border-blue-600 text-brand-blue-600 hover:bg-blue-100 focus:ring-blue-500 rounded p-2 flex items-center gap-2">
                         <LogOut class="h-4 w-4" />
                         Checkout Requests
                     </a>
@@ -612,16 +612,16 @@ const residentPhotoUrl = (value) => {
             >
                 <div class="flex items-start gap-3">
                     <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm"
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue-600 shadow-sm"
                     >
                         <BedDouble class="h-4 w-4" />
                     </div>
 
                     <div>
-                        <p class="text-sm font-semibold text-blue-900">
+                        <p class="text-sm font-semibold text-brand-blue-900">
                             1. Allot Room
                         </p>
-                        <p class="mt-0.5 text-xs text-blue-700">
+                        <p class="mt-0.5 text-xs text-brand-blue-700">
                             Reserve a building, room and bed.
                         </p>
                     </div>
@@ -629,16 +629,16 @@ const residentPhotoUrl = (value) => {
 
                 <div class="flex items-start gap-3">
                     <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm"
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue-600 shadow-sm"
                     >
                         <Boxes class="h-4 w-4" />
                     </div>
 
                     <div>
-                        <p class="text-sm font-semibold text-blue-900">
+                        <p class="text-sm font-semibold text-brand-blue-900">
                             2. Confirm Check-In
                         </p>
-                        <p class="mt-0.5 text-xs text-blue-700">
+                        <p class="mt-0.5 text-xs text-brand-blue-700">
                             Confirm arrival and issue inventory.
                         </p>
                     </div>
@@ -646,16 +646,16 @@ const residentPhotoUrl = (value) => {
 
                 <div class="flex items-start gap-3">
                     <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm"
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue-600 shadow-sm"
                     >
                         <LogOut class="h-4 w-4" />
                     </div>
 
                     <div>
-                        <p class="text-sm font-semibold text-blue-900">
+                        <p class="text-sm font-semibold text-brand-blue-900">
                             3. Checkout Workflow
                         </p>
-                        <p class="mt-0.5 text-xs text-blue-700">
+                        <p class="mt-0.5 text-xs text-brand-blue-700">
                             Create or continue a checkout request.
                         </p>
                     </div>
@@ -673,7 +673,7 @@ const residentPhotoUrl = (value) => {
                                     class="flex items-center gap-2 text-sm font-semibold text-gray-900"
                                 >
                                     <UserRoundPlus
-                                        class="h-4 w-4 text-blue-600"
+                                        class="h-4 w-4 text-brand-blue-600"
                                     />
                                     Awaiting Room Allotment
                                 </h2>
@@ -683,7 +683,7 @@ const residentPhotoUrl = (value) => {
                             </div>
 
                             <span
-                                class="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700"
+                                class="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-brand-blue-700"
                             >
                                 {{ filteredUnassigned.length }}
                             </span>
@@ -1087,7 +1087,7 @@ const residentPhotoUrl = (value) => {
                                     <span
                                         v-for="assignment in stay.inventory_assignments"
                                         :key="assignment.id"
-                                        class="rounded-full bg-blue-50 px-2 py-1 text-[10px] font-medium text-blue-700"
+                                        class="rounded-full bg-blue-50 px-2 py-1 text-[10px] font-medium text-brand-blue-700"
                                     >
                                         {{ assignment.inventory?.item_name }}
                                         × {{ assignment.quantity }}
@@ -1231,10 +1231,10 @@ const residentPhotoUrl = (value) => {
                     <div
                         class="rounded-xl border border-blue-100 bg-blue-50 p-4"
                     >
-                        <p class="text-sm font-semibold text-blue-900">
+                        <p class="text-sm font-semibold text-brand-blue-900">
                             Room reservation only
                         </p>
-                        <p class="mt-1 text-xs text-blue-700">
+                        <p class="mt-1 text-xs text-brand-blue-700">
                             Actual arrival and inventory issue will be confirmed
                             separately.
                         </p>
@@ -1629,7 +1629,7 @@ const residentPhotoUrl = (value) => {
                                         <input
                                             v-model="assignment.selected"
                                             type="checkbox"
-                                            class="rounded border-gray-300 text-blue-600"
+                                            class="rounded border-gray-300 text-brand-blue-600"
                                         />
                                     </td>
                                     <td
@@ -1828,11 +1828,11 @@ const residentPhotoUrl = (value) => {
                                 class="rounded-xl border border-blue-200 bg-blue-50 p-3"
                             >
                                 <p
-                                    class="text-[10px] font-semibold uppercase tracking-wide text-blue-500"
+                                    class="text-[10px] font-semibold uppercase tracking-wide text-brand-blue-500"
                                 >
                                     Required Notice
                                 </p>
-                                <p class="mt-1 text-sm font-bold text-blue-900">
+                                <p class="mt-1 text-sm font-bold text-brand-blue-900">
                                     {{
                                         checkoutPolicy.required_notice_days
                                     }}

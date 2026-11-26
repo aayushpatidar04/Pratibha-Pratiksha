@@ -52,7 +52,7 @@ const priorityHeaderClasses = {
 
 const categoryClasses = {
     general: "bg-slate-100 text-slate-700",
-    academic: "bg-blue-100 text-blue-700",
+    academic: "bg-blue-100 text-brand-blue-700",
     hostel: "bg-indigo-100 text-indigo-700",
     mess: "bg-orange-100 text-orange-700",
     maintenance: "bg-yellow-100 text-yellow-700",
@@ -559,7 +559,7 @@ const submitAcknowledgement = () => {
 
                                 <div class="flex items-start gap-3">
                                     <div
-                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-blue-700"
                                     >
                                         <FileText class="h-4 w-4" />
                                     </div>

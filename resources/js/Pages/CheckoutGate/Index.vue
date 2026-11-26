@@ -516,14 +516,14 @@ const humanize = (value) =>
                                 <article
                                     class="rounded-xl border border-blue-200 bg-blue-50 p-4"
                                 >
-                                    <BedDouble class="h-5 w-5 text-blue-700" />
+                                    <BedDouble class="h-5 w-5 text-brand-blue-700" />
 
-                                    <p class="mt-3 text-xs text-blue-600">
+                                    <p class="mt-3 text-xs text-brand-blue-600">
                                         Room and Bed
                                     </p>
 
                                     <p
-                                        class="mt-1 text-sm font-bold text-blue-900"
+                                        class="mt-1 text-sm font-bold text-brand-blue-900"
                                     >
                                         Room
                                         {{ verifiedRequest.stay.room || "—" }}

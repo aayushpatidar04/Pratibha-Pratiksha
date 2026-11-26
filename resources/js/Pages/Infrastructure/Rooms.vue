@@ -193,11 +193,11 @@ const openCreate = () => {
             >
                 <div>
                     <h1
-                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                        class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                     >
-                        <DoorOpen class="h-6 w-6 text-blue-600" /> Rooms
+                        <DoorOpen class="h-6 w-6 text-brand-blue-600" /> Rooms
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">
+                    <p class="text-sm text-clay-600 mt-0.5">
                         Manage rooms, beds and amenities
                     </p>
                 </div>
@@ -209,63 +209,63 @@ const openCreate = () => {
 
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-gray-900">
+                    <p class="text-lg font-bold text-clay-900">
                         {{ stats.total }}
                     </p>
-                    <p class="text-xs text-gray-600">Total Rooms</p>
+                    <p class="text-xs text-clay-600">Total Rooms</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-green-600">
+                    <p class="text-lg font-bold text-brand-green-600">
                         {{ stats.available }}
                     </p>
-                    <p class="text-xs text-gray-600">Available</p>
+                    <p class="text-xs text-clay-600">Available</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-blue-600">
+                    <p class="text-lg font-bold text-brand-blue-600">
                         {{ stats.occupied }}
                     </p>
-                    <p class="text-xs text-gray-600">Occupied</p>
+                    <p class="text-xs text-clay-600">Occupied</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
-                    <p class="text-lg font-bold text-blue-600">
+                    <p class="text-lg font-bold text-purple-600">
                         {{ stats.partiallyOccupied }}
                     </p>
-                    <p class="text-xs text-gray-600">Partially Occupied</p>
+                    <p class="text-xs text-clay-600">Partially Occupied</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.maintenance }}
                     </p>
-                    <p class="text-xs text-gray-600">Maintenance</p>
+                    <p class="text-xs text-clay-600">Maintenance</p>
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <Search
-                        class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600"
+                        class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-clay-600"
                     />
                     <input
                         v-model="filters.search"
                         @input="applyFilters"
                         placeholder="Search room number..."
-                        class="w-full pl-9 rounded-lg border-gray-300 text-sm"
+                        class="w-full pl-9 rounded-clay-lg border-clay-200 text-sm clay-input"
                     />
                 </div>
                 <select
                     v-model="filters.building_id"
                     @change="applyFilters"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input"
                 >
                     <option value="">All Buildings</option>
                     <option v-for="b in buildings" :key="b.id" :value="b.id">
@@ -275,7 +275,7 @@ const openCreate = () => {
                 <select
                     v-model="filters.status"
                     @change="applyFilters"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="w-auto rounded-clay-lg border-clay-200 text-sm clay-input"
                 >
                     <option value="all">All Status</option>
                     <option value="available">Available</option>
@@ -289,7 +289,7 @@ const openCreate = () => {
 
             <div
                 v-if="!rooms.length"
-                class="bg-white rounded-xl border border-gray-100 p-10 text-center text-gray-600"
+                class="clay-card p-10 text-center text-clay-600"
             >
                 No rooms found
             </div>
@@ -301,14 +301,14 @@ const openCreate = () => {
                 <div
                     v-for="r in rooms"
                     :key="r.id"
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
+                    class="clay-card p-5"
                 >
                     <div class="flex items-start justify-between mb-2">
                         <div>
-                            <h3 class="font-semibold text-gray-900">
+                            <h3 class="font-semibold text-clay-900">
                                 Room {{ r.room_number }}
                             </h3>
-                            <p class="text-xs text-gray-700">
+                            <p class="text-xs text-clay-700">
                                 {{ r.building?.name }} · {{ r.floor?.name }}
                             </p>
                         </div>
@@ -316,7 +316,7 @@ const openCreate = () => {
                             r.status.replace("_", " ")
                         }}</Badge>
                     </div>
-                    <p class="text-xs text-gray-700 mb-2">
+                    <p class="text-xs text-clay-700 mb-2">
                         {{ r.room_type.replace("_", " ") }} ·
                         {{ r.occupied_beds }}/{{ r.capacity }} beds · ₹{{
                             r.monthly_rent_per_bed
@@ -327,34 +327,34 @@ const openCreate = () => {
                             v-if="r.room_asset_details?.length"
                             class="flex flex-wrap gap-1.5"
                         >
-                            <span
-                                v-for="asset in r.room_asset_details"
-                                :key="asset.inventory_id"
-                                class="inline-flex items-center gap-1 rounded-md bg-gray-50 px-2 py-1 text-[10px] font-medium text-gray-600"
-                            >
-                                <Boxes class="h-3 w-3" />
+<span
+                                    v-for="asset in r.room_asset_details"
+                                    :key="asset.inventory_id"
+                                    class="inline-flex items-center gap-1 rounded-clay-md bg-clay-50 px-2 py-1 text-[10px] font-medium text-clay-600"
+                                >
+                                    <Boxes class="h-3 w-3" />
 
-                                {{ asset.item_name }}
+                                    {{ asset.item_name }}
 
-                                <span class="text-gray-600">
-                                    × {{ asset.quantity }}
+                                    <span class="text-clay-600">
+                                        × {{ asset.quantity }}
+                                    </span>
                                 </span>
-                            </span>
                         </div>
 
-                        <p v-else class="text-xs text-gray-600">
+                        <p v-else class="text-xs text-clay-600">
                             No room assets assigned
                         </p>
                     </div>
                     <div class="flex items-center justify-end gap-1">
                         <button
-                            class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-gray-100"
+                            class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-clay-100"
                             @click="openEdit(r)"
                         >
-                            <Pencil class="h-3.5 w-3.5 text-gray-600" />
+                            <Pencil class="h-3.5 w-3.5 text-clay-600" />
                         </button>
                         <button
-                            class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-red-50"
+                            class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-red-50"
                             @click="destroy(r)"
                         >
                             <Trash2 class="h-3.5 w-3.5 text-red-500" />
@@ -364,18 +364,15 @@ const openCreate = () => {
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false" maxWidth="lg">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Add New Room
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Add New Room">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <InputLabel value="Building *" />
                         <select
                             v-model="createForm.building_id"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="" disabled>Select building</option>
                             <option
@@ -392,7 +389,7 @@ const openCreate = () => {
                         <select
                             v-model="createForm.floor_id"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="" disabled>Select floor</option>
                             <option
@@ -414,7 +411,7 @@ const openCreate = () => {
                         <InputLabel value="Room Type *" />
                         <select
                             v-model="createForm.room_type"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="1_seater">1 Seater</option>
                             <option value="2_seater">2 Seater</option>
@@ -446,7 +443,7 @@ const openCreate = () => {
                     <div class="mb-3">
                         <InputLabel value="Room Assets" />
 
-                        <p class="mt-1 text-xs text-gray-700">
+                        <p class="mt-1 text-xs text-clay-700">
                             Select inventory items permanently assigned to this
                             room.
                         </p>
@@ -454,33 +451,33 @@ const openCreate = () => {
 
                     <div
                         v-if="createForm.room_assets.length"
-                        class="max-h-72 space-y-2 overflow-y-auto rounded-xl border border-gray-200 p-3"
+                        class="max-h-72 space-y-2 overflow-y-auto rounded-clay-sm border border-clay-200 p-3 clay-card"
                     >
                         <div
                             v-for="(asset, index) in createForm.room_assets"
                             :key="asset.inventory_id"
-                            class="flex items-center gap-3 rounded-lg border border-gray-100 p-3"
+                            class="flex items-center gap-3 rounded-clay-sm border border-clay-100 p-3"
                             :class="
                                 asset.selected
-                                    ? 'border-blue-200 bg-blue-50'
+                                    ? 'border-brand-blue-200 bg-brand-blue-50'
                                     : 'bg-white'
                             "
                         >
                             <input
                                 v-model="asset.selected"
                                 type="checkbox"
-                                class="rounded border-gray-300 text-blue-600"
+                                class="w-auto rounded border-clay-200 text-brand-blue-600 clay-input"
                             />
 
                             <div class="min-w-0 flex-1">
-                                <p class="text-sm font-medium text-gray-900">
+                                <p class="text-sm font-medium text-clay-900">
                                     {{
                                         getRoomInventory(asset.inventory_id)
                                             ?.item_name
                                     }}
                                 </p>
 
-                                <p class="text-xs text-gray-700">
+                                <p class="text-xs text-clay-700">
                                     Available:
                                     {{
                                         getRoomInventory(asset.inventory_id)
@@ -493,8 +490,8 @@ const openCreate = () => {
                                 </p>
                             </div>
 
-                            <div class="w-24">
-                                <InputLabel value="Qty" />
+                            <div class="w-32 flex items-center gap-3">
+                                <InputLabel value="Qty:" />
 
                                 <TextInput
                                     v-model="asset.quantity"
@@ -521,7 +518,7 @@ const openCreate = () => {
 
                     <div
                         v-else
-                        class="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-600"
+                        class="rounded-clay-xl border border-dashed border-clay-200 p-6 text-center text-sm text-clay-600 clay-card"
                     >
                         No room-category inventory is available.
                     </div>
@@ -531,7 +528,7 @@ const openCreate = () => {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -543,15 +540,12 @@ const openCreate = () => {
             </form>
         </Modal>
 
-        <Modal :show="editOpen" @close="editOpen = false" maxWidth="lg">
+        <Modal :show="editOpen" @close="editOpen = false" :title="`Edit Room ${editing.room_number}`">
             <form
                 @submit.prevent="submitEdit"
-                class="p-6 space-y-4"
+                class="p-2 space-y-3"
                 v-if="editing"
             >
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Edit Room {{ editing.room_number }}
-                </h2>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <InputLabel value="Room Number" />
@@ -561,7 +555,7 @@ const openCreate = () => {
                         <InputLabel value="Room Type" />
                         <select
                             v-model="editForm.room_type"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                         >
                             <option value="1_seater">1 Seater</option>
                             <option value="2_seater">2 Seater</option>
@@ -589,7 +583,7 @@ const openCreate = () => {
                     <InputLabel value="Status" />
                     <select
                         v-model="editForm.status"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
                     >
                         <option value="available">Available</option>
                         <option value="occupied">Occupied</option>
@@ -603,7 +597,7 @@ const openCreate = () => {
                     <div class="mb-3">
                         <InputLabel value="Room Assets" />
 
-                        <p class="mt-1 text-xs text-gray-700">
+                        <p class="mt-1 text-xs text-clay-700">
                             Select inventory items permanently assigned to this
                             room.
                         </p>
@@ -611,33 +605,33 @@ const openCreate = () => {
 
                     <div
                         v-if="editForm.room_assets.length"
-                        class="max-h-72 space-y-2 overflow-y-auto rounded-xl border border-gray-200 p-3"
+                        class="max-h-72 space-y-2 overflow-y-auto rounded-clay-sm border border-clay-200 p-3 clay-card"
                     >
                         <div
                             v-for="(asset, index) in editForm.room_assets"
                             :key="asset.inventory_id"
-                            class="flex items-center gap-3 rounded-lg border border-gray-100 p-3"
+                            class="flex items-center gap-3 rounded-clay-sm border border-clay-100 p-3"
                             :class="
                                 asset.selected
-                                    ? 'border-blue-200 bg-blue-50'
+                                    ? 'border-brand-blue-200 bg-brand-blue-50'
                                     : 'bg-white'
                             "
                         >
                             <input
                                 v-model="asset.selected"
                                 type="checkbox"
-                                class="rounded border-gray-300 text-blue-600"
+                                class="w-auto rounded border-clay-200 text-brand-blue-600 clay-input"
                             />
 
                             <div class="min-w-0 flex-1">
-                                <p class="text-sm font-medium text-gray-900">
+                                <p class="text-sm font-medium text-clay-900">
                                     {{
                                         getRoomInventory(asset.inventory_id)
                                             ?.item_name
                                     }}
                                 </p>
 
-                                <p class="text-xs text-gray-700">
+                                <p class="text-xs text-clay-700">
                                     Available:
                                     {{
                                         getRoomInventory(asset.inventory_id)
@@ -650,8 +644,8 @@ const openCreate = () => {
                                 </p>
                             </div>
 
-                            <div class="w-24">
-                                <InputLabel value="Qty" />
+                            <div class="w-32 flex items-center gap-3">
+                                <InputLabel value="Qty:" />
 
                                 <TextInput
                                     v-model="asset.quantity"
@@ -678,17 +672,17 @@ const openCreate = () => {
 
                     <div
                         v-else
-                        class="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-600"
+                        class="rounded-clay-xl border border-dashed border-clay-200 p-6 text-center text-sm text-clay-600 clay-card"
                     >
                         No room-category inventory is available.
                     </div>
 
-                    <InputError :message="createForm.errors.room_assets" />
+                    <InputError :message="editForm.errors.room_assets" />
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-sm border border-clay-200 clay-btn-danger"
                         @click="editOpen = false"
                     >
                         Cancel

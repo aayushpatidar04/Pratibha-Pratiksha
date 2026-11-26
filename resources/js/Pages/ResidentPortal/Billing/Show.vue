@@ -92,7 +92,7 @@ const labelize = (value) => {
 const statusClasses = {
     paid: "bg-emerald-100 text-emerald-700 border-emerald-200",
     unpaid: "bg-amber-100 text-amber-700 border-amber-200",
-    partial: "bg-blue-100 text-blue-700 border-blue-200",
+    partial: "bg-blue-100 text-brand-blue-700 border-blue-200",
     overdue: "bg-red-100 text-red-700 border-red-200",
     cancelled: "bg-slate-100 text-slate-600 border-slate-200",
 };
@@ -107,7 +107,7 @@ const statusClass = (status) => {
 const paymentModeClasses = {
     cash: "bg-emerald-50 text-emerald-700",
     card: "bg-indigo-50 text-indigo-700",
-    razorpay: "bg-blue-50 text-blue-700",
+    razorpay: "bg-blue-50 text-brand-blue-700",
     upi: "bg-purple-50 text-purple-700",
     bank_transfer: "bg-cyan-50 text-cyan-700",
 };
@@ -388,7 +388,7 @@ const submitPaymentProof = () => {
                         class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
                     >
                         <div class="flex items-center gap-2">
-                            <Building2 class="h-5 w-5 text-blue-600" />
+                            <Building2 class="h-5 w-5 text-brand-blue-600" />
 
                             <h2 class="text-sm font-bold text-slate-900">
                                 Stay Information
@@ -1051,28 +1051,8 @@ const submitPaymentProof = () => {
             </section>
         </div>
 
-        <Modal :show="payInvoiceOpen" @close="payInvoiceOpen = false">
-            <div class="p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Pay Invoice
-                        </h2>
-
-                        <p class="mt-1 text-xs text-slate-500">
-                            {{ invoice.invoice_number }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        @click="payInvoiceOpen = false"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                    >
-                        ✕
-                    </button>
-                </div>
-
+        <Modal :show="payInvoiceOpen" @close="payInvoiceOpen = false" :title="`Pay Invoice - ${invoice.invoice_number}`">
+            <div class="p-2">
                 <div
                     class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4"
                 >
@@ -1157,7 +1137,7 @@ const submitPaymentProof = () => {
                     <div
                         class="rounded-lg border border-blue-200 bg-blue-50 p-3"
                     >
-                        <p class="text-xs text-blue-700">
+                        <p class="text-xs text-brand-blue-700">
                             Your payment will be verified by the hostel
                             administration. The invoice will be marked paid after
                             verification.

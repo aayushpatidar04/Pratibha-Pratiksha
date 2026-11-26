@@ -176,17 +176,17 @@ const formatDate = (value) => {
 };
 
 const statusClasses = {
-    pending: "border-amber-200 bg-amber-50 text-amber-700",
+    pending: "clay-badge-amber",
 
-    parent_approval_pending: "border-blue-200 bg-blue-50 text-blue-700",
+    parent_approval_pending: "clay-badge-blue",
 
-    approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    approved: "clay-badge-green",
 
-    rejected: "border-red-200 bg-red-50 text-red-700",
+    rejected: "clay-badge-red",
 
-    cancelled: "border-slate-200 bg-slate-100 text-slate-600",
+    cancelled: "clay-badge-gray",
 
-    expired: "border-gray-200 bg-gray-100 text-gray-500",
+    expired: "clay-badge-gray",
 };
 
 const statusIcon = (status) => {
@@ -216,12 +216,13 @@ const typeIcon = (type) => {
     <ResidentLayout title="Leaves">
         <div class="space-y-6">
             <section
-                class="overflow-hidden rounded-3xl border border-emerald-200 bg-[linear-gradient(135deg,#065f46_0%,#059669_55%,#34d399_100%)] p-6 text-white shadow-xl"
+                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-green-200 p-6 text-white shadow-clay-raised-lg"
+                style="background: linear-gradient(135deg, #065f46 0%, #059669 55%, #34d399 100%);"
             >
                 <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                     <div>
                         <div class="flex items-center gap-3">
-                            <div class="rounded-2xl bg-white/15 p-3">
+                            <div class="rounded-clay-xl bg-white/15 p-3">
                                 <CalendarDays class="h-7 w-7" />
                             </div>
 
@@ -244,7 +245,7 @@ const typeIcon = (type) => {
 
                     <button
                         type="button"
-                        class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-700 shadow-lg transition hover:scale-105"
+                        class="inline-flex items-center gap-2 rounded-clay-xl bg-white px-5 py-3 text-sm font-bold text-emerald-700 shadow-clay-raised transition hover:scale-105"
                         @click="applyOpen = true"
                     >
                         <Plus class="h-4 w-4" />
@@ -255,7 +256,7 @@ const typeIcon = (type) => {
 
             <div
                 v-if="!parentPhoneAvailable"
-                class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4"
+                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-amber-200 p-4"
             >
                 <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
 
@@ -303,47 +304,47 @@ const typeIcon = (type) => {
                     ]"
                     :key="item.key"
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filters.status === item.key
-                            ? 'border-indigo-400 ring-2 ring-indigo-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : 'border-clay-200'
                     "
                     @click="
                         filters.status = item.key;
                         applyFilters();
                     "
                 >
-                    <p class="text-2xl font-bold text-slate-900">
+                    <p class="text-2xl font-bold text-clay-900">
                         {{ item.count || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">
+                    <p class="mt-1 text-xs text-clay-500">
                         {{ item.label }}
                     </p>
                 </button>
             </section>
 
             <section
-                class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                class="rounded-clay-xl clay-card"
             >
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <div class="relative flex-1">
                         <Search
-                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-clay-400"
                         />
 
                         <input
                             v-model="filters.search"
                             type="text"
-                            class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full rounded-clay-lg border-clay-300 py-2.5 pl-10 text-sm clay-input"
                             placeholder="Search by reason, destination or gate pass"
                         />
                     </div>
 
                     <select
                         v-model="filters.leave_type"
-                        class="rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="rounded-clay-lg border-clay-300 text-sm clay-input"
                         @change="applyFilters"
                     >
                         <option value="">All Leave Types</option>
@@ -364,7 +365,7 @@ const typeIcon = (type) => {
                             filters.status !== 'all'
                         "
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-clay-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 clay-btn-secondary hover:bg-red-50"
                         @click="clearFilters"
                     >
                         <X class="h-4 w-4" />
@@ -380,13 +381,13 @@ const typeIcon = (type) => {
                 <article
                     v-for="leave in leaves.data"
                     :key="leave.id"
-                    class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="overflow-hidden rounded-clay-xl clay-card border-clay-200 transition hover:shadow-clay-raised-lg"
                 >
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex min-w-0 items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                 >
                                     <component
                                         :is="typeIcon(leave.leave_type)"
@@ -396,12 +397,12 @@ const typeIcon = (type) => {
 
                                 <div class="min-w-0">
                                     <h3
-                                        class="truncate text-base font-bold text-slate-900"
+                                        class="truncate text-base font-bold text-clay-900"
                                     >
                                         {{ leave.leave_type_label }}
                                     </h3>
 
-                                    <p class="mt-1 text-xs text-slate-500">
+                                    <p class="mt-1 text-xs text-clay-500">
                                         {{ formatDate(leave.from_date) }}
                                         →
                                         {{ formatDate(leave.to_date) }}
@@ -428,61 +429,61 @@ const typeIcon = (type) => {
                         </div>
 
                         <div
-                            class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4"
+                            class="mt-4 grid grid-cols-2 gap-3 rounded-clay-lg clay-card p-4"
                         >
                             <div>
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Parent Approval
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold capitalize text-slate-700"
+                                    class="mt-1 text-sm font-semibold capitalize text-clay-700"
                                 >
                                     {{ leave.parent_approval_status }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Admin Approval
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold capitalize text-slate-700"
+                                    class="mt-1 text-sm font-semibold capitalize text-clay-700"
                                 >
                                     {{ leave.admin_approval_status }}
                                 </p>
                             </div>
 
                             <div v-if="leave.destination" class="col-span-2">
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Destination
                                 </p>
 
                                 <p
-                                    class="mt-1 truncate text-sm font-semibold text-slate-700"
+                                    class="mt-1 truncate text-sm font-semibold text-clay-700"
                                 >
                                     {{ leave.destination }}
                                 </p>
                             </div>
                         </div>
 
-                        <p class="mt-4 line-clamp-2 text-sm text-slate-600">
+                        <p class="mt-4 line-clamp-2 text-sm text-clay-600">
                             {{ leave.reason }}
                         </p>
 
                         <div
                             v-if="leave.gate_pass_code"
-                            class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3"
+                            class="mt-4 rounded-clay-lg clay-card-brand border-brand-green-200 p-4"
                         >
                             <p
-                                class="text-xs font-semibold uppercase tracking-wide text-emerald-600"
+                                class="text-xs font-semibold uppercase tracking-wide text-brand-green-600"
                             >
                                 Gate Pass Code
                             </p>
 
                             <p
-                                class="mt-1 font-mono text-lg font-bold tracking-wider text-emerald-800"
+                                class="mt-1 font-mono text-lg font-bold tracking-wider text-brand-green-800"
                             >
                                 {{ leave.gate_pass_code }}
                             </p>
@@ -490,7 +491,7 @@ const typeIcon = (type) => {
                     </div>
 
                     <div
-                        class="flex items-center justify-end border-t border-slate-100 bg-slate-50 px-5 py-3"
+                        class="flex items-center justify-end border-t border-clay-200 bg-clay-50 px-5 py-3"
                     >
                         <Link
                             :href="
@@ -498,7 +499,7 @@ const typeIcon = (type) => {
                                     residentLeave: leave.id,
                                 })
                             "
-                            class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+                            class="inline-flex items-center gap-2 rounded-clay-lg border border-clay-200 clay-btn-secondary px-3 py-2 text-xs font-semibold text-clay-700 hover:border-brand-blue-300 hover:text-brand-blue-700"
                         >
                             <Eye class="h-4 w-4" />
                             View Details
@@ -509,21 +510,21 @@ const typeIcon = (type) => {
 
             <section
                 v-else
-                class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+                class="rounded-clay-xl border-2 border-dashed border-clay-300 clay-card px-6 py-16 text-center"
             >
-                <CalendarCheck class="mx-auto h-12 w-12 text-slate-300" />
+                <CalendarCheck class="mx-auto h-12 w-12 text-clay-300" />
 
-                <h3 class="mt-4 text-base font-bold text-slate-700">
+                <h3 class="mt-4 text-base font-bold text-clay-700">
                     No leave requests found
                 </h3>
 
-                <p class="mt-1 text-sm text-slate-500">
+                <p class="mt-1 text-sm text-clay-500">
                     Submit a leave request to start the approval process.
                 </p>
 
                 <button
                     type="button"
-                    class="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                    class="mt-5 inline-flex items-center gap-2 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
                     @click="applyOpen = true"
                 >
                     <Plus class="h-4 w-4" />
@@ -540,11 +541,11 @@ const typeIcon = (type) => {
                         v-if="link.url"
                         :href="link.url"
                         v-html="link.label"
-                        class="rounded-lg px-3 py-2 text-xs font-medium"
+                        class="rounded-clay-lg px-3 py-2 text-xs font-medium"
                         :class="
                             link.active
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-white text-slate-600 hover:bg-slate-100'
+                                ? 'bg-brand-blue-600 text-white'
+                                : 'clay-btn-secondary'
                         "
                         preserve-scroll
                     />
@@ -552,41 +553,23 @@ const typeIcon = (type) => {
                     <span
                         v-else
                         v-html="link.label"
-                        class="cursor-not-allowed rounded-lg bg-white px-3 py-2 text-xs text-slate-300"
+                        class="cursor-not-allowed rounded-clay-lg clay-btn-secondary px-3 py-2 text-xs text-clay-400"
                     />
                 </template>
             </div>
         </div>
 
-        <Modal :show="applyOpen" maxWidth="2xl" @close="applyOpen = false">
+        <Modal :show="applyOpen" maxWidth="2xl" @close="applyOpen = false" title="Apply for Leave">
             <form
                 class="max-h-[90vh] overflow-y-auto"
                 @submit.prevent="submitLeave"
             >
-                <div
-                    class="sticky top-0 z-10 flex items-start justify-between border-b border-slate-100 bg-white px-6 py-5"
-                >
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Apply for Leave
-                        </h2>
+                <p class="mt-1 text-xs text-clay-500">
+                    Your request will be sent to your parent for
+                    WhatsApp approval.
+                </p>
 
-                        <p class="mt-1 text-xs text-slate-500">
-                            Your request will be sent to your parent for
-                            WhatsApp approval.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="applyOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="space-y-5 p-6">
+                <div class="space-y-3 p-2">
                     <div>
                         <InputLabel value="Leave Type *" />
 
@@ -594,11 +577,11 @@ const typeIcon = (type) => {
                             <label
                                 v-for="type in leaveTypes"
                                 :key="type.value"
-                                class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition"
+                                class="flex cursor-pointer items-start gap-3 rounded-clay-lg clay-card transition"
                                 :class="
                                     form.leave_type === type.value
-                                        ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-100'
-                                        : 'border-slate-200 hover:border-indigo-200'
+                                        ? 'border-brand-blue-500 clay-badge-blue ring-2 ring-brand-blue-100'
+                                        : 'border-clay-200 hover:border-brand-blue-200'
                                 "
                             >
                                 <input
@@ -609,7 +592,7 @@ const typeIcon = (type) => {
                                 />
 
                                 <div
-                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-indigo-600 shadow-sm"
+                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue"
                                 >
                                     <component
                                         :is="type.icon"
@@ -619,12 +602,12 @@ const typeIcon = (type) => {
 
                                 <div>
                                     <p
-                                        class="text-sm font-semibold text-slate-900"
+                                        class="text-sm font-semibold text-clay-900"
                                     >
                                         {{ type.label }}
                                     </p>
 
-                                    <p class="mt-1 text-xs text-slate-500">
+                                    <p class="mt-1 text-xs text-clay-500">
                                         {{ type.description }}
                                     </p>
                                 </div>
@@ -646,7 +629,7 @@ const typeIcon = (type) => {
                                 type="date"
                                 :min="today"
                                 required
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                             />
 
                             <InputError
@@ -663,7 +646,7 @@ const typeIcon = (type) => {
                                 type="date"
                                 :min="form.from_date || today"
                                 required
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                             />
 
                             <InputError
@@ -678,14 +661,14 @@ const typeIcon = (type) => {
 
                         <div class="relative mt-1">
                             <MapPin
-                                class="absolute left-3 top-3 h-4 w-4 text-slate-400"
+                                class="absolute left-3 top-3 h-4 w-4 text-clay-400"
                             />
 
                             <input
                                 v-model="form.destination"
                                 type="text"
                                 maxlength="200"
-                                class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="w-full rounded-clay-lg border-clay-300 py-2.5 pl-10 text-sm clay-input"
                                 placeholder="City, address or destination"
                             />
                         </div>
@@ -704,21 +687,21 @@ const typeIcon = (type) => {
                             rows="5"
                             required
                             maxlength="2000"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full rounded-clay-lg border-clay-300 text-sm clay-input"
                             placeholder="Explain the reason for your leave request"
                         ></textarea>
 
                         <div class="mt-1 flex items-center justify-between">
                             <InputError :message="form.errors.reason" />
 
-                            <span class="text-[10px] text-slate-400">
+                            <span class="text-[10px] text-clay-400">
                                 {{ form.reason.length }}/2000
                             </span>
                         </div>
                     </div>
 
                     <div
-                        class="rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs leading-5 text-blue-700"
+                        class="rounded-clay-lg clay-card-brand border-brand-blue-200 p-4 text-xs leading-5 text-brand-blue-700"
                     >
                         After submission, your parent will receive a WhatsApp
                         message with an approval link. Parent approval will
@@ -728,11 +711,11 @@ const typeIcon = (type) => {
                 </div>
 
                 <div
-                    class="sticky bottom-0 flex justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4"
+                    class="sticky bottom-0 flex justify-end gap-3 border-t border-clay-200 clay-card px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-clay-lg border border-clay-300 px-4 py-2.5 text-sm font-semibold text-clay-700 clay-btn-secondary"
                         @click="applyOpen = false"
                     >
                         Cancel

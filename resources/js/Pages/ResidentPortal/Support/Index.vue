@@ -87,7 +87,7 @@ const quickLinks = [
         description: "Leave applications",
         route: "resident.leaves.index",
         icon: CalendarDays,
-        classes: "border-blue-200 bg-blue-50 text-blue-700",
+        classes: "border-blue-200 bg-blue-50 text-brand-blue-700",
     },
     {
         label: "Complaints",
@@ -127,7 +127,7 @@ const quickLinks = [
 ];
 
 const statusClasses = {
-    open: "border-blue-200 bg-blue-50 text-blue-700",
+    open: "border-blue-200 bg-blue-50 text-brand-blue-700",
 
     in_progress: "border-amber-200 bg-amber-50 text-amber-700",
 
@@ -141,7 +141,7 @@ const statusClasses = {
 const priorityClasses = {
     low: "border-slate-200 bg-slate-50 text-slate-600",
 
-    medium: "border-blue-200 bg-blue-50 text-blue-700",
+    medium: "border-blue-200 bg-blue-50 text-brand-blue-700",
 
     high: "border-orange-200 bg-orange-50 text-orange-700",
 };
@@ -692,30 +692,14 @@ const humanize = (value) => {
         </div>
 
         <!-- Support request modal -->
-        <Modal :show="supportOpen" maxWidth="lg" @close="supportOpen = false">
-            <form class="p-6" @submit.prevent="submitSupportRequest">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Submit Support Request
-                        </h2>
+        <Modal :show="supportOpen" maxWidth="lg" @close="supportOpen = false" title="Submit Support Request">
+            <form class="p-2" @submit.prevent="submitSupportRequest">
+                <p class="mt-1 text-sm text-slate-500">
+                    Use this for general assistance. Maintenance issues
+                    should be submitted from Complaints.
+                </p>
 
-                        <p class="mt-1 text-sm text-slate-500">
-                            Use this for general assistance. Maintenance issues
-                            should be submitted from Complaints.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="supportOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="mt-6 space-y-5">
+                <div class="mt-2 space-y-2">
                     <div>
                         <InputLabel value="Subject *" />
 

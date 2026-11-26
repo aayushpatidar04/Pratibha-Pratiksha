@@ -209,7 +209,7 @@ const currentWeekLabel = computed(() => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <UtensilsCrossed class="h-6 w-6 text-blue-600" />
+                        <UtensilsCrossed class="h-6 w-6 text-brand-blue-600" />
                         Mess Menu
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
@@ -282,7 +282,7 @@ const currentWeekLabel = computed(() => {
                                                 v-for="item in menuFor(d, meal)
                                                     .items"
                                                 :key="item"
-                                                class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px]"
+                                                class="px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue-700 text-[11px]"
                                             >
                                                 {{ item }}
                                             </span>
@@ -293,7 +293,7 @@ const currentWeekLabel = computed(() => {
                                         >
                                             <button
                                                 type="button"
-                                                class="h-7 w-7 rounded-md flex items-center justify-center text-blue-600 hover:bg-blue-100"
+                                                class="h-7 w-7 rounded-md flex items-center justify-center text-brand-blue-600 hover:bg-blue-100"
                                                 title="Edit"
                                                 @click="openEdit(d, meal)"
                                             >
@@ -325,7 +325,7 @@ const currentWeekLabel = computed(() => {
                                 <button
                                     v-else
                                     type="button"
-                                    class="w-full min-h-[74px] rounded-lg border border-dashed border-gray-200 text-gray-300 hover:border-blue-300 hover:text-blue-500 hover:bg-blue-50/30 flex items-center justify-center gap-1 text-xs transition"
+                                    class="w-full min-h-[74px] rounded-lg border border-dashed border-gray-200 text-gray-300 hover:border-blue-300 hover:text-brand-blue-500 hover:bg-blue-50/30 flex items-center justify-center gap-1 text-xs transition"
                                     @click="openEdit(d, meal)"
                                 >
                                     <Plus class="h-3.5 w-3.5" />
@@ -338,13 +338,8 @@ const currentWeekLabel = computed(() => {
             </div>
         </div>
 
-        <Modal :show="editOpen" @close="editOpen = false">
-            <form @submit.prevent="submit" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900 capitalize">
-                    {{ form.id ? "Edit" : "Add" }} {{ form.meal_type }} —
-                    {{ form.menu_date }}
-                </h2>
-
+        <Modal :show="editOpen" @close="editOpen = false" :title="`${form.id ? 'Edit' : 'Add'} ${form.meal_type} — ${form.menu_date}`">
+            <form @submit.prevent="submit" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Items *" />
 
@@ -392,7 +387,7 @@ const currentWeekLabel = computed(() => {
 
                         <button
                             type="button"
-                            class="px-3 py-2 text-sm rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50"
+                            class="px-3 py-2 text-sm rounded-lg border border-blue-200 text-brand-blue-700 hover:bg-blue-50"
                             @click="addItem"
                         >
                             Add
@@ -407,7 +402,7 @@ const currentWeekLabel = computed(() => {
                         <span
                             v-for="(item, index) in form.items"
                             :key="`${item}-${index}`"
-                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs"
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-brand-blue-700 text-xs"
                         >
                             {{ item }}
 

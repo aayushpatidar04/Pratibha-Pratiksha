@@ -21,17 +21,17 @@ const submit = () =>
         <div class="space-y-5">
             <div>
                 <h1
-                    class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                    class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                 >
-                    <UserCheck class="h-6 w-6 text-blue-600" /> Student Tracking
+                    <UserCheck class="h-6 w-6 text-brand-blue-600" /> Student Tracking
                 </h1>
-                <p class="text-sm text-gray-700 mt-0.5">
+                <p class="text-sm text-clay-600 mt-0.5">
                     Manual entry/exit log for residents at the gate
                 </p>
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
+                class="clay-card p-5"
             >
                 <form
                     @submit.prevent="submit"
@@ -42,7 +42,7 @@ const submit = () =>
                         <select
                             v-model="form.resident_id"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                         >
                             <option value="" disabled>Select resident</option>
                             <option
@@ -60,11 +60,11 @@ const submit = () =>
                         <button
                             type="button"
                             @click="form.log_type = 'entry'"
-                            class="px-3 py-2 rounded-lg text-sm border flex items-center gap-1.5"
+                            class="px-3 py-2 rounded-clay-lg text-sm border flex items-center gap-1.5 clay-btn-secondary"
                             :class="
                                 form.log_type === 'entry'
-                                    ? 'bg-green-600 text-white border-green-600'
-                                    : 'border-gray-300 text-gray-600'
+                                    ? 'bg-brand-green-600 text-white border-brand-green-600'
+                                    : ''
                             "
                         >
                             <LogIn class="h-4 w-4" /> Entry
@@ -72,11 +72,11 @@ const submit = () =>
                         <button
                             type="button"
                             @click="form.log_type = 'exit'"
-                            class="px-3 py-2 rounded-lg text-sm border flex items-center gap-1.5"
+                            class="px-3 py-2 rounded-clay-lg text-sm border flex items-center gap-1.5 clay-btn-secondary"
                             :class="
                                 form.log_type === 'exit'
                                     ? 'bg-red-600 text-white border-red-600'
-                                    : 'border-gray-300 text-gray-600'
+                                    : ''
                             "
                         >
                             <LogOut class="h-4 w-4" /> Exit
@@ -89,10 +89,10 @@ const submit = () =>
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Type</th>
@@ -101,7 +101,7 @@ const submit = () =>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="l in logs.data" :key="l.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">
+                            <td class="px-4 py-3 font-medium text-clay-900">
                                 {{ l.resident?.first_name }}
                                 {{ l.resident?.last_name }}
                             </td>
@@ -113,14 +113,14 @@ const submit = () =>
                                     >{{ l.log_type }}</Badge
                                 >
                             </td>
-                            <td class="px-4 py-3 text-xs text-gray-700">
+                            <td class="px-4 py-3 text-xs text-clay-700">
                                 {{ new Date(l.created_at).toLocaleString() }}
                             </td>
                         </tr>
                         <tr v-if="!logs.data.length">
                             <td
                                 colspan="3"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No logs yet
                             </td>

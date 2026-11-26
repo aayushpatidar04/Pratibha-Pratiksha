@@ -322,7 +322,7 @@ watch(
                     class="text-sm font-medium capitalize"
                     :class="{
                         'text-amber-800': application.status === 'pending',
-                        'text-blue-800': application.status === 'paid',
+                        'text-brand-blue-800': application.status === 'paid',
                         'text-green-800': application.status === 'approved',
                         'text-red-800': application.status === 'rejected',
                     }"
@@ -491,7 +491,7 @@ watch(
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <User class="w-4 h-4 text-blue-500" /> Personal
+                            <User class="w-4 h-4 text-brand-blue-500" /> Personal
                             Information
                         </h3>
                         <div class="grid grid-cols-2 gap-4 text-sm">
@@ -546,7 +546,7 @@ watch(
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <Phone class="w-4 h-4 text-blue-500" /> Contact
+                            <Phone class="w-4 h-4 text-brand-blue-500" /> Contact
                         </h3>
                         <div class="grid grid-cols-3 gap-4 text-sm">
                             <div>
@@ -576,7 +576,7 @@ watch(
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <GraduationCap class="w-4 h-4 text-blue-500" />
+                            <GraduationCap class="w-4 h-4 text-brand-blue-500" />
                             Academic
                         </h3>
                         <div class="grid grid-cols-3 gap-4 text-sm">
@@ -607,7 +607,7 @@ watch(
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <Building2 class="w-4 h-4 text-blue-500" /> Hostel
+                            <Building2 class="w-4 h-4 text-brand-blue-500" /> Hostel
                             Preference
                         </h3>
                         <div class="grid grid-cols-2 gap-4 text-sm">
@@ -724,7 +724,7 @@ watch(
                             <h3
                                 class="flex items-center gap-2 text-sm font-semibold text-gray-900"
                             >
-                                <IndianRupee class="h-4 w-4 text-blue-500" />
+                                <IndianRupee class="h-4 w-4 text-brand-blue-500" />
                                 Payment
                             </h3>
 
@@ -867,7 +867,7 @@ watch(
                                 >
                                     <button
                                         type="button"
-                                        class="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                                        class="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-brand-blue-700 hover:bg-blue-100"
                                         @click="openRegistrationPaymentProof"
                                     >
                                         <Eye class="h-4 w-4" />
@@ -994,7 +994,7 @@ watch(
 
         <!-- Approve & Allot Room modal -->
         <Modal :show="approveOpen" @close="approveOpen = false" maxWidth="lg">
-            <form @submit.prevent="submitApprove" class="p-6 space-y-4">
+            <form @submit.prevent="submitApprove" class="p-2 space-y-3">
                 <h2 class="text-lg font-semibold text-gray-900">
                     Approve & Allot Room
                 </h2>
@@ -1124,7 +1124,7 @@ watch(
                                         :class="
                                             approveForm.billing_basis ===
                                             'monthly'
-                                                ? 'bg-blue-100 text-blue-700'
+                                                ? 'bg-blue-100 text-brand-blue-700'
                                                 : 'bg-gray-100 text-gray-700'
                                         "
                                     >
@@ -1355,17 +1355,10 @@ watch(
             </form>
         </Modal>
 
-        <Modal :show="manualPaymentOpen" @close="manualPaymentOpen = false">
-            <form class="space-y-5 p-6" @submit.prevent="submitManualPayment">
+        <Modal :show="manualPaymentOpen" @close="manualPaymentOpen = false" :title="`${application.payment_method === 'upi' ? 'Verify UPI Payment' : 'Mark Cash Payment Received'}`">
+            <form class="space-y-3 p-2" @submit.prevent="submitManualPayment">
                 <div>
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        {{
-                            application.payment_method === "upi"
-                                ? "Verify UPI Payment"
-                                : "Mark Cash Payment Received"
-                        }}
-                    </h2>
-
+                    
                     <p class="mt-1 text-sm text-gray-600">
                         <template v-if="application.payment_method === 'upi'">
                             Review the applicant's uploaded payment proof before
@@ -1386,11 +1379,11 @@ watch(
                 >
                     <div class="flex items-center justify-between gap-3">
                         <div>
-                            <p class="text-sm font-semibold text-blue-900">
+                            <p class="text-sm font-semibold text-brand-blue-900">
                                 Applicant Payment Proof
                             </p>
 
-                            <p class="mt-1 text-xs text-blue-700">
+                            <p class="mt-1 text-xs text-brand-blue-700">
                                 Review this proof before confirming the payment.
                             </p>
                         </div>

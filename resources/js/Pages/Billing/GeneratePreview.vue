@@ -124,12 +124,12 @@ const formatCurrency = (amount) => {
                 <h3
                     class="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2"
                 >
-                    <Settings class="h-4 w-4 text-blue-600" /> Configuration
+                    <Settings class="h-4 w-4 text-brand-blue-600" /> Configuration
                 </h3>
                 <div class="flex flex-wrap gap-2">
                     <span
                         v-if="config.rent_enabled"
-                        class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full"
+                        class="px-2 py-1 bg-blue-50 text-brand-blue-700 text-xs rounded-full"
                         >Rent</span
                     >
                     <span
@@ -244,7 +244,7 @@ const formatCurrency = (amount) => {
 
                     <p
                         v-if="search"
-                        class="text-xs text-blue-600"
+                        class="text-xs text-brand-blue-600"
                     >
                         Search: "{{ search }}"
                     </p>
@@ -344,7 +344,7 @@ const formatCurrency = (amount) => {
                     <button
                         v-if="search"
                         type="button"
-                        class="mt-3 text-sm font-semibold text-blue-600 hover:text-blue-700"
+                        class="mt-3 text-sm font-semibold text-brand-blue-600 hover:text-brand-blue-700"
                         @click="search = ''"
                     >
                         Clear search

@@ -95,7 +95,7 @@ export default {
             },
             borderRadius: {
                 'clay': '1rem',      // 16px
-                'clay-sm': '0.75rem', // 12px
+                'clay-sm': '0.5rem', // 12px
                 'clay-lg': '1.5rem',  // 24px
                 'clay-xl': '2rem',    // 32px
                 'clay-2xl': '3rem',   // 48px

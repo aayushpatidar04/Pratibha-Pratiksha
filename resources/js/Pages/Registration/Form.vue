@@ -2186,7 +2186,7 @@ const copyToClipboard = (text) => {
                                                     'pratibhamandalnyas.82235785@hdfcbank',
                                                 )
                                             "
-                                            class="inline-flex items-center gap-1 px-2 py-1 text-xs rounded bg-blue-100 text-blue-700 hover:bg-blue-200 font-medium shrink-0"
+                                            class="inline-flex items-center gap-1 px-2 py-1 text-xs rounded bg-blue-100 text-brand-blue-700 hover:bg-blue-200 font-medium shrink-0"
                                             title="Copy UPI ID"
                                         >
                                             📋 Copy
@@ -2197,7 +2197,7 @@ const copyToClipboard = (text) => {
 
                             <!-- Payment Status Note -->
                             <p
-                                class="text-xs text-blue-700 mt-2 flex items-center justify-center gap-1 text-center"
+                                class="text-xs text-brand-blue-700 mt-2 flex items-center justify-center gap-1 text-center"
                             >
                                 <span>ℹ️</span>
                                 <span

@@ -13,7 +13,7 @@ defineProps({ path: String });
         <template #header>{{ path }}</template>
         <div class="flex flex-col items-center justify-center py-24 text-center">
             <div class="h-16 w-16 rounded-2xl bg-blue-50 flex items-center justify-center mb-4">
-                <Construction class="h-8 w-8 text-blue-500" />
+                <Construction class="h-8 w-8 text-brand-blue-500" />
             </div>
             <h1 class="text-lg font-semibold text-gray-900">This module is coming soon</h1>
             <p class="text-sm text-gray-700 mt-1 max-w-sm">

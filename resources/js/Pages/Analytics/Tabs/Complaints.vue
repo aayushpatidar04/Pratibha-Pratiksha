@@ -95,7 +95,7 @@ const aggregateSuccessRate = computed(() =>
                 class="px-3 py-1.5 text-xs rounded-full border"
                 :class="
                     active === p.key
-                        ? 'bg-blue-600 text-white border-blue-600'
+                        ? 'bg-brand-blue-600 text-white border-brand-blue-600'
                         : 'border-gray-300 text-gray-600'
                 "
             >
@@ -120,7 +120,7 @@ const aggregateSuccessRate = computed(() =>
                 />
             </div>
             <button
-                class="px-4 py-1.5 text-sm rounded-lg bg-blue-600 text-white"
+                class="px-4 py-1.5 text-sm rounded-lg bg-brand-blue-600 text-white"
                 @click="applyCustom"
             >
                 Apply
@@ -129,58 +129,48 @@ const aggregateSuccessRate = computed(() =>
 
         <!-- Summary cards -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div
-                class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3"
-            >
-                <HandMetal class="h-5 w-5 text-blue-500" />
+            <div class="clay-card p-4 flex items-center gap-3">
+                <HandMetal class="h-5 w-5 text-brand-blue-500" />
                 <div>
-                    <p class="text-xl font-bold text-gray-900">
+                    <p class="text-xl font-bold text-clay-900">
                         {{ complaints.raised }}
                     </p>
-                    <p class="text-[11px] text-gray-600">Complaints Raised</p>
+                    <p class="text-[11px] text-clay-600">Complaints Raised</p>
                 </div>
             </div>
-            <div
-                class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3"
-            >
+            <div class="clay-card p-4 flex items-center gap-3">
                 <ThumbsUp class="h-5 w-5 text-pink-500" />
                 <div>
-                    <p class="text-xl font-bold text-gray-900">
+                    <p class="text-xl font-bold text-clay-900">
                         {{ complaints.resolved }}
                     </p>
-                    <p class="text-[11px] text-gray-600">Complaints Resolved</p>
+                    <p class="text-[11px] text-clay-600">Complaints Resolved</p>
                 </div>
             </div>
-            <div
-                class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3"
-            >
+            <div class="clay-card p-4 flex items-center gap-3">
                 <Clock class="h-5 w-5 text-amber-500" />
                 <div>
-                    <p class="text-xl font-bold text-gray-900">
+                    <p class="text-xl font-bold text-clay-900">
                         {{ complaints.pending }}
                     </p>
-                    <p class="text-[11px] text-gray-600">Complaints Pending</p>
+                    <p class="text-[11px] text-clay-600">Complaints Pending</p>
                 </div>
             </div>
-            <div
-                class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3"
-            >
+            <div class="clay-card p-4 flex items-center gap-3">
                 <ThumbsDown class="h-5 w-5 text-cyan-500" />
                 <div>
-                    <p class="text-xl font-bold text-gray-900">
+                    <p class="text-xl font-bold text-clay-900">
                         {{ complaints.rejected }}
                     </p>
-                    <p class="text-[11px] text-gray-600">Complaints Rejected</p>
+                    <p class="text-[11px] text-clay-600">Complaints Rejected</p>
                 </div>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- Hostel wise complaints -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-            >
-                <h2 class="text-sm font-semibold text-gray-900 mb-3">
+            <div class="clay-card p-5">
+                <h2 class="text-sm font-semibold text-clay-900 mb-3">
                     Hostel wise Complaints
                 </h2>
                 <div class="flex gap-2 mb-4 flex-wrap">
@@ -188,8 +178,8 @@ const aggregateSuccessRate = computed(() =>
                         class="px-3 py-1 text-xs rounded-full border"
                         :class="
                             buildingFilter === 'all'
-                                ? 'bg-blue-600 text-white border-blue-600'
-                                : 'border-gray-300 text-gray-600'
+                                ? 'bg-brand-blue-600 text-white border-brand-blue-600 clay-btn-primary'
+                                : 'border-clay-300 text-clay-600 clay-btn-secondary'
                         "
                         @click="buildingFilter = 'all'"
                     >
@@ -202,8 +192,8 @@ const aggregateSuccessRate = computed(() =>
                         class="px-3 py-1 text-xs rounded-full border"
                         :class="
                             buildingFilter === b.id
-                                ? 'bg-blue-600 text-white border-blue-600'
-                                : 'border-gray-300 text-gray-600'
+                                ? 'bg-brand-blue-600 text-white border-brand-blue-600 clay-btn-primary'
+                                : 'border-clay-300 text-clay-600 clay-btn-secondary'
                         "
                     >
                         {{ b.name }}
@@ -211,10 +201,10 @@ const aggregateSuccessRate = computed(() =>
                 </div>
                 <div class="flex items-center justify-between">
                     <div class="space-y-1.5 text-sm">
-                        <p class="text-blue-600">
+                        <p class="text-brand-blue-600">
                             Complaints raised - {{ aggregate.raised }}
                         </p>
-                        <p class="text-green-600">
+                        <p class="text-brand-green-600">
                             Complaints resolved - {{ aggregate.resolved }}
                         </p>
                         <p class="text-amber-500">
@@ -231,22 +221,18 @@ const aggregateSuccessRate = computed(() =>
                                 aggregateSuccessRate,
                                 100 - aggregateSuccessRate,
                             ]"
-                            :colors="['#10b981', '#e5e7eb']"
+                            :colors="['#045B29', '#e5e7eb']"
                             :size="100"
                             :center-label="aggregateSuccessRate + '%'"
                         />
-                        <p class="text-xs text-gray-600 mt-1">Success rate</p>
+                        <p class="text-xs text-clay-600 mt-1">Success rate</p>
                     </div>
                 </div>
             </div>
 
             <!-- Type of complaints (by priority) -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-            >
-                <h2
-                    class="text-sm font-semibold text-gray-900 mb-4 text-center"
-                >
+            <div class="clay-card p-5">
+                <h2 class="text-sm font-semibold text-clay-900 mb-4 text-center">
                     Type of Complaints
                 </h2>
                 <div class="flex flex-col items-center gap-4">
@@ -263,9 +249,7 @@ const aggregateSuccessRate = computed(() =>
                             :key="p.priority"
                             class="flex items-center justify-between"
                         >
-                            <span
-                                class="flex items-center gap-1.5 capitalize text-gray-600"
-                            >
+                            <span class="flex items-center gap-1.5 capitalize text-clay-600">
                                 <span
                                     class="h-2.5 w-2.5 rounded-full"
                                     :style="{
@@ -275,7 +259,7 @@ const aggregateSuccessRate = computed(() =>
                                 />
                                 {{ p.priority }}
                             </span>
-                            <span class="font-medium text-gray-900">{{
+                            <span class="font-medium text-clay-900">{{
                                 p.count
                             }}</span>
                         </div>

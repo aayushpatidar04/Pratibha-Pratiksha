@@ -109,11 +109,11 @@ const maxWidthClass = computed(() => {
             >
                 <div
                     v-show="show"
-                    class="mb-6 transform overflow-hidden rounded-clay-xl bg-white shadow-clay-raised-xl border border-clay-200 transition-all sm:mx-auto sm:w-full"
+                    class="mb-6 transform overflow-hidden rounded-clay-xl bg-white border border-clay-200 transition-all sm:mx-auto sm:w-full"
                     :class="maxWidthClass"
                 >
                     <template v-if="title || $slots.header || props.closeable">
-                        <div class="flex items-center justify-between border-b border-clay-100 px-6 py-4">
+                        <div class="flex items-center justify-between border-b border-clay-300 px-6 py-4">
                             <div>
                                 <h3 class="text-lg font-semibold text-clay-900" v-if="title">
                                     {{ title }}

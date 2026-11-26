@@ -53,7 +53,7 @@ const props = defineProps({
                     <div
                         class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
                     >
-                        <Smartphone class="w-4 h-4 text-blue-600" />
+                        <Smartphone class="w-4 h-4 text-brand-blue-600" />
                     </div>
                     <div class="text-left">
                         <p class="text-sm font-medium text-gray-900">
@@ -71,7 +71,7 @@ const props = defineProps({
                 <p class="text-xs text-gray-600 mb-2">Or visit directly:</p>
                 <a
                     :href="registrationUrl"
-                    class="text-sm text-blue-600 font-medium break-all hover:underline"
+                    class="text-sm text-brand-blue-600 font-medium break-all hover:underline"
                 >
                     {{ registrationUrl }}
                 </a>

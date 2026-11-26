@@ -32,7 +32,7 @@ const statusFilter = ref(props.filters?.status || "all");
 
 const statusColors = {
     pending: "bg-amber-100 text-amber-800 border-amber-200",
-    paid: "bg-blue-100 text-blue-800 border-blue-200",
+    paid: "bg-blue-100 text-brand-blue-800 border-blue-200",
     approved: "bg-green-100 text-green-800 border-green-200",
     rejected: "bg-red-100 text-red-800 border-red-200",
 };
@@ -139,7 +139,7 @@ const formatCurrency = (amount) =>
                         <div
                             class="h-9 w-9 rounded-lg bg-blue-50 flex items-center justify-center"
                         >
-                            <IndianRupee class="h-4.5 w-4.5 text-blue-600" />
+                            <IndianRupee class="h-4.5 w-4.5 text-brand-blue-600" />
                         </div>
                     </div>
                 </div>
@@ -285,7 +285,7 @@ const formatCurrency = (amount) =>
                                                 app.payment_method ===
                                                 'razorpay'
                                             "
-                                            class="text-blue-600"
+                                            class="text-brand-blue-600"
                                             ><IndianRupee class="w-3.5 h-3.5"
                                         /></span>
                                         <span v-else class="text-green-600"
@@ -330,7 +330,7 @@ const formatCurrency = (amount) =>
                                     >
                                         <Link
                                             :href="`/registrations/${app.id}`"
-                                            class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-700 hover:text-blue-600"
+                                            class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-700 hover:text-brand-blue-600"
                                             title="View Details"
                                         >
                                             <Eye class="w-4 h-4" />

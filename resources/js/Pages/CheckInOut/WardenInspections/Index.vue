@@ -52,7 +52,7 @@ const statusClass = {
         "border-violet-200 bg-violet-50 text-violet-700",
 
     warden_review_in_progress:
-        "border-blue-200 bg-blue-50 text-blue-700",
+        "border-blue-200 bg-blue-50 text-brand-blue-700",
 
     warden_approved:
         "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -163,11 +163,11 @@ const money = (value) =>
                     class="rounded-xl border border-blue-200 bg-blue-50 p-4"
                 >
                     <p
-                        class="text-2xl font-bold text-blue-700"
+                        class="text-2xl font-bold text-brand-blue-700"
                     >
                         {{ stats.in_progress || 0 }}
                     </p>
-                    <p class="text-xs text-blue-600">
+                    <p class="text-xs text-brand-blue-600">
                         In Progress
                     </p>
                 </div>

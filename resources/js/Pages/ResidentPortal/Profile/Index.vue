@@ -198,7 +198,7 @@ const statusClasses = computed(() => {
         {
             active: "border-emerald-200 bg-emerald-50 text-emerald-700",
 
-            upcoming: "border-blue-200 bg-blue-50 text-blue-700",
+            upcoming: "border-blue-200 bg-blue-50 text-brand-blue-700",
 
             inactive: "border-slate-200 bg-slate-50 text-slate-700",
 
@@ -215,7 +215,7 @@ const stayStatusClasses = computed(() => {
         {
             active: "border-emerald-200 bg-emerald-50 text-emerald-700",
 
-            upcoming: "border-blue-200 bg-blue-50 text-blue-700",
+            upcoming: "border-blue-200 bg-blue-50 text-brand-blue-700",
 
             ended: "border-slate-200 bg-slate-50 text-slate-700",
 
@@ -585,7 +585,7 @@ const updateExpectedCheckout = () => {
                     class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
                 >
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-brand-blue-600"
                     >
                         <Building2 class="h-5 w-5" />
                     </div>
@@ -811,10 +811,10 @@ const updateExpectedCheckout = () => {
                         class="mt-6 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4"
                     >
                         <AlertCircle
-                            class="mt-0.5 h-5 w-5 shrink-0 text-blue-700"
+                            class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700"
                         />
 
-                        <p class="text-xs leading-5 text-blue-700">
+                        <p class="text-xs leading-5 text-brand-blue-700">
                             Contact hostel administration to correct your name,
                             date of birth, gender, Aadhaar number, blood group,
                             primary mobile number, or account status.
@@ -1110,7 +1110,7 @@ const updateExpectedCheckout = () => {
                         class="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5"
                     >
                         <h3
-                            class="flex items-center gap-2 text-sm font-bold text-blue-900"
+                            class="flex items-center gap-2 text-sm font-bold text-brand-blue-900"
                         >
                             <BookOpen class="h-4 w-4" />
                             Registration Information
@@ -1120,11 +1120,11 @@ const updateExpectedCheckout = () => {
                             class="mt-4 grid grid-cols-1 gap-4 text-sm md:grid-cols-2"
                         >
                             <div>
-                                <p class="text-xs text-blue-600">
+                                <p class="text-xs text-brand-blue-600">
                                     Institution Address
                                 </p>
 
-                                <p class="mt-1 font-semibold text-blue-900">
+                                <p class="mt-1 font-semibold text-brand-blue-900">
                                     {{
                                         registrationApplication.institution_address ||
                                         "—"
@@ -1133,11 +1133,11 @@ const updateExpectedCheckout = () => {
                             </div>
 
                             <div>
-                                <p class="text-xs text-blue-600">
+                                <p class="text-xs text-brand-blue-600">
                                     Course Duration
                                 </p>
 
-                                <p class="mt-1 font-semibold text-blue-900">
+                                <p class="mt-1 font-semibold text-brand-blue-900">
                                     {{
                                         registrationApplication.course_duration ||
                                         "—"
@@ -1186,17 +1186,17 @@ const updateExpectedCheckout = () => {
                         >
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700"
+                                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-brand-blue-700"
                                 >
                                     <UserRound class="h-5 w-5" />
                                 </div>
 
                                 <div>
-                                    <h3 class="text-sm font-bold text-blue-900">
+                                    <h3 class="text-sm font-bold text-brand-blue-900">
                                         Father Details
                                     </h3>
 
-                                    <p class="text-xs text-blue-600">
+                                    <p class="text-xs text-brand-blue-600">
                                         Editable contact information
                                     </p>
                                 </div>
@@ -1460,15 +1460,15 @@ const updateExpectedCheckout = () => {
                             <div
                                 class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
                             >
-                                <Building2 class="h-6 w-6 text-blue-700" />
+                                <Building2 class="h-6 w-6 text-brand-blue-700" />
 
                                 <p
-                                    class="mt-3 text-xs font-semibold text-blue-600"
+                                    class="mt-3 text-xs font-semibold text-brand-blue-600"
                                 >
                                     Building
                                 </p>
 
-                                <p class="mt-1 text-sm font-bold text-blue-900">
+                                <p class="mt-1 text-sm font-bold text-brand-blue-900">
                                     {{ currentStay.building_name || "—" }}
                                 </p>
                             </div>
@@ -1920,13 +1920,13 @@ const updateExpectedCheckout = () => {
                             class="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5"
                         >
                             <p
-                                class="text-xs font-semibold uppercase tracking-wide text-blue-600"
+                                class="text-xs font-semibold uppercase tracking-wide text-brand-blue-600"
                             >
                                 Administration Remarks
                             </p>
 
                             <p
-                                class="mt-2 whitespace-pre-line text-sm leading-6 text-blue-900"
+                                class="mt-2 whitespace-pre-line text-sm leading-6 text-brand-blue-900"
                             >
                                 {{ registrationApplication.admin_remarks }}
                             </p>
@@ -2092,30 +2092,14 @@ const updateExpectedCheckout = () => {
         </div>
 
         <!-- Photo modal -->
-        <Modal :show="photoOpen" maxWidth="md" @close="photoOpen = false">
-            <form class="p-6" @submit.prevent="submitPhoto">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Update Profile Photo
-                        </h2>
+        <Modal :show="photoOpen" maxWidth="md" @close="photoOpen = false" title="Update Profile Photo">
+            <form class="p-2" @submit.prevent="submitPhoto">
+                <p class="mt-1 text-sm text-slate-500">
+                    Upload a clear photograph in JPG, PNG or WEBP
+                    format.
+                </p>
 
-                        <p class="mt-1 text-sm text-slate-500">
-                            Upload a clear photograph in JPG, PNG or WEBP
-                            format.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="photoOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="mt-6 text-center">
+                <div class="mt-2 text-center">
                     <img
                         v-if="photoPreview"
                         :src="photoPreview"
@@ -2179,30 +2163,14 @@ const updateExpectedCheckout = () => {
         </Modal>
 
         <!-- Password modal -->
-        <Modal :show="passwordOpen" maxWidth="md" @close="passwordOpen = false">
-            <form class="p-6" @submit.prevent="submitPassword">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Change Password
-                        </h2>
+        <Modal :show="passwordOpen" maxWidth="md" @close="passwordOpen = false" title="Change Password">
+            <form class="p-2" @submit.prevent="submitPassword">
+                <p class="mt-1 text-sm text-slate-500">
+                    Use at least eight characters with letters and
+                    numbers.
+                </p>
 
-                        <p class="mt-1 text-sm text-slate-500">
-                            Use at least eight characters with letters and
-                            numbers.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="passwordOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
-                <div class="mt-6 space-y-5">
+                <div class="space-y-2">
                     <div>
                         <InputLabel value="Current Password *" />
 

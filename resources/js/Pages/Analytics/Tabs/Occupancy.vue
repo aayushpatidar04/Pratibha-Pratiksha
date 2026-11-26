@@ -295,14 +295,14 @@ const roomForecastBorderClass = (room) => {
     const statuses = room.beds?.map((bed) => bed.status) ?? [];
 
     if (statuses.length && statuses.every((status) => status === "occupied")) {
-        return "border-red-200";
+        return "border-red-300";
     }
 
     if (statuses.length && statuses.every((status) => status === "vacant")) {
-        return "border-green-200";
+        return "border-brand-green-300";
     }
 
-    return "border-amber-200";
+    return "border-amber-300";
 };
 
 const roomForecastStatusLabel = (room) => {
@@ -331,7 +331,7 @@ const roomForecastBadgeClass = (room) => {
     const beds = room.beds ?? [];
 
     if (!beds.length) {
-        return "bg-gray-100 text-gray-600";
+        return "clay-badge-gray";
     }
 
     const occupied = beds.filter((bed) => bed.status === "occupied").length;
@@ -339,38 +339,38 @@ const roomForecastBadgeClass = (room) => {
     const available = beds.filter((bed) => bed.status === "vacant").length;
 
     if (occupied === beds.length) {
-        return "bg-red-50 text-red-700";
+        return "clay-badge-red";
     }
 
     if (available === beds.length) {
-        return "bg-green-50 text-green-700";
+        return "clay-badge-green";
     }
 
-    return "bg-amber-50 text-amber-700";
+    return "clay-badge-amber";
 };
 
 const bedForecastClass = (bed) => {
     if (bed.status === "occupied") {
-        return "border-red-100 bg-red-50";
+        return "border-red-200 bg-red-50";
     }
 
     if (bed.upcoming_booking) {
-        return "border-amber-100 bg-amber-50";
+        return "border-amber-200 bg-amber-50";
     }
 
-    return "border-green-100 bg-green-50";
+    return "border-brand-green-200 bg-brand-green-50";
 };
 
 const bedForecastIconClass = (bed) => {
     if (bed.status === "occupied") {
-        return "bg-red-100 text-red-700";
+        return "clay-badge-red";
     }
 
     if (bed.upcoming_booking) {
-        return "bg-amber-100 text-amber-700";
+        return "clay-badge-amber";
     }
 
-    return "bg-green-100 text-green-700";
+    return "clay-badge-green";
 };
 
 const openForecastBed = (building, floor, room, bed) => {
@@ -425,12 +425,12 @@ const toggleRoom = (roomId) => {
 <template>
     <div class="space-y-6">
         <!-- Filters -->
-        <div class="flex flex-wrap gap-3 items-end">
+        <div class="flex flex-wrap gap-3 items-end clay-card p-4">
             <div>
-                <label class="block text-xs text-gray-700 mb-1">Gender</label>
+                <label class="block text-xs text-clay-700 mb-1">Gender</label>
                 <select
                     v-model="filters.gender"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="rounded-clay-sm border-clay-300 text-sm clay-input mr-4"
                 >
                     <option value="">All Gender</option>
                     <option value="male">Male</option>
@@ -439,10 +439,10 @@ const toggleRoom = (roomId) => {
                 </select>
             </div>
             <div>
-                <label class="block text-xs text-gray-700 mb-1">Course</label>
+                <label class="block text-xs text-clay-700 mb-1">Course</label>
                 <select
                     v-model="filters.course"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="rounded-clay-sm border-clay-300 text-sm clay-input"
                 >
                     <option value="">All Course</option>
                     <option
@@ -455,12 +455,10 @@ const toggleRoom = (roomId) => {
                 </select>
             </div>
             <div>
-                <label class="block text-xs text-gray-700 mb-1"
-                    >Institute</label
-                >
+                <label class="block text-xs text-clay-700 mb-1">Institute</label>
                 <select
                     v-model="filters.institute"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="rounded-clay-sm border-clay-300 text-sm clay-input"
                 >
                     <option value="">Select a Course first</option>
                     <option
@@ -473,10 +471,10 @@ const toggleRoom = (roomId) => {
                 </select>
             </div>
             <div>
-                <label class="block text-xs text-gray-700 mb-1">Batch</label>
+                <label class="block text-xs text-clay-700 mb-1">Batch</label>
                 <select
                     v-model="filters.batch"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="rounded-clay-sm border-clay-300 text-sm clay-input mr-4"
                 >
                     <option value="">All Batches</option>
                     <option
@@ -489,10 +487,10 @@ const toggleRoom = (roomId) => {
                 </select>
             </div>
             <div>
-                <label class="block text-xs text-gray-700 mb-1">Year</label>
+                <label class="block text-xs text-clay-700 mb-1">Year</label>
                 <select
                     v-model="filters.year"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="rounded-clay-sm border-clay-300 text-sm clay-input mr-4"
                 >
                     <option value="">Select a Course Year first</option>
                     <option
@@ -505,13 +503,13 @@ const toggleRoom = (roomId) => {
                 </select>
             </div>
             <button
-                class="px-4 py-1.5 text-sm rounded-lg bg-blue-600 text-white"
+                class="px-4 py-1.5 text-sm rounded-clay-sm bg-brand-blue-600 text-white clay-btn-primary"
                 @click="applyFilters"
             >
                 Apply
             </button>
             <button
-                class="px-4 py-1.5 text-sm rounded-lg bg-red-500 text-white"
+                class="px-4 py-1.5 text-sm rounded-clay-sm bg-red-600 text-white clay-btn-danger"
                 @click="clearFilters"
             >
                 Clear
@@ -520,49 +518,47 @@ const toggleRoom = (roomId) => {
 
         <!-- Summary cards -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <div class="bg-white rounded-xl border border-gray-100 p-4">
-                <p class="text-2xl font-bold text-gray-900">
+            <div class="clay-card p-4">
+                <p class="text-2xl font-bold text-clay-900">
                     {{ occupancy.summary.total_capacity }}
                 </p>
-                <p class="text-xs text-gray-600">Total Capacity</p>
+                <p class="text-xs text-clay-600">Total Capacity</p>
             </div>
-            <div class="bg-white rounded-xl border border-gray-100 p-4">
-                <p class="text-2xl font-bold text-blue-600">
+            <div class="clay-card p-4">
+                <p class="text-2xl font-bold text-brand-blue-600">
                     {{ occupancy.summary.filled_capacity }}
                 </p>
-                <p class="text-xs text-gray-600">Filled Capacity</p>
+                <p class="text-xs text-clay-600">Filled Capacity</p>
             </div>
-            <div class="bg-white rounded-xl border border-gray-100 p-4">
-                <p class="text-2xl font-bold text-green-600">
+            <div class="clay-card p-4">
+                <p class="text-2xl font-bold text-brand-green-600">
                     {{ occupancy.summary.vacant_capacity }}
                 </p>
-                <p class="text-xs text-gray-600">Vacant Capacity</p>
+                <p class="text-xs text-clay-600">Vacant Capacity</p>
             </div>
-            <div
-                class="bg-white rounded-xl border border-gray-100 p-4 flex items-center gap-3"
-            >
+            <div class="clay-card p-4 flex items-center gap-3">
                 <DoughnutChart
                     :labels="['Active', 'Available']"
                     :values="[
                         occupancy.summary.occupancy_percent,
                         100 - occupancy.summary.occupancy_percent,
                     ]"
-                    :colors="['#7c3aed', '#e5e7eb']"
+                    :colors="['#002375', '#e5e7eb']"
                     :size="56"
                     :center-label="occupancy.summary.occupancy_percent + '%'"
                 />
                 <div>
-                    <p class="text-xs text-gray-600">Occupancy (Capacity) %</p>
-                    <p class="text-xs text-gray-700 mt-1">
+                    <p class="text-xs text-clay-600">Occupancy (Capacity) %</p>
+                    <p class="text-xs text-clay-700 mt-1">
                         Active <b>{{ occupancy.summary.filled_capacity }}</b>
                     </p>
-                    <p class="text-xs text-gray-700">
+                    <p class="text-xs text-clay-700">
                         Available <b>{{ occupancy.summary.vacant_capacity }}</b>
                     </p>
                 </div>
             </div>
-            <div class="bg-white rounded-xl border border-gray-100 p-4">
-                <p class="text-xs font-semibold text-gray-700 mb-2">
+            <div class="clay-card p-4">
+                <p class="text-xs font-semibold text-clay-700 mb-2">
                     Room-Wise Distribution
                 </p>
                 <div class="space-y-1 text-xs">
@@ -572,7 +568,7 @@ const toggleRoom = (roomId) => {
                         {{ occupancy.room_wise_distribution.fully_occupied }}
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <span class="h-2 w-2 rounded-full bg-gray-300" />
+                        <span class="h-2 w-2 rounded-full bg-clay-300" />
                         Vacant: {{ occupancy.room_wise_distribution.vacant }}
                     </div>
                     <div class="flex items-center gap-1.5">
@@ -585,23 +581,23 @@ const toggleRoom = (roomId) => {
         </div>
 
         <!-- Building/Room-wise chart -->
-        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div class="clay-card p-5">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-semibold text-gray-900">
+                <h2 class="text-sm font-semibold text-clay-900">
                     {{
                         chartMode === "building" ? "Building-Wise" : "Room-Wise"
                     }}
                     Capacity Chart
                 </h2>
                 <div
-                    class="flex rounded-lg border border-gray-200 overflow-hidden text-xs"
+                    class="flex rounded-clay-lg border border-clay-200 overflow-hidden text-xs"
                 >
                     <button
                         class="px-3 py-1.5"
                         :class="
                             chartMode === 'building'
-                                ? 'bg-blue-600 text-white'
-                                : 'text-gray-600'
+                                ? 'bg-brand-blue-600 text-white'
+                                : 'text-clay-600'
                         "
                         @click="chartMode = 'building'"
                     >
@@ -611,8 +607,8 @@ const toggleRoom = (roomId) => {
                         class="px-3 py-1.5"
                         :class="
                             chartMode === 'room'
-                                ? 'bg-blue-600 text-white'
-                                : 'text-gray-600'
+                                ? 'bg-brand-blue-600 text-white'
+                                : 'text-clay-600'
                         "
                         @click="chartMode = 'room'"
                     >
@@ -635,54 +631,46 @@ const toggleRoom = (roomId) => {
         </div>
 
         <!-- Hostel-Wise / Unit-Wise Occupancy -->
-        <div
-            class="bg-white rounded-xl border border-gray-100 shadow-sm p-5 space-y-4"
-        >
-            <div
-                class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-            >
-                <h2 class="text-sm font-semibold text-gray-900">
+        <div class="clay-card p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 class="text-sm font-semibold text-clay-900">
                     {{ sectionMode === "hostel" ? "Hostel-Wise" : "Unit-Wise" }}
                     Occupancy
                 </h2>
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="relative">
-                        <Search
-                            class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-600"
-                        />
+                        <Search class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-clay-400" />
                         <input
                             v-model="search"
                             placeholder="Search Hostel..."
-                            class="pl-8 rounded-lg border-gray-300 text-xs py-1.5"
+                            class="pl-8 rounded-clay-lg border-clay-300 text-xs py-1.5 clay-input"
                         />
                     </div>
                     <button
-                        class="px-3 py-1.5 text-xs rounded-lg border border-gray-300"
+                        class="px-3 py-1.5 text-xs rounded-clay-lg border border-clay-300 clay-btn-secondary"
                         @click="horizontalView = !horizontalView"
                     >
                         {{ horizontalView ? "Grid View" : "Horizontal View" }}
                     </button>
                     <button
-                        class="px-3 py-1.5 text-xs rounded-lg bg-amber-400 text-white flex items-center gap-1"
+                        class="px-3 py-1.5 text-xs rounded-clay-lg bg-amber-400 text-white clay-btn-primary flex items-center gap-1"
                         @click="exportHostelSummary"
                     >
                         <Download class="h-3 w-3" /> Export Hostel Summary
                     </button>
                     <button
-                        class="px-3 py-1.5 text-xs rounded-lg bg-amber-400 text-white flex items-center gap-1"
+                        class="px-3 py-1.5 text-xs rounded-clay-lg bg-amber-400 text-white clay-btn-primary flex items-center gap-1"
                         @click="exportHostelSummary"
                     >
                         <Download class="h-3 w-3" /> Export as Excel
                     </button>
-                    <div
-                        class="flex rounded-lg border border-gray-200 overflow-hidden text-xs"
-                    >
+                    <div class="flex rounded-clay-lg border border-clay-200 overflow-hidden text-xs">
                         <button
                             class="px-3 py-1.5"
                             :class="
                                 sectionMode === 'unit'
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600'
                             "
                             @click="sectionMode = 'unit'"
                         >
@@ -692,8 +680,8 @@ const toggleRoom = (roomId) => {
                             class="px-3 py-1.5"
                             :class="
                                 sectionMode === 'hostel'
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600'
                             "
                             @click="sectionMode = 'hostel'"
                         >
@@ -702,60 +690,23 @@ const toggleRoom = (roomId) => {
                     </div>
                 </div>
             </div>
-            <p class="text-xs text-gray-600">
-                Click on a Hostel to check detailed occupancy!
-            </p>
+            <p class="text-xs text-clay-600">Click on a Hostel to check detailed occupancy!</p>
 
             <!-- Hostel-wise cards -->
             <template v-if="sectionMode === 'hostel'">
-                <div
-                    class="grid gap-3"
-                    :class="
-                        horizontalView
-                            ? 'grid-cols-1'
-                            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                    "
-                >
-                    <div
-                        v-for="b in filteredBuildings"
-                        :key="b.id"
-                        class="border border-gray-100 rounded-xl p-4"
-                    >
-                        <button
-                            class="w-full flex items-center justify-between gap-3"
-                            @click="toggleBuilding(b.id)"
-                        >
+                <div class="grid gap-3" :class="horizontalView ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'">
+                    <div v-for="b in filteredBuildings" :key="b.id" class="border border-clay-200 rounded-clay-sm p-4 clay-card">
+                        <button class="w-full flex items-center justify-between gap-3" @click="toggleBuilding(b.id)">
                             <div class="flex items-center gap-3">
                                 <div class="text-left">
-                                    <p
-                                        class="font-semibold text-gray-900 flex items-center gap-1.5"
-                                    >
-                                        <Building2
-                                            class="h-3.5 w-3.5 text-blue-500"
-                                        />
+                                    <p class="font-semibold text-clay-900 flex items-center gap-1.5">
+                                        <Building2 class="h-3.5 w-3.5 text-brand-blue-500" />
                                         {{ b.name }}
                                     </p>
-                                    <div
-                                        class="flex gap-4 mt-1.5 text-xs text-gray-700 text-center"
-                                    >
-                                        <span
-                                            >{{ b.capacity }}<br /><span
-                                                class="text-[10px] text-gray-600"
-                                                >Capacity</span
-                                            ></span
-                                        >
-                                        <span
-                                            >{{ b.vacant }}<br /><span
-                                                class="text-[10px] text-gray-600"
-                                                >Vacant</span
-                                            ></span
-                                        >
-                                        <span
-                                            >{{ b.occupied }}<br /><span
-                                                class="text-[10px] text-gray-600"
-                                                >Occupied</span
-                                            ></span
-                                        >
+                                    <div class="flex gap-4 mt-1.5 text-xs text-clay-700 text-center">
+                                        <span>{{ b.capacity }}<br /><span class="text-[10px] text-clay-600">Capacity</span></span>
+                                        <span>{{ b.vacant }}<br /><span class="text-[10px] text-clay-600">Vacant</span></span>
+                                        <span>{{ b.occupied }}<br /><span class="text-[10px] text-clay-600">Occupied</span></span>
                                     </div>
                                 </div>
                             </div>
@@ -763,25 +714,11 @@ const toggleRoom = (roomId) => {
                                 <DoughnutChart
                                     :labels="['Occupied', 'Vacant']"
                                     :values="[b.occupied, b.vacant]"
-                                    :colors="['#3b82f6', '#e5e7eb']"
+                                    :colors="['#002375', '#e5e7eb']"
                                     :size="44"
-                                    :center-label="
-                                        (b.capacity
-                                            ? Math.round(
-                                                  (b.occupied / b.capacity) *
-                                                      100,
-                                              )
-                                            : 0) + '%'
-                                    "
+                                    :center-label="(b.capacity ? Math.round((b.occupied / b.capacity) * 100) : 0) + '%'"
                                 />
-                                <component
-                                    :is="
-                                        expandedBuilding === b.id
-                                            ? ChevronUp
-                                            : ChevronDown
-                                    "
-                                    class="h-4 w-4 text-gray-600"
-                                />
+                                <component :is="expandedBuilding === b.id ? ChevronUp : ChevronDown" class="h-4 w-4 text-clay-600" />
                             </div>
                         </button>
                     </div>
@@ -789,12 +726,8 @@ const toggleRoom = (roomId) => {
 
                 <!-- Expanded detail: Bed-Wise / Room-Wise table, or Full building detail heat map -->
                 <div v-if="expandedBuilding" class="pt-2">
-                    <div
-                        class="flex flex-wrap items-center justify-between gap-2 mb-2"
-                    >
-                        <div
-                            class="flex rounded-lg border border-gray-200 overflow-hidden text-xs"
-                        >
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex rounded-clay-lg border border-clay-200 overflow-hidden text-xs">
                             <button
                                 class="px-3 py-1.5"
                                 :class="
@@ -830,7 +763,7 @@ const toggleRoom = (roomId) => {
                             </button>
                         </div>
                         <button
-                            class="px-3 py-1.5 text-xs rounded-lg bg-amber-400 text-white flex items-center gap-1"
+                            class="px-3 py-1.5 text-xs rounded-clay-lg bg-amber-400 text-white clay-btn-primary flex items-center gap-1"
                             @click="exportCurrentView"
                         >
                             <Download class="h-3 w-3" />
@@ -847,11 +780,11 @@ const toggleRoom = (roomId) => {
                     <!-- Room-Wise table -->
                     <div
                         v-if="tableMode === 'room'"
-                        class="overflow-x-auto border border-gray-100 rounded-lg"
+                        class="overflow-x-auto border border-clay-200 rounded-clay-sm"
                     >
                         <table class="w-full text-sm">
                             <thead
-                                class="bg-gray-50 text-gray-700 text-xs uppercase"
+                                class="bg-clay-100 text-clay-700 text-xs uppercase"
                             >
                                 <tr>
                                     <th class="text-left px-3 py-2">
@@ -879,7 +812,7 @@ const toggleRoom = (roomId) => {
                                     <th class="text-left px-3 py-2">Info</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-gray-100">
+                            <tbody class="divide-y divide-clay-200">
                                 <tr
                                     v-for="row in breakdownFor(
                                         expandedBuilding,
@@ -887,7 +820,7 @@ const toggleRoom = (roomId) => {
                                     :key="row.room_type"
                                 >
                                     <td
-                                        class="px-3 py-2 font-medium text-gray-900"
+                                        class="px-3 py-2 font-medium text-clay-900"
                                     >
                                         {{ row.room_type }}
                                     </td>
@@ -912,7 +845,7 @@ const toggleRoom = (roomId) => {
                                     </td>
                                     <td class="px-3 py-2">
                                         <button
-                                            class="h-6 w-6 inline-flex items-center justify-center rounded-full bg-blue-50 text-blue-600"
+                                            class="h-6 w-6 inline-flex items-center justify-center rounded-full bg-brand-blue-100 text-brand-blue-600"
                                             @click="
                                                 openHeatmap(
                                                     {
@@ -936,7 +869,7 @@ const toggleRoom = (roomId) => {
                                 >
                                     <td
                                         colspan="9"
-                                        class="px-3 py-6 text-center text-gray-600"
+                                        class="px-3 py-6 text-center text-clay-600"
                                     >
                                         No rooms of any type in this building
                                         yet
@@ -949,11 +882,11 @@ const toggleRoom = (roomId) => {
                     <!-- Bed-Wise table: same rows, but bed-level counts instead of room-level -->
                     <div
                         v-else-if="tableMode === 'bed'"
-                        class="overflow-x-auto border border-gray-100 rounded-lg"
+                        class="overflow-x-auto border border-clay-200 rounded-clay-sm"
                     >
                         <table class="w-full text-sm">
                             <thead
-                                class="bg-gray-50 text-gray-700 text-xs uppercase"
+                                class="bg-clay-100 text-clay-700 text-xs uppercase"
                             >
                                 <tr>
                                     <th class="text-left px-3 py-2">
@@ -980,7 +913,7 @@ const toggleRoom = (roomId) => {
                                     <th class="text-left px-3 py-2">Info</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-gray-100">
+                            <tbody class="divide-y divide-clay-200">
                                 <tr
                                     v-for="row in breakdownFor(
                                         expandedBuilding,
@@ -988,7 +921,7 @@ const toggleRoom = (roomId) => {
                                     :key="row.room_type"
                                 >
                                     <td
-                                        class="px-3 py-2 font-medium text-gray-900"
+                                        class="px-3 py-2 font-medium text-clay-900"
                                     >
                                         {{ row.room_type }}
                                     </td>
@@ -1012,7 +945,7 @@ const toggleRoom = (roomId) => {
                                     </td>
                                     <td class="px-3 py-2">
                                         <button
-                                            class="h-6 w-6 inline-flex items-center justify-center rounded-full bg-blue-50 text-blue-600"
+                                            class="h-6 w-6 inline-flex items-center justify-center rounded-full bg-brand-blue-100 text-brand-blue-600"
                                             @click="
                                                 openHeatmap(
                                                     {
@@ -1036,7 +969,7 @@ const toggleRoom = (roomId) => {
                                 >
                                     <td
                                         colspan="8"
-                                        class="px-3 py-6 text-center text-gray-600"
+                                        class="px-3 py-6 text-center text-clay-600"
                                     >
                                         No rooms of any type in this building
                                         yet
@@ -1047,7 +980,7 @@ const toggleRoom = (roomId) => {
                     </div>
 
                     <!-- Full building detail: heat map across every room type on every floor -->
-                    <div v-else class="border border-gray-100 rounded-lg p-4">
+                    <div v-else class="border border-clay-200 rounded-clay-sm p-4 clay-card">
                         <HeatmapGrid
                             :floors="fullBuildingFloors"
                             :loading="fullBuildingLoading"
@@ -1061,7 +994,7 @@ const toggleRoom = (roomId) => {
             <template v-else>
                 <div class="flex justify-end">
                     <button
-                        class="px-3 py-1.5 text-xs rounded-lg bg-amber-400 text-white flex items-center gap-1"
+                        class="px-3 py-1.5 text-xs rounded-clay-lg bg-amber-400 text-white clay-btn-primary flex items-center gap-1"
                         @click="exportUnitSummary"
                     >
                         <Download class="h-3 w-3" /> Export Unit Summary
@@ -1070,13 +1003,13 @@ const toggleRoom = (roomId) => {
                 <div
                     v-for="unit in occupancy.unit_wise"
                     :key="unit.room_type"
-                    class="border-t border-gray-100 pt-3"
+                    class="border-t border-clay-200 pt-3"
                 >
                     <button
                         class="w-full flex items-center justify-between text-sm"
                         @click="toggleUnit(unit.room_type)"
                     >
-                        <span class="text-gray-700">
+                        <span class="text-clay-700">
                             <b>{{ unit.room_type }}</b> · Total Capacity:
                             {{ unit.capacity }} · Occupied:
                             {{ unit.occupied }} · Vacant: {{ unit.vacant }}
@@ -1087,7 +1020,7 @@ const toggleRoom = (roomId) => {
                                     ? ChevronUp
                                     : ChevronDown
                             "
-                            class="h-4 w-4 text-gray-600"
+                            class="h-4 w-4 text-clay-600"
                         />
                     </button>
                     <div
@@ -1097,12 +1030,12 @@ const toggleRoom = (roomId) => {
                         <div
                             v-for="b in unit.buildings"
                             :key="b.building_id"
-                            class="border border-gray-100 rounded-lg p-3"
+                            class="border border-clay-200 rounded-clay-sm p-3 clay-card"
                         >
-                            <p class="text-sm font-medium text-gray-900">
+                            <p class="text-sm font-medium text-clay-900">
                                 {{ b.name }}
                             </p>
-                            <div class="flex gap-4 mt-1 text-xs text-gray-700">
+                            <div class="flex gap-4 mt-1 text-xs text-clay-700">
                                 <span
                                     >{{ b.occupied }} / {{ b.capacity
                                     }}<br /><span class="text-[10px]"
@@ -1117,7 +1050,7 @@ const toggleRoom = (roomId) => {
                                 >
                             </div>
                             <button
-                                class="mt-2 text-xs text-blue-600 hover:underline"
+                                class="mt-2 text-xs text-brand-blue-600 hover:underline"
                                 @click="
                                     openHeatmap(
                                         { id: b.building_id, name: b.name },
@@ -1142,18 +1075,16 @@ const toggleRoom = (roomId) => {
         />
 
         <!-- Occupancy Forecast Date -->
-        <div
-            class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 mb-4"
-        >
+        <div class="clay-card p-4 mb-4">
             <div
                 class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
             >
                 <div>
-                    <h2 class="text-sm font-semibold text-gray-900">
+                    <h2 class="text-sm font-semibold text-clay-900">
                         Occupancy Forecast
                     </h2>
 
-                    <p class="text-xs text-gray-600 mt-1">
+                    <p class="text-xs text-clay-600 mt-1">
                         Select a date to see which rooms and beds are expected
                         to be occupied or available.
                     </p>
@@ -1162,7 +1093,7 @@ const toggleRoom = (roomId) => {
                 <div class="flex items-center gap-2">
                     <label
                         for="occupancy-forecast-date"
-                        class="text-xs font-medium text-gray-700"
+                        class="text-xs font-medium text-clay-700"
                     >
                         Forecast Date
                     </label>
@@ -1171,18 +1102,18 @@ const toggleRoom = (roomId) => {
                         id="occupancy-forecast-date"
                         v-model="forecastDate"
                         type="date"
-                        class="rounded-lg border-gray-300 text-sm py-1.5"
+                        class="rounded-clay-lg border-clay-300 text-sm py-1.5 clay-input"
                     />
                     <div
                         v-if="forecastLoading"
-                        class="bg-white rounded-xl border border-gray-100 p-5 text-sm text-gray-600"
+                        class="clay-card p-5 text-sm text-clay-600"
                     >
                         Loading occupancy forecast...
                     </div>
                     <button
                         v-if="forecastDate"
                         type="button"
-                        class="px-3 py-1.5 text-xs rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50"
+                        class="px-3 py-1.5 text-xs rounded-clay-lg border border-clay-300 text-clay-600 hover:bg-clay-100 clay-btn-secondary"
                         @click="forecastDate = ''"
                     >
                         Clear
@@ -1192,19 +1123,19 @@ const toggleRoom = (roomId) => {
             <!-- Occupancy Forecast -->
             <div
                 v-if="forecastDate"
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
+                class="clay-card p-5 mt-3"
             >
                 <div
                     class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4"
                 >
                     <div>
-                        <h2 class="text-sm font-semibold text-gray-900">
+                        <h2 class="text-sm font-semibold text-clay-900">
                             Occupancy Forecast
                         </h2>
 
-                        <p class="text-xs text-gray-500 mt-1">
+                        <p class="text-xs text-clay-500 mt-1">
                             Room and bed availability forecast for
-                            <span class="font-semibold text-gray-700">
+                            <span class="font-semibold text-clay-700">
                                 {{ formatForecastDate(forecastDate) }}
                             </span>
                         </p>
@@ -1237,7 +1168,7 @@ const toggleRoom = (roomId) => {
                 <!-- Loading -->
                 <div
                     v-if="forecastLoading"
-                    class="py-12 text-center text-sm text-gray-500"
+                    class="py-12 text-center text-sm text-clay-500"
                 >
                     Loading occupancy forecast...
                 </div>
@@ -1245,7 +1176,7 @@ const toggleRoom = (roomId) => {
                 <!-- No data -->
                 <div
                     v-else-if="!occupancyForecast?.buildings?.length"
-                    class="py-12 text-center text-sm text-gray-500"
+                    class="py-12 text-center text-sm text-clay-500"
                 >
                     No rooms available for forecast.
                 </div>
@@ -1255,20 +1186,20 @@ const toggleRoom = (roomId) => {
                     <div
                         v-for="building in occupancyForecast.buildings"
                         :key="building.id"
-                        class="border border-gray-200 rounded-xl overflow-hidden bg-white"
+                        class="border border-clay-200 rounded-clay-sm overflow-hidden clay-card"
                     >
                         <!-- ========================= -->
                         <!-- BUILDING -->
                         <!-- ========================= -->
                         <button
                             type="button"
-                            class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-gray-50 transition"
+                            class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-clay-100 transition"
                             @click="toggleBuilding2(building.id)"
                         >
                             <div class="flex items-center gap-3 min-w-0">
                                 <!-- Chevron -->
                                 <svg
-                                    class="h-4 w-4 text-gray-500 transition-transform shrink-0"
+                                    class="h-4 w-4 text-clay-500 transition-transform shrink-0"
                                     :class="{
                                         'rotate-90':
                                             expandedBuildingId === building.id,
@@ -1287,12 +1218,12 @@ const toggleRoom = (roomId) => {
 
                                 <div class="min-w-0">
                                     <p
-                                        class="text-sm font-semibold text-gray-900 truncate"
+                                        class="text-sm font-semibold text-clay-900 truncate"
                                     >
                                         {{ building.name }}
                                     </p>
 
-                                    <p class="text-xs text-gray-500 mt-0.5">
+                                    <p class="text-xs text-clay-500 mt-0.5">
                                         <!-- {{ building.total_rooms }} rooms · -->
                                         {{ building.occupied_beds }} occupied ·
                                         {{ building.vacant_beds }} available
@@ -1323,23 +1254,23 @@ const toggleRoom = (roomId) => {
                         <!-- ========================= -->
                         <div
                             v-if="expandedBuildingId === building.id"
-                            class="border-t border-gray-100 bg-gray-50/50"
+                            class="border-t border-clay-200 bg-clay-100/50"
                         >
                             <div class="p-3 space-y-2">
                                 <div
                                     v-for="floor in building.floors"
                                     :key="floor.id"
-                                    class="border border-gray-200 rounded-lg overflow-hidden bg-white"
+                                    class="border border-clay-200 rounded-clay-sm overflow-hidden clay-card"
                                 >
                                     <!-- Floor Header -->
                                     <button
                                         type="button"
-                                        class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-gray-50 transition"
+                                        class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-clay-100 transition"
                                         @click.stop="toggleFloor(floor.id)"
                                     >
                                         <div class="flex items-center gap-2">
                                             <svg
-                                                class="h-3.5 w-3.5 text-gray-400 transition-transform"
+                                                class="h-3.5 w-3.5 text-clay-400 transition-transform"
                                                 :class="{
                                                     'rotate-90':
                                                         expandedFloorId ===
@@ -1359,13 +1290,13 @@ const toggleRoom = (roomId) => {
 
                                             <div>
                                                 <p
-                                                    class="text-xs font-semibold text-gray-800"
+                                                    class="text-xs font-semibold text-clay-800"
                                                 >
                                                     {{ floor.name }}
                                                 </p>
 
                                                 <p
-                                                    class="text-[10px] text-gray-400 mt-0.5"
+                                                    class="text-[10px] text-clay-400 mt-0.5"
                                                 >
                                                     {{
                                                         floor.rooms.length
@@ -1375,7 +1306,7 @@ const toggleRoom = (roomId) => {
                                             </div>
                                         </div>
 
-                                        <span class="text-[10px] text-gray-400">
+                                        <span class="text-[10px] text-clay-400">
                                             Floor {{ floor.floor_number }}
                                         </span>
                                     </button>
@@ -1385,13 +1316,13 @@ const toggleRoom = (roomId) => {
                                     <!-- ========================= -->
                                     <div
                                         v-if="expandedFloorId === floor.id"
-                                        class="border-t border-gray-100 p-3 bg-gray-50/30"
+                                        class="border-t border-clay-200 p-3 bg-clay-100/30"
                                     >
                                         <div class="space-y-2">
                                             <div
                                                 v-for="room in floor.rooms"
                                                 :key="room.id"
-                                                class="rounded-xl border overflow-hidden bg-white"
+                                                class="rounded-clay-sm border overflow-hidden clay-card"
                                                 :class="
                                                     roomForecastBorderClass(
                                                         room,
@@ -1401,7 +1332,7 @@ const toggleRoom = (roomId) => {
                                                 <!-- Room Header -->
                                                 <button
                                                     type="button"
-                                                    class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-gray-50 transition"
+                                                    class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-clay-100 transition"
                                                     @click.stop="
                                                         toggleRoom(room.id)
                                                     "
@@ -1410,7 +1341,7 @@ const toggleRoom = (roomId) => {
                                                         class="flex items-center gap-2 min-w-0"
                                                     >
                                                         <svg
-                                                            class="h-3.5 w-3.5 text-gray-400 transition-transform shrink-0"
+                                                            class="h-3.5 w-3.5 text-clay-400 transition-transform shrink-0"
                                                             :class="{
                                                                 'rotate-90':
                                                                     expandedRoomId ===
@@ -1422,205 +1353,205 @@ const toggleRoom = (roomId) => {
                                                         >
                                                             <path
                                                                 stroke-linecap="round"
-                                                                stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M9 5l7 7-7 7"
-                                                            />
-                                                        </svg>
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M9 5l7 7-7 7"
+                                                    />
+                                                </svg>
 
-                                                        <div class="min-w-0">
-                                                            <div
-                                                                class="flex items-center gap-2"
-                                                            >
-                                                                <p
-                                                                    class="text-sm font-semibold text-gray-900"
-                                                                >
-                                                                    Room
-                                                                    {{
-                                                                        room.room_number
-                                                                    }}
-                                                                </p>
-
-                                                                <span
-                                                                    class="px-2 py-1 rounded-md text-[10px] font-semibold"
-                                                                    :class="
-                                                                        roomForecastBadgeClass(
-                                                                            room,
-                                                                        )
-                                                                    "
-                                                                >
-                                                                    {{
-                                                                        roomForecastStatusLabel(
-                                                                            room,
-                                                                        )
-                                                                    }}
-                                                                </span>
-                                                            </div>
-
-                                                            <p
-                                                                class="text-[10px] text-gray-500 mt-0.5"
-                                                            >
-                                                                {{
-                                                                    room.room_type
-                                                                }}
-                                                                ·
-                                                                {{
-                                                                    room.capacity
-                                                                }}
-                                                                beds ·
-                                                                {{
-                                                                    room.occupied_beds
-                                                                }}
-                                                                occupied ·
-                                                                {{
-                                                                    room.vacant_beds
-                                                                }}
-                                                                vacant
-                                                            </p>
-                                                        </div>
-                                                    </div>
-
-                                                    <!-- Room status -->
+                                                <div class="min-w-0">
                                                     <div
-                                                        class="flex items-center gap-2 shrink-0"
+                                                        class="flex items-center gap-2"
                                                     >
-                                                        <span
-                                                            class="text-[10px] text-red-600"
+                                                        <p
+                                                            class="text-sm font-semibold text-clay-900"
                                                         >
+                                                            Room
                                                             {{
-                                                                room.occupied_beds
+                                                                room.room_number
                                                             }}
-                                                        </span>
+                                                        </p>
 
                                                         <span
-                                                            class="text-gray-300"
-                                                        >
-                                                            /
-                                                        </span>
-
-                                                        <span
-                                                            class="text-[10px] text-green-600"
+                                                            class="px-2 py-1 rounded-md text-[10px] font-semibold"
+                                                            :class="
+                                                                roomForecastBadgeClass(
+                                                                    room,
+                                                                )
+                                                            "
                                                         >
                                                             {{
-                                                                room.vacant_beds
+                                                                roomForecastStatusLabel(
+                                                                    room,
+                                                                )
                                                             }}
                                                         </span>
                                                     </div>
-                                                </button>
 
-                                                <!-- ========================= -->
-                                                <!-- BEDS -->
-                                                <!-- ========================= -->
+                                                    <p
+                                                        class="text-[10px] text-clay-500 mt-0.5"
+                                                    >
+                                                        {{
+                                                            room.room_type
+                                                        }}
+                                                        ·
+                                                        {{
+                                                            room.capacity
+                                                        }}
+                                                        beds ·
+                                                        {{
+                                                            room.occupied_beds
+                                                        }}
+                                                        occupied ·
+                                                        {{
+                                                            room.vacant_beds
+                                                        }}
+                                                        vacant
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <!-- Room status -->
+                                            <div
+                                                class="flex items-center gap-2 shrink-0"
+                                            >
+                                                <span
+                                                    class="text-[10px] text-red-600"
+                                                >
+                                                    {{
+                                                        room.occupied_beds
+                                                    }}
+                                                </span>
+
+                                                <span
+                                                    class="text-clay-300"
+                                                >
+                                                    /
+                                                </span>
+
+                                                <span
+                                                    class="text-[10px] text-green-600"
+                                                >
+                                                    {{
+                                                        room.vacant_beds
+                                                    }}
+                                                </span>
+                                            </div>
+                                        </button>
+
+                                        <!-- ========================= -->
+                                        <!-- BEDS -->
+                                        <!-- ========================= -->
+                                        <div
+                                            v-if="
+                                                expandedRoomId ===
+                                                room.id
+                                            "
+                                            class="border-t border-clay-200 p-3 bg-clay-100/30"
+                                        >
+                                            <div
+                                                v-if="room.beds?.length"
+                                                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"
+                                            >
                                                 <div
-                                                    v-if="
-                                                        expandedRoomId ===
-                                                        room.id
+                                                    v-for="bed in room.beds"
+                                                    :key="bed.id"
+                                                    class="flex items-center justify-between gap-2 p-2.5 rounded-clay-sm border"
+                                                    :class="
+                                                        bedForecastClass(
+                                                            bed,
+                                                        )
                                                     "
-                                                    class="border-t border-gray-100 p-3 bg-gray-50/30"
                                                 >
                                                     <div
-                                                        v-if="room.beds?.length"
-                                                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"
+                                                        class="flex items-center gap-2 min-w-0"
                                                     >
+                                                        <!-- Bed Number -->
                                                         <div
-                                                            v-for="bed in room.beds"
-                                                            :key="bed.id"
-                                                            class="flex items-center justify-between gap-2 p-2.5 rounded-lg border"
+                                                            class="h-7 w-7 rounded-md flex items-center justify-center text-[10px] font-semibold shrink-0"
                                                             :class="
-                                                                bedForecastClass(
+                                                                bedForecastIconClass(
                                                                     bed,
                                                                 )
                                                             "
                                                         >
-                                                            <div
-                                                                class="flex items-center gap-2 min-w-0"
+                                                            {{
+                                                                bed.bed_number
+                                                            }}
+                                                        </div>
+
+                                                        <!-- Bed Information -->
+                                                        <div
+                                                            class="min-w-0"
+                                                        >
+                                                            <p
+                                                                class="text-xs font-medium text-clay-900 truncate"
                                                             >
-                                                                <!-- Bed Number -->
-                                                                <div
-                                                                    class="h-7 w-7 rounded-md flex items-center justify-center text-[10px] font-semibold shrink-0"
-                                                                    :class="
-                                                                        bedForecastIconClass(
-                                                                            bed,
-                                                                        )
-                                                                    "
-                                                                >
-                                                                    {{
-                                                                        bed.bed_number
-                                                                    }}
-                                                                </div>
+                                                                Bed
+                                                                {{
+                                                                    bed.bed_number
+                                                                }}
+                                                            </p>
 
-                                                                <!-- Bed Information -->
-                                                                <div
-                                                                    class="min-w-0"
-                                                                >
-                                                                    <p
-                                                                        class="text-xs font-medium text-gray-900 truncate"
-                                                                    >
-                                                                        Bed
-                                                                        {{
-                                                                            bed.bed_number
-                                                                        }}
-                                                                    </p>
-
-                                                                    <p
-                                                                        v-if="
-                                                                            bed.resident
-                                                                        "
-                                                                        class="text-[10px] text-gray-500 truncate"
-                                                                    >
-                                                                        {{
-                                                                            bed
-                                                                                .resident
-                                                                                .name
-                                                                        }}
-                                                                    </p>
-
-                                                                    <p
-                                                                        v-else-if="
-                                                                            bed.upcoming_booking
-                                                                        "
-                                                                        class="text-[10px] text-amber-700 truncate"
-                                                                    >
-                                                                        Upcoming
-                                                                        booking
-                                                                    </p>
-
-                                                                    <p
-                                                                        v-else
-                                                                        class="text-[10px] text-green-700"
-                                                                    >
-                                                                        Available
-                                                                    </p>
-                                                                </div>
-                                                            </div>
-
-                                                            <!-- Details -->
-                                                            <button
+                                                            <p
                                                                 v-if="
-                                                                    bed.status ===
-                                                                        'vacant' ||
+                                                                    bed.resident
+                                                                "
+                                                                class="text-[10px] text-clay-500 truncate"
+                                                            >
+                                                                {{
+                                                                    bed
+                                                                        .resident
+                                                                        .name
+                                                                }}
+                                                            </p>
+
+                                                            <p
+                                                                v-else-if="
                                                                     bed.upcoming_booking
                                                                 "
-                                                                type="button"
-                                                                class="text-[10px] text-blue-600 hover:text-blue-800 hover:underline shrink-0"
-                                                                @click.stop="
-                                                                    openForecastBed(
-                                                                        building,
-                                                                        floor,
-                                                                        room,
-                                                                        bed,
-                                                                    )
-                                                                "
+                                                                class="text-[10px] text-amber-700 truncate"
                                                             >
-                                                                Details
-                                                            </button>
+                                                                Upcoming
+                                                                booking
+                                                            </p>
+
+                                                            <p
+                                                                v-else
+                                                                class="text-[10px] text-green-700"
+                                                            >
+                                                                Available
+                                                            </p>
                                                         </div>
                                                     </div>
 
-                                                    <div
-                                                        v-else
-                                                        class="text-xs text-gray-500 text-center py-4"
+                                                    <!-- Details -->
+                                                    <button
+                                                        v-if="
+                                                            bed.status ===
+                                                                'vacant' ||
+                                                            bed.upcoming_booking
+                                                        "
+                                                        type="button"
+                                                        class="text-[10px] text-brand-blue-600 hover:text-brand-blue-800 hover:underline shrink-0"
+                                                        @click.stop="
+                                                            openForecastBed(
+                                                                building,
+                                                                floor,
+                                                                room,
+                                                                bed,
+                                                            )
+                                                        "
                                                     >
+                                                        Details
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div
+                                                v-else
+                                                class="text-xs text-clay-500 text-center py-4"
+                                            >
                                                         No beds found
                                                     </div>
                                                 </div>
@@ -1655,18 +1586,18 @@ const toggleRoom = (roomId) => {
 
             <!-- Modal -->
             <div
-                class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl overflow-hidden"
+                class="relative w-full max-w-lg clay-modal"
             >
                 <!-- Header -->
                 <div
-                    class="px-5 py-4 border-b border-gray-100 flex items-start justify-between"
+                    class="px-5 py-4 border-b border-clay-200 flex items-start justify-between"
                 >
                     <div>
-                        <p class="text-base font-semibold text-gray-900">
+                        <p class="text-base font-semibold text-clay-900">
                             Bed {{ forecastSelectedBed.bed.bed_number }} Details
                         </p>
 
-                        <p class="text-xs text-gray-500 mt-1">
+                        <p class="text-xs text-clay-500 mt-1">
                             {{ forecastSelectedBed.building.name }}
                             ·
                             {{ forecastSelectedBed.floor.name }}
@@ -1677,7 +1608,7 @@ const toggleRoom = (roomId) => {
 
                     <button
                         type="button"
-                        class="h-8 w-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100"
+                        class="h-8 w-8 rounded-clay-sm flex items-center justify-center text-clay-400 hover:text-clay-700 hover:bg-red-200"
                         @click="forecastBedModalOpen = false"
                     >
                         <svg
@@ -1703,37 +1634,37 @@ const toggleRoom = (roomId) => {
                         class="grid grid-cols-3 gap-2"
                     >
                         <div
-                            class="rounded-lg bg-gray-50 border border-gray-100 p-3"
+                            class="rounded-clay-sm bg-clay-100 border border-clay-200 p-3"
                         >
-                            <p class="text-[10px] text-gray-500">
+                            <p class="text-[10px] text-clay-500">
                                 Building
                             </p>
 
-                            <p class="text-xs font-semibold text-gray-900 mt-1">
+                            <p class="text-xs font-semibold text-clay-900 mt-1">
                                 {{ forecastSelectedBed.building.name }}
                             </p>
                         </div>
 
                         <div
-                            class="rounded-lg bg-gray-50 border border-gray-100 p-3"
+                            class="rounded-clay-sm bg-clay-100 border border-clay-200 p-3"
                         >
-                            <p class="text-[10px] text-gray-500">
+                            <p class="text-[10px] text-clay-500">
                                 Floor
                             </p>
 
-                            <p class="text-xs font-semibold text-gray-900 mt-1">
+                            <p class="text-xs font-semibold text-clay-900 mt-1">
                                 {{ forecastSelectedBed.floor.name }}
                             </p>
                         </div>
 
                         <div
-                            class="rounded-lg bg-gray-50 border border-gray-100 p-3"
+                            class="rounded-clay-sm bg-clay-100 border border-clay-200 p-3"
                         >
-                            <p class="text-[10px] text-gray-500">
+                            <p class="text-[10px] text-clay-500">
                                 Room
                             </p>
 
-                            <p class="text-xs font-semibold text-gray-900 mt-1">
+                            <p class="text-xs font-semibold text-clay-900 mt-1">
                                 {{ forecastSelectedBed.room.room_number }}
                             </p>
                         </div>
@@ -1741,7 +1672,7 @@ const toggleRoom = (roomId) => {
 
                     <!-- Bed Status -->
                     <div
-                        class="rounded-xl border p-4"
+                        class="rounded-clay-sm border p-4"
                         :class="
                             forecastSelectedBed.bed.upcoming_booking
                                 ? 'border-amber-200 bg-amber-50'
@@ -1750,11 +1681,11 @@ const toggleRoom = (roomId) => {
                     >
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-xs text-gray-500">
+                                <p class="text-xs text-clay-500">
                                     Bed
                                 </p>
 
-                                <p class="text-sm font-semibold text-gray-900 mt-0.5">
+                                <p class="text-sm font-semibold text-clay-900 mt-0.5">
                                     Bed {{ forecastSelectedBed.bed.bed_number }}
                                 </p>
                             </div>
@@ -1782,25 +1713,25 @@ const toggleRoom = (roomId) => {
                         class="space-y-3"
                     >
                         <div>
-                            <p class="text-xs font-semibold text-gray-900">
+                            <p class="text-xs font-semibold text-clay-900">
                                 Upcoming Booking
                             </p>
 
-                            <p class="text-[10px] text-gray-500 mt-0.5">
+                            <p class="text-[10px] text-clay-500 mt-0.5">
                                 This bed is currently available but has a future
                                 reservation.
                             </p>
                         </div>
 
                         <div
-                            class="rounded-xl border border-amber-100 bg-amber-50/50 p-4 space-y-3"
+                            class="rounded-clay-sm border border-amber-100 bg-amber-50/50 p-4 space-y-3"
                         >
                             <div class="flex items-center justify-between">
-                                <span class="text-xs text-gray-500">
+                                <span class="text-xs text-clay-500">
                                     Resident
                                 </span>
 
-                                <span class="text-xs font-medium text-gray-900">
+                                <span class="text-xs font-medium text-clay-900">
                                     {{
                                         forecastSelectedBed.bed.upcoming_booking
                                             .resident_name
@@ -1810,11 +1741,11 @@ const toggleRoom = (roomId) => {
                             </div>
 
                             <div class="flex items-center justify-between">
-                                <span class="text-xs text-gray-500">
+                                <span class="text-xs text-clay-500">
                                     Check-in
                                 </span>
 
-                                <span class="text-xs font-medium text-gray-900">
+                                <span class="text-xs font-medium text-clay-900">
                                     {{
                                         forecastSelectedBed.bed.upcoming_booking
                                             .check_in_date
@@ -1824,11 +1755,11 @@ const toggleRoom = (roomId) => {
                             </div>
 
                             <div class="flex items-center justify-between">
-                                <span class="text-xs text-gray-500">
+                                <span class="text-xs text-clay-500">
                                     Expected checkout
                                 </span>
 
-                                <span class="text-xs font-medium text-gray-900">
+                                <span class="text-xs font-medium text-clay-900">
                                     {{
                                         forecastSelectedBed.bed.upcoming_booking
                                             .expected_check_out_date
@@ -1842,7 +1773,7 @@ const toggleRoom = (roomId) => {
                     <!-- Currently Available -->
                     <div
                         v-else
-                        class="rounded-xl border border-green-100 bg-green-50/50 p-4"
+                        class="rounded-clay-sm border border-green-100 bg-green-50/50 p-4"
                     >
                         <p class="text-xs font-semibold text-green-800">
                             Currently Available
@@ -1857,11 +1788,11 @@ const toggleRoom = (roomId) => {
 
                 <!-- Footer -->
                 <div
-                    class="px-5 py-3 border-t border-gray-100 flex justify-end"
+                    class="px-5 py-3 border-t border-clay-200 flex justify-end"
                 >
                     <button
                         type="button"
-                        class="px-4 py-2 text-xs font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200"
+                        class="px-4 py-2 text-xs font-medium text-white bg-clay-100 rounded-clay-sm hover:bg-clay-200 clay-btn-danger"
                         @click="forecastBedModalOpen = false"
                     >
                         Close

@@ -579,7 +579,7 @@ const savePermissions = () => {
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
-                        <UserCog class="h-6 w-6 text-blue-600" /> Staff & Admin
+                        <UserCog class="h-6 w-6 text-brand-blue-600" /> Staff & Admin
                         Users
                     </h1>
                     <p class="text-sm text-gray-700 mt-0.5">
@@ -682,7 +682,7 @@ const savePermissions = () => {
                                 </span>
                                 <button
                                     v-else
-                                    class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:underline"
+                                    class="inline-flex items-center gap-1 text-xs font-medium text-brand-blue-600 hover:underline"
                                     @click="openPermissions(u)"
                                 >
                                     <KeyRound class="h-3.5 w-3.5" /> Manage
@@ -711,11 +711,8 @@ const savePermissions = () => {
         </div>
 
         <!-- Add staff modal -->
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Add Staff Account
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Add Staff Account">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Name *" /><TextInput
                         v-model="createForm.name"
@@ -927,10 +924,10 @@ const savePermissions = () => {
                     </div>
 
                     <div
-                        class="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3"
+                        class="mt-4 rounded-xl border border-blue-200 bg-brand-blue-50 px-4 py-3"
                     >
                         <p
-                            class="text-xs leading-5 text-blue-700"
+                            class="text-xs leading-5 text-brand-blue-700"
                         >
                             Permissions are assigned by individual
                             action. Selecting an action such as

@@ -30,17 +30,17 @@ const tabs = [
 
         <div class="space-y-5">
             <div
-                class="flex gap-2 bg-white p-1.5 rounded-xl border border-gray-100 shadow-sm w-fit"
+                class="flex gap-2 clay-card p-1.5 rounded-clay-lg w-fit"
             >
                 <button
                     v-for="t in tabs"
                     :key="t.key"
                     @click="tab = t.key"
-                    class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition"
+                    class="flex items-center gap-2 px-4 py-2 rounded-clay-lg text-sm font-medium transition"
                     :class="
                         tab === t.key
-                            ? 'bg-blue-600 text-white'
-                            : 'text-gray-600 hover:bg-gray-50'
+                            ? 'bg-brand-blue-600 text-white'
+                            : 'text-clay-600 hover:bg-clay-100'
                     "
                 >
                     <component :is="t.icon" class="h-4 w-4" /> {{ t.label }}

@@ -128,12 +128,12 @@ const destroy = (l) => {
             >
                 <div>
                     <h1
-                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                        class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                     >
-                        <CalendarDays class="h-6 w-6 text-blue-600" /> Leave
+                        <CalendarDays class="h-6 w-6 text-brand-blue-600" /> Leave
                         Requests
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">
+                    <p class="text-sm text-clay-600 mt-0.5">
                         Approve or reject resident leave / gate pass requests
                     </p>
                 </div>
@@ -144,7 +144,7 @@ const destroy = (l) => {
 
             <div class="grid grid-cols-3 gap-3">
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.pending }}
@@ -152,27 +152,27 @@ const destroy = (l) => {
                     <p class="text-xs text-gray-600">Pending</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-green-600">
                         {{ stats.approved }}
                     </p>
-                    <p class="text-xs text-gray-600">Approved</p>
+                    <p class="text-xs text-clay-600">Approved</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-red-600">
                         {{ stats.rejected }}
                     </p>
-                    <p class="text-xs text-gray-600">Rejected</p>
+                    <p class="text-xs text-clay-600">Rejected</p>
                 </div>
             </div>
 
             <select
                 v-model="filters.final_status"
                 @change="applyFilters"
-                class="rounded-lg border-gray-300 text-sm w-52"
+                class="rounded-clay-lg border-clay-200 text-sm w-52 clay-input"
             >
                 <option value="all">All Status</option>
                 <option value="pending">Pending</option>
@@ -188,7 +188,7 @@ const destroy = (l) => {
             <select
                 v-model="filters.leave_type"
                 @change="applyFilters"
-                class="rounded-lg border-gray-300 text-sm w-52 ml-2"
+                class="rounded-clay-lg border-clay-200 text-sm w-52 ml-2 clay-input"
             >
                 <option value="all">All Types</option>
                 <option value="home_leave">Home Leave</option>
@@ -200,10 +200,10 @@ const destroy = (l) => {
             </select>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Type</th>
@@ -214,14 +214,14 @@ const destroy = (l) => {
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="l in leaves.data" :key="l.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">
+                            <td class="px-4 py-3 font-medium text-clay-900">
                                 {{ l.resident?.first_name }}
                                 {{ l.resident?.last_name }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600 capitalize">
+                            <td class="px-4 py-3 text-clay-600 capitalize">
                                 {{ l.leave_type.replace("_", " ") }}
                             </td>
-                            <td class="px-4 py-3 text-gray-600 text-xs">
+                            <td class="px-4 py-3 text-clay-600 text-xs">
                                 {{ l.from_date }} → {{ l.to_date }}
                             </td>
                             <td class="px-4 py-3">
@@ -237,7 +237,7 @@ const destroy = (l) => {
                                     title="View details"
                                     @click="openView(l)"
                                 >
-                                    <Eye class="h-4 w-4 text-blue-600" />
+                                    <Eye class="h-4 w-4 text-brand-blue-600" />
                                 </button>
 
                                 <template v-if="l.final_status === 'pending'">
@@ -267,7 +267,7 @@ const destroy = (l) => {
                         <tr v-if="!leaves.data.length">
                             <td
                                 colspan="5"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No leave requests found
                             </td>
@@ -276,41 +276,38 @@ const destroy = (l) => {
                 </table>
                 <div
                     v-if="leaves.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in leaves.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-clay-lg"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600 hover:bg-clay-100'
                             "
                         />
                         <span
                             v-else
                             v-html="link.label"
-                            class="px-3 py-1 text-xs text-gray-300"
+                            class="px-3 py-1 text-xs text-clay-400"
                         />
                     </template>
                 </div>
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    New Leave Request
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="New Leave Request">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Resident *" />
                     <select
                         v-model="createForm.resident_id"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="" disabled>Select resident</option>
                         <option
@@ -327,7 +324,7 @@ const destroy = (l) => {
                     <InputLabel value="Leave Type *" />
                     <select
                         v-model="createForm.leave_type"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="home_leave">Home Leave</option>
                         <option value="medical_leave">Medical Leave</option>
@@ -367,14 +364,14 @@ const destroy = (l) => {
                         v-model="createForm.reason"
                         rows="2"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     ></textarea>
                     <InputError :message="createForm.errors.reason" class="mt-1" />
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-lg border border-clay-200 clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -391,7 +388,7 @@ const destroy = (l) => {
                 <!-- Header -->
                 <div class="flex items-start justify-between gap-4 mb-6">
                     <div>
-                        <h2 class="text-xl font-semibold text-gray-900">
+                        <h2 class="text-xl font-semibold text-clay-900">
                             Leave Request Details
                         </h2>
 
@@ -402,7 +399,7 @@ const destroy = (l) => {
 
                     <button
                         type="button"
-                        class="h-9 w-9 rounded-lg hover:bg-gray-100 flex items-center justify-center"
+                        class="h-9 w-9 rounded-clay-lg hover:bg-clay-100 flex items-center justify-center"
                         @click="closeView"
                     >
                         <X class="h-5 w-5 text-gray-500" />
@@ -432,7 +429,7 @@ const destroy = (l) => {
 
                 <!-- Leave Details -->
                 <div class="mt-6">
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3">
+                    <h3 class="text-sm font-semibold text-clay-900 mb-3">
                         Leave Details
                     </h3>
 
@@ -472,7 +469,7 @@ const destroy = (l) => {
 
                 <!-- Parent Approval -->
                 <div class="mt-6">
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3">
+                    <h3 class="text-sm font-semibold text-clay-900 mb-3">
                         Parent Approval
                     </h3>
 
@@ -509,7 +506,7 @@ const destroy = (l) => {
 
                 <!-- Admin Approval -->
                 <div class="mt-6">
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3">
+                    <h3 class="text-sm font-semibold text-clay-900 mb-3">
                         Admin Approval
                     </h3>
 
@@ -538,7 +535,7 @@ const destroy = (l) => {
 
                 <!-- Cancellation -->
                 <div class="mt-6">
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3">
+                    <h3 class="text-sm font-semibold text-clay-900 mb-3">
                         Cancellation
                     </h3>
 
@@ -558,8 +555,8 @@ const destroy = (l) => {
                 </div>
 
                 <!-- Audit -->
-                <div class="mt-6 pt-5 border-t border-gray-100">
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3">
+                <div class="mt-6 pt-5 border-t border-clay-200">
+                    <h3 class="text-sm font-semibold text-clay-900 mb-3">
                         Record Information
                     </h3>
 
@@ -578,7 +575,7 @@ const destroy = (l) => {
                 <div class="flex justify-end pt-6">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300 hover:bg-gray-50"
+                        class="px-4 py-2 text-sm rounded-clay-lg border border-clay-200 clay-btn-secondary"
                         @click="closeView"
                     >
                         Close

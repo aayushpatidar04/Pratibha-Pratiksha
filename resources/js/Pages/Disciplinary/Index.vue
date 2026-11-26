@@ -51,12 +51,12 @@ const resolve = (a) =>
             >
                 <div>
                     <h1
-                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                        class="text-2xl font-bold text-clay-900 flex items-center gap-2"
                     >
-                        <Gavel class="h-6 w-6 text-blue-600" /> Disciplinary
+                        <Gavel class="h-6 w-6 text-brand-blue-600" /> Disciplinary
                         Records
                     </h1>
-                    <p class="text-sm text-gray-700 mt-0.5">
+                    <p class="text-sm text-clay-600 mt-0.5">
                         Log incidents and warnings issued to residents
                     </p>
                 </div>
@@ -67,7 +67,7 @@ const resolve = (a) =>
 
             <div class="grid grid-cols-2 gap-3 w-64">
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.open }}
@@ -75,20 +75,20 @@ const resolve = (a) =>
                     <p class="text-xs text-gray-600">Open</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-green-600">
                         {{ stats.resolved }}
                     </p>
-                    <p class="text-xs text-gray-600">Resolved</p>
+                    <p class="text-xs text-clay-600">Resolved</p>
                 </div>
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Incident</th>
@@ -99,15 +99,15 @@ const resolve = (a) =>
                     </thead>
                     <tbody class="divide-y divide-gray-100">
                         <tr v-for="a in actions.data" :key="a.id">
-                            <td class="px-4 py-3 font-medium text-gray-900">
+                            <td class="px-4 py-3 font-medium text-clay-900">
                                 {{ a.resident?.first_name }}
                                 {{ a.resident?.last_name }}
                             </td>
                             <td
-                                class="px-4 py-3 text-gray-600 max-w-xs truncate"
+                                class="px-4 py-3 text-clay-600 max-w-xs truncate"
                             >
                                 {{ a.description }}
-                                <span class="text-xs text-gray-600"
+                                <span class="text-xs text-clay-600"
                                     >({{ a.incident_date }})</span
                                 >
                             </td>
@@ -134,7 +134,7 @@ const resolve = (a) =>
                         <tr v-if="!actions.data.length">
                             <td
                                 colspan="5"
-                                class="px-4 py-10 text-center text-gray-600"
+                                class="px-4 py-10 text-center text-clay-600"
                             >
                                 No disciplinary records
                             </td>
@@ -143,41 +143,38 @@ const resolve = (a) =>
                 </table>
                 <div
                     v-if="actions.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in actions.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-clay-lg"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-brand-blue-600 text-white'
+                                    : 'text-clay-600 hover:bg-clay-100'
                             "
                         />
                         <span
                             v-else
                             v-html="link.label"
-                            class="px-3 py-1 text-xs text-gray-300"
+                            class="px-3 py-1 text-xs text-clay-400"
                         />
                     </template>
                 </div>
             </div>
         </div>
 
-        <Modal :show="createOpen" @close="createOpen = false">
-            <form @submit.prevent="submitCreate" class="p-6 space-y-4">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Log Disciplinary Incident
-                </h2>
+        <Modal :show="createOpen" @close="createOpen = false" title="Log Disciplinary Incident">
+            <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
                     <InputLabel value="Resident *" />
                     <select
                         v-model="createForm.resident_id"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     >
                         <option value="" disabled>Select resident</option>
                         <option
@@ -201,7 +198,7 @@ const resolve = (a) =>
                         <InputLabel value="Warning Level *" />
                         <select
                             v-model="createForm.warning_level"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                         >
                             <option value="verbal">Verbal</option>
                             <option value="written">Written</option>
@@ -216,20 +213,20 @@ const resolve = (a) =>
                         v-model="createForm.description"
                         rows="3"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     ></textarea>
                 </div>
                 <div>
                     <InputLabel value="Action Taken" /><textarea
                         v-model="createForm.action_taken"
                         rows="2"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     ></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-clay-lg border border-clay-200 clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel

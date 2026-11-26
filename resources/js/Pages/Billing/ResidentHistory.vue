@@ -105,7 +105,7 @@ const formatCurrency = (amount) => {
                 <h2
                     class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                 >
-                    <History class="h-4 w-4 text-blue-600" /> All Payments
+                    <History class="h-4 w-4 text-brand-blue-600" /> All Payments
                 </h2>
                 <div class="space-y-3">
                     <div
@@ -143,7 +143,7 @@ const formatCurrency = (amount) => {
                                         resident_id: resident.id,
                                     })
                                 "
-                                class="text-xs text-blue-600 hover:underline"
+                                class="text-xs text-brand-blue-600 hover:underline"
                             >
                                 {{ payment.invoice.invoice_number }}
                             </Link>
@@ -180,7 +180,7 @@ const formatCurrency = (amount) => {
                 <h2
                     class="text-sm font-semibold text-gray-900 p-4 border-b flex items-center gap-2"
                 >
-                    <Receipt class="h-4 w-4 text-blue-600" /> Invoice History
+                    <Receipt class="h-4 w-4 text-brand-blue-600" /> Invoice History
                 </h2>
                 <table class="w-full text-sm">
                     <thead class="bg-gray-50 text-gray-700 text-xs uppercase">

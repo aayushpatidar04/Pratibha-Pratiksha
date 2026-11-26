@@ -1262,7 +1262,7 @@ const exportResidents = () => {
                     class="pb-2 -mb-px border-b-2"
                     :class="
                         sub === s.key
-                            ? 'border-blue-600 text-blue-600 font-medium'
+                            ? 'border-blue-600 text-brand-blue-600 font-medium'
                             : 'border-transparent text-gray-700'
                     "
                 >
@@ -1544,7 +1544,7 @@ const exportResidents = () => {
 
                                         <div
                                             v-else
-                                            class="flex h-16 w-16 items-center justify-center rounded-lg border border-gray-100 bg-gray-100 text-lg font-semibold text-gray-600 shadow-sm transition-all duration-200 group-hover:bg-blue-100 group-hover:text-blue-600 group-hover:shadow-md"
+                                            class="flex h-16 w-16 items-center justify-center rounded-lg border border-gray-100 bg-gray-100 text-lg font-semibold text-gray-600 shadow-sm transition-all duration-200 group-hover:bg-blue-100 group-hover:text-brand-blue-600 group-hover:shadow-md"
                                         >
                                             {{ r.first_name?.charAt(0) }}
                                         </div>
@@ -1561,7 +1561,7 @@ const exportResidents = () => {
 
                                     <div class="min-w-0">
                                         <p
-                                            class="truncate font-medium text-gray-900 transition-colors duration-200 group-hover:text-blue-700"
+                                            class="truncate font-medium text-gray-900 transition-colors duration-200 group-hover:text-brand-blue-700"
                                         >
                                             {{ r.first_name }} {{ r.last_name }}
                                         </p>
@@ -1597,7 +1597,7 @@ const exportResidents = () => {
                                     class="flex items-center gap-1.5 text-xs"
                                 >
                                     <DoorOpen
-                                        class="h-3.5 w-3.5 text-blue-500"
+                                        class="h-3.5 w-3.5 text-brand-blue-500"
                                     />
                                     {{ r.current_stay.building?.name }} -
                                     {{ r.current_stay.room?.room_number }} ({{
@@ -1921,7 +1921,7 @@ const exportResidents = () => {
                                 class="relative flex shrink-0 items-center gap-2 rounded-t-xl px-5 py-3 text-sm font-medium transition-colors"
                                 :class="
                                     activeBuildingId === building.id
-                                        ? 'bg-white text-blue-700 shadow-sm'
+                                        ? 'bg-white text-brand-blue-700 shadow-sm'
                                         : 'text-gray-700 hover:bg-white/70 hover:text-gray-800'
                                 "
                                 @click="setActiveBuilding(building)"
@@ -1934,7 +1934,7 @@ const exportResidents = () => {
                                     class="rounded-full px-2 py-0.5 text-[10px] font-semibold"
                                     :class="
                                         activeBuildingId === building.id
-                                            ? 'bg-blue-100 text-blue-700'
+                                            ? 'bg-blue-100 text-brand-blue-700'
                                             : 'bg-gray-200 text-gray-700'
                                     "
                                 >
@@ -1973,7 +1973,7 @@ const exportResidents = () => {
 
                             <div class="flex items-center gap-2 text-xs">
                                 <span
-                                    class="rounded-full bg-blue-50 px-3 py-1.5 font-medium text-blue-700"
+                                    class="rounded-full bg-blue-50 px-3 py-1.5 font-medium text-brand-blue-700"
                                 >
                                     {{
                                         activeHostelBuilding.floors?.length ?? 0
@@ -2022,7 +2022,7 @@ const exportResidents = () => {
                                             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                                             :class="
                                                 isFloorOpen(floor.id)
-                                                    ? 'bg-blue-100 text-blue-700'
+                                                    ? 'bg-blue-100 text-brand-blue-700'
                                                     : 'bg-gray-100 text-gray-700'
                                             "
                                         >
@@ -2113,7 +2113,7 @@ const exportResidents = () => {
                                                     class="flex items-center gap-2"
                                                 >
                                                     <DoorOpen
-                                                        class="h-4 w-4 text-blue-600"
+                                                        class="h-4 w-4 text-brand-blue-600"
                                                     />
 
                                                     <p
@@ -2177,7 +2177,7 @@ const exportResidents = () => {
 
                                                         <div
                                                             v-else
-                                                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[10px] font-semibold text-blue-700"
+                                                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[10px] font-semibold text-brand-blue-700"
                                                         >
                                                             {{
                                                                 bed.resident.name
@@ -2283,7 +2283,7 @@ const exportResidents = () => {
         </div>
 
         <!-- View / basic modal -->
-        <Modal :show="viewOpen" @close="viewOpen = false">
+        <Modal :show="viewOpen" @close="viewOpen = false" title="Resident Details">
             <div
                 v-if="viewing"
                 class="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden bg-white"
@@ -2342,7 +2342,7 @@ const exportResidents = () => {
                         title="Basic Information"
                     >
                         <template #icon>
-                            <User class="h-4 w-4 text-blue-600" />
+                            <User class="h-4 w-4 text-brand-blue-600" />
                         </template>
 
                         <div
@@ -2812,7 +2812,7 @@ const exportResidents = () => {
             </div>
         </Modal>
 
-        <Modal :show="editOpen" @close="editOpen = false">
+        <Modal :show="editOpen" @close="editOpen = false" title="Edit Resident">
             <form
                 v-if="editForm.id"
                 @submit.prevent="updateResident"
@@ -2910,7 +2910,7 @@ const exportResidents = () => {
                             class="inline-flex items-center gap-2 rounded-t-lg border-b-2 px-4 py-3 text-sm font-medium transition-colors"
                             :class="
                                 activeTab === tab.key
-                                    ? 'border-blue-600 bg-blue-50 text-blue-700'
+                                    ? 'border-blue-600 bg-blue-50 text-brand-blue-700'
                                     : 'border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-800'
                             "
                             @click="activeTab = tab.key"
@@ -3074,10 +3074,10 @@ const exportResidents = () => {
                         <div
                             class="rounded-lg border border-blue-100 bg-blue-50 p-4"
                         >
-                            <p class="text-sm font-medium text-blue-800">
+                            <p class="text-sm font-medium text-brand-blue-800">
                                 Resident photo
                             </p>
-                            <p class="mt-1 text-xs text-blue-600">
+                            <p class="mt-1 text-xs text-brand-blue-600">
                                 Click the upload icon near the photo to replace
                                 it. Maximum recommended size: 5 MB.
                             </p>
@@ -3311,7 +3311,7 @@ const exportResidents = () => {
                         <!-- Father Details -->
                         <div class="rounded-xl border border-gray-200 p-4">
                             <div class="mb-4 flex items-center gap-2">
-                                <Users class="h-4 w-4 text-blue-600" />
+                                <Users class="h-4 w-4 text-brand-blue-600" />
 
                                 <div>
                                     <h4
@@ -3457,17 +3457,17 @@ const exportResidents = () => {
                             >
                                 <div class="flex items-start gap-3">
                                     <Building2
-                                        class="mt-0.5 h-5 w-5 shrink-0 text-blue-600"
+                                        class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-600"
                                     />
 
                                     <div>
                                         <p
-                                            class="text-sm font-semibold text-blue-900"
+                                            class="text-sm font-semibold text-brand-blue-900"
                                         >
                                             Room allotment is read-only here
                                         </p>
 
-                                        <p class="mt-1 text-xs text-blue-700">
+                                        <p class="mt-1 text-xs text-brand-blue-700">
                                             Use the dedicated Check-In /
                                             Check-Out or Room Allotment action
                                             to change building, floor, room, or
@@ -4813,12 +4813,12 @@ const exportResidents = () => {
                     <div
                         class="rounded-xl border border-blue-200 bg-blue-50 p-4"
                     >
-                        <h3 class="text-sm font-semibold text-blue-900">
+                        <h3 class="text-sm font-semibold text-brand-blue-900">
                             How the importer works
                         </h3>
 
                         <div
-                            class="mt-2 space-y-1 text-xs leading-5 text-blue-800"
+                            class="mt-2 space-y-1 text-xs leading-5 text-brand-blue-800"
                         >
                             <p>• Resident fields are always imported.</p>
 
@@ -5077,7 +5077,7 @@ const exportResidents = () => {
                 <div class="shrink-0 border-b border-gray-100 px-6 py-4">
                     <div class="flex items-start gap-3">
                         <div
-                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"
+                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-blue-600"
                         >
                             <Calendar class="h-5 w-5" />
                         </div>
@@ -5109,11 +5109,11 @@ const exportResidents = () => {
                     >
                         <div class="flex items-start gap-3">
                             <Clock3
-                                class="mt-0.5 h-5 w-5 shrink-0 text-blue-600"
+                                class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-600"
                             />
 
                             <div>
-                                <p class="text-sm font-semibold text-blue-900">
+                                <p class="text-sm font-semibold text-brand-blue-900">
                                     {{
                                         stayDatesResident.current_stay
                                             .check_in_status
@@ -5122,7 +5122,7 @@ const exportResidents = () => {
                                     }}
                                 </p>
 
-                                <p class="mt-1 text-xs text-blue-700">
+                                <p class="mt-1 text-xs text-brand-blue-700">
                                     <template
                                         v-if="
                                             stayDatesResident.current_stay
@@ -5396,7 +5396,7 @@ const exportResidents = () => {
 
                         <div class="rounded-xl border p-4">
                             <p class="text-xs text-gray-700">Updated</p>
-                            <p class="mt-1 text-2xl font-bold text-blue-600">
+                            <p class="mt-1 text-2xl font-bold text-brand-blue-600">
                                 {{ bulkSummary.residents_updated ?? 0 }}
                             </p>
                         </div>
@@ -5576,7 +5576,7 @@ const exportResidents = () => {
 
                     <div
                         v-else
-                        class="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-100 text-xl font-bold text-blue-700"
+                        class="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-100 text-xl font-bold text-brand-blue-700"
                     >
                         {{ quickContactResident.first_name?.charAt(0) || "R" }}
                     </div>
@@ -5592,7 +5592,7 @@ const exportResidents = () => {
                         </p>
 
                         <span
-                            class="mt-2 inline-flex rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold capitalize text-blue-700"
+                            class="mt-2 inline-flex rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold capitalize text-brand-blue-700"
                         >
                             {{ quickContactResident.status }}
                         </span>
@@ -5625,7 +5625,7 @@ const exportResidents = () => {
                         <button
                             type="button"
                             :disabled="!quickContactResident.phone"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-brand-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
                             title="Copy phone number"
                             @click="
                                 copyContactValue(
@@ -5672,7 +5672,7 @@ const exportResidents = () => {
                                 !quickContactResident.whatsapp_number &&
                                 !quickContactResident.phone
                             "
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-brand-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
                             title="Copy WhatsApp number"
                             @click="
                                 copyContactValue(
@@ -5716,7 +5716,7 @@ const exportResidents = () => {
                         <button
                             type="button"
                             :disabled="!quickContactResident.email"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-brand-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
                             title="Copy email address"
                             @click="
                                 copyContactValue(
@@ -5762,18 +5762,12 @@ const exportResidents = () => {
             </div>
         </Modal>
 
-        <Modal :show="exportOpen" @close="exportOpen = false">
-            <div class="p-6 space-y-5">
-                <div>
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        Export Residents
-                    </h2>
-
-                    <p class="text-xs text-gray-600 mt-1">
-                        Select the columns you want to include in the CSV
-                        export. Current search and filters will also be applied.
-                    </p>
-                </div>
+        <Modal :show="exportOpen" @close="exportOpen = false" title="Export Residents">
+            <div class="p-2 space-y-2">
+                <p class="text-xs text-gray-600 mt-1">
+                    Select the columns you want to include in the CSV
+                    export. Current search and filters will also be applied.
+                </p>
 
                 <!-- Selection controls -->
                 <div
@@ -5787,7 +5781,7 @@ const exportResidents = () => {
                     <div class="flex gap-2">
                         <button
                             type="button"
-                            class="text-xs text-blue-600 hover:underline"
+                            class="text-xs text-brand-blue-600 hover:underline"
                             @click="selectAllExportColumns"
                         >
                             Select All
@@ -5818,7 +5812,7 @@ const exportResidents = () => {
 
                             <button
                                 type="button"
-                                class="text-[11px] text-blue-600 hover:underline"
+                                class="text-[11px] text-brand-blue-600 hover:underline"
                                 @click="
                                     columns.forEach((column) => {
                                         if (
@@ -5851,7 +5845,7 @@ const exportResidents = () => {
                                         )
                                     "
                                     @change="toggleExportColumn(column.key)"
-                                    class="rounded border-gray-300 text-blue-600"
+                                    class="rounded border-gray-300 text-brand-blue-600"
                                 />
 
                                 <span class="text-xs text-gray-700">
@@ -5864,11 +5858,11 @@ const exportResidents = () => {
 
                 <!-- Current filters -->
                 <div class="rounded-lg bg-blue-50 border border-blue-100 p-3">
-                    <p class="text-xs font-medium text-blue-800">
+                    <p class="text-xs font-medium text-brand-blue-800">
                         Export scope
                     </p>
 
-                    <p class="text-[11px] text-blue-700 mt-1">
+                    <p class="text-[11px] text-brand-blue-700 mt-1">
                         Current tab, search and filters will be used.
                     </p>
                 </div>
