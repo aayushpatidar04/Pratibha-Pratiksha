@@ -1201,7 +1201,7 @@ const submitSecurityDepositRefund = () => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="assignForm.processing">
+                    <PrimaryButton :disabled="assignForm.processing" type="submit">
                         Assign Warden
                     </PrimaryButton>
                 </div>
@@ -1242,7 +1242,7 @@ const submitSecurityDepositRefund = () => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="directCheckoutForm.processing" class="bg-emerald-600 hover:bg-emerald-700">
+                    <PrimaryButton :disabled="directCheckoutForm.processing" type="submit" class="bg-emerald-600 hover:bg-emerald-700">
                         Confirm Direct Checkout
                     </PrimaryButton>
                 </div>

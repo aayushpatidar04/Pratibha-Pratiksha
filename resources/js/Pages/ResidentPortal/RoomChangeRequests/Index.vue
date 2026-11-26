@@ -1253,7 +1253,7 @@ const requestedRoomLabel = (requestItem) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="createForm.processing">
+                    <PrimaryButton :disabled="createForm.processing" type="submit">
                         {{
                             createForm.processing
                                 ? "Submitting..."

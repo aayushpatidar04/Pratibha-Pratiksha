@@ -379,7 +379,7 @@ const destroy = (l) => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Submit Request</PrimaryButton
                     >
                 </div>

@@ -293,7 +293,7 @@ const setStatus = (p, status) => router.put(`/gate/${p.id}`, { status });
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Create Pass</PrimaryButton
                     >
                 </div>

@@ -738,7 +738,7 @@ const typeIcon = (type) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="form.processing">
+                    <PrimaryButton :disabled="form.processing" type="submit">
                         {{
                             form.processing
                                 ? "Submitting..."

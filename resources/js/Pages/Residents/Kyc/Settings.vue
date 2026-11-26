@@ -328,15 +328,15 @@ const destroyRequirement = (id) => {
                         </button>
                     </div>
                 </div>
-            </form>
-
+            
             <!-- Save Button -->
-            <div v-if="form.requirements.length" class="flex justify-end">
-                <PrimaryButton :disabled="form.processing" @click="submit">
+            <div v-if="form.requirements.length" class="flex justify-end p-4 border-t border-gray-100">
+                <PrimaryButton :disabled="form.processing" type="submit">
                     <Save class="h-4 w-4 mr-1" />
                     {{ form.processing ? "Saving..." : "Save Changes" }}
                 </PrimaryButton>
             </div>
+        </form>
         </div>
     </AuthenticatedLayout>
 </template>

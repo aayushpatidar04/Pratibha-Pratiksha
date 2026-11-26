@@ -151,7 +151,7 @@ const submit = () => {
             </div>
 
             <div class="flex justify-end">
-                <PrimaryButton :disabled="form.processing"
+                <PrimaryButton :disabled="form.processing" type="submit"
                     >Save Configuration</PrimaryButton
                 >
             </div>

@@ -1346,7 +1346,7 @@ watch(
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="approveForm.processing">{{
+                    <PrimaryButton :disabled="approveForm.processing" type="submit">{{
                         approveForm.processing
                             ? "Approving..."
                             : "Approve & Create Resident"
@@ -1476,7 +1476,7 @@ watch(
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="manualPaymentForm.processing">
+                    <PrimaryButton :disabled="manualPaymentForm.processing" type="submit">
                         {{
                             manualPaymentForm.processing
                                 ? "Saving..."

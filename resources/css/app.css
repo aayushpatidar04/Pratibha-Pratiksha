@@ -2,14 +2,372 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    @apply bg-gray-50;
+@layer base {
+    body {
+        @apply bg-clay-50 text-clay-900 antialiased;
+    }
+
+    * {
+        @apply border-clay-200;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+@layer components {
+    /* Claymorphism card - raised effect */
+    .clay-card {
+        @apply bg-white rounded-clay border border-clay-200 shadow-clay-raised transition-all duration-300 ease-clay;
+    }
+
+    .clay-card:hover {
+        @apply shadow-clay-raised-lg;
+    }
+
+    /* Claymorphism card - pressed effect */
+    .clay-card-pressed {
+        @apply bg-white rounded-clay border border-clay-200 shadow-clay-pressed transition-all duration-150 ease-clay;
+    }
+
+    /* Claymorphism card with brand border gradient */
+    .clay-card-brand {
+        @apply relative bg-white rounded-clay overflow-hidden;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #002375, #045B29) border-box;
+        border: 2px solid transparent;
+        @apply shadow-clay-raised transition-all duration-300 ease-clay;
+    }
+
+    .clay-card-brand:hover {
+        @apply shadow-clay-raised-lg;
+    }
+
+    /* Claymorphism button - primary */
+    .clay-btn-primary {
+        @apply relative inline-flex items-center justify-center gap-2 rounded-clay-sm px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 ease-clay;
+        background: linear-gradient(135deg, #002375, #4338ca);
+        box-shadow: 4px 4px 8px rgba(0, 35, 117, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .clay-btn-primary:hover {
+        box-shadow: 6px 6px 12px rgba(0, 35, 117, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.6);
+        @apply -translate-y-0.5;
+    }
+
+    .clay-btn-primary:active {
+        box-shadow: inset 4px 4px 8px rgba(0, 35, 117, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.3);
+        @apply translate-y-0;
+    }
+
+    .clay-btn-primary:disabled {
+        @apply opacity-50 cursor-not-allowed;
+        box-shadow: 4px 4px 8px rgba(0, 35, 117, 0.2), -4px -4px 8px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Claymorphism button - secondary */
+    .clay-btn-secondary {
+        @apply relative inline-flex items-center justify-center gap-2 rounded-clay-sm px-5 py-2.5 text-sm font-semibold text-clay-700 transition-all duration-200 ease-clay;
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        box-shadow: 4px 4px 8px #cbd5e1, -4px -4px 8px #ffffff;
+        border: 1px solid #e2e8f0;
+    }
+
+    .clay-btn-secondary:hover {
+        box-shadow: 6px 6px 12px #cbd5e1, -6px -6px 12px #ffffff;
+        @apply -translate-y-0.5 bg-clay-50;
+    }
+
+    .clay-btn-secondary:active {
+        box-shadow: inset 4px 4px 8px #cbd5e1, inset -4px -4px 8px #ffffff;
+        @apply translate-y-0 bg-clay-100;
+    }
+
+    .clay-btn-secondary:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+
+    /* Claymorphism button - danger */
+    .clay-btn-danger {
+        @apply relative inline-flex items-center justify-center gap-2 rounded-clay-sm px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 ease-clay;
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+        box-shadow: 4px 4px 8px rgba(220, 38, 38, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .clay-btn-danger:hover {
+        box-shadow: 6px 6px 12px rgba(220, 38, 38, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.6);
+        @apply -translate-y-0.5;
+    }
+
+    .clay-btn-danger:active {
+        box-shadow: inset 4px 4px 8px rgba(220, 38, 38, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.3);
+        @apply translate-y-0;
+    }
+
+    /* Claymorphism button - ghost/outline */
+    .clay-btn-ghost {
+        @apply relative inline-flex items-center justify-center gap-2 rounded-clay-sm px-5 py-2.5 text-sm font-semibold text-clay-700 transition-all duration-200 ease-clay;
+        background: transparent;
+        border: 1px solid transparent;
+    }
+
+    .clay-btn-ghost:hover {
+        @apply bg-clay-100 text-clay-900;
+        box-shadow: 2px 2px 4px #cbd5e1, -2px -2px 4px #ffffff;
+    }
+
+    .clay-btn-ghost:active {
+        @apply bg-clay-200;
+        box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff;
+    }
+
+    .clay-btn-ghost:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+
+    .clay-btn-outline {
+        @apply relative inline-flex items-center justify-center gap-2 rounded-clay-sm px-5 py-2.5 text-sm font-semibold text-brand-blue-700 transition-all duration-200 ease-clay;
+        background: transparent;
+        border: 2px solid #002375;
+    }
+
+    .clay-btn-outline:hover {
+        @apply bg-brand-blue-50 text-brand-blue-800;
+        box-shadow: 2px 2px 4px rgba(0, 35, 117, 0.1), -2px -2px 4px #ffffff;
+    }
+
+    .clay-btn-outline:active {
+        @apply bg-brand-blue-100;
+        box-shadow: inset 2px 2px 4px rgba(0, 35, 117, 0.1), inset -2px -2px 4px #ffffff;
+    }
+
+    .clay-btn-outline:disabled {
+        @apply opacity-50 cursor-not-allowed border-clay-300 text-clay-400;
+    }
+
+    /* Claymorphism input */
+    .clay-input {
+        @apply w-full rounded-clay-sm bg-white border border-clay-200 px-4 py-3 text-clay-900 placeholder-clay-400 transition-all duration-200 ease-clay;
+        box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff;
+    }
+
+    .clay-input:focus {
+        @apply outline-none border-brand-blue-500;
+        box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff, 0 0 0 3px rgba(0, 35, 117, 0.15);
+    }
+
+    .clay-input:disabled {
+        @apply bg-clay-100 cursor-not-allowed;
+    }
+
+    /* Claymorphism label */
+    .clay-label {
+        @apply block mb-2 text-sm font-medium text-clay-700;
+    }
+
+    /* Claymorphism badge */
+    .clay-badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-all duration-200;
+    }
+
+    .clay-badge-blue {
+        @apply clay-badge bg-brand-blue-100 text-brand-blue-800 border border-brand-blue-200;
+        box-shadow: 2px 2px 4px rgba(0, 35, 117, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-green {
+        @apply clay-badge bg-brand-green-100 text-brand-green-800 border border-brand-green-200;
+        box-shadow: 2px 2px 4px rgba(4, 91, 41, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-amber {
+        @apply clay-badge bg-amber-100 text-amber-800 border border-amber-200;
+        box-shadow: 2px 2px 4px rgba(245, 158, 11, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-red {
+        @apply clay-badge bg-red-100 text-red-800 border border-red-200;
+        box-shadow: 2px 2px 4px rgba(220, 38, 38, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-indigo {
+        @apply clay-badge bg-indigo-100 text-indigo-800 border border-indigo-200;
+        box-shadow: 2px 2px 4px rgba(79, 70, 229, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-gray {
+        @apply clay-badge bg-clay-100 text-clay-700 border border-clay-200;
+        box-shadow: 2px 2px 4px #cbd5e1, -2px -2px 4px #ffffff;
+    }
+
+    .clay-badge-pink {
+        @apply clay-badge bg-pink-100 text-pink-800 border border-pink-200;
+        box-shadow: 2px 2px 4px rgba(236, 72, 153, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-purple {
+        @apply clay-badge bg-purple-100 text-purple-800 border border-purple-200;
+        box-shadow: 2px 2px 4px rgba(168, 85, 247, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .clay-badge-teal {
+        @apply clay-badge bg-teal-100 text-teal-800 border border-teal-200;
+        box-shadow: 2px 2px 4px rgba(20, 184, 166, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Claymorphism dropdown/menu */
+    .clay-dropdown {
+        @apply absolute z-50 mt-2 rounded-clay bg-white border border-clay-200 shadow-clay-raised-lg overflow-hidden;
+    }
+
+    .clay-dropdown-item {
+        @apply flex w-full items-center gap-3 px-4 py-2.5 text-sm text-clay-700 transition-colors hover:bg-clay-50;
+    }
+
+    /* Claymorphism modal */
+    .clay-modal {
+        @apply bg-white rounded-clay-xl shadow-clay-raised-xl border border-clay-200;
+    }
+
+    .clay-modal-overlay {
+        @apply fixed inset-0 bg-clay-900/30 backdrop-blur-sm;
+    }
+
+    /* Claymorphism sidebar */
+    .clay-sidebar {
+        @apply bg-white border-r border-clay-200 shadow-clay-raised;
+    }
+
+    /* Claymorphism header */
+    .clay-header {
+        @apply sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-clay-200 shadow-clay-raised-sm;
+    }
+
+    /* Claymorphism avatar/icon container */
+    .clay-avatar {
+        @apply flex items-center justify-center rounded-clay-sm;
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        box-shadow: 4px 4px 8px #cbd5e1, -4px -4px 8px #ffffff;
+    }
+
+    .clay-avatar-brand-blue {
+        @apply clay-avatar text-brand-blue-600;
+        box-shadow: 4px 4px 8px rgba(0, 35, 117, 0.15), -4px -4px 8px #ffffff;
+    }
+
+    .clay-avatar-brand-green {
+        @apply clay-avatar text-brand-green-600;
+        box-shadow: 4px 4px 8px rgba(4, 91, 41, 0.15), -4px -4px 8px #ffffff;
+    }
+
+    /* Claymorphism stat card */
+    .clay-stat-card {
+        @apply clay-card p-5;
+    }
+
+    /* Claymorphism section card */
+    .clay-section {
+        @apply clay-card p-5 sm:p-6;
+    }
+
+    /* Claymorphism table */
+    .clay-table {
+        @apply w-full;
+    }
+
+    .clay-table th {
+        @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-clay-500 bg-clay-50;
+    }
+
+    .clay-table td {
+        @apply px-4 py-3 text-sm text-clay-700 border-t border-clay-100;
+    }
+
+    .clay-table tr:hover td {
+        @apply bg-clay-50/50;
+    }
+
+    /* Claymorphism pagination */
+    .clay-pagination {
+        @apply flex items-center gap-1;
+    }
+
+    .clay-pagination-btn {
+        @apply flex h-9 w-9 items-center justify-center rounded-clay-sm text-sm font-medium text-clay-700 transition-all duration-200;
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        box-shadow: 2px 2px 4px #cbd5e1, -2px -2px 4px #ffffff;
+        border: 1px solid #e2e8f0;
+    }
+
+    .clay-pagination-btn:hover {
+        @apply -translate-y-0.5;
+        box-shadow: 4px 4px 8px #cbd5e1, -4px -4px 8px #ffffff;
+    }
+
+    .clay-pagination-btn.active {
+        @apply text-white;
+        background: linear-gradient(135deg, #002375, #4338ca);
+        box-shadow: 2px 2px 4px rgba(0, 35, 117, 0.3), -2px -2px 4px rgba(255, 255, 255, 0.3);
+        border-color: transparent;
+    }
+
+    /* Claymorphism toast */
+    .clay-toast {
+        @apply clay-card-brand p-4;
+    }
+
+    /* Claymorphism empty state */
+    .clay-empty {
+        @apply flex flex-col items-center justify-center gap-3 rounded-clay p-8 text-center;
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        box-shadow: inset 4px 4px 8px #cbd5e1, inset -4px -4px 8px #ffffff;
+    }
 }
-::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 rounded-full;
+
+@layer utilities {
+    /* Claymorphism gradient border utility */
+    .gradient-border {
+        position: relative;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #002375, #045B29) border-box;
+        border: 1px solid transparent;
+    }
+
+    .gradient-border-blue {
+        position: relative;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #002375, #4338ca) border-box;
+        border: 1px solid transparent;
+    }
+
+    .gradient-border-green {
+        position: relative;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #045B29, #16a34a) border-box;
+        border: 1px solid transparent;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 2px;
+        height: 2px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-clay-100;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-brand-blue-800 rounded-full border-2 border-clay-100;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-clay-400;
+    }
+
+    /* Focus visible for accessibility */
+    .focus-visible-ring:focus-visible {
+        @apply outline-none ring-2 ring-brand-blue-500 ring-offset-2 ring-offset-white;
+    }
 }

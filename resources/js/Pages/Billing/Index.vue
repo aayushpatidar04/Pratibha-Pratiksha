@@ -1749,7 +1749,7 @@ function selectApplication(id) {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Create Invoice</PrimaryButton
                     >
                 </div>
@@ -2012,6 +2012,7 @@ function selectApplication(id) {
                     </button>
                     <PrimaryButton
                         :disabled="waiveForm.processing"
+                        type="submit"
                         class="bg-amber-600 hover:bg-amber-700"
                     >
                         <CheckCircle class="h-4 w-4 mr-1" /> Waive Late Fee

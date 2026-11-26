@@ -837,7 +837,7 @@ const total = computed(() => {
                                 >Cancel</SecondaryButton
                             >
                         </Link>
-                        <PrimaryButton :disabled="form.processing">
+                        <PrimaryButton :disabled="form.processing" type="submit">
                             <Save class="w-4 h-4 mr-2" /> Save Changes
                         </PrimaryButton>
                     </div>

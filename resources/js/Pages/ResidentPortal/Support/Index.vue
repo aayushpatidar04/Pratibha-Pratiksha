@@ -798,7 +798,7 @@ const humanize = (value) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="form.processing">
+                    <PrimaryButton :disabled="form.processing" type="submit">
                         <Send class="mr-2 h-4 w-4" />
 
                         {{

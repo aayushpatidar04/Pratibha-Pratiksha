@@ -2,17 +2,16 @@
 import { Link } from '@inertiajs/vue3';
 
 defineProps({
-    href: {
-        type: String,
-        required: true,
-    },
+    href: { type: String, required: true },
+    dangerous: { type: Boolean, default: false },
 });
 </script>
 
 <template>
     <Link
         :href="href"
-        class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 transition duration-150 ease-in-out hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+        class="block w-full px-4 py-2.5 text-sm text-clay-700 transition-colors hover:bg-clay-50 hover:text-clay-900"
+        :class="dangerous ? 'text-red-600 hover:bg-red-50' : ''"
     >
         <slot />
     </Link>

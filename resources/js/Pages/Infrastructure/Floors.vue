@@ -128,7 +128,7 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" class="px-4 py-2 text-sm rounded-lg border border-gray-300"
                         @click="createOpen = false">Cancel</button>
-                    <PrimaryButton :disabled="createForm.processing">Create Floor</PrimaryButton>
+                    <PrimaryButton :disabled="createForm.processing" type="submit">Create Floor</PrimaryButton>
                 </div>
             </form>
         </Modal>
@@ -149,7 +149,7 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
                 <div s="flex justify-end gap-2 pt-2">
                     <button type="button" class="px-4 py-2 text-sm rounded-lg border border-gray-300"
                         @click="editOpen = false">Cancel</button>
-                    <PrimaryButton :disabled="editForm.processing">Save Changes</PrimaryButton>
+                    <PrimaryButton :disabled="editForm.processing" type="submit">Save Changes</PrimaryButton>
                 </div>
             </form>
         </Modal>

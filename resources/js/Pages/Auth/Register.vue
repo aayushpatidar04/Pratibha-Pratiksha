@@ -15,46 +15,39 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-
         <Head title="Register" />
 
-        <h1 class="text-xl font-bold text-gray-900 mb-1">Create an account</h1>
-        <p class="text-sm text-gray-700 mb-6">Set up your admin account to get started</p>
+        <h1 class="mb-1 text-xl font-bold text-clay-900">Create an account</h1>
+        <p class="mb-6 text-sm text-clay-600">Set up your admin account to get started</p>
 
-        <form @submit.prevent="submit" class="space-y-4">
+        <form @submit.prevent="submit" class="space-y-5">
             <div>
                 <InputLabel for="name" value="Full Name" />
-                <TextInput id="name" v-model="form.name" required autofocus autocomplete="name" />
+                <TextInput id="name" v-model="form.name" required autofocus autocomplete="name" :error="form.errors.name" />
                 <InputError :message="form.errors.name" />
             </div>
 
             <div>
                 <InputLabel for="email" value="Email" />
-                <TextInput id="email" type="email" v-model="form.email" required autocomplete="username" />
+                <TextInput id="email" type="email" v-model="form.email" required autocomplete="username" :error="form.errors.email" />
                 <InputError :message="form.errors.email" />
             </div>
 
             <div>
                 <InputLabel for="password" value="Password" />
-                <TextInput id="password" type="password" v-model="form.password" required autocomplete="new-password" />
+                <TextInput id="password" type="password" v-model="form.password" required autocomplete="new-password" :error="form.errors.password" />
                 <InputError :message="form.errors.password" />
             </div>
 
             <div>
                 <InputLabel for="password_confirmation" value="Confirm Password" />
-                <TextInput id="password_confirmation" type="password" v-model="form.password_confirmation" required
-                    autocomplete="new-password" />
+                <TextInput id="password_confirmation" type="password" v-model="form.password_confirmation" required autocomplete="new-password" :error="form.errors.password_confirmation" />
                 <InputError :message="form.errors.password_confirmation" />
             </div>
 
-            <PrimaryButton class="w-full justify-center" :disabled="form.processing">
-                Register
-            </PrimaryButton>
+            <PrimaryButton type="submit" class="w-full justify-center" :disabled="form.processing" variant="primary" size="lg">Register</PrimaryButton>
 
-            <p class="text-center text-sm text-gray-700">
-                Already have an account?
-                <Link href="/login" class="text-blue-600 hover:underline">Log in</Link>
-            </p>
+            <p class="text-center text-sm text-clay-600">Already have an account? <Link href="/login" class="text-brand-blue-600 hover:text-brand-blue-700 transition-colors">Log in</Link></p>
         </form>
     </GuestLayout>
 </template>

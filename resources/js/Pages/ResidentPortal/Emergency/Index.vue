@@ -957,7 +957,7 @@ const activeAlert = computed(() => {
                         Cancel
                     </button>
 
-                    <PrimaryButton class="!bg-red-600 hover:!bg-red-700">
+                    <PrimaryButton class="!bg-red-600 hover:!bg-red-700" type="submit">
                         <Siren class="mr-2 h-4 w-4" />
                         Continue
                     </PrimaryButton>

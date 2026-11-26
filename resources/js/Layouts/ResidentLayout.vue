@@ -25,8 +25,10 @@ import {
     UtensilsCrossed,
     WalletCards,
     X,
+    ChevronRight,
 } from "lucide-vue-next";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import PrimaryButton from "@/Components/PrimaryButton.vue";
 
 defineProps({
     title: {
@@ -90,12 +92,12 @@ const notificationIcon = (type) => {
 const notificationTone = (tone) => {
     return (
         {
-            red: "bg-red-50 text-red-600",
-            green: "bg-emerald-50 text-emerald-600",
-            amber: "bg-amber-50 text-amber-600",
-            purple: "bg-purple-50 text-purple-600",
-            indigo: "bg-indigo-50 text-indigo-600",
-        }[tone] || "bg-slate-50 text-slate-600"
+            red: "clay-badge-red",
+            green: "clay-badge-green",
+            amber: "clay-badge-amber",
+            purple: "clay-badge-purple",
+            indigo: "clay-badge-indigo",
+        }[tone] || "clay-badge-gray"
     );
 };
 
@@ -162,14 +164,25 @@ const dismissToast = () => {
 const toastClasses = computed(() => {
     return (
         {
-            success: "border-emerald-200 bg-emerald-50 text-emerald-900",
+            success: "clay-card-brand border-brand-green-200",
 
-            error: "border-red-200 bg-red-50 text-red-900",
+            error: "clay-card-brand border-red-200",
 
-            warning: "border-amber-200 bg-amber-50 text-amber-900",
+            warning: "clay-card-brand border-amber-200",
 
-            info: "border-blue-200 bg-blue-50 text-blue-900",
-        }[toast.value?.type] || "border-slate-200 bg-white text-slate-900"
+            info: "clay-card-brand border-brand-blue-200",
+        }[toast.value?.type] || "clay-card-brand border-clay-200"
+    );
+});
+
+const toastIcon = computed(() => {
+    return (
+        {
+            success: CheckCircle2,
+            error: Siren,
+            warning: AlertTriangle,
+            info: Bell,
+        }[toast.value?.type] || Bell
     );
 });
 
@@ -205,22 +218,16 @@ watch(
     () => {
         if (flash.value?.success) {
             showToast("success", flash.value.success);
-
             return;
         }
-
         if (flash.value?.error) {
             showToast("error", flash.value.error);
-
             return;
         }
-
         if (flash.value?.warning) {
             showToast("warning", flash.value.warning);
-
             return;
         }
-
         if (flash.value?.info) {
             showToast("info", flash.value.info);
         }
@@ -232,21 +239,24 @@ watch(
 
 onMounted(() => {
     document.addEventListener("keydown", handleEscape);
-
     document.addEventListener("click", handleDocumentClick);
 });
 
 onBeforeUnmount(() => {
     document.removeEventListener("keydown", handleEscape);
-
     document.removeEventListener("click", handleDocumentClick);
-
     clearTimeout(toastTimer);
 });
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-100 pb-20 lg:pb-0">
+    <div class="min-h-screen bg-clay-50 pb-20 lg:pb-0 relative">
+        <!-- Decorative background -->
+        <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none lg:hidden">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-brand-blue-100/50 rounded-full blur-3xl" />
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-brand-green-100/50 rounded-full blur-3xl" />
+        </div>
+
         <!-- Global toast -->
         <Transition
             enter-active-class="transition duration-300 ease-out"
@@ -258,29 +268,28 @@ onBeforeUnmount(() => {
         >
             <div
                 v-if="toast"
-                class="fixed right-4 top-20 z-[100] w-[calc(100%-2rem)] max-w-sm rounded-2xl border p-4 shadow-2xl"
+                class="fixed right-4 top-20 z-[100] w-[calc(100%-2rem)] max-w-sm rounded-clay-xl border p-4 shadow-clay-raised-xl"
                 :class="toastClasses"
             >
                 <div class="flex items-start gap-3">
-                    <CheckCircle2
+                    <component
+                        :is="toastIcon"
                         v-if="toast.type === 'success'"
-                        class="mt-0.5 h-5 w-5 shrink-0"
+                        class="mt-0.5 h-5 w-5 shrink-0 text-brand-green-600"
                     />
-
                     <Siren
                         v-else-if="toast.type === 'error'"
-                        class="mt-0.5 h-5 w-5 shrink-0"
+                        class="mt-0.5 h-5 w-5 shrink-0 text-red-600"
                     />
+                    <Bell v-else class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-600" />
 
-                    <Bell v-else class="mt-0.5 h-5 w-5 shrink-0" />
-
-                    <p class="min-w-0 flex-1 text-sm font-semibold leading-5">
+                    <p class="min-w-0 flex-1 text-sm font-semibold leading-5 text-clay-900">
                         {{ toast.message }}
                     </p>
 
                     <button
                         type="button"
-                        class="rounded-lg p-1 opacity-60 hover:bg-black/5 hover:opacity-100"
+                        class="clay-btn-ghost rounded-lg p-1 opacity-60 hover:bg-clay-100 hover:opacity-100 transition-colors"
                         @click="dismissToast"
                     >
                         <X class="h-4 w-4" />
@@ -292,87 +301,65 @@ onBeforeUnmount(() => {
         <!-- Mobile overlay -->
         <div
             v-if="mobileSidebarOpen"
-            class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"
+            class="fixed inset-0 z-40 bg-clay-900/50 backdrop-blur-sm lg:hidden"
             @click="closeMobileSidebar"
         ></div>
 
         <!-- Sidebar -->
         <aside
-            class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-clay-200 bg-white transition-transform duration-300 ease-clay clay-sidebar"
             :class="mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'"
         >
-            <div
-                class="flex items-center justify-between border-b border-slate-100 px-5 py-3"
-            >
+            <div class="flex items-center justify-between border-b border-clay-100 px-5 py-4">
                 <Link
                     :href="route('resident.dashboard')"
                     class="flex items-center gap-3"
                     @click="closeMobileSidebar"
                 >
-                    <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm"
-                    >
+                    <div class="clay-avatar-brand-blue h-10 w-10">
                         <Building2 class="h-5 w-5" />
                     </div>
 
                     <div>
-                        <p class="text-sm font-bold text-slate-900">
-                            Pratibha Pratiksha
-                        </p>
-
-                        <p
-                            class="text-[10px] uppercase tracking-wider text-slate-400"
-                        >
-                            Resident Portal
-                        </p>
+                        <p class="text-sm font-bold text-clay-900">Pratibha Pratiksha</p>
+                        <p class="text-[10px] uppercase tracking-wider text-clay-400">Resident Portal</p>
                     </div>
                 </Link>
 
                 <button
                     type="button"
-                    class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden"
+                    class="clay-btn-ghost rounded-lg p-2 text-clay-500 hover:text-clay-700 lg:hidden"
                     @click="closeMobileSidebar"
                 >
                     <X class="h-5 w-5" />
                 </button>
             </div>
 
-            <div class="border-b border-slate-100 px-5 py-4">
+            <div class="border-b border-clay-100 px-5 py-4">
                 <div class="flex items-center gap-3">
-                    <img
-                        v-if="resident?.photo_url"
-                        :src="`/storage/${resident.photo_url}`"
-                        class="h-11 w-11 rounded-xl object-cover"
-                        alt="Resident"
-                    />
-
+                    <div v-if="resident?.photo_url" class="relative">
+                        <img
+                            :src="`/storage/${resident.photo_url}`"
+                            class="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow-clay-raised-sm"
+                            alt="Resident"
+                        />
+                    </div>
                     <div
                         v-else
-                        class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 font-bold text-indigo-700"
+                        class="clay-avatar-brand-blue h-11 w-11 font-bold text-brand-blue-700"
                     >
                         {{ residentInitial }}
                     </div>
 
                     <div class="min-w-0">
-                        <p
-                            class="truncate text-sm font-semibold text-slate-900"
-                        >
-                            {{ resident?.name }}
-                        </p>
-
-                        <p class="truncate text-xs text-slate-400">
-                            {{ resident?.resident_code }}
-                        </p>
+                        <p class="truncate text-sm font-semibold text-clay-900">{{ resident?.name }}</p>
+                        <p class="truncate text-xs text-clay-400">{{ resident?.resident_code }}</p>
                     </div>
                 </div>
             </div>
 
             <nav class="flex-1 space-y-1 overflow-y-auto p-4">
-                <p
-                    class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400"
-                >
-                    Overview
-                </p>
+                <p class="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-clay-400">Overview</p>
 
                 <NavItem
                     :href="route('resident.dashboard')"
@@ -396,11 +383,7 @@ onBeforeUnmount(() => {
                     </template>
                 </NavItem>
 
-                <p
-                    class="mb-2 mt-5 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400"
-                >
-                    Finance
-                </p>
+                <p class="mb-2 mt-5 px-3 text-[10px] font-semibold uppercase tracking-wider text-clay-400">Finance</p>
 
                 <NavItem
                     :href="route('resident.billing.index')"
@@ -424,11 +407,7 @@ onBeforeUnmount(() => {
                     </template>
                 </NavItem>
 
-                <p
-                    class="mb-2 mt-5 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400"
-                >
-                    Services
-                </p>
+                <p class="mb-2 mt-5 px-3 text-[10px] font-semibold uppercase tracking-wider text-clay-400">Services</p>
 
                 <NavItem
                     :href="route('resident.leaves.index')"
@@ -470,17 +449,9 @@ onBeforeUnmount(() => {
                 </NavItem>
 
                 <NavItem
-                    :href="
-                        route(
-                            'resident.checkout-requests.index',
-                        )
-                    "
+                    :href="route('resident.checkout-requests.index')"
                     label="Checkout Request"
-                    :active="
-                        isActive(
-                            'resident.checkout-requests.*',
-                        )
-                    "
+                    :active="isActive('resident.checkout-requests.*')"
                     @click="closeMobileSidebar"
                 >
                     <template #icon>
@@ -547,11 +518,7 @@ onBeforeUnmount(() => {
                     </template>
                 </NavItem>
 
-                <p
-                    class="mb-2 mt-5 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400"
-                >
-                    Account
-                </p>
+                <p class="mb-2 mt-5 px-3 text-[10px] font-semibold uppercase tracking-wider text-clay-400">Account</p>
 
                 <NavItem
                     :href="route('resident.profile.index')"
@@ -576,22 +543,16 @@ onBeforeUnmount(() => {
                 </NavItem>
             </nav>
 
-            <div class="border-t border-slate-100 p-4">
+            <div class="border-t border-clay-100 p-4">
                 <Link
                     :href="route('resident.emergency.index')"
-                    class="block rounded-xl border border-red-100 bg-red-50 p-3 transition hover:bg-red-100"
+                    class="block clay-card-brand border-red-200 p-3 transition-all hover:shadow-clay-raised-lg"
                 >
                     <div class="flex items-center gap-2">
                         <Siren class="h-4 w-4 text-red-600" />
-
-                        <p class="text-xs font-semibold text-red-900">
-                            Need urgent assistance?
-                        </p>
+                        <p class="text-xs font-semibold text-red-900">Need urgent assistance?</p>
                     </div>
-
-                    <p class="mt-1 text-[11px] leading-4 text-red-600">
-                        Raise an emergency alert for immediate hostel support.
-                    </p>
+                    <p class="mt-1 text-[11px] leading-4 text-red-600">Raise an emergency alert for immediate hostel support.</p>
                 </Link>
             </div>
         </aside>
@@ -602,54 +563,34 @@ onBeforeUnmount(() => {
             <Link
                 v-if="activeEmergency"
                 :href="route('resident.emergency.index')"
-                class="sticky top-0 z-40 flex items-center justify-between gap-3 bg-red-700 px-4 py-2 text-white lg:px-6"
+                class="sticky top-0 z-40 flex items-center justify-between gap-3 bg-red-700 px-4 py-2 text-white lg:px-6 shadow-clay-raised-sm"
             >
                 <div class="flex min-w-0 items-center gap-2">
                     <span class="relative flex h-3 w-3 shrink-0">
-                        <span
-                            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"
-                        ></span>
-
-                        <span
-                            class="relative inline-flex h-3 w-3 rounded-full bg-white"
-                        ></span>
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex h-3 w-3 rounded-full bg-white"></span>
                     </span>
-
-                    <p class="truncate text-xs font-bold">
-                        ACTIVE EMERGENCY:
-                        {{
-                            String(activeEmergency.category)
-                                .replaceAll("_", " ")
-                                .toUpperCase()
-                        }}
-                    </p>
+                    <p class="truncate text-xs font-bold">ACTIVE EMERGENCY: {{ String(activeEmergency.category).replaceAll("_", " ").toUpperCase() }}</p>
                 </div>
-
                 <span class="shrink-0 text-xs font-semibold"> View Alert </span>
             </Link>
 
             <header
-                class="sticky z-30 flex h-[72px] items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6"
+                class="sticky z-30 flex h-[72px] items-center justify-between border-b border-clay-200 bg-white/95 backdrop-blur clay-header px-4 sm:px-6"
                 :class="activeEmergency ? 'top-8' : 'top-0'"
             >
                 <div class="flex min-w-0 items-center gap-3">
                     <button
                         type="button"
-                        class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden"
+                        class="clay-btn-ghost rounded-xl p-2 text-clay-500 hover:text-clay-700 lg:hidden"
                         @click="mobileSidebarOpen = true"
                     >
                         <Menu class="h-5 w-5" />
                     </button>
 
                     <div class="min-w-0">
-                        <h1 class="truncate text-lg font-bold text-slate-900">
-                            {{ title }}
-                        </h1>
-
-                        <p class="hidden text-xs text-slate-400 sm:block">
-                            Welcome back,
-                            {{ resident?.first_name }}
-                        </p>
+                        <h1 class="truncate text-lg font-bold text-clay-900">{{ title }}</h1>
+                        <p class="hidden text-xs text-clay-400 sm:block">Welcome back, {{ resident?.first_name }}</p>
                     </div>
                 </div>
 
@@ -658,20 +599,16 @@ onBeforeUnmount(() => {
                     <div class="relative" data-notification-dropdown>
                         <button
                             type="button"
-                            class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50"
+                            class="relative flex h-10 w-10 items-center justify-center rounded-xl clay-avatar text-clay-500 transition-colors"
                             @click.stop="notificationOpen = !notificationOpen"
                         >
                             <Bell class="h-4 w-4" />
 
                             <span
                                 v-if="notificationCount > 0"
-                                class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white"
+                                class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white shadow-clay-raised-sm"
                             >
-                                {{
-                                    notificationCount > 99
-                                        ? "99+"
-                                        : notificationCount
-                                }}
+                                {{ notificationCount > 99 ? "99+" : notificationCount }}
                             </span>
                         </button>
 
@@ -685,102 +622,44 @@ onBeforeUnmount(() => {
                         >
                             <div
                                 v-if="notificationOpen"
-                                class="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+                                class="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-clay-lg clay-dropdown border-clay-200"
                             >
-                                <div
-                                    class="flex items-center justify-between border-b border-slate-100 px-4 py-3"
-                                >
+                                <div class="flex items-center justify-between border-b border-clay-100 px-4 py-3">
                                     <div>
-                                        <p
-                                            class="text-sm font-bold text-slate-900"
-                                        >
-                                            Notifications
-                                        </p>
-
-                                        <p class="text-[10px] text-slate-400">
-                                            Recent portal activity
-                                        </p>
+                                        <p class="text-sm font-bold text-clay-900">Notifications</p>
+                                        <p class="text-[10px] text-clay-400">Recent portal activity</p>
                                     </div>
-
-                                    <span
-                                        v-if="notificationCount"
-                                        class="rounded-full bg-red-50 px-2 py-1 text-[10px] font-bold text-red-600"
-                                    >
-                                        {{ notificationCount }}
-                                        new
-                                    </span>
+                                    <span v-if="notificationCount" class="clay-badge-red">{{ notificationCount }} new</span>
                                 </div>
 
-                                <div
-                                    v-if="notifications.length"
-                                    class="max-h-96 divide-y divide-slate-100 overflow-y-auto"
-                                >
+                                <div v-if="notifications.length" class="max-h-96 divide-y divide-clay-100 overflow-y-auto">
                                     <button
                                         v-for="notification in notifications"
                                         :key="notification.id"
                                         type="button"
-                                        class="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-slate-50"
+                                        class="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-clay-50"
                                         @click="openNotification(notification)"
                                     >
-                                        <div
-                                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                                            :class="
-                                                notificationTone(
-                                                    notification.tone,
-                                                )
-                                            "
-                                        >
-                                            <component
-                                                :is="
-                                                    notificationIcon(
-                                                        notification.type,
-                                                    )
-                                                "
-                                                class="h-4 w-4"
-                                            />
+                                        <div class="clay-avatar h-9 w-9 shrink-0" :class="notificationTone(notification.tone)">
+                                            <component :is="notificationIcon(notification.type)" class="h-4 w-4" />
                                         </div>
 
                                         <div class="min-w-0 flex-1">
-                                            <p
-                                                class="truncate text-xs font-bold text-slate-900"
-                                            >
-                                                {{ notification.title }}
-                                            </p>
-
-                                            <p
-                                                class="mt-1 line-clamp-2 text-[11px] leading-4 text-slate-500"
-                                            >
-                                                {{ notification.message }}
-                                            </p>
-
-                                            <p
-                                                class="mt-1 text-[10px] text-slate-400"
-                                            >
-                                                {{
-                                                    formatRelativeTime(
-                                                        notification.created_at,
-                                                    )
-                                                }}
-                                            </p>
+                                            <p class="truncate text-xs font-bold text-clay-900">{{ notification.title }}</p>
+                                            <p class="mt-1 line-clamp-2 text-[11px] leading-4 text-clay-500">{{ notification.message }}</p>
+                                            <p class="mt-1 text-[10px] text-clay-400">{{ formatRelativeTime(notification.created_at) }}</p>
                                         </div>
                                     </button>
                                 </div>
 
                                 <div v-else class="px-5 py-10 text-center">
-                                    <Bell
-                                        class="mx-auto h-9 w-9 text-slate-300"
-                                    />
-
-                                    <p
-                                        class="mt-2 text-sm font-semibold text-slate-600"
-                                    >
-                                        No recent notifications
-                                    </p>
+                                    <Bell class="mx-auto h-9 w-9 text-clay-300" />
+                                    <p class="mt-2 text-sm font-semibold text-clay-600">No recent notifications</p>
                                 </div>
 
                                 <Link
                                     :href="route('resident.notices.index')"
-                                    class="flex items-center justify-center gap-2 border-t border-slate-100 px-4 py-3 text-xs font-semibold text-indigo-600 hover:bg-indigo-50"
+                                    class="flex items-center justify-center gap-2 border-t border-clay-100 px-4 py-3 text-xs font-semibold text-brand-blue-600 hover:bg-brand-blue-50 transition-colors"
                                     @click="notificationOpen = false"
                                 >
                                     View All Notices
@@ -801,17 +680,11 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Mobile bottom navigation -->
-        <nav
-            class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden"
-        >
+        <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-clay-200 bg-white/95 backdrop-blur px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(15,23,42,0.08)] lg:hidden">
             <Link
                 :href="route('resident.dashboard')"
-                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold"
-                :class="
-                    isActive('resident.dashboard')
-                        ? 'text-indigo-600'
-                        : 'text-slate-400'
-                "
+                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold transition-colors"
+                :class="isActive('resident.dashboard') ? 'text-brand-blue-600' : 'text-clay-400'"
             >
                 <LayoutGrid class="h-5 w-5" />
                 Home
@@ -819,12 +692,8 @@ onBeforeUnmount(() => {
 
             <Link
                 :href="route('resident.billing.index')"
-                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold"
-                :class="
-                    isActive('resident.billing.*')
-                        ? 'text-indigo-600'
-                        : 'text-slate-400'
-                "
+                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold transition-colors"
+                :class="isActive('resident.billing.*') ? 'text-brand-blue-600' : 'text-clay-400'"
             >
                 <CreditCard class="h-5 w-5" />
                 Billing
@@ -832,37 +701,23 @@ onBeforeUnmount(() => {
 
             <Link
                 :href="route('resident.notices.index')"
-                class="relative flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold"
-                :class="
-                    isActive('resident.notices.*')
-                        ? 'text-indigo-600'
-                        : 'text-slate-400'
-                "
+                class="relative flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold transition-colors"
+                :class="isActive('resident.notices.*') ? 'text-brand-blue-600' : 'text-clay-400'"
             >
                 <Megaphone class="h-5 w-5" />
-
                 <span
                     v-if="counts.unread_notices"
                     class="absolute right-5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[8px] text-white"
                 >
-                    {{
-                        Number(counts.unread_notices) > 9
-                            ? "9+"
-                            : counts.unread_notices
-                    }}
+                    {{ Number(counts.unread_notices) > 9 ? "9+" : counts.unread_notices }}
                 </span>
-
                 Notices
             </Link>
 
             <Link
                 :href="route('resident.leaves.index')"
-                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold"
-                :class="
-                    isActive('resident.leaves.*')
-                        ? 'text-indigo-600'
-                        : 'text-slate-400'
-                "
+                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold transition-colors"
+                :class="isActive('resident.leaves.*') ? 'text-brand-blue-600' : 'text-clay-400'"
             >
                 <CalendarDays class="h-5 w-5" />
                 Leaves
@@ -870,7 +725,7 @@ onBeforeUnmount(() => {
 
             <button
                 type="button"
-                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold text-slate-400"
+                class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-semibold text-clay-400"
                 @click="mobileSidebarOpen = true"
             >
                 <Menu class="h-5 w-5" />

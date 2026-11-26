@@ -267,7 +267,7 @@ const destroy = (v) => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Add Vehicle</PrimaryButton
                     >
                 </div>
@@ -318,7 +318,7 @@ const destroy = (v) => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="editForm.processing"
+                    <PrimaryButton :disabled="editForm.processing" type="submit"
                         >Save Changes</PrimaryButton
                     >
                 </div>

@@ -984,7 +984,7 @@ const updateExpectedCheckout = () => {
                     <div
                         class="mt-6 flex justify-end border-t border-slate-100 pt-5"
                     >
-                        <PrimaryButton :disabled="profileForm.processing">
+                        <PrimaryButton :disabled="profileForm.processing" type="submit">
                             <Save class="mr-2 h-4 w-4" />
 
                             {{
@@ -1150,7 +1150,7 @@ const updateExpectedCheckout = () => {
                     <div
                         class="mt-6 flex justify-end border-t border-slate-100 pt-5"
                     >
-                        <PrimaryButton :disabled="profileForm.processing">
+                        <PrimaryButton :disabled="profileForm.processing" type="submit">
                             <Save class="mr-2 h-4 w-4" />
 
                             {{
@@ -1428,7 +1428,7 @@ const updateExpectedCheckout = () => {
                     <div
                         class="mt-6 flex justify-end border-t border-slate-100 pt-5"
                     >
-                        <PrimaryButton :disabled="profileForm.processing">
+                        <PrimaryButton :disabled="profileForm.processing" type="submit">
                             <Save class="mr-2 h-4 w-4" />
 
                             {{
@@ -1629,7 +1629,7 @@ const updateExpectedCheckout = () => {
                         </div>
 
                         <div class="mt-6 flex justify-end border-t border-slate-100 pt-5">
-                            <PrimaryButton :disabled="stayForm.processing">
+                            <PrimaryButton :disabled="stayForm.processing" type="submit">
                                 <Save class="mr-2 h-4 w-4" />
 
                                 {{
@@ -2166,6 +2166,7 @@ const updateExpectedCheckout = () => {
 
                     <PrimaryButton
                         :disabled="photoForm.processing || !photoForm.photo"
+                        type="submit"
                     >
                         {{
                             photoForm.processing
@@ -2313,7 +2314,7 @@ const updateExpectedCheckout = () => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="passwordForm.processing">
+                    <PrimaryButton :disabled="passwordForm.processing" type="submit">
                         {{
                             passwordForm.processing
                                 ? "Updating..."

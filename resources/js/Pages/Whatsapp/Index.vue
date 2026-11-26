@@ -92,7 +92,7 @@ const statusColor = { sent: 'green', delivered: 'green', read: 'blue', failed: '
                                 placeholder="Type your message..."></textarea>
                         </div>
 
-                        <PrimaryButton :disabled="form.processing">
+                        <PrimaryButton :disabled="form.processing" type="submit">
                             {{ form.processing ? 'Sending...' : 'Send Message' }}
                         </PrimaryButton>
                     </form>

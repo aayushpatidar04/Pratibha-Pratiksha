@@ -356,35 +356,35 @@ const cards = [
 ];
 
 const colorClasses = {
-    blue: "bg-blue-50 text-blue-600",
-    purple: "bg-purple-50 text-purple-600",
-    green: "bg-green-50 text-green-600",
-    amber: "bg-amber-50 text-amber-600",
-    red: "bg-red-50 text-red-600",
-    indigo: "bg-indigo-50 text-indigo-600",
-    teal: "bg-teal-50 text-teal-600",
+    blue: { bg: 'bg-brand-blue-50', icon: 'bg-brand-blue-100 text-brand-blue-700', border: 'border-brand-blue-200', text: 'text-brand-blue-700' },
+    purple: { bg: 'bg-purple-50', icon: 'bg-purple-100 text-purple-700', border: 'border-purple-200', text: 'text-purple-700' },
+    green: { bg: 'bg-brand-green-50', icon: 'bg-brand-green-100 text-brand-green-700', border: 'border-brand-green-200', text: 'text-brand-green-700' },
+    amber: { bg: 'bg-amber-50', icon: 'bg-amber-100 text-amber-700', border: 'border-amber-200', text: 'text-amber-700' },
+    red: { bg: 'bg-red-50', icon: 'bg-red-100 text-red-700', border: 'border-red-200', text: 'text-red-700' },
+    indigo: { bg: 'bg-indigo-50', icon: 'bg-indigo-100 text-indigo-700', border: 'border-indigo-200', text: 'text-indigo-700' },
+    teal: { bg: 'bg-teal-50', icon: 'bg-teal-100 text-teal-700', border: 'border-teal-200', text: 'text-teal-700' },
 };
 
 const maxTrend = () => Math.max(...props.occupancyTrend.map((m) => m.total), 1);
 
 const statusColors = {
-    open: "bg-red-100 text-red-700",
-    in_progress: "bg-amber-100 text-amber-700",
-    pending: "bg-amber-100 text-amber-700",
-    parent_approval_pending: "bg-amber-100 text-amber-700",
-    approved: "bg-green-100 text-green-700",
-    resolved: "bg-green-100 text-green-700",
-    under_admin_review: "bg-amber-100 text-amber-700",
-    assigned_to_warden: "bg-blue-100 text-blue-700",
-    warden_review_in_progress: "bg-purple-100 text-purple-700",
-    warden_approved: "bg-green-100 text-green-700",
-    ready_for_exit: "bg-teal-100 text-teal-700",
-    completed: "bg-gray-100 text-gray-700",
-    active: "bg-red-100 text-red-700",
+    open: "clay-badge-red",
+    in_progress: "clay-badge-amber",
+    pending: "clay-badge-amber",
+    parent_approval_pending: "clay-badge-amber",
+    approved: "clay-badge-green",
+    resolved: "clay-badge-green",
+    under_admin_review: "clay-badge-amber",
+    assigned_to_warden: "clay-badge-blue",
+    warden_review_in_progress: "clay-badge-purple",
+    warden_approved: "clay-badge-green",
+    ready_for_exit: "clay-badge-teal",
+    completed: "clay-badge-gray",
+    active: "clay-badge-red",
     escalated: "bg-orange-100 text-orange-700",
-    published: "bg-green-100 text-green-700",
-    rejected: "bg-red-100 text-red-700",
-    cancelled: "bg-gray-100 text-gray-700",
+    published: "clay-badge-green",
+    rejected: "clay-badge-red",
+    cancelled: "clay-badge-gray",
 };
 
 const formatCurrency = (amount) => {
@@ -421,13 +421,13 @@ const activityIcon = (icon) => {
 
 const activityColor = (color) => {
     const map = {
-        green: "bg-green-100 text-green-600",
-        blue: "bg-blue-100 text-blue-600",
-        purple: "bg-purple-100 text-purple-600",
-        red: "bg-red-100 text-red-600",
-        amber: "bg-amber-100 text-amber-600",
+        green: "clay-badge-green",
+        blue: "clay-badge-blue",
+        purple: "clay-badge-purple",
+        red: "clay-badge-red",
+        amber: "clay-badge-amber",
     };
-    return map[color] || "bg-gray-100 text-gray-600";
+    return map[color] || "clay-badge-gray";
 };
 </script>
 
@@ -439,10 +439,8 @@ const activityColor = (color) => {
         <div class="space-y-6">
             <!-- Header -->
             <div>
-                <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
-                <p class="text-sm text-gray-700 mt-0.5">
-                    Real-time overview of all your hostels
-                </p>
+                <h1 class="text-2xl font-bold text-clay-900">Dashboard</h1>
+                <p class="text-sm text-clay-600 mt-0.5">Real-time overview of all your hostels</p>
             </div>
 
             <!-- Stats Cards -->
@@ -450,24 +448,17 @@ const activityColor = (color) => {
                 <div
                     v-for="card in cards"
                     :key="card.label"
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 hover:shadow-md transition-shadow"
+                    class="clay-card-brand p-4 relative overflow-hidden"
+                    :class="colorClasses[card.color].border"
                 >
-                    <div class="flex items-start justify-between">
+                    <div class="absolute inset-0 bg-gradient-to-br from-transparent via-white/50 to-transparent" />
+                    <div class="relative flex items-start justify-between">
                         <div>
-                            <p class="text-xs text-gray-700">
-                                {{ card.label }}
-                            </p>
-                            <p class="text-2xl font-bold text-gray-900 mt-1">
-                                {{ card.value() }}
-                            </p>
-                            <p class="text-xs text-gray-600 mt-1">
-                                {{ card.sub() }}
-                            </p>
+                            <p class="text-xs text-clay-600">{{ card.label }}</p>
+                            <p class="text-2xl font-bold text-clay-900 mt-1">{{ card.value() }}</p>
+                            <p class="text-xs text-clay-500 mt-1">{{ card.sub() }}</p>
                         </div>
-                        <div
-                            class="h-9 w-9 rounded-lg flex items-center justify-center"
-                            :class="colorClasses[card.color]"
-                        >
+                        <div class="h-9 w-9 rounded-lg flex items-center justify-center" :class="colorClasses[card.color].icon">
                             <component :is="card.icon" class="h-4.5 w-4.5" />
                         </div>
                     </div>
@@ -477,123 +468,70 @@ const activityColor = (color) => {
             <!-- Row 1: Occupancy Trend + Session Billing -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 <!-- Occupancy Trend -->
-                <div
-                    class="lg:col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
-                    <h2 class="text-sm font-semibold text-gray-900 mb-4">
-                        Occupancy Trend
-                    </h2>
+                <div class="lg:col-span-2 clay-card-brand p-5 border-brand-blue-200">
+                    <h2 class="text-sm font-semibold text-clay-900 mb-4">Occupancy Trend</h2>
                     <div class="flex items-end gap-2 h-40">
                         <div
                             v-for="m in occupancyTrend"
                             :key="m.month"
                             class="flex-1 flex flex-col items-center gap-1"
                         >
-                            <div
-                                class="w-full flex flex-col justify-end h-32 gap-0.5"
-                            >
+                            <div class="w-full flex flex-col justify-end h-32 gap-0.5">
                                 <div
-                                    class="w-full bg-blue-500 rounded-t"
+                                    class="w-full rounded-t"
                                     :style="{
-                                        height:
-                                            (m.occupied / maxTrend()) * 100 +
-                                            '%',
+                                        height: (m.occupied / maxTrend()) * 100 + '%',
+                                        background: 'linear-gradient(180deg, #002375, #4338ca)',
                                     }"
                                 />
                             </div>
-                            <span class="text-[10px] text-gray-600">{{
-                                m.month
-                            }}</span>
+                            <span class="text-[10px] text-clay-600">{{ m.month }}</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Session-wise Billing -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-brand-green-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-gray-900">
-                            Collection
-                        </h2>
-                        <span class="text-xs font-medium text-gray-700"
-                            >{{ sessionBilling?.collectionRate ?? 0 }}%</span
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900">Collection</h2>
+                        <span class="text-xs font-medium text-brand-green-700 clay-badge-green">{{ sessionBilling?.collectionRate ?? 0 }}%</span>
                     </div>
 
                     <!-- Donut Chart -->
                     <div class="relative w-28 h-28 mx-auto mb-4">
-                        <svg
-                            class="w-full h-full -rotate-90"
-                            viewBox="0 0 36 36"
-                        >
-                            <path
-                                class="text-gray-100"
-                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="3"
-                            />
-                            <path
-                                class="text-green-500"
-                                :stroke-dasharray="`${sessionBilling?.collectionRate ?? 0}, 100`"
-                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="3"
-                                stroke-linecap="round"
-                            />
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-clay-200" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                            <path class="text-brand-green-500" :stroke-dasharray="`${sessionBilling?.collectionRate ?? 0}, 100`" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
                         </svg>
-                        <div
-                            class="absolute inset-0 flex items-center justify-center"
-                        >
-                            <span class="text-lg font-bold text-gray-800"
-                                >{{
-                                    sessionBilling?.collectionRate ?? 0
-                                }}%</span
-                            >
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-lg font-bold text-clay-800">{{ sessionBilling?.collectionRate ?? 0 }}%</span>
                         </div>
                     </div>
 
                     <div class="space-y-3">
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-700">Session Name</span>
-                            <span
-                                class="font-medium text-gray-900 text-right"
-                                >{{ sessionBilling?.name ?? "-" }}</span
-                            >
+                            <span class="text-clay-700">Session Name</span>
+                            <span class="font-medium text-clay-900 text-right">{{ sessionBilling?.name ?? "-" }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-700">Total Amount</span>
-                            <span class="font-semibold text-gray-900">{{
-                                formatCurrency(sessionBilling?.totalAmount)
-                            }}</span>
+                            <span class="text-clay-700">Total Amount</span>
+                            <span class="font-semibold text-clay-900">{{ formatCurrency(sessionBilling?.totalAmount) }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-700">Total Paid</span>
-                            <span class="font-semibold text-green-600">{{
-                                formatCurrency(sessionBilling?.paidAmount)
-                            }}</span>
+                            <span class="text-clay-700">Total Paid</span>
+                            <span class="font-semibold text-brand-green-600">{{ formatCurrency(sessionBilling?.paidAmount) }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-700">Total Pending</span>
-                            <span class="font-semibold text-red-600">{{
-                                formatCurrency(sessionBilling?.pendingAmount)
-                            }}</span>
+                            <span class="text-clay-700">Total Pending</span>
+                            <span class="font-semibold text-red-600">{{ formatCurrency(sessionBilling?.pendingAmount) }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-700">Total Refund</span>
-                            <span class="font-semibold text-gray-900">{{
-                                formatCurrency(sessionBilling?.refundAmount)
-                            }}</span>
+                            <span class="text-clay-700">Total Refund</span>
+                            <span class="font-semibold text-clay-900">{{ formatCurrency(sessionBilling?.refundAmount) }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-700">Bills Processed</span>
-                            <span class="font-semibold text-gray-900"
-                                >{{ sessionBilling?.billsProcessed ?? 0 }}/{{
-                                    sessionBilling?.totalBills ?? 0
-                                }}</span
-                            >
+                            <span class="text-clay-700">Bills Processed</span>
+                            <span class="font-semibold text-clay-900">{{ sessionBilling?.billsProcessed ?? 0 }}/{{ sessionBilling?.totalBills ?? 0 }}</span>
                         </div>
                     </div>
                 </div>
@@ -602,20 +540,13 @@ const activityColor = (color) => {
             <!-- Row 2: Complaints + Checkout Requests -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <!-- Open Complaints -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-red-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <AlertTriangle class="w-4 h-4 text-red-500" />
                             Open Complaints
                         </h2>
-                        <a
-                            href="support/complaints"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a href="support/complaints" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -626,76 +557,39 @@ const activityColor = (color) => {
                             :key="complaint.id"
                         >
                             <a
-                                :href="
-                                    route('complaints.index', {
-                                        status: complaint.status,
-                                    })
-                                "
-                                class="flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-colors"
+                                :href="route('complaints.index', { status: complaint.status })"
+                                class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div
-                                        class="h-8 w-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0"
-                                    >
-                                        <MessageSquareWarning
-                                            class="h-4 w-4 text-gray-700"
-                                        />
+                                    <div class="clay-avatar h-8 w-8 clay-badge-red">
+                                        <MessageSquareWarning class="h-4 w-4" />
                                     </div>
                                     <div class="min-w-0">
-                                        <p
-                                            class="text-sm font-medium text-gray-900 truncate"
-                                        >
-                                            {{
-                                                complaint.category ??
-                                                complaint.complaintType
-                                            }}
-                                        </p>
-                                        <p class="text-xs text-gray-700">
-                                            {{ complaint.residentName }}
-                                        </p>
-                                        <p
-                                            class="text-xs text-gray-600 mt-0.5 line-clamp-1"
-                                        >
-                                            {{
-                                                complaint.description ??
-                                                complaint.reason
-                                            }}
-                                        </p>
+                                        <p class="text-sm font-medium text-clay-900 truncate">{{ complaint.category ?? complaint.complaintType }}</p>
+                                        <p class="text-xs text-clay-600">{{ complaint.residentName }}</p>
+                                        <p class="text-xs text-clay-500 mt-0.5 line-clamp-1">{{ complaint.description ?? complaint.reason }}</p>
                                     </div>
                                 </div>
-                                <span
-                                    class="px-2 py-1 rounded-full text-[10px] font-medium uppercase tracking-wide flex-shrink-0 ml-2"
-                                    :class="statusColors[complaint.status]"
-                                >
+                                <span class="px-2 py-1 rounded-full text-[10px] font-medium uppercase tracking-wide flex-shrink-0 ml-2" :class="statusColors[complaint.status]">
                                     {{ complaint.status.replace("_", " ") }}
                                 </span>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No open complaints
                         </div>
                     </div>
                 </div>
 
                 <!-- Checkout Requests -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-amber-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <LogOut class="w-4 h-4 text-amber-500" />
                             Checkout Requests
                         </h2>
-                        <a
-                            :href="route('checkout-requests.index')"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a :href="route('checkout-requests.index')" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -706,48 +600,26 @@ const activityColor = (color) => {
                             :key="checkout.id"
                         >
                             <a
-                                :href="
-                                    route('checkout-requests.show', {
-                                        id: checkout.id,
-                                    })
-                                "
-                                class="flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:border-amber-200 hover:bg-amber-50/50 transition-colors"
+                                :href="route('checkout-requests.show', { id: checkout.id })"
+                                class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div
-                                        class="h-8 w-8 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0"
-                                    >
-                                        <LogOut
-                                            class="h-4 w-4 text-amber-600"
-                                        />
+                                    <div class="clay-avatar h-8 w-8 clay-badge-amber">
+                                        <LogOut class="h-4 w-4" />
                                     </div>
                                     <div class="min-w-0">
-                                        <p
-                                            class="text-sm font-medium text-gray-900 truncate"
-                                        >
-                                            {{ checkout.residentName }}
-                                        </p>
-                                        <p class="text-xs text-gray-600">
-                                            Checkout request
-                                        </p>
-                                        <p class="text-xs text-gray-600 mt-0.5">
-                                            {{ formatDate(checkout.createdAt) }}
-                                        </p>
+                                        <p class="text-sm font-medium text-clay-900 truncate">{{ checkout.residentName }}</p>
+                                        <p class="text-xs text-clay-600">Checkout request</p>
+                                        <p class="text-xs text-clay-500 mt-0.5">{{ formatDate(checkout.createdAt) }}</p>
                                     </div>
                                 </div>
-                                <span
-                                    class="px-2 py-1 rounded-full text-[10px] font-medium uppercase tracking-wide flex-shrink-0 ml-2"
-                                    :class="statusColors[checkout.status]"
-                                >
+                                <span class="px-2 py-1 rounded-full text-[10px] font-medium uppercase tracking-wide flex-shrink-0 ml-2" :class="statusColors[checkout.status]">
                                     {{ checkout.status.replace(/_/g, " ") }}
                                 </span>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No pending checkout requests
                         </div>
                     </div>
@@ -757,20 +629,13 @@ const activityColor = (color) => {
             <!-- Row 3: Leaves + Room Changes + Notices -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <!-- Leave Requests -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-purple-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <CalendarDays class="w-4 h-4 text-purple-500" />
                             Leave Requests
                         </h2>
-                        <a
-                            :href="route('leaves.index')"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a :href="route('leaves.index')" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -781,76 +646,42 @@ const activityColor = (color) => {
                             :key="leave.id"
                         >
                             <a
-                                :href="
-                                    route('leaves.index', {
-                                        final_status: leave.status,
-                                    })
-                                "
-                                class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:border-purple-200 hover:bg-purple-50/50 transition-colors"
+                                :href="route('leaves.index', { final_status: leave.status })"
+                                class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
-                                <div
-                                    class="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0"
-                                >
-                                    <Users class="h-4 w-4 text-purple-600" />
+                                <div class="clay-avatar h-8 w-8 clay-badge-purple">
+                                    <Users class="h-4 w-4" />
                                 </div>
                                 <div class="flex-1 min-w-0">
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <p
-                                            class="text-sm font-medium text-gray-900 truncate"
-                                        >
-                                            {{ leave.residentName }}
-                                        </p>
-                                        <span
-                                            class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2"
-                                            :class="statusColors[leave.status]"
-                                        >
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-sm font-medium text-clay-900 truncate">{{ leave.residentName }}</p>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2" :class="statusColors[leave.status]">
                                             {{ leave.status.replace("_", " ") }}
                                         </span>
                                     </div>
-                                    <p
-                                        class="text-xs text-gray-700 mt-0.5 line-clamp-1"
-                                    >
-                                        {{ leave.reason }}
-                                    </p>
-                                    <div
-                                        class="flex items-center gap-1 mt-1.5 text-xs text-gray-600"
-                                    >
+                                    <p class="text-xs text-clay-600 mt-0.5 line-clamp-1">{{ leave.reason }}</p>
+                                    <div class="flex items-center gap-1 mt-1.5 text-xs text-clay-500">
                                         <Clock class="w-3 h-3" />
-                                        <span
-                                            >{{ formatDate(leave.fromDate) }} -
-                                            {{ formatDate(leave.toDate) }}</span
-                                        >
+                                        <span>{{ formatDate(leave.fromDate) }} - {{ formatDate(leave.toDate) }}</span>
                                     </div>
                                 </div>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No pending leave requests
                         </div>
                     </div>
                 </div>
 
                 <!-- Room Change Requests -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-indigo-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <ClipboardList class="w-4 h-4 text-indigo-500" />
                             Room Change Requests
                         </h2>
-                        <a
-                            :href="route('room-change-requests.index')"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a :href="route('room-change-requests.index')" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -861,68 +692,37 @@ const activityColor = (color) => {
                             :key="change.id"
                         >
                             <a
-                                :href="
-                                    route('room-change-requests.index', {
-                                        status: change.status,
-                                    })
-                                "
-                                class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:border-indigo-200 hover:bg-indigo-50/50 transition-colors"
+                                :href="route('room-change-requests.index', { status: change.status })"
+                                class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
-                                <div
-                                    class="h-8 w-8 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0"
-                                >
-                                    <ClipboardList
-                                        class="h-4 w-4 text-indigo-600"
-                                    />
+                                <div class="clay-avatar h-8 w-8 clay-badge-indigo">
+                                    <ClipboardList class="h-4 w-4" />
                                 </div>
                                 <div class="flex-1 min-w-0">
-                                    <p
-                                        class="text-sm font-medium text-gray-900 truncate"
-                                    >
-                                        {{ change.residentName }}
-                                    </p>
-                                    <p
-                                        class="text-xs text-gray-700 mt-0.5 line-clamp-1"
-                                    >
-                                        {{ change.reason }}
-                                    </p>
-                                    <p class="text-xs text-gray-600 mt-0.5">
-                                        {{ formatDate(change.createdAt) }}
-                                    </p>
+                                    <p class="text-sm font-medium text-clay-900 truncate">{{ change.residentName }}</p>
+                                    <p class="text-xs text-clay-600 mt-0.5 line-clamp-1">{{ change.reason }}</p>
+                                    <p class="text-xs text-clay-500 mt-0.5">{{ formatDate(change.createdAt) }}</p>
                                 </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2"
-                                    :class="statusColors[change.status]"
-                                >
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2" :class="statusColors[change.status]">
                                     {{ change.status }}
                                 </span>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No pending room changes
                         </div>
                     </div>
                 </div>
 
                 <!-- Notices -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-brand-blue-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
-                            <Inbox class="w-4 h-4 text-blue-500" />
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
+                            <Inbox class="w-4 h-4 text-brand-blue-500" />
                             Published Notices
                         </h2>
-                        <a
-                            href="notices"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a href="notices" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -933,77 +733,40 @@ const activityColor = (color) => {
                             :key="notice.id"
                         >
                             <a
-                                :href="
-                                    route('notices.index', {
-                                        status: 'published',
-                                    })
-                                "
-                                class="flex items-start gap-3 p-3 rounded-lg border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-colors"
+                                :href="route('notices.index', { status: 'published' })"
+                                class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
-                                <div
-                                    class="h-8 w-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0"
-                                >
-                                    <Inbox class="h-4 w-4 text-blue-600" />
+                                <div class="clay-avatar h-8 w-8 clay-badge-blue">
+                                    <Inbox class="h-4 w-4" />
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-1">
-                                        <p
-                                            class="text-sm font-medium text-gray-900 truncate"
-                                        >
-                                            {{ notice.title }}
-                                        </p>
-                                        <span
-                                            v-if="notice.requiresAck"
-                                            class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-amber-100 text-amber-700"
-                                        >
-                                            ACK
-                                        </span>
+                                        <p class="text-sm font-medium text-clay-900 truncate">{{ notice.title }}</p>
+                                        <span v-if="notice.requiresAck" class="px-1.5 py-0.5 rounded text-[9px] font-medium clay-badge-amber">ACK</span>
                                     </div>
-                                    <p
-                                        class="text-xs text-gray-700 capitalize mt-0.5"
-                                    >
-                                        {{ notice.category }}
-                                    </p>
-                                    <p class="text-xs text-gray-600 mt-0.5">
-                                        {{ formatDate(notice.publishedAt) }}
-                                    </p>
+                                    <p class="text-xs text-clay-600 capitalize mt-0.5">{{ notice.category }}</p>
+                                    <p class="text-xs text-clay-500 mt-0.5">{{ formatDate(notice.publishedAt) }}</p>
                                 </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2"
-                                    :class="
-                                        statusColors[notice.priority] ||
-                                        'bg-gray-100 text-gray-700'
-                                    "
-                                >
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2" :class="statusColors[notice.priority] || 'clay-badge-gray'">
                                     {{ notice.priority }}
                                 </span>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No published notices
                         </div>
                     </div>
                 </div>
 
                 <!-- Emergency Alerts -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-red-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <Siren class="w-4 h-4 text-red-500" />
                             Emergency Alerts
                         </h2>
-                        <a
-                            href="support/emergency"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a href="support/emergency" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -1013,74 +776,37 @@ const activityColor = (color) => {
                             v-for="alert in liveEmergencies"
                             :key="alert.id"
                         >
-                            <a
-                                href="support/emergency"
-                                class="flex items-start gap-3 p-3 rounded-lg border border-red-100 bg-red-50/30 hover:border-red-200 hover:bg-red-50 transition-colors"
-                            >
-                                <div
-                                    class="h-8 w-8 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0"
-                                >
-                                    <Siren class="h-4 w-4 text-red-600" />
+                            <a href="support/emergency" class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200 bg-red-50/30 border-red-200">
+                                <div class="clay-avatar h-8 w-8 clay-badge-red">
+                                    <Siren class="h-4 w-4" />
                                 </div>
                                 <div class="flex-1 min-w-0">
-                                                                        <p
-                                        class="text-sm font-medium text-gray-900 truncate"
-                                    >
-                                        {{ alert.residentName }}
-                                    </p>
-                                    <p
-                                        class="text-xs font-medium text-red-600 mt-0.5"
-                                    >
-                                        {{ alert.category_label }}
-                                    </p>
-                                    <p
-                                        class="text-xs text-gray-700 mt-0.5 line-clamp-1"
-                                    >
-                                        {{ alert.description }}
-                                    </p>
-                                    <p
-                                        v-if="alert.location"
-                                        class="text-xs text-gray-500 mt-0.5"
-                                    >
-                                        {{ alert.location }}
-                                    </p>
-                                    <p class="text-xs text-gray-600 mt-0.5">
-                                        {{ formatDate(alert.createdAt) }}
-                                    </p>
+                                    <p class="text-sm font-medium text-clay-900 truncate">{{ alert.residentName }}</p>
+                                    <p class="text-xs font-medium text-red-600 mt-0.5">{{ alert.category_label }}</p>
+                                    <p class="text-xs text-clay-600 mt-0.5 line-clamp-1">{{ alert.description }}</p>
+                                    <p v-if="alert.location" class="text-xs text-clay-500 mt-0.5">{{ alert.location }}</p>
+                                    <p class="text-xs text-clay-500 mt-0.5">{{ formatDate(alert.createdAt) }}</p>
                                 </div>
-                                <span
-                                    class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2"
-                                    :class="statusColors[alert.status]"
-                                >
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase flex-shrink-0 ml-2" :class="statusColors[alert.status]">
                                     {{ alert.status }}
                                 </span>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No active emergency alerts
                         </div>
                     </div>
                 </div>
 
                 <!-- Registration Applications -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
+                <div class="clay-card-brand p-5 border-teal-200">
                     <div class="flex items-center justify-between mb-4">
-                        <h2
-                            class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                        >
+                        <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <UserCheck class="w-4 h-4 text-teal-500" />
                             Applications
                         </h2>
-                        <a
-                            href="registrations"
-                            class="text-xs text-blue-600 hover:text-blue-700 flex items-center gap-0.5"
-                        >
+                        <a href="registrations" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
                             See All <ChevronRight class="w-3 h-3" />
                         </a>
                     </div>
@@ -1091,114 +817,56 @@ const activityColor = (color) => {
                             :key="app.id"
                         >
                             <a
-                                :href="
-                                    route('admin.registrations.show', app.id)
-                                "
-                                class="flex items-center justify-between p-3 rounded-lg border border-gray-100 hover:border-teal-200 hover:bg-teal-50/50 transition-colors"
+                                :href="route('admin.registrations.show', app.id)"
+                                class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div
-                                        class="h-8 w-8 rounded-lg bg-teal-100 flex items-center justify-center flex-shrink-0"
-                                    >
-                                        <UserCheck
-                                            class="h-4 w-4 text-teal-600"
-                                        />
+                                    <div class="clay-avatar h-8 w-8 clay-badge-teal">
+                                        <UserCheck class="h-4 w-4" />
                                     </div>
                                     <div class="min-w-0">
-                                        <p
-                                            class="text-sm font-medium text-gray-900 truncate"
-                                        >
-                                            {{ app.studentName }}
-                                        </p>
-                                        <p class="text-xs text-gray-600">
-                                            {{ app.applicationNo }}
-                                        </p>
+                                        <p class="text-sm font-medium text-clay-900 truncate">{{ app.studentName }}</p>
+                                        <p class="text-xs text-clay-600">{{ app.applicationNo }}</p>
                                     </div>
                                 </div>
-                                <div
-                                    class="flex flex-col items-end gap-1 flex-shrink-0"
-                                >
-                                    <span
-                                        class="px-2 py-0.5 rounded-full text-[10px] font-medium"
-                                        :class="
-                                            statusColors[app.status] ||
-                                            'bg-gray-100 text-gray-700'
-                                        "
-                                    >
+                                <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium" :class="statusColors[app.status] || 'clay-badge-gray'">
                                         {{ app.status }}
                                     </span>
-                                    <span
-                                        v-if="app.paymentStatus === 'pending'"
-                                        class="text-[10px] text-amber-600 font-medium"
-                                    >
-                                        Payment pending
-                                    </span>
+                                    <span v-if="app.paymentStatus === 'pending'" class="text-[10px] text-amber-600 font-medium">Payment pending</span>
                                 </div>
                             </a>
                         </div>
-                        <div
-                            v-else
-                            class="text-sm text-gray-600 text-center py-4 flex flex-col items-center gap-2"
-                        >
-                            <XCircle class="w-8 h-8 text-gray-300" />
+                        <div v-else class="text-sm text-clay-600 text-center py-4 flex flex-col items-center gap-2 clay-empty">
+                            <XCircle class="w-8 h-8 text-clay-300" />
                             No pending applications
                         </div>
                     </div>
                 </div>
 
                 <!-- Recent Activity -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                >
-                    <h2 class="text-sm font-semibold text-gray-900 mb-4">
-                        Recent Activity
-                    </h2>
+                <div class="clay-card-brand p-5 border-clay-200">
+                    <h2 class="text-sm font-semibold text-clay-900 mb-4">Recent Activity</h2>
                     <ul class="space-y-3">
-                        <li
-                            v-for="a in recentActivity"
-                            :key="a.id + a.type"
-                            class="flex items-start gap-2 text-sm"
-                        >
-                            <div
-                                class="h-6 w-6 mt-0.5 rounded-full flex items-center justify-center flex-shrink-0"
-                                :class="activityColor(a.color)"
-                            >
-                                <component
-                                    :is="activityIcon(a.icon)"
-                                    class="h-3 w-3"
-                                />
+                        <li v-for="a in recentActivity" :key="a.id + a.type" class="flex items-start gap-2 text-sm">
+                            <div class="clay-avatar h-6 w-6 mt-0.5 shrink-0" :class="activityColor(a.color)">
+                                <component :is="activityIcon(a.icon)" class="h-3 w-3" />
                             </div>
                             <div>
-                                <p class="text-gray-700">
-                                    <span class="font-medium">{{
-                                        a.name
-                                    }}</span>
-                                    {{ a.action }}
-                                </p>
-                                <p class="text-xs text-gray-600">
-                                    {{ formatDate(a.date) }}
-                                </p>
+                                <p class="text-clay-700"><span class="font-medium">{{ a.name }}</span> {{ a.action }}</p>
+                                <p class="text-xs text-clay-500">{{ formatDate(a.date) }}</p>
                             </div>
                         </li>
-                        <li
-                            v-if="!recentActivity.length"
-                            class="text-sm text-gray-600"
-                        >
-                            No recent activity
-                        </li>
+                        <li v-if="!recentActivity.length" class="text-sm text-clay-600 text-center py-4 clay-empty">No recent activity</li>
                     </ul>
                 </div>
             </div>
 
             <!-- Row 5: MIS Reports -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-            >
+            <div class="clay-card-brand p-5 border-clay-200">
                 <div class="flex items-center justify-between mb-4">
-                    <h2
-                        class="text-sm font-semibold text-gray-900 flex items-center gap-2"
-                    >
-                        <FileText class="w-4 h-4 text-blue-500" />
+                    <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
+                        <FileText class="w-4 h-4 text-brand-blue-500" />
                         Monthly MIS Reports
                     </h2>
                 </div>
@@ -1206,39 +874,27 @@ const activityColor = (color) => {
                     <div
                         v-for="report in misReports"
                         :key="report.id"
-                        class="flex items-center justify-between p-3 rounded-lg bg-blue-50/50 hover:bg-blue-50 transition-colors group"
+                        class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200 bg-brand-blue-50/50"
                     >
                         <div class="flex items-center gap-3">
-                            <div
-                                class="h-8 w-8 rounded-lg bg-blue-100 flex items-center justify-center"
-                            >
-                                <FileText class="h-4 w-4 text-blue-600" />
+                            <div class="clay-avatar h-8 w-8 clay-badge-blue">
+                                <FileText class="h-4 w-4" />
                             </div>
                             <div>
-                                <p class="text-sm font-medium text-gray-900">
-                                    {{ report.label }}
-                                </p>
-                                <p class="text-xs text-gray-600">
-                                    Generated
-                                    {{ formatDate(report.generatedAt) }}
-                                </p>
+                                <p class="text-sm font-medium text-clay-900">{{ report.label }}</p>
+                                <p class="text-xs text-clay-600">Generated {{ formatDate(report.generatedAt) }}</p>
                             </div>
                         </div>
                         <a
                             :href="report.url"
                             target="_blank"
-                            class="p-2 rounded-lg hover:bg-blue-100 text-blue-600 transition-colors"
+                            class="clay-btn-secondary p-2 rounded-lg transition-colors"
                             title="Download Report"
                         >
                             <Download class="h-4 w-4" />
                         </a>
                     </div>
-                    <div
-                        v-if="!misReports?.length"
-                        class="text-sm text-gray-600 text-center py-4"
-                    >
-                        No reports available
-                    </div>
+                    <div v-if="!misReports?.length" class="text-sm text-clay-600 text-center py-4 clay-empty">No reports available</div>
                 </div>
             </div>
         </div>

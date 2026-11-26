@@ -3,26 +3,15 @@ import { ChevronDown } from "lucide-vue-next";
 import { ref, watch } from "vue";
 
 const props = defineProps({
-    title: {
-        type: String,
-        required: true,
-    },
-    open: {
-        type: Boolean,
-        default: false,
-    },
+    title: { type: String, required: true },
+    open: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(["update:open"]);
 
 const isOpen = ref(props.open);
 
-watch(
-    () => props.open,
-    (value) => {
-        isOpen.value = value;
-    },
-);
+watch(() => props.open, (value) => { isOpen.value = value; });
 
 const toggle = () => {
     isOpen.value = !isOpen.value;
@@ -31,27 +20,13 @@ const toggle = () => {
 </script>
 
 <template>
-    <div
-        class="overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow"
-        :class="{ 'shadow-sm': isOpen }"
-    >
-        <button
-            type="button"
-            class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-gray-50"
-            @click="toggle"
-        >
+    <div class="clay-card border-clay-200 transition-all duration-200" :class="{ 'shadow-clay-raised-sm': isOpen }">
+        <button type="button" class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-clay-50" @click="toggle">
             <div class="flex min-w-0 items-center gap-2">
                 <slot name="icon" />
-
-                <span class="truncate text-sm font-semibold text-gray-900">
-                    {{ title }}
-                </span>
+                <span class="truncate text-sm font-semibold text-clay-900">{{ title }}</span>
             </div>
-
-            <ChevronDown
-                class="h-4 w-4 shrink-0 text-gray-700 transition-transform duration-200"
-                :class="{ 'rotate-180': isOpen }"
-            />
+            <ChevronDown class="h-4 w-4 shrink-0 text-clay-700 transition-transform duration-200" :class="{ 'rotate-180': isOpen }" />
         </button>
 
         <Transition
@@ -63,9 +38,7 @@ const toggle = () => {
             leave-to-class="max-h-0 opacity-0"
         >
             <div v-show="isOpen" class="overflow-hidden">
-                <div class="border-t border-gray-100 p-4">
-                    <slot />
-                </div>
+                <div class="border-t border-clay-100 p-4"><slot /></div>
             </div>
         </Transition>
     </div>

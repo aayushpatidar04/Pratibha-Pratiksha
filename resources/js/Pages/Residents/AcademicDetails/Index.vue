@@ -261,7 +261,7 @@ const submitEdit = () =>
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="editForm.processing"
+                    <PrimaryButton :disabled="editForm.processing" type="submit"
                         >Save Changes</PrimaryButton
                     >
                 </div>

@@ -636,7 +636,7 @@ const totalVehicles = computed(() => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="createForm.processing">
+                    <PrimaryButton :disabled="createForm.processing" type="submit">
                         {{
                             createForm.processing ? "Saving..." : "Add Vehicle"
                         }}
@@ -776,7 +776,7 @@ const totalVehicles = computed(() => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="editForm.processing">
+                    <PrimaryButton :disabled="editForm.processing" type="submit">
                         {{ editForm.processing ? "Saving..." : "Save Changes" }}
                     </PrimaryButton>
                 </div>

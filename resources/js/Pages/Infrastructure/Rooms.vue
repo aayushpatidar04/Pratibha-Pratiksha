@@ -536,7 +536,7 @@ const openCreate = () => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Create Room</PrimaryButton
                     >
                 </div>
@@ -693,7 +693,7 @@ const openCreate = () => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="editForm.processing"
+                    <PrimaryButton :disabled="editForm.processing" type="submit"
                         >Save Changes</PrimaryButton
                     >
                 </div>

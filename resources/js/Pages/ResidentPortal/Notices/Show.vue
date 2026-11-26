@@ -840,6 +840,7 @@ const submitAcknowledgement = () => {
 
                     <PrimaryButton
                         :disabled="acknowledgementForm.processing"
+                        type="submit"
                     >
                         {{
                             acknowledgementForm.processing

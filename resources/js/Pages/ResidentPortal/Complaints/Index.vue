@@ -1163,7 +1163,7 @@ const complaintLocation = (complaint) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="createForm.processing">
+                    <PrimaryButton :disabled="createForm.processing" type="submit">
                         {{
                             createForm.processing
                                 ? "Submitting..."

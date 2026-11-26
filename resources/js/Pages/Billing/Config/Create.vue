@@ -317,7 +317,7 @@ const submit = () => form.post(route("billing.config.store"));
                 >
                     Cancel
                 </Link>
-                <PrimaryButton :disabled="form.processing">
+                <PrimaryButton :disabled="form.processing" type="submit">
                     {{ form.processing ? "Saving..." : "Save Configuration" }}
                 </PrimaryButton>
             </div>

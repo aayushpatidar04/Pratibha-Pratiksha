@@ -1575,7 +1575,7 @@ const fileSize = (bytes) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="createForm.processing">
+                    <PrimaryButton :disabled="createForm.processing" type="submit">
                         {{
                             createForm.processing ? "Saving..." : "Save Notice"
                         }}
@@ -2073,7 +2073,7 @@ const fileSize = (bytes) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="editForm.processing">
+                    <PrimaryButton :disabled="editForm.processing" type="submit">
                         {{
                             editForm.processing
                                 ? "Updating..."

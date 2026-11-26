@@ -392,7 +392,7 @@ const openHistory = (complaint) => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Submit</PrimaryButton
                     >
                 </div>
@@ -569,7 +569,7 @@ const openHistory = (complaint) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="reviewForm.processing">
+                    <PrimaryButton :disabled="reviewForm.processing" type="submit">
                         {{
                             reviewForm.processing
                                 ? "Updating..."

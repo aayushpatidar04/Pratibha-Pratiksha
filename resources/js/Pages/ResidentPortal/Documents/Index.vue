@@ -1062,7 +1062,7 @@ const documentIcon = (document) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="uploadForm.processing">
+                    <PrimaryButton :disabled="uploadForm.processing" type="submit">
                         {{
                             uploadForm.processing
                                 ? "Uploading..."

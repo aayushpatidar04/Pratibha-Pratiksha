@@ -113,10 +113,7 @@ const submit = () => {
                         />
                     </div>
 
-                    <PrimaryButton
-                        class="w-full justify-center"
-                        :disabled="form.processing"
-                    >
+                    <PrimaryButton type="submit" class="w-full justify-center" :disabled="form.processing">
                         {{
                             form.processing
                                 ? "Updating..."

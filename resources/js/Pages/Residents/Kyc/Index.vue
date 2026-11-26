@@ -933,6 +933,7 @@ const formatDateTime = (value) => {
                                     :disabled="
                                         additionalUploadForm.processing
                                     "
+                                    type="submit"
                                 >
                                     <Plus
                                         class="mr-1 h-4 w-4"
@@ -1272,14 +1273,15 @@ const formatDateTime = (value) => {
                         Cancel
                     </button>
 
-                    <PrimaryButton
+<PrimaryButton
                         :disabled="statusForm.processing"
+                        type="submit"
                     >
                         {{
                             statusForm.processing
                                 ? "Saving..."
                                 : statusForm.verification_status ===
-                                    "verified"
+                                  "verified"
                                 ? "Verify Document"
                                 : "Reject Document"
                         }}

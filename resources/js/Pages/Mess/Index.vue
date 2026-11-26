@@ -455,7 +455,7 @@ const currentWeekLabel = computed(() => {
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="form.processing">
+                    <PrimaryButton :disabled="form.processing" type="submit">
                         Save Menu
                     </PrimaryButton>
                 </div>

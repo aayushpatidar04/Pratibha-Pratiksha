@@ -82,7 +82,7 @@ const submit = () =>
                             <LogOut class="h-4 w-4" /> Exit
                         </button>
                     </div>
-                    <PrimaryButton :disabled="form.processing"
+                    <PrimaryButton :disabled="form.processing" type="submit"
                         >Log</PrimaryButton
                     >
                 </form>

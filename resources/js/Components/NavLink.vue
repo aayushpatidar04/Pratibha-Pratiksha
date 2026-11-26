@@ -3,24 +3,11 @@ import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 
 const props = defineProps({
-    href: {
-        type: String,
-        required: true,
-    },
-    active: {
-        type: Boolean,
-    },
+    href: { type: String, required: true },
+    active: { type: Boolean },
 });
-
-const classes = computed(() =>
-    props.active
-        ? 'inline-flex items-center px-1 pt-1 border-b-2 border-indigo-400 text-sm font-medium leading-5 text-gray-900 focus:outline-none focus:border-indigo-700 transition duration-150 ease-in-out'
-        : 'inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium leading-5 text-gray-700 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out',
-);
 </script>
 
 <template>
-    <Link :href="href" :class="classes">
-        <slot />
-    </Link>
+    <Link :href="href" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200" :class="active ? 'bg-brand-blue-50 text-brand-blue-700 shadow-clay-pressed-sm' : 'text-clay-700 hover:bg-clay-50 hover:text-clay-900'"><slot /></Link>
 </template>

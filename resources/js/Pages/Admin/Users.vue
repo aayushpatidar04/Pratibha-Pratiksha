@@ -767,7 +767,7 @@ const savePermissions = () => {
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="createForm.processing"
+                    <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Create Account</PrimaryButton
                     >
                 </div>

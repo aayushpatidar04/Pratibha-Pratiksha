@@ -839,6 +839,7 @@ const historyIcon = (action) => {
                             (isShortNotice &&
                                 !form.short_notice_warning_accepted)
                         "
+                        type="submit"
                     >
                         {{
                             form.processing

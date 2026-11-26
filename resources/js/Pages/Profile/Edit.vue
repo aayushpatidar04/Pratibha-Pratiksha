@@ -49,7 +49,7 @@ const deleteAccount = () => deleteForm.delete('/profile', { onFinish: () => (con
                         <TextInput v-model="profileForm.phone" />
                         <InputError :message="profileForm.errors.phone" />
                     </div>
-                    <PrimaryButton :disabled="profileForm.processing">Save</PrimaryButton>
+                    <PrimaryButton type="submit" :disabled="profileForm.processing">Save</PrimaryButton>
                 </form>
             </div>
 
@@ -70,14 +70,14 @@ const deleteAccount = () => deleteForm.delete('/profile', { onFinish: () => (con
                         <InputLabel value="Confirm Password" />
                         <TextInput type="password" v-model="passwordForm.password_confirmation" />
                     </div>
-                    <PrimaryButton :disabled="passwordForm.processing">Update Password</PrimaryButton>
+                    <PrimaryButton type="submit" :disabled="passwordForm.processing">Update Password</PrimaryButton>
                 </form>
             </div>
 
             <div class="bg-white rounded-xl border border-red-100 shadow-sm p-6">
                 <h2 class="text-base font-semibold text-red-700 mb-2">Delete Account</h2>
                 <p class="text-sm text-gray-700 mb-4">Once deleted, all resources will be permanently removed.</p>
-                <DangerButton @click="confirmDelete">Delete Account</DangerButton>
+                <DangerButton type="button" @click="confirmDelete">Delete Account</DangerButton>
             </div>
         </div>
 
@@ -90,7 +90,7 @@ const deleteAccount = () => deleteForm.delete('/profile', { onFinish: () => (con
                 <div class="mt-6 flex justify-end gap-2">
                     <button class="px-4 py-2 text-sm rounded-lg border border-gray-300"
                         @click="confirmingDeletion = false">Cancel</button>
-                    <DangerButton @click="deleteAccount" :disabled="deleteForm.processing">Delete Account</DangerButton>
+                    <DangerButton type="button" @click="deleteAccount" :disabled="deleteForm.processing">Delete Account</DangerButton>
                 </div>
             </div>
         </Modal>
