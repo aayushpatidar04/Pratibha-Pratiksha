@@ -724,38 +724,19 @@ const humanize = (value) =>
         <Modal
             :show="completionOpen"
             maxWidth="lg"
-            @close="closeCompletionModal"
+            @close="closeCompletionModal" title="Complete Resident Checkout"
         >
             <form
                 v-if="verifiedRequest"
                 class="flex max-h-[92vh] flex-col overflow-hidden"
                 @submit.prevent="completeCheckout"
             >
-                <div class="shrink-0 border-b border-slate-100 px-6 py-5">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900">
-                                Complete Resident Checkout
-                            </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Confirm identity and physical departure before
+                    completing checkout.
+                </p>
 
-                            <p class="mt-1 text-sm text-slate-500">
-                                Confirm identity and physical departure before
-                                completing checkout.
-                            </p>
-                        </div>
-
-                        <button
-                            type="button"
-                            class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100"
-                            :disabled="completionForm.processing"
-                            @click="closeCompletionModal"
-                        >
-                            <X class="h-5 w-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-3">
                     <div
                         class="flex items-center gap-4 rounded-2xl border border-cyan-200 bg-cyan-50 p-4"
                     >
@@ -962,28 +943,12 @@ const humanize = (value) =>
         </Modal>
 
         <!-- Scanner placeholder -->
-        <Modal :show="scannerOpen" maxWidth="md" @close="closeScanner">
+        <Modal :show="scannerOpen" maxWidth="md" @close="closeScanner" title="Scan Exit QR Code">
             <div class="p-6">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900">
-                            Scan Exit QR Code
-                        </h2>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Camera scanning can be connected here using your
-                            preferred QR scanner library.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                        @click="closeScanner"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+                <p class="mt-1 text-sm text-slate-500">
+                    Camera scanning can be connected here using your
+                    preferred QR scanner library.
+                </p>
 
                 <div
                     class="mt-6 rounded-2xl border border-dashed border-cyan-300 bg-cyan-50 px-6 py-14 text-center"

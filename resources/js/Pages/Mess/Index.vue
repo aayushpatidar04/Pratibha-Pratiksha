@@ -222,13 +222,13 @@ const currentWeekLabel = computed(() => {
 
                 <div class="flex gap-2">
                     <button
-                        class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 hover:bg-gray-50"
+                        class="clay-btn-secondary text-md"
                         @click="prevWeek"
                     >
                         ← Prev
                     </button>
                     <button
-                        class="px-3 py-1.5 text-sm rounded-lg border border-gray-300 hover:bg-gray-50"
+                        class="clay-btn-secondary text-md"
                         @click="nextWeek"
                     >
                         Next →
@@ -236,11 +236,9 @@ const currentWeekLabel = computed(() => {
                 </div>
             </div>
 
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto"
-            >
+            <div class="clay-card overflow-x-auto">
                 <table class="w-full text-sm min-w-[1000px]">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-gray-700 text-xs uppercase clay-border-b">
                         <tr>
                             <th class="text-left px-3 py-3 w-28">Meal</th>
                             <th
@@ -259,10 +257,10 @@ const currentWeekLabel = computed(() => {
                         </tr>
                     </thead>
 
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y clay-border">
                         <tr v-for="meal in Object.keys(meals)" :key="meal">
                             <td
-                                class="px-3 py-4 font-medium text-gray-900 capitalize bg-gray-50/40"
+                                class="px-3 py-4 font-medium text-gray-900 capitalize bg-clay-50/40"
                             >
                                 {{ meals[meal] }}
                             </td>
@@ -274,7 +272,7 @@ const currentWeekLabel = computed(() => {
                             >
                                 <div
                                     v-if="menuFor(d, meal)"
-                                    class="group rounded-lg border border-gray-100 bg-white p-2 hover:border-blue-200 hover:bg-blue-50/30 transition"
+                                    class="clay-card group rounded-lg border border-gray-100 bg-white p-2 hover:border-blue-200 hover:bg-blue-50/30 transition"
                                 >
                                     <div class="flex justify-between gap-2">
                                         <div class="flex flex-wrap gap-1">
@@ -282,7 +280,7 @@ const currentWeekLabel = computed(() => {
                                                 v-for="item in menuFor(d, meal)
                                                     .items"
                                                 :key="item"
-                                                class="px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue-700 text-[11px]"
+                                                class="clay-badge clay-badge-info text-[11px] whitespace-nowrap"
                                             >
                                                 {{ item }}
                                             </span>
@@ -302,7 +300,7 @@ const currentWeekLabel = computed(() => {
 
                                             <button
                                                 type="button"
-                                                class="h-7 w-7 rounded-md flex items-center justify-center text-red-600 hover:bg-red-100"
+                                                class="h-7 w-7 rounded-md flex items-center justify-center text-red-600 hover:bg-red-50"
                                                 title="Delete"
                                                 @click="
                                                     deleteMenu(menuFor(d, meal))
@@ -315,7 +313,7 @@ const currentWeekLabel = computed(() => {
 
                                     <p
                                         v-if="menuFor(d, meal).special_notes"
-                                        class="text-[11px] text-amber-600 mt-2 border-t border-gray-100 pt-1"
+                                        class="text-[11px] text-amber-600 mt-2 clay-border-t pt-1"
                                     >
                                         Note:
                                         {{ menuFor(d, meal).special_notes }}
@@ -325,7 +323,7 @@ const currentWeekLabel = computed(() => {
                                 <button
                                     v-else
                                     type="button"
-                                    class="w-full min-h-[74px] rounded-lg border border-dashed border-gray-200 text-gray-300 hover:border-blue-300 hover:text-brand-blue-500 hover:bg-blue-50/30 flex items-center justify-center gap-1 text-xs transition"
+                                    class="w-full min-h-[74px] clay-card clay-border-dashed text-gray-300 hover:clay-border-primary hover:text-brand-blue-500 hover:bg-clay-50 flex items-center justify-center gap-1 text-xs transition"
                                     @click="openEdit(d, meal)"
                                 >
                                     <Plus class="h-3.5 w-3.5" />
@@ -363,7 +361,7 @@ const currentWeekLabel = computed(() => {
                                 event.target.value = '';
                             }
                         "
-                        class="w-full mt-1 rounded-lg border-gray-300 text-sm"
+                        class="w-full clay-input mt-1"
                     >
                         <option value="">Select from existing items</option>
 
@@ -387,7 +385,7 @@ const currentWeekLabel = computed(() => {
 
                         <button
                             type="button"
-                            class="px-3 py-2 text-sm rounded-lg border border-blue-200 text-brand-blue-700 hover:bg-blue-50"
+                            class="clay-btn-secondary px-3 py-2 text-sm"
                             @click="addItem"
                         >
                             Add
@@ -402,7 +400,7 @@ const currentWeekLabel = computed(() => {
                         <span
                             v-for="(item, index) in form.items"
                             :key="`${item}-${index}`"
-                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-brand-blue-700 text-xs"
+                            class="inline-flex items-center gap-1 clay-badge clay-badge-info text-xs"
                         >
                             {{ item }}
 
@@ -444,7 +442,7 @@ const currentWeekLabel = computed(() => {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300 hover:bg-gray-50"
+                        class="clay-btn-secondary"
                         @click="editOpen = false"
                     >
                         Cancel
