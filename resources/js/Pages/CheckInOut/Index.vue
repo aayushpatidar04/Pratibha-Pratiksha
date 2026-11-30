@@ -6,7 +6,7 @@ import InputError from "@/Components/InputError.vue";
 import TextInput from "@/Components/TextInput.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 
-import { Head, router, useForm } from "@inertiajs/vue3";
+import { Head, router, useForm, Link } from "@inertiajs/vue3";
 import { computed, ref, watch } from "vue";
 
 import {
@@ -583,37 +583,30 @@ const residentPhotoUrl = (value) => {
                 </div>
 
                 <div class="flex flex-wrap gap-2 text-xs">
-                    <span
-                        class="rounded-full bg-blue-50 px-3 py-1.5 font-medium text-brand-blue-700"
-                    >
+                    <span class="clay-badge clay-badge-info">
                         {{ unassignedResidents.length }} unassigned
                     </span>
 
-                    <span
-                        class="rounded-full bg-amber-50 px-3 py-1.5 font-medium text-amber-700"
-                    >
+                    <span class="clay-badge clay-badge-amber">
                         {{ awaitingCheckIn.length }} awaiting check-in
                     </span>
 
-                    <span
-                        class="rounded-full bg-green-50 px-3 py-1.5 font-medium text-green-700"
-                    >
+                    <span class="clay-badge clay-badge-green">
                         {{ checkedInStays.length }} checked in
                     </span>
-                    <a :href="route('checkout-requests.index')" class="border border-blue-600 text-brand-blue-600 hover:bg-blue-100 focus:ring-blue-500 rounded p-2 flex items-center gap-2">
+                    <Link
+                        :href="route('checkout-requests.index')"
+                        class="inline-flex items-center gap-2 clay-btn-outline"
+                    >
                         <LogOut class="h-4 w-4" />
                         Checkout Requests
-                    </a>
+                    </Link>
                 </div>
             </div>
 
-            <div
-                class="grid grid-cols-1 gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 md:grid-cols-3"
-            >
+            <div class="grid grid-cols-1 gap-3 rounded-xl clay-card p-4 md:grid-cols-3">
                 <div class="flex items-start gap-3">
-                    <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue-600 shadow-sm"
-                    >
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg clay-bg-primary-light text-brand-blue-600">
                         <BedDouble class="h-4 w-4" />
                     </div>
 
@@ -628,9 +621,7 @@ const residentPhotoUrl = (value) => {
                 </div>
 
                 <div class="flex items-start gap-3">
-                    <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue-600 shadow-sm"
-                    >
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg clay-bg-primary-light text-brand-blue-600">
                         <Boxes class="h-4 w-4" />
                     </div>
 
@@ -645,9 +636,7 @@ const residentPhotoUrl = (value) => {
                 </div>
 
                 <div class="flex items-start gap-3">
-                    <div
-                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue-600 shadow-sm"
-                    >
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg clay-bg-primary-light text-brand-blue-600">
                         <LogOut class="h-4 w-4" />
                     </div>
 
@@ -663,10 +652,8 @@ const residentPhotoUrl = (value) => {
             </div>
 
             <div class="grid grid-cols-1 gap-5 xl:grid-cols-3">
-                <section
-                    class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm"
-                >
-                    <div class="border-b border-gray-100 bg-gray-50 px-5 py-4">
+                <section class="clay-card overflow-hidden">
+                    <div class="clay-border-b bg-clay-50 px-5 py-4">
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h2
@@ -682,9 +669,7 @@ const residentPhotoUrl = (value) => {
                                 </p>
                             </div>
 
-                            <span
-                                class="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-brand-blue-700"
-                            >
+                            <span class="clay-badge clay-badge-info">
                                 {{ filteredUnassigned.length }}
                             </span>
                         </div>
@@ -699,7 +684,7 @@ const residentPhotoUrl = (value) => {
                                 v-model="unassignedSearch"
                                 type="search"
                                 placeholder="Search residents..."
-                                class="w-full rounded-lg border-gray-300 pl-9 text-sm"
+                                class="w-full clay-input pl-9"
                             />
                         </div>
 
@@ -707,7 +692,7 @@ const residentPhotoUrl = (value) => {
                             <div
                                 v-for="resident in filteredUnassigned"
                                 :key="resident.id"
-                                class="rounded-xl border border-gray-100 p-3 transition hover:border-blue-200 hover:bg-blue-50/40"
+                                class="clay-card p-3 transition"
                             >
                                 <div class="flex items-center gap-3">
                                     <img
@@ -717,13 +702,13 @@ const residentPhotoUrl = (value) => {
                                         :src="
                                             residentPhotoUrl(resident.photo_url)
                                         "
-                                        class="h-12 w-12 shrink-0 rounded-full border border-gray-200 object-cover"
+                                        class="h-12 w-12 shrink-0 rounded-full clay-border object-cover"
                                         alt="Resident photo"
                                     />
 
                                     <div
                                         v-else
-                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-gray-700"
+                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-clay-100 text-sm font-semibold text-gray-700"
                                     >
                                         {{
                                             resident.first_name
@@ -750,7 +735,7 @@ const residentPhotoUrl = (value) => {
 
                                 <button
                                     type="button"
-                                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+                                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg clay-btn-primary text-xs"
                                     @click="openRoomAllotment(resident)"
                                 >
                                     <BedDouble class="h-3.5 w-3.5" />
@@ -760,10 +745,10 @@ const residentPhotoUrl = (value) => {
 
                             <div
                                 v-if="!filteredUnassigned.length"
-                                class="rounded-xl border border-dashed border-gray-200 px-4 py-10 text-center"
+                                class="clay-card clay-border-dashed p-10 text-center"
                             >
                                 <CheckCircle2
-                                    class="mx-auto h-8 w-8 text-green-500"
+                                    class="mx-auto h-8 w-8 text-emerald-500"
                                 />
                                 <p
                                     class="mt-2 text-sm font-medium text-gray-700"
@@ -775,12 +760,8 @@ const residentPhotoUrl = (value) => {
                     </div>
                 </section>
 
-                <section
-                    class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm"
-                >
-                    <div
-                        class="border-b border-amber-100 bg-amber-50 px-5 py-4"
-                    >
+                <section class="clay-card overflow-hidden">
+                    <div class="clay-border-b bg-orange-50 px-5 py-4">
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h2
@@ -794,9 +775,7 @@ const residentPhotoUrl = (value) => {
                                 </p>
                             </div>
 
-                            <span
-                                class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700"
-                            >
+                            <span class="clay-badge clay-badge-amber">
                                 {{ filteredAwaitingCheckIn.length }}
                             </span>
                         </div>
@@ -811,7 +790,7 @@ const residentPhotoUrl = (value) => {
                                 v-model="awaitingSearch"
                                 type="search"
                                 placeholder="Search allotted residents..."
-                                class="w-full rounded-lg border-gray-300 pl-9 text-sm"
+                                class="w-full clay-input pl-9"
                             />
                         </div>
 
@@ -819,7 +798,7 @@ const residentPhotoUrl = (value) => {
                             <div
                                 v-for="stay in filteredAwaitingCheckIn"
                                 :key="stay.id"
-                                class="rounded-xl border border-amber-100 bg-amber-50/40 p-3"
+                                class="clay-card clay-card-warning-light p-3"
                             >
                                 <div class="flex items-start gap-3">
                                     <img
@@ -833,13 +812,13 @@ const residentPhotoUrl = (value) => {
                                                 stay.resident?.photo_url,
                                             )
                                         "
-                                        class="h-12 w-12 shrink-0 rounded-full border border-gray-200 object-cover"
+                                        class="h-12 w-12 shrink-0 rounded-full clay-border object-cover"
                                         alt="Resident photo"
                                     />
 
                                     <div
                                         v-else
-                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-gray-700"
+                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-clay-100 text-sm font-semibold text-gray-700"
                                     >
                                         {{
                                             stay.resident?.first_name
@@ -864,7 +843,7 @@ const residentPhotoUrl = (value) => {
                                 </div>
 
                                 <div
-                                    class="mt-3 grid grid-cols-2 gap-2 rounded-lg bg-white p-3 text-xs"
+                                    class="mt-3 grid grid-cols-2 gap-2 rounded-lg clay-card p-3 text-xs"
                                 >
                                     <div>
                                         <p class="text-gray-500">Room</p>
@@ -911,7 +890,7 @@ const residentPhotoUrl = (value) => {
 
                                 <button
                                     type="button"
-                                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg clay-btn-outline text-xs"
                                     @click="openActualCheckin(stay)"
                                 >
                                     <UserRoundCheck class="h-3.5 w-3.5" />
@@ -921,10 +900,10 @@ const residentPhotoUrl = (value) => {
 
                             <div
                                 v-if="!filteredAwaitingCheckIn.length"
-                                class="rounded-xl border border-dashed border-gray-200 px-4 py-10 text-center"
+                                class="clay-card clay-border-dashed p-10 text-center"
                             >
                                 <CheckCircle2
-                                    class="mx-auto h-8 w-8 text-green-500"
+                                    class="mx-auto h-8 w-8 text-emerald-500"
                                 />
                                 <p
                                     class="mt-2 text-sm font-medium text-gray-700"
@@ -936,28 +915,22 @@ const residentPhotoUrl = (value) => {
                     </div>
                 </section>
 
-                <section
-                    class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm"
-                >
-                    <div
-                        class="border-b border-green-100 bg-green-50 px-5 py-4"
-                    >
+                <section class="clay-card overflow-hidden">
+                    <div class="clay-border-b bg-green-50 px-5 py-4">
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <h2
-                                    class="flex items-center gap-2 text-sm font-semibold text-green-900"
+                                    class="flex items-center gap-2 text-sm font-semibold text-emerald-900"
                                 >
-                                    <LogIn class="h-4 w-4 text-green-600" />
+                                    <LogIn class="h-4 w-4 text-emerald-600" />
                                     Currently Checked In
                                 </h2>
-                                <p class="mt-1 text-xs text-green-700">
+                                <p class="mt-1 text-xs text-emerald-700">
                                     Residents currently occupying rooms.
                                 </p>
                             </div>
 
-                            <span
-                                class="rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700"
-                            >
+                            <span class="clay-badge clay-badge-green">
                                 {{ filteredCheckedIn.length }}
                             </span>
                         </div>
@@ -972,7 +945,7 @@ const residentPhotoUrl = (value) => {
                                 v-model="checkedInSearch"
                                 type="search"
                                 placeholder="Search checked-in residents..."
-                                class="w-full rounded-lg border-gray-300 pl-9 text-sm"
+                                class="w-full clay-input pl-9"
                             />
                         </div>
 
@@ -980,7 +953,7 @@ const residentPhotoUrl = (value) => {
                             <div
                                 v-for="stay in filteredCheckedIn"
                                 :key="stay.id"
-                                class="rounded-xl border border-green-100 bg-green-50/30 p-3"
+                                class="clay-card clay-card-success-light p-3"
                             >
                                 <div class="flex items-start gap-3">
                                     <img
@@ -994,13 +967,13 @@ const residentPhotoUrl = (value) => {
                                                 stay.resident?.photo_url,
                                             )
                                         "
-                                        class="h-12 w-12 shrink-0 rounded-full border border-gray-200 object-cover"
+                                        class="h-12 w-12 shrink-0 rounded-full clay-border object-cover"
                                         alt="Resident photo"
                                     />
 
                                     <div
                                         v-else
-                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-gray-700"
+                                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-clay-100 text-sm font-semibold text-gray-700"
                                     >
                                         {{
                                             stay.resident?.first_name
@@ -1023,15 +996,13 @@ const residentPhotoUrl = (value) => {
                                         </p>
                                     </div>
 
-                                    <span
-                                        class="rounded-full bg-green-100 px-2 py-1 text-[10px] font-semibold text-green-700"
-                                    >
+                                    <span class="clay-badge clay-badge-success text-[10px]">
                                         Checked In
                                     </span>
                                 </div>
 
                                 <div
-                                    class="mt-3 grid grid-cols-2 gap-2 rounded-lg bg-white p-3 text-xs"
+                                    class="mt-3 grid grid-cols-2 gap-2 rounded-lg clay-card p-3 text-xs"
                                 >
                                     <div>
                                         <p class="text-gray-500">Room</p>
@@ -1087,7 +1058,7 @@ const residentPhotoUrl = (value) => {
                                     <span
                                         v-for="assignment in stay.inventory_assignments"
                                         :key="assignment.id"
-                                        class="rounded-full bg-blue-50 px-2 py-1 text-[10px] font-medium text-brand-blue-700"
+                                        class="clay-badge clay-badge-info text-[10px]"
                                     >
                                         {{ assignment.inventory?.item_name }}
                                         × {{ assignment.quantity }}
@@ -1096,19 +1067,19 @@ const residentPhotoUrl = (value) => {
 
                                 <div
                                     v-if="stay.checkout_request"
-                                    class="mt-3 rounded-xl border border-indigo-100 bg-indigo-50 p-3"
+                                    class="mt-3 clay-card clay-card-info-light p-3"
                                 >
                                     <div
                                         class="flex flex-wrap items-center justify-between gap-2"
                                     >
                                         <div>
                                             <p
-                                                class="text-[10px] font-semibold uppercase tracking-wide text-indigo-500"
+                                                class="text-[10px] font-semibold uppercase tracking-wide text-brand-blue-500"
                                             >
                                                 Checkout Request
                                             </p>
                                             <p
-                                                class="mt-1 text-xs font-bold text-indigo-900"
+                                                class="mt-1 text-xs font-bold text-brand-blue-900"
                                             >
                                                 {{
                                                     checkoutStatusLabel(
@@ -1124,7 +1095,7 @@ const residentPhotoUrl = (value) => {
                                                 stay.checkout_request
                                                     .is_short_notice
                                             "
-                                            class="rounded-full border border-red-200 bg-red-50 px-2 py-1 text-[10px] font-bold text-red-700"
+                                            class="clay-badge clay-badge-error text-[10px]"
                                         >
                                             Short Notice
                                         </span>
@@ -1134,11 +1105,11 @@ const residentPhotoUrl = (value) => {
                                         class="mt-2 grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2"
                                     >
                                         <div>
-                                            <p class="text-indigo-500">
+                                            <p class="text-brand-blue-500">
                                                 Planned Checkout
                                             </p>
                                             <p
-                                                class="mt-0.5 font-semibold text-indigo-800"
+                                                class="mt-0.5 font-semibold text-brand-blue-900"
                                             >
                                                 {{
                                                     formatDate(
@@ -1150,11 +1121,11 @@ const residentPhotoUrl = (value) => {
                                         </div>
 
                                         <div>
-                                            <p class="text-indigo-500">
+                                            <p class="text-brand-blue-500">
                                                 Assigned Warden
                                             </p>
                                             <p
-                                                class="mt-0.5 font-semibold text-indigo-800"
+                                                class="mt-0.5 font-semibold text-brand-blue-900"
                                             >
                                                 {{
                                                     stay.checkout_request
@@ -1168,8 +1139,7 @@ const residentPhotoUrl = (value) => {
 
                                 <button
                                     type="button"
-                                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition"
-                                    :class="checkoutButtonClasses(stay)"
+                                    class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl clay-btn-primary text-xs"
                                     @click="handleCheckoutAction(stay)"
                                 >
                                     <LogOut class="h-4 w-4" />
@@ -1179,7 +1149,7 @@ const residentPhotoUrl = (value) => {
 
                             <div
                                 v-if="!filteredCheckedIn.length"
-                                class="rounded-xl border border-dashed border-gray-200 px-4 py-10 text-center"
+                                class="clay-card clay-border-dashed p-10 text-center"
                             >
                                 <DoorOpen
                                     class="mx-auto h-8 w-8 text-gray-300"
@@ -1196,41 +1166,22 @@ const residentPhotoUrl = (value) => {
             </div>
         </div>
 
-        <Modal :show="allotmentOpen" @close="closeRoomAllotment" maxWidth="2xl">
+        <Modal :show="allotmentOpen" @close="closeRoomAllotment" maxWidth="2xl" title="Allot Room">
             <form
                 v-if="allottingResident"
                 class="flex max-h-[90vh] flex-col overflow-hidden"
                 @submit.prevent="submitRoomAllotment"
             >
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <h2 class="text-lg font-semibold text-gray-900">
-                                Allot Room
-                            </h2>
-                            <p class="mt-1 text-sm text-gray-700">
-                                Reserve a room and bed for
-                                <strong>
-                                    {{ allottingResident.first_name }}
-                                    {{ allottingResident.last_name }} </strong
-                                >. This does not confirm physical check-in.
-                            </p>
-                        </div>
+                <p class="mt-1 text-sm text-gray-700">
+                    Reserve a room and bed for
+                    <strong>
+                        {{ allottingResident.first_name }}
+                        {{ allottingResident.last_name }} </strong
+                    >. This does not confirm physical check-in.
+                </p>
 
-                        <button
-                            type="button"
-                            class="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-                            @click="closeRoomAllotment"
-                        >
-                            <X class="h-5 w-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
-                    <div
-                        class="rounded-xl border border-blue-100 bg-blue-50 p-4"
-                    >
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-3">
+                    <div class="clay-card clay-card-blue-light p-4">
                         <p class="text-sm font-semibold text-brand-blue-900">
                             Room reservation only
                         </p>
@@ -1246,7 +1197,7 @@ const residentPhotoUrl = (value) => {
                             <select
                                 v-model="allotmentForm.building_id"
                                 required
-                                class="w-full rounded-lg border-gray-300 text-sm"
+                                class="w-full clay-input"
                             >
                                 <option value="" disabled>
                                     Select building
@@ -1270,7 +1221,7 @@ const residentPhotoUrl = (value) => {
                                 v-model="allotmentForm.floor_id"
                                 required
                                 :disabled="!allotmentForm.building_id"
-                                class="w-full rounded-lg border-gray-300 text-sm disabled:bg-gray-100"
+                                class="w-full clay-input"
                             >
                                 <option value="" disabled>Select floor</option>
                                 <option
@@ -1292,7 +1243,7 @@ const residentPhotoUrl = (value) => {
                                 v-model="allotmentForm.room_id"
                                 required
                                 :disabled="!allotmentForm.floor_id"
-                                class="w-full rounded-lg border-gray-300 text-sm disabled:bg-gray-100"
+                                class="w-full clay-input"
                             >
                                 <option value="" disabled>Select room</option>
                                 <option
@@ -1322,7 +1273,7 @@ const residentPhotoUrl = (value) => {
                                 v-model="allotmentForm.bed_id"
                                 required
                                 :disabled="!allotmentForm.room_id"
-                                class="w-full rounded-lg border-gray-300 text-sm disabled:bg-gray-100"
+                                class="w-full clay-input"
                             >
                                 <option value="" disabled>Select bed</option>
                                 <option
@@ -1369,9 +1320,7 @@ const residentPhotoUrl = (value) => {
                         </div>
                     </div>
 
-                    <div
-                        class="space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
-                    >
+                    <div class="space-y-4 clay-card p-4">
                         <div>
                             <InputLabel value="Billing Basis *" />
 
@@ -1379,12 +1328,12 @@ const residentPhotoUrl = (value) => {
                                 class="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2"
                             >
                                 <label
-                                    class="cursor-pointer rounded-xl border p-4"
+                                    class="cursor-pointer rounded-xl clay-border p-4 transition"
                                     :class="
                                         allotmentForm.billing_basis ===
                                         'monthly'
-                                            ? 'border-blue-500 bg-blue-50'
-                                            : 'border-gray-200 bg-white'
+                                            ? 'clay-border-primary clay-bg-primary-light ring-1 ring-brand-blue-500'
+                                            : 'hover:clay-border-hover'
                                     "
                                 >
                                     <input
@@ -1402,11 +1351,11 @@ const residentPhotoUrl = (value) => {
                                 </label>
 
                                 <label
-                                    class="cursor-pointer rounded-xl border p-4"
+                                    class="cursor-pointer rounded-xl clay-border p-4 transition"
                                     :class="
                                         allotmentForm.billing_basis === 'daily'
-                                            ? 'border-emerald-500 bg-emerald-50'
-                                            : 'border-gray-200 bg-white'
+                                            ? 'clay-border-success clay-bg-success-light ring-1 ring-emerald-500'
+                                            : 'hover:clay-border-hover'
                                     "
                                 >
                                     <input
@@ -1459,9 +1408,7 @@ const residentPhotoUrl = (value) => {
                                 />
                             </div>
 
-                            <div
-                                class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3"
-                            >
+                            <div class="clay-card clay-card-success-light px-4 py-3">
                                 <p class="text-xs font-medium text-emerald-700">
                                     Estimated accommodation charge
                                 </p>
@@ -1505,18 +1452,18 @@ const residentPhotoUrl = (value) => {
                         <textarea
                             v-model="allotmentForm.notes"
                             rows="3"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full clay-input"
                         ></textarea>
                         <InputError :message="allotmentForm.errors.notes" />
                     </div>
                 </div>
 
                 <div
-                    class="flex shrink-0 justify-end gap-3 border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end gap-3 clay-border-t bg-white px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700"
+                        class="rounded-lg clay-btn-secondary"
                         :disabled="allotmentForm.processing"
                         @click="closeRoomAllotment"
                     >
@@ -1540,38 +1487,21 @@ const residentPhotoUrl = (value) => {
         <Modal
             :show="actualCheckinOpen"
             @close="closeActualCheckin"
-            maxWidth="3xl"
+            maxWidth="3xl" title="Confirm Actual Check-In"
         >
             <form
                 v-if="checkingInStay"
                 class="flex max-h-[92vh] flex-col overflow-hidden"
                 @submit.prevent="submitActualCheckin"
             >
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <h2 class="text-lg font-semibold text-gray-900">
-                                Confirm Actual Check-In
-                            </h2>
-                            <p class="mt-1 text-sm text-gray-700">
-                                {{ checkingInStay.resident?.first_name }}
-                                {{ checkingInStay.resident?.last_name }}
-                                · Room {{ checkingInStay.room?.room_number }} ·
-                                Bed {{ checkingInStay.bed?.bed_number }}
-                            </p>
-                        </div>
+                <p class="mt-1 text-sm text-gray-700">
+                    {{ checkingInStay.resident?.first_name }}
+                    {{ checkingInStay.resident?.last_name }}
+                    · Room {{ checkingInStay.room?.room_number }} ·
+                    Bed {{ checkingInStay.bed?.bed_number }}
+                </p>
 
-                        <button
-                            type="button"
-                            class="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-                            @click="closeActualCheckin"
-                        >
-                            <X class="h-5 w-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-3">
                     <div>
                         <InputLabel value="Actual Check-In Date *" />
                         <TextInput
@@ -1596,12 +1526,10 @@ const residentPhotoUrl = (value) => {
 
                     <div
                         v-if="actualCheckinForm.inventory.length"
-                        class="overflow-x-auto rounded-xl border border-gray-200"
+                        class="overflow-x-auto rounded-xl clay-border"
                     >
                         <table class="w-full min-w-[850px] text-sm">
-                            <thead
-                                class="bg-gray-50 text-xs uppercase text-gray-600"
-                            >
+                            <thead class="bg-clay-50 text-xs uppercase text-gray-600">
                                 <tr>
                                     <th class="px-3 py-3 text-left">Issue</th>
                                     <th class="px-3 py-3 text-left">Item</th>
@@ -1618,7 +1546,7 @@ const residentPhotoUrl = (value) => {
                                 </tr>
                             </thead>
 
-                            <tbody class="divide-y divide-gray-100">
+                            <tbody class="divide-y clay-border">
                                 <tr
                                     v-for="(
                                         assignment, index
@@ -1629,7 +1557,7 @@ const residentPhotoUrl = (value) => {
                                         <input
                                             v-model="assignment.selected"
                                             type="checkbox"
-                                            class="rounded border-gray-300 text-brand-blue-600"
+                                            class="rounded clay-border text-brand-blue-600"
                                         />
                                     </td>
                                     <td
@@ -1680,7 +1608,7 @@ const residentPhotoUrl = (value) => {
                                                 assignment.condition_at_issue
                                             "
                                             :disabled="!assignment.selected"
-                                            class="w-full rounded-lg border-gray-300 text-sm disabled:bg-gray-100"
+                                            class="w-full clay-input"
                                         >
                                             <option value="new">New</option>
                                             <option value="good">Good</option>
@@ -1705,7 +1633,7 @@ const residentPhotoUrl = (value) => {
 
                     <div
                         v-else
-                        class="rounded-xl border border-dashed border-gray-200 p-8 text-center text-sm text-gray-600"
+                        class="clay-card clay-border-dashed p-8 text-center text-sm text-gray-600"
                     >
                         No student inventory is currently available. Check-in
                         can still be completed without assigning assets.
@@ -1713,11 +1641,11 @@ const residentPhotoUrl = (value) => {
                 </div>
 
                 <div
-                    class="flex shrink-0 items-center justify-end gap-2 border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 items-center justify-end gap-2 clay-border-t bg-white px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700"
+                        class="rounded-lg clay-btn-secondary"
                         :disabled="actualCheckinForm.processing"
                         @click="closeActualCheckin"
                     >
@@ -1740,47 +1668,25 @@ const residentPhotoUrl = (value) => {
 
         <Modal
             :show="checkoutRequestOpen"
-            maxWidth="lg"
-            @close="closeCheckoutRequest"
+            @close="closeCheckoutRequest" title="Create Checkout Request"
         >
             <form
                 v-if="selectedStay"
                 class="flex max-h-[92vh] flex-col overflow-hidden"
                 @submit.prevent="submitCheckoutRequest"
             >
-                <div class="shrink-0 border-b border-slate-100 px-6 py-5">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900">
-                                Create Checkout Request
-                            </h2>
+                <p class="mt-1 text-sm text-gray-600">
+                    Create a request on behalf of
+                    <strong>
+                        {{ selectedStay.resident?.first_name }}
+                        {{
+                            selectedStay.resident?.last_name
+                        }} </strong
+                    >.
+                </p>
 
-                            <p class="mt-1 text-sm text-slate-500">
-                                Create a request on behalf of
-                                <strong>
-                                    {{ selectedStay.resident?.first_name }}
-                                    {{
-                                        selectedStay.resident?.last_name
-                                    }} </strong
-                                >.
-                            </p>
-                        </div>
-
-                        <button
-                            type="button"
-                            class="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-                            :disabled="checkoutRequestForm.processing"
-                            @click="closeCheckoutRequest"
-                        >
-                            <X class="h-5 w-5" />
-                        </button>
-                    </div>
-                </div>
-
-                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
-                    <div
-                        class="rounded-2xl border border-rose-200 bg-rose-50 p-4"
-                    >
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-3">
+                    <div class="clay-card clay-card-rose-light p-4">
                         <p class="text-sm font-bold text-rose-900">
                             {{ selectedStay.resident?.name }}
                         </p>
@@ -1809,24 +1715,20 @@ const residentPhotoUrl = (value) => {
                         />
 
                         <div class="mt-3 grid grid-cols-2 gap-3">
-                            <div
-                                class="rounded-xl border border-slate-200 bg-slate-50 p-3"
-                            >
+                            <div class="clay-card clay-card-secondary p-3">
                                 <p
-                                    class="text-[10px] font-semibold uppercase tracking-wide text-slate-400"
+                                    class="text-[10px] font-semibold uppercase tracking-wide text-gray-400"
                                 >
                                     Notice Provided
                                 </p>
                                 <p
-                                    class="mt-1 text-sm font-bold text-slate-900"
+                                    class="mt-1 text-sm font-bold text-gray-900"
                                 >
                                     {{ checkoutNoticeDays }} days
                                 </p>
                             </div>
 
-                            <div
-                                class="rounded-xl border border-blue-200 bg-blue-50 p-3"
-                            >
+                            <div class="clay-card clay-card-blue-light p-3">
                                 <p
                                     class="text-[10px] font-semibold uppercase tracking-wide text-brand-blue-500"
                                 >
@@ -1844,7 +1746,7 @@ const residentPhotoUrl = (value) => {
 
                     <div
                         v-if="checkoutIsShortNotice"
-                        class="rounded-2xl border border-red-300 bg-red-50 p-5"
+                        class="clay-card clay-card-error-light p-5"
                     >
                         <div class="flex items-start gap-3">
                             <AlertTriangle
@@ -1861,14 +1763,14 @@ const residentPhotoUrl = (value) => {
                         </div>
 
                         <label
-                            class="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-red-200 bg-white p-4"
+                            class="mt-4 flex cursor-pointer items-start gap-3 rounded-xl clay-border clay-bg-white p-4"
                         >
                             <input
                                 v-model="
                                     checkoutRequestForm.short_notice_warning_accepted
                                 "
                                 type="checkbox"
-                                class="mt-0.5 rounded border-slate-300 text-red-600"
+                                class="mt-0.5 rounded clay-border text-red-600"
                             />
                             <span
                                 class="text-xs font-semibold leading-5 text-red-800"
@@ -1895,7 +1797,7 @@ const residentPhotoUrl = (value) => {
                             rows="4"
                             required
                             maxlength="3000"
-                            class="w-full rounded-xl border-slate-300 text-sm"
+                            class="w-full clay-input"
                             placeholder="Enter the reason for leaving the hostel"
                         ></textarea>
                         <InputError
@@ -1909,7 +1811,7 @@ const residentPhotoUrl = (value) => {
                             v-model="checkoutRequestForm.resident_notes"
                             rows="3"
                             maxlength="3000"
-                            class="w-full rounded-xl border-slate-300 text-sm"
+                            class="w-full clay-input"
                             placeholder="Optional notes"
                         ></textarea>
                         <InputError
@@ -1917,9 +1819,7 @@ const residentPhotoUrl = (value) => {
                         />
                     </div>
 
-                    <div
-                        class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4"
-                    >
+                    <div class="clay-card clay-card-warning-light p-4">
                         <Clock3
                             class="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
                         />
@@ -1932,11 +1832,11 @@ const residentPhotoUrl = (value) => {
                 </div>
 
                 <div
-                    class="flex shrink-0 items-center justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4"
+                    class="flex shrink-0 items-center justify-end gap-3 clay-border-t bg-white px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary"
                         :disabled="checkoutRequestForm.processing"
                         @click="closeCheckoutRequest"
                     >
