@@ -321,7 +321,7 @@ const formatDateTime = (value) => {
     <AuthenticatedLayout>
         <template #header>Residents / KYC</template>
 
-        <div class="space-y-5">
+        <div class="space-y-5 clay-card p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <h1
@@ -336,7 +336,7 @@ const formatDateTime = (value) => {
                 </div>
                 <Link
                     href="/residents/kyc/settings"
-                    class="px-3 py-2 text-sm rounded-lg border border-gray-300 flex items-center gap-1.5 text-gray-600"
+                    class="clay-btn-secondary px-3 py-2 text-sm flex items-center gap-1.5"
                 >
                     <Settings class="h-3.5 w-3.5" /> Configure Required
                     Documents
@@ -354,7 +354,7 @@ const formatDateTime = (value) => {
 
             <div class="grid grid-cols-3 gap-3 max-w-lg">
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-green-600">
                         {{ counts.complete }}
@@ -362,7 +362,7 @@ const formatDateTime = (value) => {
                     <p class="text-xs text-gray-600">Complete</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-amber-600">
                         {{ counts.pending_verification }}
@@ -370,7 +370,7 @@ const formatDateTime = (value) => {
                     <p class="text-xs text-gray-600">Pending Verification</p>
                 </div>
                 <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
+                    class="clay-card p-3 text-center"
                 >
                     <p class="text-lg font-bold text-red-600">
                         {{ counts.incomplete }}
@@ -387,15 +387,15 @@ const formatDateTime = (value) => {
                     v-model="search"
                     @input="onSearch"
                     placeholder="Search resident..."
-                    class="w-full pl-9 rounded-lg border-gray-300 text-sm"
+                    class="clay-input w-full pl-9"
                 />
             </div>
 
             <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+                class="clay-card overflow-hidden"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-100 text-gray-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">KYC Status</th>
@@ -403,20 +403,22 @@ const formatDateTime = (value) => {
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        <tr v-for="r in residents.data" :key="r.id">
+                    <tbody class="divide-y divide-clay-200">
+                        <tr v-for="r in residents.data" :key="r.id" class="hover:bg-clay-100/50 transition-clay">
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-2">
-                                    <img
-                                        v-if="r.photo_url"
-                                        :src="`/storage/${r.photo_url}`"
-                                        class="h-16 w-16 rounded-full object-cover"
-                                    />
-                                    <div
-                                        v-else
-                                        class="h-16 w-16 rounded-full bg-gray-100 flex items-center justify-center text-xs text-gray-600"
-                                    >
-                                        {{ r.first_name?.charAt(0) }}
+                                    <div class="relative shrink-0 clay-avatar">
+                                        <img
+                                            v-if="r.photo_url"
+                                            :src="`/storage/${r.photo_url}`"
+                                            class="h-16 w-16 rounded-full object-cover shadow-clay-raised"
+                                        />
+                                        <div
+                                            v-else
+                                            class="h-16 w-16 rounded-full bg-clay-100 flex items-center justify-center text-xs text-gray-600 shadow-clay-raised"
+                                        >
+                                            {{ r.first_name?.charAt(0) }}
+                                        </div>
                                     </div>
                                     <div>
                                         <p class="font-medium text-gray-900">
@@ -439,7 +441,7 @@ const formatDateTime = (value) => {
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <button
-                                    class="text-xs font-medium text-brand-blue-600 hover:underline inline-flex items-center gap-1"
+                                    class="text-xs font-medium text-brand-blue-600 hover:underline inline-flex items-center gap-1 transition-clay"
                                     @click="openChecklist(r)"
                                 >
                                     <FileText class="h-3.5 w-3.5" /> Manage
@@ -459,18 +461,18 @@ const formatDateTime = (value) => {
                 </table>
                 <div
                     v-if="residents.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template v-for="link in residents.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-lg transition-clay"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-clay-gradient text-white shadow-clay-pressed'
+                                    : 'text-gray-600 hover:bg-clay-100'
                             "
                         />
                         <span
@@ -487,43 +489,23 @@ const formatDateTime = (value) => {
         <Modal
             :show="checklistOpen"
             maxWidth="3xl"
-            @close="checklistOpen = false"
+            @close="checklistOpen = false" title="Resident Documents"
         >
             <div
                 v-if="activeResident"
                 class="flex max-h-[92vh] flex-col overflow-hidden"
             >
-                <div
-                    class="flex shrink-0 items-start justify-between border-b border-gray-100 px-6 py-5"
+                <p
+                    class="mt-1 text-sm text-gray-600"
                 >
-                    <div>
-                        <h2
-                            class="text-lg font-semibold text-gray-900"
-                        >
-                            Resident Documents
-                        </h2>
-
-                        <p
-                            class="mt-1 text-sm text-gray-600"
-                        >
-                            {{ activeResident.first_name }}
-                            {{ activeResident.last_name }}
-                            ·
-                            {{ activeResident.resident_code }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-                        @click="checklistOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+                    {{ activeResident.first_name }}
+                    {{ activeResident.last_name }}
+                    ·
+                    {{ activeResident.resident_code }}
+                </p>
 
                 <div
-                    class="min-h-0 flex-1 space-y-8 overflow-y-auto p-6"
+                    class="min-h-0 flex-1 space-y-8 overflow-y-auto p-2"
                 >
                     <!-- KYC checklist -->
                     <section>
@@ -556,7 +538,7 @@ const formatDateTime = (value) => {
                             <article
                                 v-for="requirement in activeRequirements"
                                 :key="requirement.document_type"
-                                class="rounded-xl border border-gray-200 p-4"
+                                class="clay-card p-4"
                             >
                                 <div
                                     class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
@@ -591,7 +573,7 @@ const formatDateTime = (value) => {
 
                                                 <span
                                                     v-else
-                                                    class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-semibold text-gray-500"
+                                                    class="rounded-full bg-clay-100 px-2 py-0.5 text-[9px] font-semibold text-gray-500"
                                                 >
                                                     Optional
                                                 </span>
@@ -695,7 +677,8 @@ const formatDateTime = (value) => {
                                                     ).file_url
                                                 "
                                                 target="_blank"
-                                                class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-brand-blue-700 hover:bg-blue-50"
+                                                class="clay-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold"
+                                                style="border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8;"
                                             >
                                                 <Eye
                                                     class="h-3.5 w-3.5"
@@ -715,7 +698,7 @@ const formatDateTime = (value) => {
                                                         },
                                                     )
                                                 "
-                                                class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                                                class="clay-btn-secondary inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold"
                                             >
                                                 <Download
                                                     class="h-3.5 w-3.5"
@@ -732,7 +715,7 @@ const formatDateTime = (value) => {
                                                     'verified'
                                                 "
                                                 type="button"
-                                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600 hover:bg-green-100"
+                                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition-clay"
                                                 title="Verify"
                                                 @click="
                                                     openStatusModal(
@@ -757,7 +740,7 @@ const formatDateTime = (value) => {
                                                     'rejected'
                                                 "
                                                 type="button"
-                                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
+                                                class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-clay"
                                                 title="Reject"
                                                 @click="
                                                     openStatusModal(
@@ -775,7 +758,7 @@ const formatDateTime = (value) => {
                                         </template>
 
                                         <label
-                                            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                                            class="clay-btn-secondary inline-flex cursor-pointer items-center gap-1.5 px-3 py-2 text-xs font-semibold"
                                         >
                                             <Upload
                                                 class="h-3.5 w-3.5"
@@ -808,7 +791,7 @@ const formatDateTime = (value) => {
 
                         <div
                             v-else
-                            class="rounded-xl border border-dashed border-gray-300 px-6 py-10 text-center"
+                            class="clay-card border-dashed border-clay-200 px-6 py-10 text-center"
                         >
                             <FileText
                                 class="mx-auto h-10 w-10 text-gray-300"
@@ -824,7 +807,7 @@ const formatDateTime = (value) => {
 
                     <!-- Additional documents -->
                     <section
-                        class="border-t border-gray-100 pt-7"
+                        class="border-t border-clay-200 pt-7"
                     >
                         <div
                             class="mb-4 flex items-center justify-between gap-4"
@@ -861,7 +844,7 @@ const formatDateTime = (value) => {
 
                         <!-- Add additional document -->
                         <form
-                            class="rounded-2xl border border-blue-200 bg-blue-50 p-4"
+                            class="clay-card border-clay-gradient bg-blue-50/50 p-4"
                             @submit.prevent="uploadAdditionalDocument"
                         >
                             <div
@@ -879,7 +862,7 @@ const formatDateTime = (value) => {
                                         type="text"
                                         required
                                         maxlength="255"
-                                        class="mt-1 w-full rounded-lg border-gray-300 text-sm"
+                                        class="clay-input mt-1 w-full"
                                         placeholder="Example: College ID Card"
                                     />
 
@@ -897,7 +880,7 @@ const formatDateTime = (value) => {
                                     />
 
                                     <label
-                                        class="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700"
+                                        class="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-clay-200 bg-clay-50 px-3 py-2.5 text-sm text-gray-700 transition-clay hover:border-clay-300"
                                     >
                                         <Upload
                                             class="h-4 w-4 text-brand-blue-600"
@@ -956,7 +939,7 @@ const formatDateTime = (value) => {
                             <article
                                 v-for="document in additionalDocuments"
                                 :key="document.id"
-                                class="rounded-xl border border-gray-200 p-4"
+                                class="clay-card p-4"
                             >
                                 <div
                                     class="flex items-start justify-between gap-3"
@@ -1018,12 +1001,12 @@ const formatDateTime = (value) => {
                                 </div>
 
                                 <div
-                                    class="mt-4 flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-3"
+                                    class="mt-4 flex flex-wrap justify-end gap-2 border-t border-clay-200 pt-3"
                                 >
                                     <a
                                         :href="document.file_url"
                                         target="_blank"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 text-brand-blue-600 hover:bg-blue-50"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 text-brand-blue-600 hover:bg-blue-50 transition-clay"
                                         title="View"
                                     >
                                         <Eye
@@ -1041,7 +1024,7 @@ const formatDateTime = (value) => {
                                                 },
                                             )
                                         "
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-clay-200 text-gray-600 hover:bg-clay-100 transition-clay"
                                         title="Download"
                                     >
                                         <Download
@@ -1055,7 +1038,7 @@ const formatDateTime = (value) => {
                                             'verified'
                                         "
                                         type="button"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600 hover:bg-green-100"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition-clay"
                                         title="Verify"
                                         @click="
                                             openStatusModal(
@@ -1075,7 +1058,7 @@ const formatDateTime = (value) => {
                                             'rejected'
                                         "
                                         type="button"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-clay"
                                         title="Reject"
                                         @click="
                                             openStatusModal(
@@ -1091,7 +1074,7 @@ const formatDateTime = (value) => {
 
                                     <button
                                         type="button"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition-clay"
                                         title="Delete"
                                         @click="
                                             destroyDocument(
@@ -1109,7 +1092,7 @@ const formatDateTime = (value) => {
 
                         <div
                             v-else
-                            class="mt-4 rounded-xl border border-dashed border-gray-300 px-6 py-10 text-center"
+                            class="mt-4 clay-card border-dashed border-clay-200 px-6 py-10 text-center"
                         >
                             <FolderOpen
                                 class="mx-auto h-10 w-10 text-gray-300"
@@ -1125,11 +1108,11 @@ const formatDateTime = (value) => {
                 </div>
 
                 <div
-                    class="flex shrink-0 justify-end border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end border-t border-clay-200 bg-clay-50 px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700"
+                        class="clay-btn-ghost px-4 py-2 text-sm"
                         @click="checklistOpen = false"
                     >
                         Close
@@ -1141,49 +1124,24 @@ const formatDateTime = (value) => {
         <Modal
             :show="statusModalOpen"
             maxWidth="md"
-            @close="statusModalOpen = false"
+            @close="statusModalOpen = false" :title="`${statusForm.verification_status === 'verified' ? 'Verify Document' : 'Reject Document'}`"
         >
             <form
-                class="p-6"
+                class="p-2"
                 @submit.prevent="submitDocumentStatus"
             >
-                <div
-                    class="flex items-start justify-between gap-4"
+                <p
+                    class="mt-1 text-sm text-gray-600"
                 >
-                    <div>
-                        <h2
-                            class="text-lg font-semibold text-gray-900"
-                        >
-                            {{
-                                statusForm.verification_status ===
-                                "verified"
-                                    ? "Verify Document"
-                                    : "Reject Document"
-                            }}
-                        </h2>
-
-                        <p
-                            class="mt-1 text-sm text-gray-600"
-                        >
-                            {{
-                                statusDocument?.document_label ||
-                                statusDocument?.notes ||
-                                statusDocument?.file_name
-                            }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
-                        @click="statusModalOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+                    {{
+                        statusDocument?.document_label ||
+                        statusDocument?.notes ||
+                        statusDocument?.file_name
+                    }}
+                </p>
 
                 <div
-                    class="mt-5 rounded-xl border p-4"
+                    class="mt-2 rounded-xl border p-2"
                     :class="
                         statusForm.verification_status ===
                         'verified'
@@ -1233,7 +1191,7 @@ const formatDateTime = (value) => {
                             'rejected'
                         "
                         maxlength="1000"
-                        class="mt-1 w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input mt-1 w-full"
                         :placeholder="
                             statusForm.verification_status ===
                             'rejected'
@@ -1250,7 +1208,7 @@ const formatDateTime = (value) => {
 
                 <div
                     v-else
-                    class="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4"
+                    class="mt-5 clay-card border-clay-gradient bg-blue-50/50 p-4"
                 >
                     <p
                         class="text-xs leading-5 text-brand-blue-700"
@@ -1263,17 +1221,17 @@ const formatDateTime = (value) => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-gray-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 border-t border-clay-200 pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700"
+                        class="clay-btn-ghost px-4 py-2 text-sm"
                         @click="statusModalOpen = false"
                     >
                         Cancel
                     </button>
 
-<PrimaryButton
+                    <PrimaryButton
                         :disabled="statusForm.processing"
                         type="submit"
                     >
