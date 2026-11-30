@@ -286,128 +286,251 @@ watch(
     <Head :title="`Application #${application.application_no}`" />
     <AuthenticatedLayout>
         <template #header>
-            <div class="flex items-center gap-3">
+            <div
+                class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            >
                 <Link
-                    href="/registrations"
-                    class="p-2 rounded-lg hover:bg-gray-100 text-gray-700"
-                    ><ArrowLeft class="w-5 h-5"
-                /></Link>
+                    :href="route('admin.registrations.index')"
+                    class="inline-flex items-center gap-1.5 rounded-lg clay-btn-ghost"
+                >
+                    <ArrowLeft class="h-4 w-4" />
+                    Back
+                </Link>
                 <div>
-                    <h2 class="text-xl font-semibold text-gray-900">
-                        Application Details
-                    </h2>
-                    <p class="text-sm text-gray-700">
-                        {{ application.application_no }}
+                    <h1 class="text-2xl font-bold text-gray-900">
+                        Registration Details
+                    </h1>
+
+                    <p class="mt-1 text-sm text-gray-600">
+                        Application ID: {{ application.id }} ·
+                        {{ application.student_name }}
                     </p>
                 </div>
             </div>
         </template>
 
-        <div class="max-w-4xl mx-auto space-y-6">
-            <!-- Status Banner -->
+<div class="py-6">
+            <!-- Status Banner - Pending -->
             <div
-                class="rounded-xl p-4 flex items-center justify-between flex-wrap gap-3"
-                :class="{
-                    'bg-amber-50 border border-amber-200':
-                        application.status === 'pending',
-                    'bg-blue-50 border border-blue-200':
-                        application.status === 'paid',
-                    'bg-green-50 border border-green-200':
-                        application.status === 'approved',
-                    'bg-red-50 border border-red-200':
-                        application.status === 'rejected',
-                }"
+                v-if="application.status === 'pending'"
+                class="mb-6 clay-card p-4 border-l-4 border-amber-500"
             >
-                <span
-                    class="text-sm font-medium capitalize"
-                    :class="{
-                        'text-amber-800': application.status === 'pending',
-                        'text-brand-blue-800': application.status === 'paid',
-                        'text-green-800': application.status === 'approved',
-                        'text-red-800': application.status === 'rejected',
-                    }"
-                >
-                    Status: {{ application.status }}
-                    <span
-                        v-if="application.status === 'rejected'"
-                        class="font-normal"
-                        >— can still be approved later</span
+                <div class="flex items-start gap-3">
+                    <div class="flex-shrink-0 rounded-full p-2 bg-amber-100 text-amber-600">
+                        <Clock3 class="h-5 w-5" />
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-gray-900">Pending</p>
+                        <p class="mt-1 text-sm text-gray-600">
+                            This registration is pending review.
+                        </p>
+                    </div>
+
+                    <div class="flex-shrink-0 flex flex-col sm:flex-row gap-2">
+                        <button
+                            v-if="
+                                ['cash', 'upi'].includes(
+                                    application.payment_method,
+                                ) &&
+                                application.payment_status === 'pending_verification'
+                            "
+                            type="button"
+                            :disabled="
+                                application.payment_method === 'upi' &&
+                                !application.registration_payment_proof
+                            "
+                            class="inline-flex items-center gap-1.5 rounded-lg clay-btn-primary text-sm"
+                            :class="
+                                application.payment_method === 'upi'
+                                    ? 'clay-btn-primary'
+                                    : 'clay-btn-warning'
+                            "
+                            @click="openManualPayment"
+                        >
+                            <QrCode
+                                v-if="application.payment_method === 'upi'"
+                                class="h-4 w-4"
+                            />
+                            <Banknote v-else class="h-4 w-4" />
+                            {{
+                                application.payment_method === "upi"
+                                    ? "Verify UPI Payment"
+                                    : "Mark Cash Paid"
+                            }}
+                        </button>
+
+                        <PrimaryButton
+                            @click="approveOpen = true"
+                            type="button"
+                        >
+                            <CheckCircle class="h-4 w-4" /> Approve & Allot Room
+                        </PrimaryButton>
+
+                        <DangerButton @click="reject" type="button">
+                            Reject
+                        </DangerButton>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Banner - Paid -->
+            <div
+                v-else-if="application.status === 'paid'"
+                class="mb-6 clay-card p-4 border-l-4 border-brand-blue-500"
+            >
+                <div class="flex items-start gap-3">
+                    <div class="flex-shrink-0 rounded-full p-2 bg-brand-blue-100 text-brand-blue-600">
+                        <CheckCircle class="h-5 w-5" />
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-gray-900">Payment Received</p>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Registration fee has been paid. Awaiting approval.
+                        </p>
+                        <p class="mt-2 text-xs text-gray-500">
+                            <a
+                                v-if="registrationFeePaymentId"
+                                :href="`/billing/payments/${registrationFeePaymentId}/receipt`"
+                                target="_blank"
+                                class="text-brand-blue-700 hover:underline"
+                            >
+                                View payment receipt →
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="flex-shrink-0 flex flex-col sm:flex-row gap-2">
+                        <button
+                            v-if="
+                                ['cash', 'upi'].includes(
+                                    application.payment_method,
+                                ) &&
+                                application.payment_status === 'pending_verification'
+                            "
+                            type="button"
+                            :disabled="
+                                application.payment_method === 'upi' &&
+                                !application.registration_payment_proof
+                            "
+                            class="inline-flex items-center gap-1.5 rounded-lg clay-btn-primary text-sm"
+                            :class="
+                                application.payment_method === 'upi'
+                                    ? 'clay-btn-primary'
+                                    : 'clay-btn-warning'
+                            "
+                            @click="openManualPayment"
+                        >
+                            <QrCode
+                                v-if="application.payment_method === 'upi'"
+                                class="h-4 w-4"
+                            />
+                            <Banknote v-else class="h-4 w-4" />
+                            {{
+                                application.payment_method === "upi"
+                                    ? "Verify UPI Payment"
+                                    : "Mark Cash Paid"
+                            }}
+                        </button>
+
+                        <PrimaryButton
+                            @click="approveOpen = true"
+                            type="button"
+                        >
+                            <CheckCircle class="h-4 w-4" /> Approve & Allot Room
+                        </PrimaryButton>
+
+                        <DangerButton @click="reject" type="button">
+                            Reject
+                        </DangerButton>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Banner - Approved / Rejected / Cancelled -->
+            <div
+                v-else
+                class="mb-6 clay-card p-4 border-l-4"
+                :class="[
+                    application.status === 'approved'
+                        ? 'border-emerald-500'
+                        : application.status === 'rejected'
+                        ? 'border-red-500'
+                        : 'border-amber-500',
+                ]"
+            >
+                <div class="flex items-start gap-3">
+                    <div
+                        class="flex-shrink-0 rounded-full p-2"
+                        :class="[
+                            application.status === 'approved'
+                                ? 'bg-emerald-100 text-emerald-600'
+                                : application.status === 'rejected'
+                                  ? 'bg-red-100 text-red-600'
+                                  : 'bg-amber-100 text-amber-600',
+                        ]"
                     >
-                    <a
-                        v-if="registrationFeePaymentId"
-                        :href="`/billing/payments/${registrationFeePaymentId}/receipt`"
-                        target="_blank"
-                        class="text-xs text-green-700 hover:underline mt-1 ml-4 inline-block"
-                    >
-                        View payment receipt →
-                    </a>
-                </span>
-                <div class="flex gap-2">
-                    <button
-                        v-if="
-                            ['cash', 'upi'].includes(
-                                application.payment_method,
-                            ) &&
-                            application.payment_status ===
-                                'pending_verification'
-                        "
-                        type="button"
-                        :disabled="
-                            application.payment_method === 'upi' &&
-                            !application.registration_payment_proof
-                        "
-                        class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-white transition disabled:cursor-not-allowed disabled:bg-gray-400"
-                        :class="
-                            application.payment_method === 'upi'
-                                ? 'bg-purple-600 hover:bg-purple-700'
-                                : 'bg-orange-500 hover:bg-orange-600'
-                        "
-                        @click="openManualPayment"
-                    >
-                        <QrCode
-                            v-if="application.payment_method === 'upi'"
-                            class="h-3.5 w-3.5"
+                        <CheckCircle
+                            v-if="application.status === 'approved'"
+                            class="h-5 w-5"
                         />
+                        <XCircle
+                            v-else-if="application.status === 'rejected'"
+                            class="h-5 w-5"
+                        />
+                        <CheckCircle v-else class="h-5 w-5" />
+                    </div>
 
-                        <Banknote v-else class="h-3.5 w-3.5" />
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-gray-900">
+                            {{
+                                application.status === "approved"
+                                    ? "Approved"
+                                    : application.status === "rejected"
+                                      ? "Rejected"
+                                      : "Cancelled"
+                            }}
+                        </p>
 
-                        {{
-                            application.payment_method === "upi"
-                                ? "Verify UPI Payment"
-                                : "Mark Cash Paid"
-                        }}
-                    </button>
-                    <button
-                        v-if="application.status !== 'approved'"
-                        @click="approveOpen = true"
-                        class="px-3 py-1.5 bg-green-600 text-white text-xs font-medium rounded-lg hover:bg-green-700 flex items-center gap-1.5"
-                    >
-                        <CheckCircle class="w-3.5 h-3.5" /> Approve & Allot Room
-                    </button>
-                    <button
-                        v-if="
-                            application.status !== 'rejected' &&
-                            application.status !== 'approved'
-                        "
-                        @click="reject"
-                        class="px-3 py-1.5 bg-red-600 text-white text-xs font-medium rounded-lg hover:bg-red-700"
-                    >
-                        Reject
-                    </button>
+                        <p class="mt-1 text-sm text-gray-600">
+                            {{
+                                application.status === "approved"
+                                    ? "This registration has been approved and the resident has been created."
+                                    : application.status === "rejected"
+                                      ? "This registration has been rejected."
+                                      : "This registration has been cancelled."
+                            }}
+                        </p>
+
+                        <p class="mt-2 text-xs text-gray-500">
+                            {{
+                                application.status === "approved"
+                                    ? `Approved by ${application.approved_by_name} on ${formatDate(
+                                          application.approved_at,
+                                      )}`
+                                    : application.status === "rejected"
+                                      ? `Rejected by ${application.rejected_by_name} on ${formatDate(
+                                            application.rejected_at,
+                                        )}`
+                                      : `Cancelled on ${formatDate(application.cancelled_at)}`
+                            }}
+                        </p>
+                    </div>
                 </div>
             </div>
 
             <!-- Allotment summary once approved -->
             <div
                 v-if="application.status === 'approved'"
-                class="bg-green-50 border border-green-200 rounded-xl p-4"
+                class="mb-6 clay-card p-4 border-l-4 border-emerald-500"
             >
                 <h3
-                    class="text-sm font-semibold text-green-900 mb-2 flex items-center gap-2"
+                    class="text-sm font-semibold text-emerald-900 mb-2 flex items-center gap-2"
                 >
                     <DoorOpen class="h-4 w-4" /> Room Allotted
                 </h3>
-                <p class="text-sm text-green-800">
+                <p class="text-sm text-emerald-800">
                     {{ application.allotted_building?.name }} — Room
                     {{ application.allotted_room?.room_number }}, Bed
                     {{ application.allotted_bed?.bed_number }}
@@ -415,7 +538,7 @@ watch(
                 <Link
                     v-if="application.resident_id"
                     :href="`/residents?search=${encodeURIComponent(application.student_name.split(' ')[0])}`"
-                    class="text-xs text-green-700 hover:underline mt-1 inline-block"
+                    class="text-xs text-emerald-700 hover:underline mt-1 inline-block"
                 >
                     View resident record →
                 </Link>
@@ -423,7 +546,7 @@ watch(
                     v-if="registrationFeePaymentId"
                     :href="`/billing/payments/${registrationFeePaymentId}/receipt`"
                     target="_blank"
-                    class="text-xs text-green-700 hover:underline mt-1 ml-4 inline-block"
+                    class="text-xs text-emerald-700 hover:underline mt-1 ml-4 inline-block"
                 >
                     View payment receipt →
                 </a>
@@ -431,9 +554,7 @@ watch(
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <!-- Photos -->
-                <div
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-5 space-y-4"
-                >
+                <div class="clay-card p-5 space-y-4">
                     <h3 class="text-sm font-semibold text-gray-900">Photos</h3>
                     <div class="space-y-3">
                         <div>
@@ -441,11 +562,11 @@ watch(
                             <img
                                 v-if="application.student_photo"
                                 :src="`/storage/${application.student_photo}`"
-                                class="w-full h-auto object-cover rounded-lg border"
+                                class="w-full h-auto object-cover rounded-lg clay-border"
                             />
                             <div
                                 v-else
-                                class="w-full h-40 rounded-lg border bg-gray-50 flex items-center justify-center text-gray-300"
+                                class="w-full h-40 rounded-lg clay-border bg-clay-50 flex items-center justify-center text-gray-300"
                             >
                                 <User class="h-8 w-8" />
                             </div>
@@ -456,11 +577,11 @@ watch(
                                 <img
                                     v-if="application.father_photo"
                                     :src="`/storage/${application.father_photo}`"
-                                    class="w-full h-24 object-cover rounded-lg border"
+                                    class="w-full h-24 object-cover rounded-lg clay-border"
                                 />
                                 <div
                                     v-else
-                                    class="w-full h-40 rounded-lg border bg-gray-50 flex items-center justify-center text-gray-300"
+                                    class="w-full h-24 rounded-lg clay-border bg-clay-50 flex items-center justify-center text-gray-300"
                                 >
                                     <User class="h-8 w-8" />
                                 </div>
@@ -470,11 +591,11 @@ watch(
                                 <img
                                     v-if="application.mother_photo"
                                     :src="`/storage/${application.mother_photo}`"
-                                    class="w-full h-24 object-cover rounded-lg border"
+                                    class="w-full h-24 object-cover rounded-lg clay-border"
                                 />
                                 <div
                                     v-else
-                                    class="w-full h-40 rounded-lg border bg-gray-50 flex items-center justify-center text-gray-300"
+                                    class="w-full h-24 rounded-lg clay-border bg-clay-50 flex items-center justify-center text-gray-300"
                                 >
                                     <User class="h-8 w-8" />
                                 </div>
@@ -485,14 +606,12 @@ watch(
 
                 <!-- Details -->
                 <div class="lg:col-span-2 space-y-6">
-                    <div
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                    >
+                    <div class="clay-card p-5">
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <User class="w-4 h-4 text-brand-blue-500" /> Personal
-                            Information
+                            <User class="w-4 h-4 text-brand-blue-500" />
+                            Personal Information
                         </h3>
                         <div class="grid grid-cols-2 gap-4 text-sm">
                             <div>
@@ -540,13 +659,12 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                    >
+                    <div class="clay-card p-5">
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <Phone class="w-4 h-4 text-brand-blue-500" /> Contact
+                            <Phone class="w-4 h-4 text-brand-blue-500" />
+                            Contact
                         </h3>
                         <div class="grid grid-cols-3 gap-4 text-sm">
                             <div>
@@ -570,13 +688,13 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                    >
+                    <div class="clay-card p-5">
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <GraduationCap class="w-4 h-4 text-brand-blue-500" />
+                            <GraduationCap
+                                class="w-4 h-4 text-brand-blue-500"
+                            />
                             Academic
                         </h3>
                         <div class="grid grid-cols-3 gap-4 text-sm">
@@ -601,14 +719,12 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                    >
+                    <div class="clay-card p-5">
                         <h3
                             class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                         >
-                            <Building2 class="w-4 h-4 text-brand-blue-500" /> Hostel
-                            Preference
+                            <Building2 class="w-4 h-4 text-brand-blue-500" />
+                            Hostel Preference
                         </h3>
                         <div class="grid grid-cols-2 gap-4 text-sm">
                             <div>
@@ -639,7 +755,7 @@ watch(
 
                     <div
                         v-if="application.vehicle_number"
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
+                        class="clay-card p-5"
                     >
                         <h3 class="text-sm font-semibold text-gray-900 mb-4">
                             Vehicle
@@ -660,16 +776,14 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                    >
+                    <div class="clay-card p-5">
                         <h3 class="text-sm font-semibold text-gray-900 mb-4">
                             Local Guardians
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div
                                 v-if="application.guardian1_name"
-                                class="p-3 rounded-lg bg-gray-50"
+                                class="p-3 rounded-lg bg-clay-50"
                             >
                                 <p class="font-medium text-sm">
                                     {{ application.guardian1_name }}
@@ -687,7 +801,7 @@ watch(
                             </div>
                             <div
                                 v-if="application.guardian2_name"
-                                class="p-3 rounded-lg bg-gray-50"
+                                class="p-3 rounded-lg bg-clay-50"
                             >
                                 <p class="font-medium text-sm">
                                     {{ application.guardian2_name }}
@@ -715,29 +829,29 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm"
-                    >
+                    <div class="clay-card p-5">
                         <div
                             class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
                         >
                             <h3
                                 class="flex items-center gap-2 text-sm font-semibold text-gray-900"
                             >
-                                <IndianRupee class="h-4 w-4 text-brand-blue-500" />
+                                <IndianRupee
+                                    class="h-4 w-4 text-brand-blue-500"
+                                />
                                 Payment
                             </h3>
 
                             <span
-                                class="inline-flex w-fit rounded-full px-2.5 py-1 text-[10px] font-bold capitalize"
-                                :class="
+                                class="inline-flex w-fit rounded-full px-2.5 py-1 text-[10px] font-bold capitalize clay-badge"
+                                :class="[
                                     application.payment_status === 'paid'
-                                        ? 'bg-green-100 text-green-700'
+                                        ? 'clay-badge-success'
                                         : application.payment_status ===
                                             'pending_verification'
-                                          ? 'bg-amber-100 text-amber-700'
-                                          : 'bg-gray-100 text-gray-700'
-                                "
+                                          ? 'clay-badge-warning'
+                                          : 'clay-badge-secondary',
+                                ]"
                             >
                                 {{
                                     application.payment_status?.replaceAll(
@@ -830,7 +944,7 @@ watch(
                                     application.payment_method,
                                 )
                             "
-                            class="mt-5 border-t border-gray-100 pt-5"
+                            class="mt-5 clay-border-t pt-5"
                         >
                             <div
                                 class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
@@ -867,7 +981,7 @@ watch(
                                 >
                                     <button
                                         type="button"
-                                        class="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-brand-blue-700 hover:bg-blue-100"
+                                        class="inline-flex items-center gap-2 rounded-lg clay-btn-secondary clay-btn-ghost-blue"
                                         @click="openRegistrationPaymentProof"
                                     >
                                         <Eye class="h-4 w-4" />
@@ -878,7 +992,7 @@ watch(
                                         :href="registrationPaymentProofUrl"
                                         target="_blank"
                                         download
-                                        class="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                                        class="inline-flex items-center gap-2 rounded-lg clay-btn-secondary"
                                     >
                                         <Download class="h-4 w-4" />
                                         Download
@@ -893,7 +1007,7 @@ watch(
                                     registrationPaymentProofIsImage
                                 "
                                 type="button"
-                                class="group mt-4 block overflow-hidden rounded-xl border border-gray-200 bg-gray-50"
+                                class="group mt-4 block overflow-hidden rounded-xl clay-border bg-clay-50"
                                 @click="paymentProofOpen = true"
                             >
                                 <img
@@ -910,12 +1024,12 @@ watch(
                                     registrationPaymentProofIsPdf
                                 "
                                 type="button"
-                                class="mt-4 flex w-full items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-left hover:bg-red-100"
+                                class="mt-4 flex w-full items-center justify-between rounded-xl clay-card clay-card-red p-4 text-left"
                                 @click="openRegistrationPaymentProof"
                             >
                                 <div class="flex items-center gap-3">
                                     <div
-                                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-red-600"
+                                        class="flex h-10 w-10 items-center justify-center rounded-lg clay-bg-red text-red-600"
                                     >
                                         <FileText class="h-5 w-5" />
                                     </div>
@@ -940,7 +1054,7 @@ watch(
                             <!-- Missing UPI proof -->
                             <div
                                 v-else-if="application.payment_method === 'upi'"
-                                class="mt-4 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4"
+                                class="mt-4 flex items-start gap-3 rounded-xl clay-card clay-card-red p-4"
                             >
                                 <AlertTriangle
                                     class="mt-0.5 h-5 w-5 shrink-0 text-red-600"
@@ -964,10 +1078,7 @@ watch(
                             </div>
 
                             <!-- Missing cash proof -->
-                            <div
-                                v-else
-                                class="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
-                            >
+                            <div v-else class="mt-4 rounded-xl clay-card p-4">
                                 <p class="text-xs leading-5 text-gray-600">
                                     Cash proof is optional. The administrator
                                     may upload a receipt while marking the cash
@@ -977,10 +1088,7 @@ watch(
                         </div>
                     </div>
 
-                    <div
-                        v-if="application.admin_remarks"
-                        class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-                    >
+                    <div v-if="application.admin_remarks" class="clay-card p-5">
                         <h3 class="text-sm font-semibold text-gray-900 mb-2">
                             Admin Remarks
                         </h3>
@@ -993,11 +1101,8 @@ watch(
         </div>
 
         <!-- Approve & Allot Room modal -->
-        <Modal :show="approveOpen" @close="approveOpen = false" maxWidth="lg">
+        <Modal :show="approveOpen" @close="approveOpen = false" title="Approve & Allot Room">
             <form @submit.prevent="submitApprove" class="p-2 space-y-3">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    Approve & Allot Room
-                </h2>
                 <p class="text-sm text-gray-700">
                     This creates a resident record for
                     <b>{{ application.student_name }}</b> and allots the bed you
@@ -1012,7 +1117,7 @@ watch(
                         <select
                             v-model="approveForm.building_id"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full clay-input"
                         >
                             <option value="" disabled>Select building</option>
                             <option
@@ -1030,7 +1135,7 @@ watch(
                             v-model="approveForm.floor_id"
                             required
                             :disabled="!approveForm.building_id"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="w-full clay-input"
                         >
                             <option value="" disabled>Select floor</option>
                             <option
@@ -1051,7 +1156,7 @@ watch(
                         @change="onRoomChange"
                         required
                         :disabled="!approveForm.floor_id"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full clay-input"
                     >
                         <option value="" disabled>Select room</option>
                         <option
@@ -1073,7 +1178,7 @@ watch(
                         v-model="approveForm.bed_id"
                         required
                         :disabled="!approveForm.room_id"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full clay-input"
                     >
                         <option value="" disabled>Select bed</option>
                         <option
@@ -1086,9 +1191,7 @@ watch(
                     </select>
                 </div>
 
-                <div
-                    class="rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-4"
-                >
+                <div class="clay-card p-4 space-y-4">
                     <div>
                         <h3 class="text-sm font-semibold text-gray-900">
                             Stay & Billing Details
@@ -1104,11 +1207,11 @@ watch(
 
                         <div class="mt-2 grid grid-cols-2 gap-3">
                             <label
-                                class="cursor-pointer rounded-xl border p-3 transition"
+                                class="cursor-pointer rounded-xl clay-border p-3 transition"
                                 :class="
                                     approveForm.billing_basis === 'monthly'
-                                        ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-500'
-                                        : 'border-gray-200 bg-white hover:border-gray-300'
+                                        ? 'clay-border-primary clay-bg-primary-light ring-1 ring-brand-blue-500'
+                                        : 'hover:clay-border-hover'
                                 "
                             >
                                 <input
@@ -1124,8 +1227,8 @@ watch(
                                         :class="
                                             approveForm.billing_basis ===
                                             'monthly'
-                                                ? 'bg-blue-100 text-brand-blue-700'
-                                                : 'bg-gray-100 text-gray-700'
+                                                ? 'clay-bg-primary-light text-brand-blue-700'
+                                                : 'bg-clay-100 text-gray-700'
                                         "
                                     >
                                         <Calendar class="h-4 w-4" />
@@ -1145,11 +1248,11 @@ watch(
                             </label>
 
                             <label
-                                class="cursor-pointer rounded-xl border p-3 transition"
+                                class="cursor-pointer rounded-xl clay-border p-3 transition"
                                 :class="
                                     approveForm.billing_basis === 'daily'
-                                        ? 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500'
-                                        : 'border-gray-200 bg-white hover:border-gray-300'
+                                        ? 'clay-border-success clay-bg-success-light ring-1 ring-emerald-500'
+                                        : 'hover:clay-border-hover'
                                 "
                             >
                                 <input
@@ -1165,8 +1268,8 @@ watch(
                                         :class="
                                             approveForm.billing_basis ===
                                             'daily'
-                                                ? 'bg-emerald-100 text-emerald-700'
-                                                : 'bg-gray-100 text-gray-700'
+                                                ? 'clay-bg-success-light text-emerald-700'
+                                                : 'bg-clay-100 text-gray-700'
                                         "
                                     >
                                         <Clock3 class="h-4 w-4" />
@@ -1282,9 +1385,7 @@ watch(
                             />
                         </div>
 
-                        <div
-                            class="rounded-lg border border-emerald-200 bg-emerald-50 p-3"
-                        >
+                        <div class="clay-card clay-card-success-light p-3">
                             <p class="text-xs font-medium text-emerald-700">
                                 Estimated short-stay amount
                             </p>
@@ -1331,34 +1432,42 @@ watch(
                     </div>
                 </div>
                 <div>
-                    <InputLabel value="Remarks" /><textarea
+                    <InputLabel value="Remarks" />
+                    <textarea
                         v-model="approveForm.remarks"
                         rows="2"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full clay-input"
                     ></textarea>
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="px-4 py-2 text-sm rounded-lg clay-btn-secondary"
                         @click="approveOpen = false"
                     >
                         Cancel
                     </button>
-                    <PrimaryButton :disabled="approveForm.processing" type="submit">{{
-                        approveForm.processing
-                            ? "Approving..."
-                            : "Approve & Create Resident"
-                    }}</PrimaryButton>
+                    <PrimaryButton
+                        :disabled="approveForm.processing"
+                        type="submit"
+                        >{{
+                            approveForm.processing
+                                ? "Approving..."
+                                : "Approve & Create Resident"
+                        }}</PrimaryButton
+                    >
                 </div>
             </form>
         </Modal>
 
-        <Modal :show="manualPaymentOpen" @close="manualPaymentOpen = false" :title="`${application.payment_method === 'upi' ? 'Verify UPI Payment' : 'Mark Cash Payment Received'}`">
+        <Modal
+            :show="manualPaymentOpen"
+            @close="manualPaymentOpen = false"
+            :title="`${application.payment_method === 'upi' ? 'Verify UPI Payment' : 'Mark Cash Payment Received'}`"
+        >
             <form class="space-y-3 p-2" @submit.prevent="submitManualPayment">
                 <div>
-                    
                     <p class="mt-1 text-sm text-gray-600">
                         <template v-if="application.payment_method === 'upi'">
                             Review the applicant's uploaded payment proof before
@@ -1375,11 +1484,13 @@ watch(
                 <!-- Existing proof preview -->
                 <div
                     v-if="application.registration_payment_proof"
-                    class="rounded-xl border border-blue-200 bg-blue-50 p-4"
+                    class="clay-card clay-card-blue-light p-4"
                 >
                     <div class="flex items-center justify-between gap-3">
                         <div>
-                            <p class="text-sm font-semibold text-brand-blue-900">
+                            <p
+                                class="text-sm font-semibold text-brand-blue-900"
+                            >
                                 Applicant Payment Proof
                             </p>
 
@@ -1390,7 +1501,7 @@ watch(
 
                         <button
                             type="button"
-                            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                            class="inline-flex shrink-0 items-center gap-2 rounded-lg clay-btn-primary text-xs"
                             @click="openRegistrationPaymentProof"
                         >
                             <Eye class="h-4 w-4" />
@@ -1402,7 +1513,7 @@ watch(
                         v-if="registrationPaymentProofIsImage"
                         :src="registrationPaymentProofUrl"
                         alt="Payment proof"
-                        class="mt-4 max-h-64 w-full rounded-lg border bg-white object-contain"
+                        class="mt-4 max-h-64 w-full rounded-lg clay-border bg-white object-contain"
                     />
                 </div>
 
@@ -1451,25 +1562,26 @@ watch(
                     <textarea
                         v-model="manualPaymentForm.notes"
                         rows="3"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="w-full clay-input"
                         placeholder="Verification reference, transaction details or receipt notes..."
                     ></textarea>
 
                     <InputError :message="manualPaymentForm.errors.notes" />
                 </div>
 
-                <div
-                    class="flex justify-end gap-2 border-t border-gray-100 pt-4"
-                >
+                <div class="flex justify-end gap-2 clay-border-t pt-4">
                     <button
                         type="button"
-                        class="rounded-lg border px-4 py-2 text-sm"
+                        class="rounded-lg clay-btn-secondary"
                         @click="manualPaymentOpen = false"
                     >
                         Cancel
                     </button>
 
-                    <PrimaryButton :disabled="manualPaymentForm.processing" type="submit">
+                    <PrimaryButton
+                        :disabled="manualPaymentForm.processing"
+                        type="submit"
+                    >
                         {{
                             manualPaymentForm.processing
                                 ? "Saving..."
@@ -1507,16 +1619,14 @@ watch(
 
                     <button
                         type="button"
-                        class="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+                        class="rounded-lg p-2 text-gray-500 hover:bg-clay-100"
                         @click="paymentProofOpen = false"
                     >
                         <X class="h-5 w-5" />
                     </button>
                 </div>
 
-                <div
-                    class="overflow-hidden rounded-xl border border-gray-200 bg-gray-50"
-                >
+                <div class="overflow-hidden rounded-xl clay-border bg-clay-50">
                     <img
                         v-if="registrationPaymentProofIsImage"
                         :src="registrationPaymentProofUrl"
@@ -1537,7 +1647,7 @@ watch(
                         <a
                             :href="registrationPaymentProofUrl"
                             target="_blank"
-                            class="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
+                            class="mt-4 inline-flex items-center gap-2 rounded-lg clay-btn-primary"
                         >
                             <Eye class="h-4 w-4" />
                             Open File
@@ -1550,7 +1660,7 @@ watch(
                         :href="registrationPaymentProofUrl"
                         target="_blank"
                         download
-                        class="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700"
+                        class="inline-flex items-center gap-2 rounded-lg clay-btn-ghost"
                     >
                         <Download class="h-4 w-4" />
                         Download
@@ -1558,7 +1668,7 @@ watch(
 
                     <button
                         type="button"
-                        class="rounded-lg bg-gray-800 px-4 py-2 text-sm font-semibold text-white"
+                        class="rounded-lg clay-btn-primary"
                         @click="paymentProofOpen = false"
                     >
                         Close
