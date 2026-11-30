@@ -90,33 +90,27 @@ const labelize = (value) => {
 };
 
 const statusClasses = {
-    paid: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    unpaid: "bg-amber-100 text-amber-700 border-amber-200",
-    partial: "bg-blue-100 text-brand-blue-700 border-blue-200",
-    overdue: "bg-red-100 text-red-700 border-red-200",
-    cancelled: "bg-slate-100 text-slate-600 border-slate-200",
+    paid: "clay-badge-green",
+    unpaid: "clay-badge-amber",
+    partial: "clay-badge-blue",
+    overdue: "clay-badge-red",
+    cancelled: "clay-badge-gray",
 };
 
 const statusClass = (status) => {
-    return (
-        statusClasses[status] ||
-        "bg-slate-100 text-slate-600 border-slate-200"
-    );
+    return statusClasses[status] || "clay-badge-gray";
 };
 
 const paymentModeClasses = {
-    cash: "bg-emerald-50 text-emerald-700",
-    card: "bg-indigo-50 text-indigo-700",
-    razorpay: "bg-blue-50 text-brand-blue-700",
-    upi: "bg-purple-50 text-purple-700",
-    bank_transfer: "bg-cyan-50 text-cyan-700",
+    cash: "clay-badge-green",
+    card: "clay-badge-blue",
+    razorpay: "clay-badge-blue",
+    upi: "clay-badge-purple",
+    bank_transfer: "clay-badge-cyan",
 };
 
 const paymentModeClass = (mode) => {
-    return (
-        paymentModeClasses[mode] ||
-        "bg-slate-100 text-slate-600"
-    );
+    return paymentModeClasses[mode] || "clay-badge-gray";
 };
 
 const proofUrl = (proof) => {
@@ -183,14 +177,12 @@ const submitPaymentProof = () => {
     <Head :title="`Invoice ${invoice.invoice_number}`" />
 
     <ResidentLayout title="Invoice Details">
-        <div class="space-y-6">
+        <div class="space-y-6 clay-card p-6">
             <!-- Navigation and actions -->
-            <section
-                class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between print:hidden"
-            >
+            <section class="flex flex-col gap-3 rounded-clay-xl clay-card p-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
                 <Link
                     :href="route('resident.billing.index')"
-                    class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    class="inline-flex w-fit items-center gap-2 clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                 >
                     <ArrowLeft class="h-4 w-4" />
                     Back to Billing
@@ -203,7 +195,7 @@ const submitPaymentProof = () => {
                                 invoice: invoice.id,
                             })
                         " target="_blank"
-                        class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                        class="inline-flex items-center gap-2 clay-btn-primary px-4 py-2.5 text-sm font-semibold"
                     >
                         <Download class="h-4 w-4" />
                         PDF/Print (Hindi)
@@ -215,7 +207,7 @@ const submitPaymentProof = () => {
                                 invoice: invoice.id,
                             })
                         " target="_blank"
-                        class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                        class="inline-flex items-center gap-2 clay-btn-primary px-4 py-2.5 text-sm font-semibold"
                     >
                         <Download class="h-4 w-4" />
                         PDF/Print (English)
@@ -224,28 +216,18 @@ const submitPaymentProof = () => {
             </section>
 
             <!-- Invoice document -->
-            <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm print:rounded-none print:border-0 print:shadow-none"
-            >
+            <section class="overflow-hidden rounded-clay-2xl clay-card print:rounded-none print:border-0 print:shadow-none">
                 <!-- Header -->
-                <div
-                    class="border-b border-slate-100 bg-gradient-to-r from-indigo-700 to-indigo-500 px-6 py-7 text-white sm:px-8"
-                >
-                    <div
-                        class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
-                    >
+                <div class="border-b border-clay-200 bg-gradient-to-r from-brand-blue-700 to-brand-blue-500 px-6 py-7 text-white sm:px-8">
+                    <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                             <div class="flex items-center gap-3">
-                                <div
-                                    class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15"
-                                >
+                                <div class="flex h-12 w-12 items-center justify-center rounded-clay-xl bg-white/15">
                                     <ReceiptText class="h-6 w-6" />
                                 </div>
 
                                 <div>
-                                    <p
-                                        class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-100"
-                                    >
+                                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
                                         Pratibha Pratiksha Hostel
                                     </p>
 
@@ -255,7 +237,7 @@ const submitPaymentProof = () => {
                                 </div>
                             </div>
 
-                            <p class="mt-5 text-sm text-indigo-100">
+                            <p class="mt-5 text-sm text-blue-100">
                                 Invoice Number
                             </p>
 
@@ -264,23 +246,12 @@ const submitPaymentProof = () => {
                             </p>
                         </div>
 
-                        <div
-                            class="rounded-2xl bg-white/10 p-4 text-left backdrop-blur sm:min-w-56 sm:text-right"
-                        >
-                            <span
-                                class="inline-flex rounded-full border px-3 py-1 text-xs font-bold capitalize"
-                                :class="
-                                    invoice.status === 'paid'
-                                        ? 'border-emerald-200 bg-emerald-100 text-emerald-700'
-                                        : invoice.status === 'overdue'
-                                          ? 'border-red-200 bg-red-100 text-red-700'
-                                          : 'border-white/20 bg-white/15 text-white'
-                                "
-                            >
+                        <div class="rounded-clay-2xl bg-white/10 p-4 text-left backdrop-blur sm:min-w-56 sm:text-right">
+                            <span class="inline-flex rounded-full border px-3 py-1 text-xs font-bold capitalize" :class="statusClass(invoice.status)">
                                 {{ labelize(invoice.status) }}
                             </span>
 
-                            <p class="mt-4 text-xs text-indigo-100">
+                            <p class="mt-4 text-xs text-blue-100">
                                 Invoice Amount
                             </p>
 
@@ -288,7 +259,7 @@ const submitPaymentProof = () => {
                                 {{ money(invoice.amount) }}
                             </p>
 
-                            <p class="mt-3 text-xs text-indigo-100">
+                            <p class="mt-3 text-xs text-blue-100">
                                 Due {{ formatDate(invoice.due_date) }}
                             </p>
                         </div>
@@ -296,157 +267,114 @@ const submitPaymentProof = () => {
                 </div>
 
                 <!-- Invoice metadata -->
-                <div
-                    class="grid grid-cols-1 gap-4 border-b border-slate-100 px-6 py-5 sm:grid-cols-2 lg:grid-cols-4 sm:px-8"
-                >
+                <div class="grid grid-cols-1 gap-4 border-b border-clay-200 px-6 py-5 sm:grid-cols-2 lg:grid-cols-4 sm:px-8">
                     <div>
-                        <p
-                            class="text-[10px] font-semibold uppercase tracking-wide text-slate-400"
-                        >
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-clay-400">
                             Fee Type
                         </p>
 
-                        <p class="mt-1 text-sm font-semibold text-slate-900">
+                        <p class="mt-1 text-sm font-semibold text-clay-900">
                             {{ labelize(invoice.fee_type) }}
                         </p>
                     </div>
 
                     <div>
-                        <p
-                            class="text-[10px] font-semibold uppercase tracking-wide text-slate-400"
-                        >
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-clay-400">
                             Invoice Date
                         </p>
 
-                        <p class="mt-1 text-sm font-semibold text-slate-900">
+                        <p class="mt-1 text-sm font-semibold text-clay-900">
                             {{ formatDate(invoice.created_at) }}
                         </p>
                     </div>
 
                     <div>
-                        <p
-                            class="text-[10px] font-semibold uppercase tracking-wide text-slate-400"
-                        >
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-clay-400">
                             Due Date
                         </p>
 
-                        <p
-                            class="mt-1 text-sm font-semibold"
-                            :class="
-                                invoice.status === 'overdue'
-                                    ? 'text-red-600'
-                                    : 'text-slate-900'
-                            "
-                        >
+                        <p class="mt-1 text-sm font-semibold" :class="invoice.status === 'overdue' ? 'text-red-600' : 'text-clay-900'">
                             {{ formatDate(invoice.due_date) }}
                         </p>
                     </div>
 
                     <div>
-                        <p
-                            class="text-[10px] font-semibold uppercase tracking-wide text-slate-400"
-                        >
+                        <p class="text-[10px] font-semibold uppercase tracking-wide text-clay-400">
                             Status
                         </p>
 
-                        <span
-                            class="mt-1 inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold capitalize"
-                            :class="statusClass(invoice.status)"
-                        >
+                        <span class="mt-1 inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold capitalize" :class="statusClass(invoice.status)">
                             {{ labelize(invoice.status) }}
                         </span>
                     </div>
                 </div>
 
-                <!-- Description and stay -->
-                <div
-                    class="grid grid-cols-1 gap-5 border-b border-slate-100 px-6 py-6 lg:grid-cols-2 sm:px-8"
-                >
-                    <div
-                        class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
-                    >
+<!-- Description and stay -->
+                <div class="grid grid-cols-1 gap-5 border-b border-clay-200 px-6 py-6 lg:grid-cols-2 sm:px-8">
+                    <div class="rounded-clay-xl clay-card p-5">
                         <div class="flex items-center gap-2">
-                            <FileText class="h-5 w-5 text-indigo-600" />
+                            <FileText class="h-5 w-5 text-brand-blue-600" />
 
-                            <h2 class="text-sm font-bold text-slate-900">
+                            <h2 class="text-sm font-bold text-clay-900">
                                 Invoice Description
                             </h2>
                         </div>
 
-                        <p
-                            class="mt-3 whitespace-pre-line text-sm leading-6 text-slate-600"
-                        >
-                            {{
-                                invoice.description ||
-                                "Hostel fee invoice"
-                            }}
+                        <p class="mt-3 whitespace-pre-line text-sm leading-6 text-clay-600">
+                            {{ invoice.description || "Hostel fee invoice" }}
                         </p>
                     </div>
 
-                    <div
-                        v-if="invoice.stay"
-                        class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
-                    >
+                    <div v-if="invoice.stay" class="rounded-clay-xl clay-card p-5">
                         <div class="flex items-center gap-2">
                             <Building2 class="h-5 w-5 text-brand-blue-600" />
 
-                            <h2 class="text-sm font-bold text-slate-900">
+                            <h2 class="text-sm font-bold text-clay-900">
                                 Stay Information
                             </h2>
                         </div>
 
-                        <div
-                            class="mt-4 grid grid-cols-2 gap-4 text-sm"
-                        >
+                        <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
                             <div>
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Building
                                 </p>
 
-                                <p class="mt-1 font-semibold text-slate-900">
+                                <p class="mt-1 font-semibold text-clay-900">
                                     {{ invoice.stay.building || "—" }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Room and Bed
                                 </p>
 
-                                <p class="mt-1 font-semibold text-slate-900">
-                                    Room {{ invoice.stay.room || "—" }}
-                                    · Bed {{ invoice.stay.bed || "—" }}
+                                <p class="mt-1 font-semibold text-clay-900">
+                                    Room {{ invoice.stay.room || "—" }} · Bed {{ invoice.stay.bed || "—" }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Check-in
                                 </p>
 
-                                <p class="mt-1 font-semibold text-slate-900">
-                                    {{
-                                        formatDate(
-                                            invoice.stay.check_in_date,
-                                        )
-                                    }}
+                                <p class="mt-1 font-semibold text-clay-900">
+                                    {{ formatDate(invoice.stay.check_in_date) }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-slate-400">
+                                <p class="text-xs text-clay-400">
                                     Check-out
                                 </p>
 
-                                <p class="mt-1 font-semibold text-slate-900">
-                                    {{
-                                        formatDate(
-                                            invoice.stay.check_out_date,
-                                        )
-                                    }}
+                                <p class="mt-1 font-semibold text-clay-900">
+                                    {{ formatDate(invoice.stay.check_out_date) }}
                                 </p>
                             </div>
-                        </div>
+</div>
                     </div>
                 </div>
 
@@ -454,31 +382,24 @@ const submitPaymentProof = () => {
                 <div class="px-6 py-6 sm:px-8">
                     <div class="flex items-center justify-between">
                         <div>
-                            <h2 class="text-base font-bold text-slate-900">
+                            <h2 class="text-base font-bold text-clay-900">
                                 Fee Breakdown
                             </h2>
 
-                            <p class="mt-0.5 text-xs text-slate-400">
+                            <p class="mt-0.5 text-xs text-clay-400">
                                 Line items included in this invoice.
                             </p>
                         </div>
 
-                        <span
-                            class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600"
-                        >
-                            {{ invoice.items?.length || 0 }}
-                            item{{
-                                invoice.items?.length === 1 ? "" : "s"
-                            }}
+                        <span class="rounded-full clay-badge-gray px-3 py-1 text-xs font-semibold">
+                            {{ invoice.items?.length || 0 }} item{{ invoice.items?.length === 1 ? "" : "s" }}
                         </span>
                     </div>
 
-                    <div class="mt-4 overflow-hidden rounded-xl border border-slate-200">
+                    <div class="mt-4 overflow-hidden rounded-clay-xl clay-card">
                         <div class="overflow-x-auto">
                             <table class="min-w-full text-sm">
-                                <thead
-                                    class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"
-                                >
+                                <thead class="bg-clay-50 text-xs uppercase tracking-wide text-clay-500">
                                     <tr>
                                         <th class="px-4 py-3 text-left">
                                             Description
@@ -494,26 +415,11 @@ const submitPaymentProof = () => {
                                     </tr>
                                 </thead>
 
-                                <tbody class="divide-y divide-slate-100">
-                                    <tr
-                                        v-for="(item, index) in invoice.items"
-                                        :key="`${item.item_type}-${index}`"
-                                        :class="
-                                            item.is_late_fee
-                                                ? 'bg-red-50/50'
-                                                : ''
-                                        "
-                                    >
+                                <tbody class="divide-y divide-clay-200">
+                                    <tr v-for="(item, index) in invoice.items" :key="`${item.item_type}-${index}`" :class="item.is_late_fee ? 'bg-red-50/50' : ''">
                                         <td class="px-4 py-4">
                                             <div class="flex items-start gap-3">
-                                                <div
-                                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                                                    :class="
-                                                        item.is_late_fee
-                                                            ? 'bg-red-100 text-red-600'
-                                                            : 'bg-indigo-50 text-indigo-600'
-                                                    "
-                                                >
+                                                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-clay-lg" :class="item.is_late_fee ? 'clay-badge-red' : 'clay-badge-blue'">
                                                     <CircleAlert
                                                         v-if="
                                                             item.is_late_fee
@@ -529,7 +435,7 @@ const submitPaymentProof = () => {
 
                                                 <div class="min-w-0">
                                                     <p
-                                                        class="font-semibold text-slate-900"
+class="font-semibold text-clay-900"
                                                     >
                                                         {{
                                                             item.title ||
@@ -543,7 +449,7 @@ const submitPaymentProof = () => {
                                                         v-if="
                                                             item.description
                                                         "
-                                                        class="mt-1 text-xs text-slate-500"
+class="mt-1 text-xs text-clay-500"
                                                     >
                                                         {{
                                                             item.description
@@ -554,7 +460,7 @@ const submitPaymentProof = () => {
                                                         v-if="
                                                             item.is_late_fee
                                                         "
-                                                        class="mt-1 inline-flex rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-600"
+                                                        class="mt-1 inline-flex rounded-full clay-badge-red px-2 py-0.5 text-[10px] font-semibold"
                                                     >
                                                         Late Fee
                                                     </span>
@@ -562,7 +468,7 @@ const submitPaymentProof = () => {
                                             </div>
                                         </td>
 
-                                        <td class="px-4 py-4 text-slate-600">
+                                        <td class="px-4 py-4 text-clay-600">
                                             {{
                                                 labelize(
                                                     item.item_type,
@@ -570,23 +476,13 @@ const submitPaymentProof = () => {
                                             }}
                                         </td>
 
-                                        <td
-                                            class="whitespace-nowrap px-4 py-4 text-right font-bold"
-                                            :class="
-                                                item.is_late_fee
-                                                    ? 'text-red-600'
-                                                    : 'text-slate-900'
-                                            "
-                                        >
+                                        <td class="whitespace-nowrap px-4 py-4 text-right font-bold" :class="item.is_late_fee ? 'text-red-600' : 'text-clay-900'">
                                             {{ money(item.amount) }}
                                         </td>
                                     </tr>
 
                                     <tr v-if="!invoice.items?.length">
-                                        <td
-                                            colspan="3"
-                                            class="px-4 py-10 text-center text-sm text-slate-400"
-                                        >
+                                        <td colspan="3" class="px-4 py-10 text-center text-sm text-clay-400">
                                             No invoice items available.
                                         </td>
                                     </tr>
@@ -597,26 +493,19 @@ const submitPaymentProof = () => {
                 </div>
 
                 <!-- Totals -->
-                <div
-                    class="border-t border-slate-100 bg-slate-50 px-6 py-6 sm:px-8"
-                >
+                <div class="border-t border-clay-200 bg-clay-50 px-6 py-6 sm:px-8">
                     <div class="ml-auto max-w-md space-y-3">
-                        <div
-                            class="flex items-center justify-between gap-4 text-sm"
-                        >
-                            <span class="text-slate-500">
+                        <div class="flex items-center justify-between gap-4 text-sm">
+                            <span class="text-clay-500">
                                 Invoice Amount
                             </span>
 
-                            <span class="font-semibold text-slate-900">
+                            <span class="font-semibold text-clay-900">
                                 {{ money(invoice.amount) }}
                             </span>
                         </div>
 
-                        <div
-                            v-if="Number(invoice.late_fee) > 0"
-                            class="flex items-center justify-between gap-4 text-sm"
-                        >
+                        <div v-if="Number(invoice.late_fee) > 0" class="flex items-center justify-between gap-4 text-sm">
                             <span class="text-red-600">
                                 Included Late Fee
                             </span>
@@ -626,10 +515,8 @@ const submitPaymentProof = () => {
                             </span>
                         </div>
 
-                        <div
-                            class="flex items-center justify-between gap-4 text-sm"
-                        >
-                            <span class="text-slate-500">
+                        <div class="flex items-center justify-between gap-4 text-sm">
+                            <span class="text-clay-500">
                                 Amount Paid
                             </span>
 
@@ -638,24 +525,13 @@ const submitPaymentProof = () => {
                             </span>
                         </div>
 
-                        <div
-                            class="border-t border-slate-200 pt-3"
-                        >
-                            <div
-                                class="flex items-center justify-between gap-4"
-                            >
-                                <span class="text-base font-bold text-slate-900">
+                        <div class="border-t border-clay-200 pt-3">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-base font-bold text-clay-900">
                                     Balance Due
                                 </span>
 
-                                <span
-                                    class="text-xl font-bold"
-                                    :class="
-                                        Number(invoice.balance_amount) > 0
-                                            ? 'text-red-700'
-                                            : 'text-emerald-700'
-                                    "
-                                >
+                                <span class="text-xl font-bold" :class="Number(invoice.balance_amount) > 0 ? 'text-red-700' : 'text-emerald-700'">
                                     {{ money(invoice.balance_amount) }}
                                 </span>
                             </div>
@@ -665,14 +541,9 @@ const submitPaymentProof = () => {
             </section>
 
             <!-- Outstanding alert -->
-            <section
-                v-if="Number(invoice.balance_amount) > 0"
-                class="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between"
-            >
+            <section v-if="Number(invoice.balance_amount) > 0" class="flex flex-col gap-4 rounded-clay-xl clay-badge-amber p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-3">
-                    <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700"
-                    >
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-clay-xl clay-badge-amber">
                         <CircleAlert class="h-5 w-5" />
                     </div>
 
@@ -682,125 +553,70 @@ const submitPaymentProof = () => {
                         </h3>
 
                         <p class="mt-1 text-sm text-amber-700">
-                            A balance of
-                            <strong>
-                                {{ money(invoice.balance_amount) }}
-                            </strong>
-                            remains due for this invoice.
+                            A balance of <strong>{{ money(invoice.balance_amount) }}</strong> remains due for this invoice.
                         </p>
 
                         <p class="mt-1 text-xs text-amber-600">
-                            Due date:
-                            {{ formatDate(invoice.due_date) }}
+                            Due date: {{ formatDate(invoice.due_date) }}
                         </p>
                     </div>
                 </div>
 
-                <button
-                    type="button"
-                    @click="payInvoiceOpen = true"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-700"
-                >
+                <button type="button" @click="payInvoiceOpen = true" class="inline-flex shrink-0 items-center justify-center gap-2 clay-btn-primary px-4 py-2.5 text-sm font-semibold">
                     <CreditCard class="h-4 w-4" />
                     Pay Invoice
                 </button>
             </section>
 
             <!-- Payment history -->
-            <section
-                class="rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
-                <div
-                    class="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-                >
+            <section class="rounded-clay-xl clay-card">
+                <div class="flex flex-col gap-3 border-b border-clay-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900">
+                        <h2 class="text-base font-bold text-clay-900">
                             Payment History
                         </h2>
 
-                        <p class="mt-0.5 text-xs text-slate-400">
+                        <p class="mt-0.5 text-xs text-clay-400">
                             All payments recorded against this invoice.
                         </p>
                     </div>
 
-                    <span
-                        class="w-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600"
-                    >
-                        {{ payments.length }}
-                        payment{{ payments.length === 1 ? "" : "s" }}
+                    <span class="w-fit rounded-full clay-badge-gray px-3 py-1 text-xs font-semibold">
+                        {{ payments.length }} payment{{ payments.length === 1 ? "" : "s" }}
                     </span>
                 </div>
 
-                <div
-                    v-if="payments.length"
-                    class="divide-y divide-slate-100"
-                >
-                    <article
-                        v-for="payment in payments"
-                        :key="payment.id"
-                        class="px-5 py-5"
-                    >
-                        <div
-                            class="flex flex-col gap-4 md:flex-row md:items-start"
-                        >
-                            <div
-                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
-                            >
+                <div v-if="payments.length" class="divide-y divide-clay-200">
+                    <article v-for="payment in payments" :key="payment.id" class="px-5 py-5">
+                        <div class="flex flex-col gap-4 md:flex-row md:items-start">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-xl clay-badge-green">
                                 <WalletCards class="h-5 w-5" />
                             </div>
 
                             <div class="min-w-0 flex-1">
-                                <div
-                                    class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
-                                >
+                                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                     <div>
-                                        <p class="text-sm font-bold text-slate-900">
-                                            {{
-                                                payment.receipt_number ||
-                                                "Payment Received"
-                                            }}
+                                        <p class="text-sm font-bold text-clay-900">
+                                            {{ payment.receipt_number || "Payment Received" }}
                                         </p>
 
-                                        <div
-                                            class="mt-2 flex flex-wrap items-center gap-2"
-                                        >
-                                            <span
-                                                class="rounded-full px-2.5 py-1 text-[10px] font-bold"
-                                                :class="
-                                                    paymentModeClass(
-                                                        payment.payment_mode,
-                                                    )
-                                                "
-                                            >
-                                                {{
-                                                    labelize(
-                                                        payment.payment_mode,
-                                                    )
-                                                }}
+                                        <div class="mt-2 flex flex-wrap items-center gap-2">
+                                            <span class="rounded-full px-2.5 py-1 text-[10px] font-bold" :class="paymentModeClass(payment.payment_mode)">
+                                                {{ labelize(payment.payment_mode) }}
                                             </span>
 
-                                            <span
-                                                class="text-xs text-slate-400"
-                                            >
-                                                {{
-                                                    formatDate(
-                                                        payment.payment_date,
-                                                    )
-                                                }}
+                                            <span class="text-xs text-clay-400">
+                                                {{ formatDate(payment.payment_date) }}
                                             </span>
                                         </div>
                                     </div>
 
-                                    <p
-                                        class="text-lg font-bold text-emerald-700"
-                                    >
+                                    <p class="text-lg font-bold text-emerald-700">
                                         {{ money(payment.amount) }}
                                     </p>
                                 </div>
 
-                                <div
-                                    class="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2"
-                                >
+                                <div class="mt-4 grid grid-cols-1 gap-3 rounded-clay-xl clay-card p-4 sm:grid-cols-2">
                                     <div>
                                         <p class="text-xs text-slate-400">
                                             Transaction ID
@@ -840,94 +656,44 @@ const submitPaymentProof = () => {
                                             Notes
                                         </p>
 
-                                        <p
-                                            class="mt-1 whitespace-pre-line text-sm text-slate-700"
-                                        >
+                                        <p class="mt-1 whitespace-pre-line text-sm text-clay-700">
                                             {{ payment.notes }}
                                         </p>
                                     </div>
                                 </div>
 
                                 <!-- Payment proofs -->
-                                <div
-                                    v-if="payment.proofs?.length"
-                                    class="mt-4"
-                                >
-                                    <p
-                                        class="text-xs font-semibold uppercase tracking-wide text-slate-400"
-                                    >
+                                <div v-if="payment.proofs?.length" class="mt-4">
+                                    <p class="text-xs font-semibold uppercase tracking-wide text-clay-400">
                                         Payment Proofs
                                     </p>
 
-                                    <div
-                                        class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-                                    >
-                                        <a
-                                            v-for="proof in payment.proofs"
-                                            :key="proof.id"
-                                            :href="proofUrl(proof)"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="group overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-indigo-300 hover:shadow-sm"
-                                        >
-                                            <div
-                                                v-if="
-                                                    proofIsImage(proof)
-                                                "
-                                                class="h-36 overflow-hidden bg-slate-100"
-                                            >
-                                                <img
-                                                    :src="proofUrl(proof)"
-                                                    :alt="
-                                                        proof.original_name ||
-                                                        'Payment proof'
-                                                    "
-                                                    class="h-full w-full object-cover transition duration-200 group-hover:scale-105"
-                                                />
+                                    <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                        <a v-for="proof in payment.proofs" :key="proof.id" :href="proofUrl(proof)" target="_blank" rel="noopener noreferrer" class="group overflow-hidden rounded-clay-xl clay-card transition hover:shadow-clay-raised-lg">
+                                            <div v-if="proofIsImage(proof)" class="h-36 overflow-hidden bg-clay-100">
+                                                <img :src="proofUrl(proof)" :alt="proof.original_name || 'Payment proof'" class="h-full w-full object-cover transition duration-200 group-hover:scale-105" />
                                             </div>
 
-                                            <div
-                                                v-else
-                                                class="flex h-36 items-center justify-center bg-slate-50"
-                                            >
-                                                <FileImage
-                                                    class="h-10 w-10 text-slate-300"
-                                                />
+                                            <div v-else class="flex h-36 items-center justify-center bg-clay-50">
+                                                <FileImage class="h-10 w-10 text-clay-300" />
                                             </div>
 
-                                            <div
-                                                class="flex items-center gap-3 border-t border-slate-100 p-3"
-                                            >
-                                                <div
-                                                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
-                                                >
-                                                    <FileText
-                                                        class="h-4 w-4"
-                                                    />
+                                            <div class="flex items-center gap-3 border-t border-clay-200 p-3">
+                                                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue">
+                                                    <FileText class="h-4 w-4" />
                                                 </div>
 
-                                                <div
-                                                    class="min-w-0 flex-1"
-                                                >
-                                                    <p
-                                                        class="truncate text-xs font-semibold text-slate-700"
-                                                    >
-                                                        {{
-                                                            proof.original_name ||
-                                                            "Payment proof"
-                                                        }}
+                                                <div class="min-w-0 flex-1">
+                                                    <p class="truncate text-xs font-semibold text-clay-700">
+                                                        {{ proof.original_name || "Payment proof" }}
                                                     </p>
 
-                                                    <p
-                                                        class="mt-0.5 text-[10px] text-slate-400"
-                                                    >
+                                                    <p class="mt-0.5 text-[10px] text-clay-400">
                                                         Open proof
                                                     </p>
                                                 </div>
 
-                                                <ExternalLink
-                                                    class="h-4 w-4 text-slate-400"
-                                                />
+                                                <ExternalLink class="h-4 w-4 text-clay-400" />
                                             </div>
                                         </a>
                                     </div>
@@ -938,111 +704,84 @@ const submitPaymentProof = () => {
                 </div>
 
                 <div v-else class="px-5 py-14 text-center">
-                    <WalletCards
-                        class="mx-auto h-11 w-11 text-slate-300"
-                    />
+                    <WalletCards class="mx-auto h-11 w-11 text-clay-300" />
 
-                    <h3 class="mt-3 text-sm font-bold text-slate-600">
+                    <h3 class="mt-3 text-sm font-bold text-clay-600">
                         No Payments Recorded
                     </h3>
 
-                    <p class="mt-1 text-xs text-slate-400">
-                        Payments made against this invoice will appear
-                        here.
+                    <p class="mt-1 text-xs text-clay-400">
+                        Payments made against this invoice will appear here.
                     </p>
                 </div>
             </section>
 
             <!-- Invoice status timeline -->
-            <section
-                class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
-                <h2 class="text-base font-bold text-slate-900">
+            <section class="rounded-clay-xl clay-card p-5">
+                <h2 class="text-base font-bold text-clay-900">
                     Invoice Timeline
                 </h2>
 
                 <div class="mt-5 space-y-5">
                     <div class="flex items-start gap-3">
-                        <div
-                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-700"
-                        >
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-badge-blue">
                             <ReceiptText class="h-4 w-4" />
                         </div>
 
                         <div>
-                            <p class="text-sm font-semibold text-slate-900">
+                            <p class="text-sm font-semibold text-clay-900">
                                 Invoice Generated
                             </p>
 
-                            <p class="mt-0.5 text-xs text-slate-400">
+                            <p class="mt-0.5 text-xs text-clay-400">
                                 {{ formatDateTime(invoice.created_at) }}
                             </p>
                         </div>
                     </div>
 
                     <div class="flex items-start gap-3">
-                        <div
-                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700"
-                        >
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-badge-amber">
                             <CalendarDays class="h-4 w-4" />
                         </div>
 
                         <div>
-                            <p class="text-sm font-semibold text-slate-900">
+                            <p class="text-sm font-semibold text-clay-900">
                                 Payment Due Date
                             </p>
 
-                            <p class="mt-0.5 text-xs text-slate-400">
+                            <p class="mt-0.5 text-xs text-clay-400">
                                 {{ formatDate(invoice.due_date) }}
                             </p>
                         </div>
                     </div>
 
-                    <div
-                        v-for="payment in [...payments].reverse()"
-                        :key="`timeline-${payment.id}`"
-                        class="flex items-start gap-3"
-                    >
-                        <div
-                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
-                        >
+                    <div v-for="payment in [...payments].reverse()" :key="`timeline-${payment.id}`" class="flex items-start gap-3">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-badge-green">
                             <CheckCircle2 class="h-4 w-4" />
                         </div>
 
                         <div>
-                            <p class="text-sm font-semibold text-slate-900">
-                                Payment of {{ money(payment.amount) }}
-                                Received
+                            <p class="text-sm font-semibold text-clay-900">
+                                Payment of {{ money(payment.amount) }} Received
                             </p>
 
-                            <p class="mt-0.5 text-xs text-slate-400">
-                                {{ formatDate(payment.payment_date) }}
-                                ·
-                                {{
-                                    labelize(
-                                        payment.payment_mode,
-                                    )
-                                }}
+                            <p class="mt-0.5 text-xs text-clay-400">
+                                {{ formatDate(payment.payment_date) }} · {{ labelize(payment.payment_mode) }}
                             </p>
                         </div>
                     </div>
 
-                    <div
-                        v-if="invoice.status === 'paid'"
-                        class="flex items-start gap-3"
-                    >
-                        <div
-                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
-                        >
+                    <div v-if="invoice.status === 'paid'" class="flex items-start gap-3">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-badge-green">
                             <ShieldCheck class="h-4 w-4" />
                         </div>
 
                         <div>
-                            <p class="text-sm font-semibold text-slate-900">
+                            <p class="text-sm font-semibold text-clay-900">
                                 Invoice Fully Paid
                             </p>
 
-                            <p class="mt-0.5 text-xs text-slate-400">
+                            <p class="mt-0.5 text-xs text-clay-400">
                                 No outstanding balance remains.
                             </p>
                         </div>
@@ -1052,10 +791,8 @@ const submitPaymentProof = () => {
         </div>
 
         <Modal :show="payInvoiceOpen" @close="payInvoiceOpen = false" :title="`Pay Invoice - ${invoice.invoice_number}`">
-            <div class="p-2">
-                <div
-                    class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4"
-                >
+            <div class="clay-card p-6">
+                <div class="mt-5 rounded-clay-xl clay-badge-amber p-4">
                     <p class="text-xs text-amber-700">
                         Amount Payable
                     </p>
@@ -1066,33 +803,25 @@ const submitPaymentProof = () => {
                 </div>
 
                 <!-- QR -->
-                <div class="mt-5 rounded-2xl border border-slate-200 p-5 text-center">
-                    <p class="text-sm font-bold text-slate-900">
+                <div class="mt-5 rounded-clay-xl clay-card p-5 text-center">
+                    <p class="text-sm font-bold text-clay-900">
                         Scan & Pay using UPI
                     </p>
 
-                    <p class="mt-1 text-xs text-slate-500">
+                    <p class="mt-1 text-xs text-clay-500">
                         Scan the QR code using any UPI app.
                     </p>
 
                     <div class="mt-4 flex justify-center">
-                        <img src="/assets/images/Pratibha QR.jpeg"
-                            alt="UPI Payment QR Code"
-                            class="h-56 w-56 rounded-xl border border-slate-200 p-2"
-                        />
+                        <img src="/assets/images/Pratibha QR.jpeg" alt="UPI Payment QR Code" class="h-56 w-56 rounded-clay-xl clay-card p-2" />
                     </div>
 
-                    <p
-                        v-if="paymentUpiId"
-                        class="mt-3 text-sm font-semibold text-slate-800"
-                    >
+                    <p v-if="paymentUpiId" class="mt-3 text-sm font-semibold text-clay-800">
                         UPI ID: {{ paymentUpiId }}
                     </p>
 
-                    <p class="mt-2 text-xs text-slate-500">
-                        Please pay exactly
-                        <strong>{{ money(invoice.balance_amount) }}</strong>
-                        and keep your payment screenshot.
+                    <p class="mt-2 text-xs text-clay-500">
+                        Please pay exactly <strong>{{ money(invoice.balance_amount) }}</strong> and keep your payment screenshot.
                     </p>
                 </div>
 

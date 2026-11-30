@@ -92,9 +92,9 @@ const categories = [
 ];
 
 const statusClasses = {
-    active: "border-red-200 bg-red-50 text-red-700",
-    escalated: "border-amber-200 bg-amber-50 text-amber-700",
-    resolved: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    active: "clay-badge-danger",
+    escalated: "clay-badge-warning",
+    resolved: "clay-badge-success",
 };
 
 const categoryIcon = computed(() => {
@@ -140,14 +140,14 @@ const updateIcon = (status) => {
 
 const updateIconClass = (status) => {
     if (status === "resolved") {
-        return "bg-emerald-100 text-emerald-700";
+        return "clay-bg-success text-emerald-700";
     }
 
     if (status === "escalated") {
-        return "bg-amber-100 text-amber-700";
+        return "clay-bg-warning text-amber-700";
     }
 
-    return "bg-red-100 text-red-700";
+    return "clay-bg-danger text-red-700";
 };
 
 const formatDateTime = (value) => {
@@ -196,11 +196,11 @@ const locationLabel = computed(() => {
         <div class="space-y-6">
             <!-- Back -->
             <section
-                class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4"
             >
                 <Link
                     :href="route('resident.emergency.index')"
-                    class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    class="inline-flex items-center gap-2 rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                 >
                     <ArrowLeft class="h-4 w-4" />
                     Back to Emergency Alerts
@@ -209,7 +209,7 @@ const locationLabel = computed(() => {
 
             <!-- Main alert card -->
             <section
-                class="overflow-hidden rounded-3xl border shadow-sm"
+                class="overflow-hidden rounded-3xl bg-white border border-clay-200 shadow-clay-raised"
                 :class="
                     alert.status === 'active'
                         ? 'border-red-300'
@@ -222,10 +222,10 @@ const locationLabel = computed(() => {
                     class="px-6 py-7 text-white"
                     :class="
                         alert.status === 'active'
-                            ? 'bg-gradient-to-r from-red-700 to-rose-600'
+                            ? 'clay-bg-gradient-danger'
                             : alert.status === 'escalated'
-                              ? 'bg-gradient-to-r from-amber-700 to-orange-600'
-                              : 'bg-gradient-to-r from-emerald-700 to-green-600'
+                              ? 'clay-bg-gradient-warning'
+                              : 'clay-bg-gradient-success'
                     "
                 >
                     <div
@@ -273,7 +273,7 @@ const locationLabel = computed(() => {
 
                 <!-- Summary -->
                 <div
-                    class="grid grid-cols-1 gap-4 border-b border-slate-100 bg-white p-6 sm:grid-cols-2 lg:grid-cols-4"
+                    class="grid grid-cols-1 gap-4 border-b border-clay-100 bg-white p-6 sm:grid-cols-2 lg:grid-cols-4"
                 >
                     <div>
                         <p
@@ -335,7 +335,7 @@ const locationLabel = computed(() => {
                             </h2>
 
                             <div
-                                class="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                                class="mt-3 rounded-2xl bg-clay-50 border border-clay-200 p-5"
                             >
                                 <p
                                     class="whitespace-pre-line text-sm leading-7 text-slate-700"
@@ -351,7 +351,7 @@ const locationLabel = computed(() => {
                         <!-- Active -->
                         <div
                             v-if="alert.status === 'active'"
-                            class="rounded-2xl border border-red-200 bg-red-50 p-5"
+                            class="rounded-2xl clay-bg-danger p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <Siren
@@ -377,7 +377,7 @@ const locationLabel = computed(() => {
                         <!-- Escalated -->
                         <div
                             v-else-if="alert.status === 'escalated'"
-                            class="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+                            class="rounded-2xl clay-bg-warning p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <AlertTriangle
@@ -411,7 +411,7 @@ const locationLabel = computed(() => {
                         <!-- Resolved -->
                         <div
                             v-else
-                            class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
+                            class="rounded-2xl clay-bg-success p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <CheckCircle2
@@ -467,7 +467,7 @@ const locationLabel = computed(() => {
 
                             <div
                                 v-if="alert.updates?.length"
-                                class="mt-5 space-y-5 rounded-2xl border border-slate-200 p-5"
+                                class="mt-5 space-y-5 rounded-2xl bg-white border border-clay-200 p-5"
                             >
                                 <div
                                     v-for="(update, index) in alert.updates"
@@ -478,7 +478,7 @@ const locationLabel = computed(() => {
                                         v-if="
                                             index !== alert.updates.length - 1
                                         "
-                                        class="absolute left-[17px] top-9 h-[calc(100%+8px)] w-px bg-slate-200"
+                                        class="absolute left-[17px] top-9 h-[calc(100%+8px)] w-px bg-clay-200"
                                     ></div>
 
                                     <div
@@ -549,7 +549,7 @@ const locationLabel = computed(() => {
 
                             <div
                                 v-else
-                                class="mt-4 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-400"
+                                class="mt-4 rounded-2xl border-2 border-dashed border-clay-200 p-6 text-center text-xs text-slate-400"
                             >
                                 No timeline updates available.
                             </div>
@@ -558,7 +558,7 @@ const locationLabel = computed(() => {
 
                     <!-- Sidebar -->
                     <aside class="space-y-4">
-                        <div class="rounded-2xl border border-slate-200 p-5">
+                        <div class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5">
                             <h2 class="text-sm font-bold text-slate-900">
                                 Response Details
                             </h2>
@@ -566,7 +566,7 @@ const locationLabel = computed(() => {
                             <div class="mt-5 space-y-5">
                                 <div class="flex items-start gap-3">
                                     <div
-                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-700"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-bg-danger text-red-700"
                                     >
                                         <Siren class="h-4 w-4" />
                                     </div>
@@ -591,8 +591,8 @@ const locationLabel = computed(() => {
                                         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
                                         :class="
                                             alert.acknowledged_at
-                                                ? 'bg-blue-100 text-brand-blue-700'
-                                                : 'bg-slate-100 text-slate-500'
+                                                ? 'clay-bg-primary text-brand-blue-700'
+                                                : 'bg-clay-50 text-slate-500'
                                         "
                                     >
                                         <UserRoundCheck class="h-4 w-4" />
@@ -640,10 +640,10 @@ const locationLabel = computed(() => {
                                         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
                                         :class="
                                             alert.status === 'resolved'
-                                                ? 'bg-emerald-100 text-emerald-700'
+                                                ? 'clay-bg-success text-emerald-700'
                                                 : alert.status === 'escalated'
-                                                  ? 'bg-amber-100 text-amber-700'
-                                                  : 'bg-red-100 text-red-700'
+                                                  ? 'clay-bg-warning text-amber-700'
+                                                  : 'clay-bg-danger text-red-700'
                                         "
                                     >
                                         <component
@@ -667,13 +667,13 @@ const locationLabel = computed(() => {
                             </div>
                         </div>
 
-                        <div class="rounded-2xl border border-slate-200 p-5">
+                        <div class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5">
                             <h2 class="text-sm font-bold text-slate-900">
                                 Location Details
                             </h2>
 
                             <div
-                                class="mt-4 flex items-start gap-3 rounded-xl bg-slate-50 p-4"
+                                class="mt-4 flex items-start gap-3 rounded-xl bg-clay-50 p-4"
                             >
                                 <MapPin
                                     class="mt-0.5 h-5 w-5 shrink-0 text-slate-500"
@@ -708,7 +708,7 @@ const locationLabel = computed(() => {
 
                         <div
                             v-if="alert.assigned_to"
-                            class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                            class="rounded-2xl clay-bg-primary p-5"
                         >
                             <h2 class="text-sm font-bold text-brand-blue-900">
                                 Assigned Responder
@@ -730,7 +730,7 @@ const locationLabel = computed(() => {
             <!-- Important note -->
             <section
                 v-if="alert.is_active"
-                class="rounded-2xl border border-red-200 bg-red-50 p-5"
+                class="rounded-2xl clay-bg-danger p-5"
             >
                 <div class="flex items-start gap-3">
                     <CircleAlert class="mt-0.5 h-5 w-5 shrink-0 text-red-700" />

@@ -153,13 +153,13 @@ const statusOptions = [
 ];
 
 const statusClasses = {
-    pending: "border-amber-200 bg-amber-50 text-amber-700",
+    pending: "clay-badge-warning",
 
-    approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    approved: "clay-badge-success",
 
-    rejected: "border-red-200 bg-red-50 text-red-700",
+    rejected: "clay-badge-danger",
 
-    cancelled: "border-slate-200 bg-slate-100 text-slate-600",
+    cancelled: "clay-badge-neutral",
 };
 
 const statusIcon = (status) => {
@@ -377,32 +377,33 @@ const requestedRoomLabel = (requestItem) => {
     <ResidentLayout title="Room Change Requests">
         <div class="space-y-6">
             <!-- Header -->
-            <section
-                class="overflow-hidden rounded-3xl border border-violet-200 bg-[linear-gradient(135deg,#4c1d95_0%,#7c3aed_55%,#a855f7_100%)] p-6 text-white shadow-xl"
-            >
-                <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <section class="clay-card bg-clay-50 relative overflow-hidden">
+                <div
+                    class="absolute inset-0 bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)] opacity-10"
+                />
+                <div class="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between p-6">
 
                     <div>
 
                         <div class="flex items-center gap-3">
 
-                            <div class="rounded-2xl bg-white/15 p-3">
-                                <ArrowRightLeft class="h-7 w-7" />
+                            <div class="flex h-11 w-11 items-center justify-center rounded-2xl clay-raised">
+                                <ArrowRightLeft class="h-7 w-7 text-brand-blue-600" />
                             </div>
 
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-violet-100">
+                                <p class="text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                                     Room Transfer
                                 </p>
 
-                                <h2 class="text-2xl font-bold">
+                                <h2 class="mt-1 text-2xl font-bold text-slate-900">
                                     Room Change Requests
                                 </h2>
                             </div>
 
                         </div>
 
-                        <p class="mt-4 max-w-2xl text-sm leading-6 text-violet-50">
+                        <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-600">
                             Request a different room, bed or building and
                             monitor approval from hostel administration.
                         </p>
@@ -412,7 +413,7 @@ const requestedRoomLabel = (requestItem) => {
                     <button
                         type="button"
                         :disabled="!currentStay || hasPendingRequest"
-                        class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-violet-700 shadow-lg transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+                        class="inline-flex items-center gap-2 rounded-xl clay-btn-primary"
                         @click="openCreateModal"
                     >
                         <Plus class="h-4 w-4" />
@@ -430,9 +431,9 @@ const requestedRoomLabel = (requestItem) => {
             <!-- Current stay -->
             <section
                 v-if="currentStay"
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                class="clay-card"
             >
-                <div class="border-b border-slate-100 bg-slate-50 px-5 py-4">
+                <div class="border-b border-clay-border bg-clay-100 px-5 py-4">
                     <h3 class="text-sm font-bold text-slate-900">
                         Current Room
                     </h3>
@@ -524,7 +525,7 @@ const requestedRoomLabel = (requestItem) => {
 
             <section
                 v-else
-                class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4"
+                class="clay-card border-amber-200 bg-amber-50 p-4"
             >
                 <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
 
@@ -543,7 +544,7 @@ const requestedRoomLabel = (requestItem) => {
             <!-- Pending notice -->
             <section
                 v-if="hasPendingRequest"
-                class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4"
+                class="clay-card border-blue-200 bg-blue-50 p-4"
             >
                 <Clock3 class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700" />
 
@@ -591,11 +592,11 @@ const requestedRoomLabel = (requestItem) => {
                     ]"
                     :key="item.key"
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="clay-card p-4 text-left"
                     :class="
                         filterForm.status === item.key
-                            ? 'border-indigo-400 ring-2 ring-indigo-100'
-                            : 'border-slate-200'
+                            ? 'ring-2 ring-brand-blue-200'
+                            : ''
                     "
                     @click="
                         filterForm.status = item.key;
@@ -613,9 +614,7 @@ const requestedRoomLabel = (requestItem) => {
             </section>
 
             <!-- Filters -->
-            <section
-                class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-            >
+            <section class="clay-card p-4">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <div class="relative flex-1">
                         <Search
@@ -625,14 +624,14 @@ const requestedRoomLabel = (requestItem) => {
                         <input
                             v-model="filterForm.search"
                             type="text"
-                            class="w-full rounded-xl border-slate-300 py-2.5 pl-10 pr-4 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full clay-input pl-10 pr-4"
                             placeholder="Search reason, building, room or admin notes"
                         />
                     </div>
 
                     <select
                         v-model="filterForm.status"
-                        class="rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="clay-input"
                         @change="applyFilters"
                     >
                         <option
@@ -647,7 +646,7 @@ const requestedRoomLabel = (requestItem) => {
                     <button
                         v-if="filterForm.search || filterForm.status !== 'all'"
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-danger"
                         @click="clearFilters"
                     >
                         <X class="h-4 w-4" />
@@ -664,13 +663,13 @@ const requestedRoomLabel = (requestItem) => {
                 <article
                     v-for="requestItem in requests.data"
                     :key="requestItem.id"
-                    class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="clay-card"
                 >
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex min-w-0 items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl clay-pressed text-brand-blue-600"
                                 >
                                     <ArrowRightLeft class="h-5 w-5" />
                                 </div>
@@ -713,7 +712,7 @@ const requestedRoomLabel = (requestItem) => {
                             class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3"
                         >
                             <div
-                                class="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4"
+                                class="min-w-0 clay-card border-clay-border p-4"
                             >
                                 <p
                                     class="text-[10px] font-semibold uppercase tracking-wide text-slate-400"
@@ -729,29 +728,27 @@ const requestedRoomLabel = (requestItem) => {
                             </div>
 
                             <ArrowRight
-                                class="h-5 w-5 shrink-0 text-indigo-500"
+                                class="h-5 w-5 shrink-0 text-brand-blue-500"
                             />
 
                             <div
-                                class="min-w-0 rounded-xl border border-indigo-200 bg-indigo-50 p-4"
+                                class="min-w-0 clay-card border-brand-blue-200 bg-brand-blue-50 p-4"
                             >
                                 <p
-                                    class="text-[10px] font-semibold uppercase tracking-wide text-indigo-500"
+                                    class="text-[10px] font-semibold uppercase tracking-wide text-brand-blue-500"
                                 >
                                     Requested
                                 </p>
 
                                 <p
-                                    class="mt-2 text-sm font-semibold leading-6 text-indigo-900"
+                                    class="mt-2 text-sm font-semibold leading-6 text-brand-blue-900"
                                 >
                                     {{ requestedRoomLabel(requestItem) }}
                                 </p>
                             </div>
                         </div>
 
-                        <div
-                            class="mt-4 rounded-xl border border-slate-200 p-4"
-                        >
+                        <div class="clay-card border-clay-border p-4">
                             <p class="text-xs font-semibold text-slate-500">
                                 Reason
                             </p>
@@ -768,7 +765,7 @@ const requestedRoomLabel = (requestItem) => {
                         <!-- Approval details -->
                         <div
                             v-if="requestItem.status === 'approved'"
-                            class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+                            class="clay-card border-emerald-200 bg-emerald-50 p-4"
                         >
                             <div class="flex items-center gap-2">
                                 <CheckCircle2
@@ -840,7 +837,7 @@ const requestedRoomLabel = (requestItem) => {
 
                         <div
                             v-if="requestItem.admin_notes"
-                            class="mt-4 rounded-xl border p-4"
+                            class="clay-card p-4"
                             :class="
                                 requestItem.status === 'rejected'
                                     ? 'border-red-200 bg-red-50'
@@ -872,7 +869,7 @@ const requestedRoomLabel = (requestItem) => {
                     </div>
 
                     <div
-                        class="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-3"
+                        class="flex items-center justify-between gap-3 border-t border-clay-border bg-clay-100 px-5 py-3"
                     >
                         <p class="text-[10px] text-slate-400">
                             Last updated
@@ -883,7 +880,7 @@ const requestedRoomLabel = (requestItem) => {
                             <button
                                 v-if="requestItem.can_cancel"
                                 type="button"
-                                class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+                                class="inline-flex items-center gap-2 rounded-lg clay-btn-danger"
                                 @click="cancelRequest(requestItem)"
                             >
                                 <X class="h-4 w-4" />
@@ -899,7 +896,7 @@ const requestedRoomLabel = (requestItem) => {
                                         },
                                     )
                                 "
-                                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+                                class="inline-flex items-center gap-2 rounded-lg clay-btn-secondary"
                             >
                                 <Eye class="h-4 w-4" />
                                 View Details
@@ -912,7 +909,7 @@ const requestedRoomLabel = (requestItem) => {
             <!-- Empty -->
             <section
                 v-else
-                class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+                class="clay-card border-dashed border-slate-300 px-6 py-16 text-center"
             >
                 <ArrowRightLeft class="mx-auto h-12 w-12 text-slate-300" />
 
@@ -927,7 +924,7 @@ const requestedRoomLabel = (requestItem) => {
                 <button
                     v-if="currentStay && !hasPendingRequest"
                     type="button"
-                    class="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+                    class="mt-5 inline-flex items-center gap-2 rounded-xl clay-btn-primary"
                     @click="openCreateModal"
                 >
                     <Plus class="h-4 w-4" />
@@ -948,8 +945,8 @@ const requestedRoomLabel = (requestItem) => {
                         class="rounded-lg px-3 py-2 text-xs font-medium"
                         :class="
                             link.active
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-white text-slate-600 hover:bg-slate-100'
+                                ? 'clay-btn-primary text-white'
+                                : 'clay-btn-secondary'
                         "
                         preserve-scroll
                     />
@@ -957,7 +954,7 @@ const requestedRoomLabel = (requestItem) => {
                     <span
                         v-else
                         v-html="link.label"
-                        class="cursor-not-allowed rounded-lg bg-white px-3 py-2 text-xs text-slate-300"
+                        class="cursor-not-allowed rounded-lg clay-btn-secondary text-slate-300"
                     />
                 </template>
             </div>
@@ -978,7 +975,7 @@ const requestedRoomLabel = (requestItem) => {
                     <!-- Current room preview -->
                     <div
                         v-if="currentStay"
-                        class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                        class="clay-card border-slate-200 bg-slate-50 p-5"
                     >
                         <p
                             class="text-xs font-semibold uppercase tracking-wide text-slate-400"
@@ -1014,7 +1011,7 @@ const requestedRoomLabel = (requestItem) => {
                             <select
                                 v-model="createForm.requested_building_id"
                                 required
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             >
                                 <option value="" disabled>
                                     Select building
@@ -1044,7 +1041,7 @@ const requestedRoomLabel = (requestItem) => {
                                 v-model="createForm.requested_floor_id"
                                 required
                                 :disabled="!createForm.requested_building_id"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:bg-slate-100"
+                                class="mt-1 w-full clay-input disabled:bg-clay-100"
                             >
                                 <option value="" disabled>Select floor</option>
 
@@ -1073,7 +1070,7 @@ const requestedRoomLabel = (requestItem) => {
                                 v-model="createForm.requested_room_id"
                                 required
                                 :disabled="!createForm.requested_floor_id"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:bg-slate-100"
+                                class="mt-1 w-full clay-input disabled:bg-clay-100"
                             >
                                 <option value="" disabled>Select room</option>
 
@@ -1108,7 +1105,7 @@ const requestedRoomLabel = (requestItem) => {
                                 v-model="createForm.requested_bed_id"
                                 required
                                 :disabled="!createForm.requested_room_id"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:bg-slate-100"
+                                class="mt-1 w-full clay-input disabled:bg-clay-100"
                             >
                                 <option value="" disabled>
                                     Select vacant bed
@@ -1133,20 +1130,20 @@ const requestedRoomLabel = (requestItem) => {
                     <!-- Selected room preview -->
                     <div
                         v-if="selectedRoom && selectedBed"
-                        class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5"
+                        class="clay-card border-brand-blue-200 bg-brand-blue-50 p-5"
                     >
                         <p
-                            class="text-xs font-semibold uppercase tracking-wide text-indigo-500"
+                            class="text-xs font-semibold uppercase tracking-wide text-brand-blue-500"
                         >
                             Selected New Room
                         </p>
 
                         <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <div>
-                                <p class="text-xs text-indigo-500">Location</p>
+                                <p class="text-xs text-brand-blue-500">Location</p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold text-indigo-900"
+                                    class="mt-1 text-sm font-semibold text-brand-blue-900"
                                 >
                                     {{ selectedBuilding?.name }}
                                     ·
@@ -1155,12 +1152,12 @@ const requestedRoomLabel = (requestItem) => {
                             </div>
 
                             <div>
-                                <p class="text-xs text-indigo-500">
+                                <p class="text-xs text-brand-blue-500">
                                     Room and Bed
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold text-indigo-900"
+                                    class="mt-1 text-sm font-semibold text-brand-blue-900"
                                 >
                                     Room
                                     {{ selectedRoom.room_number }}
@@ -1170,12 +1167,12 @@ const requestedRoomLabel = (requestItem) => {
                             </div>
 
                             <div>
-                                <p class="text-xs text-indigo-500">
+                                <p class="text-xs text-brand-blue-500">
                                     Standard Rent
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold text-indigo-900"
+                                    class="mt-1 text-sm font-semibold text-brand-blue-900"
                                 >
                                     {{
                                         money(selectedRoom.monthly_rent_per_bed)
@@ -1185,7 +1182,7 @@ const requestedRoomLabel = (requestItem) => {
                             </div>
                         </div>
 
-                        <p class="mt-3 text-xs leading-5 text-indigo-700">
+                        <p class="mt-3 text-xs leading-5 text-brand-blue-700">
                             Final billing amount and move date will be confirmed
                             by the hostel administration during approval.
                         </p>
@@ -1200,7 +1197,7 @@ const requestedRoomLabel = (requestItem) => {
                             rows="6"
                             required
                             maxlength="3000"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full clay-input"
                             placeholder="Explain why you want to change your current room..."
                         ></textarea>
 
@@ -1215,9 +1212,7 @@ const requestedRoomLabel = (requestItem) => {
                         </div>
                     </div>
 
-                    <div
-                        class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-700"
-                    >
+                    <div class="clay-card border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-700">
                         The selected bed is only a preference until the
                         administration approves the request. Availability and
                         billing will be checked again at approval time.
@@ -1225,11 +1220,11 @@ const requestedRoomLabel = (requestItem) => {
                 </div>
 
                 <div
-                    class="flex shrink-0 justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end gap-3 border-t border-clay-border bg-clay-50 px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel

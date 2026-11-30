@@ -196,32 +196,23 @@ const profileCompletionStyle = computed(() => ({
 const statusClasses = computed(() => {
     return (
         {
-            active: "border-emerald-200 bg-emerald-50 text-emerald-700",
-
-            upcoming: "border-blue-200 bg-blue-50 text-brand-blue-700",
-
-            inactive: "border-slate-200 bg-slate-50 text-slate-700",
-
-            suspended: "border-red-200 bg-red-50 text-red-700",
-
-            left: "border-amber-200 bg-amber-50 text-amber-700",
-        }[props.resident.status] ||
-        "border-slate-200 bg-slate-50 text-slate-700"
+            active: "clay-badge-success",
+            upcoming: "clay-badge-info",
+            inactive: "clay-badge-neutral",
+            suspended: "clay-badge-danger",
+            left: "clay-badge-warning",
+        }[props.resident.status] || "clay-badge-neutral"
     );
 });
 
 const stayStatusClasses = computed(() => {
     return (
         {
-            active: "border-emerald-200 bg-emerald-50 text-emerald-700",
-
-            upcoming: "border-blue-200 bg-blue-50 text-brand-blue-700",
-
-            ended: "border-slate-200 bg-slate-50 text-slate-700",
-
-            transferred: "border-purple-200 bg-purple-50 text-purple-700",
-        }[props.currentStay?.status] ||
-        "border-slate-200 bg-slate-50 text-slate-700"
+            active: "clay-badge-success",
+            upcoming: "clay-badge-info",
+            ended: "clay-badge-neutral",
+            transferred: "clay-badge-purple",
+        }[props.currentStay?.status] || "clay-badge-neutral"
     );
 });
 
@@ -418,11 +409,12 @@ const updateExpectedCheckout = () => {
     <ResidentLayout title="My Profile">
         <div class="space-y-6">
             <!-- Profile hero -->
-            <section
-                class="overflow-hidden rounded-3xl border border-indigo-200 bg-[linear-gradient(135deg,#1e1b4b_0%,#4338ca_52%,#6366f1_100%)] text-white shadow-xl"
-            >
+            <section class="clay-card bg-clay-50 relative overflow-hidden">
                 <div
-                    class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8"
+                    class="absolute inset-0 bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)] opacity-10"
+                />
+                <div
+                    class="relative flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8"
                 >
                     <div
                         class="flex flex-col gap-5 sm:flex-row sm:items-center"
@@ -444,7 +436,7 @@ const updateExpectedCheckout = () => {
 
                             <button
                                 type="button"
-                                class="absolute -bottom-2 -right-2 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-white bg-indigo-700 text-white shadow-lg hover:bg-indigo-800"
+                                class="absolute -bottom-2 -right-2 flex h-10 w-10 items-center justify-center rounded-xl clay-btn-primary"
                                 @click="openPhotoModal"
                             >
                                 <Camera class="h-5 w-5" />
@@ -453,33 +445,33 @@ const updateExpectedCheckout = () => {
 
                         <div>
                             <p
-                                class="text-xs font-bold uppercase tracking-[0.18em] text-white"
+                                class="text-xs font-bold uppercase tracking-[0.18em] text-slate-600"
                             >
                                 Resident Profile
                             </p>
 
                             <h1
-                                class="mt-1 text-2xl font-extrabold text-white md:text-3xl"
+                                class="mt-1 text-2xl font-extrabold text-slate-900 md:text-3xl"
                             >
                                 {{ resident.full_name }}
                             </h1>
 
                             <div class="mt-3 flex flex-wrap items-center gap-2">
                                 <span
-                                    class="rounded-full border border-white/25 bg-black/10 px-3 py-1.5 text-xs font-semibold text-white"
+                                    class="rounded-full clay-raised px-3 py-1.5 text-xs font-semibold text-slate-700"
                                 >
                                     {{ resident.resident_code }}
                                 </span>
 
                                 <span
-                                    class="rounded-full border border-white/25 bg-black/10 px-3 py-1.5 text-xs font-semibold capitalize text-white"
+                                    class="rounded-full clay-raised px-3 py-1.5 text-xs font-semibold capitalize text-slate-700"
                                 >
                                     {{ resident.status }}
                                 </span>
 
                                 <span
                                     v-if="currentStay?.building_name"
-                                    class="rounded-full border border-white/25 bg-black/10 px-3 py-1.5 text-xs font-semibold text-white"
+                                    class="rounded-full clay-raised px-3 py-1.5 text-xs font-semibold text-slate-700"
                                 >
                                     {{ currentStay.building_name }}
                                     · Room
@@ -490,34 +482,34 @@ const updateExpectedCheckout = () => {
                     </div>
 
                     <div
-                        class="min-w-64 rounded-2xl border border-white/20 bg-black/10 p-5"
+                        class="min-w-64 rounded-2xl clay-pressed p-5"
                     >
                         <div class="flex items-center justify-between">
                             <div>
                                 <p
-                                    class="text-xs font-semibold uppercase tracking-wide text-white"
+                                    class="text-xs font-semibold uppercase tracking-wide text-slate-600"
                                 >
                                     Profile Completion
                                 </p>
 
-                                <p class="mt-1 text-2xl font-black text-white">
+                                <p class="mt-1 text-2xl font-black text-slate-900">
                                     {{ profileCompletion }}%
                                 </p>
                             </div>
 
-                            <BadgeCheck class="h-9 w-9 text-white" />
+                            <BadgeCheck class="h-9 w-9 text-brand-blue-600" />
                         </div>
 
                         <div
-                            class="mt-4 h-2 overflow-hidden rounded-full bg-white/25"
+                            class="mt-4 h-2 overflow-hidden rounded-full bg-clay-200"
                         >
                             <div
-                                class="h-full rounded-full bg-white transition-all"
+                                class="h-full rounded-full bg-gradient-to-r from-brand-blue-600 to-brand-green-600 transition-all"
                                 :style="profileCompletionStyle"
                             ></div>
                         </div>
 
-                        <p class="mt-3 text-xs font-semibold text-white">
+                        <p class="mt-3 text-xs font-semibold text-slate-600">
                             Keep your editable information accurate and up to
                             date.
                         </p>
@@ -528,7 +520,7 @@ const updateExpectedCheckout = () => {
             <!-- Change password warning -->
             <section
                 v-if="resident.must_change_password"
-                class="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between"
+                class="clay-card border-amber-200 bg-amber-50 p-5 sm:flex sm:items-center sm:justify-between"
             >
                 <div class="flex items-start gap-3">
                     <AlertCircle
@@ -549,7 +541,7 @@ const updateExpectedCheckout = () => {
 
                 <button
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl clay-btn-warning"
                     @click="openPasswordModal"
                 >
                     <KeyRound class="h-4 w-4" />
@@ -561,11 +553,9 @@ const updateExpectedCheckout = () => {
             <section
                 class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
             >
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl clay-pressed text-brand-blue-600"
                     >
                         <CreditCard class="h-5 w-5" />
                     </div>
@@ -581,11 +571,9 @@ const updateExpectedCheckout = () => {
                     </p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-brand-blue-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl clay-pressed text-brand-blue-600"
                     >
                         <Building2 class="h-5 w-5" />
                     </div>
@@ -607,11 +595,9 @@ const updateExpectedCheckout = () => {
                     </p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl clay-pressed text-emerald-600"
                     >
                         <GraduationCap class="h-5 w-5" />
                     </div>
@@ -627,11 +613,9 @@ const updateExpectedCheckout = () => {
                     </p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div
-                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600"
+                        class="flex h-10 w-10 items-center justify-center rounded-xl clay-pressed text-amber-600"
                     >
                         <Clock3 class="h-5 w-5" />
                     </div>
@@ -649,11 +633,9 @@ const updateExpectedCheckout = () => {
             </section>
 
             <!-- Main profile -->
-            <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
+            <section class="clay-card">
                 <!-- Tabs -->
-                <div class="flex overflow-x-auto border-b border-slate-100">
+                <div class="flex overflow-x-auto border-b border-clay-border">
                     <button
                         v-for="tab in tabs"
                         :key="tab.key"
@@ -661,8 +643,8 @@ const updateExpectedCheckout = () => {
                         class="inline-flex min-w-fit items-center gap-2 border-b-2 px-5 py-4 text-sm font-semibold transition"
                         :class="
                             activeTab === tab.key
-                                ? 'border-indigo-600 bg-indigo-50/50 text-indigo-700'
-                                : 'border-transparent text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                                ? 'border-brand-blue-600 bg-brand-blue-50/50 text-brand-blue-700'
+                                : 'border-transparent text-slate-500 hover:bg-clay-100 hover:text-slate-700'
                         "
                         @click="activeTab = tab.key"
                     >
@@ -695,7 +677,7 @@ const updateExpectedCheckout = () => {
                                 :value="resident.first_name"
                                 type="text"
                                 readonly
-                                class="mt-1 w-full cursor-not-allowed rounded-xl border-slate-200 bg-slate-50 text-sm text-slate-600"
+                                class="mt-1 w-full cursor-not-allowed clay-input bg-clay-100 text-slate-600"
                             />
                         </div>
 
@@ -706,7 +688,7 @@ const updateExpectedCheckout = () => {
                                 :value="resident.last_name || ''"
                                 type="text"
                                 readonly
-                                class="mt-1 w-full cursor-not-allowed rounded-xl border-slate-200 bg-slate-50 text-sm text-slate-600"
+                                class="mt-1 w-full cursor-not-allowed clay-input bg-clay-100 text-slate-600"
                             />
                         </div>
 
@@ -717,7 +699,7 @@ const updateExpectedCheckout = () => {
                                 :value="resident.resident_code"
                                 type="text"
                                 readonly
-                                class="mt-1 w-full cursor-not-allowed rounded-xl border-slate-200 bg-slate-50 text-sm text-slate-600"
+                                class="mt-1 w-full cursor-not-allowed clay-input bg-clay-100 text-slate-600"
                             />
                         </div>
 
@@ -728,7 +710,7 @@ const updateExpectedCheckout = () => {
                                 :value="resident.date_of_birth || ''"
                                 type="date"
                                 readonly
-                                class="mt-1 w-full cursor-not-allowed rounded-xl border-slate-200 bg-slate-50 text-sm text-slate-600"
+                                class="mt-1 w-full cursor-not-allowed clay-input bg-clay-100 text-slate-600"
                             />
                         </div>
 
@@ -739,7 +721,7 @@ const updateExpectedCheckout = () => {
                                 :value="humanize(resident.gender)"
                                 type="text"
                                 readonly
-                                class="mt-1 w-full cursor-not-allowed rounded-xl border-slate-200 bg-slate-50 text-sm text-slate-600"
+                                class="mt-1 w-full cursor-not-allowed clay-input bg-clay-100 text-slate-600"
                             />
                         </div>
 
@@ -748,7 +730,7 @@ const updateExpectedCheckout = () => {
                             <select
                                 id="blood_group"
                                 v-model="resident.blood_group"
-                                class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
+                                class="w-full clay-input"
                             >
                                 <option value="">Select</option>
                                 <option value="A+">A+</option>
@@ -768,7 +750,7 @@ const updateExpectedCheckout = () => {
                             <input
                                 :value="maskedAadhaar"
                                 type="text"
-                                class="mt-1 w-full rounded-xl border-slate-200 text-sm text-slate-600"
+                                class="mt-1 w-full clay-input text-slate-600"
                             />
                         </div>
 
@@ -793,8 +775,8 @@ const updateExpectedCheckout = () => {
                                     class="inline-flex rounded-full border px-3 py-1.5 text-xs font-bold"
                                     :class="
                                         resident.portal_enabled
-                                            ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                                            : 'border-red-200 bg-red-50 text-red-700'
+                                            ? 'clay-badge-success'
+                                            : 'clay-badge-danger'
                                     "
                                 >
                                     {{
@@ -808,7 +790,7 @@ const updateExpectedCheckout = () => {
                     </div>
 
                     <div
-                        class="mt-6 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4"
+                        class="mt-6 clay-card border-blue-200 bg-blue-50 p-4"
                     >
                         <AlertCircle
                             class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700"
@@ -847,7 +829,7 @@ const updateExpectedCheckout = () => {
                                 :value="resident.phone"
                                 type="text"
                                 readonly
-                                class="mt-1 w-full cursor-not-allowed rounded-xl border-slate-200 bg-slate-50 text-sm text-slate-600"
+                                class="mt-1 w-full cursor-not-allowed clay-input bg-clay-100 text-slate-600"
                             />
 
                             <p class="mt-1 text-[10px] text-slate-400">
@@ -868,7 +850,7 @@ const updateExpectedCheckout = () => {
                                     v-model="profileForm.whatsapp_number"
                                     type="text"
                                     maxlength="20"
-                                    class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                    class="w-full clay-input pl-10"
                                 />
                             </div>
 
@@ -890,7 +872,7 @@ const updateExpectedCheckout = () => {
                                     v-model="profileForm.email"
                                     type="email"
                                     maxlength="320"
-                                    class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                    class="w-full clay-input pl-10"
                                 />
                             </div>
 
@@ -907,7 +889,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.address"
                                 rows="4"
                                 maxlength="2000"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             ></textarea>
 
                             <InputError
@@ -923,7 +905,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.city"
                                 type="text"
                                 maxlength="100"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -939,7 +921,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.state"
                                 type="text"
                                 maxlength="100"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -955,7 +937,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.country"
                                 type="text"
                                 maxlength="100"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -971,7 +953,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.pincode"
                                 type="text"
                                 maxlength="10"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -982,7 +964,7 @@ const updateExpectedCheckout = () => {
                     </div>
 
                     <div
-                        class="mt-6 flex justify-end border-t border-slate-100 pt-5"
+                        class="mt-6 flex justify-end border-t border-clay-border pt-5"
                     >
                         <PrimaryButton :disabled="profileForm.processing" type="submit">
                             <Save class="mr-2 h-4 w-4" />
@@ -1026,7 +1008,7 @@ const updateExpectedCheckout = () => {
                                     v-model="profileForm.institute"
                                     type="text"
                                     maxlength="200"
-                                    class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                    class="w-full clay-input pl-10"
                                 />
                             </div>
 
@@ -1043,7 +1025,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.course"
                                 type="text"
                                 maxlength="100"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -1060,7 +1042,7 @@ const updateExpectedCheckout = () => {
                                 type="number"
                                 min="1"
                                 max="20"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -1076,7 +1058,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.batch"
                                 type="text"
                                 maxlength="50"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -1092,7 +1074,7 @@ const updateExpectedCheckout = () => {
                                 v-model="profileForm.roll_number"
                                 type="text"
                                 maxlength="50"
-                                class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="mt-1 w-full clay-input"
                             />
 
                             <InputError
@@ -1107,7 +1089,7 @@ const updateExpectedCheckout = () => {
                             registrationApplication?.institution_address ||
                             registrationApplication?.course_duration
                         "
-                        class="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                        class="mt-6 clay-card border-blue-200 bg-blue-50 p-5"
                     >
                         <h3
                             class="flex items-center gap-2 text-sm font-bold text-brand-blue-900"
@@ -1148,7 +1130,7 @@ const updateExpectedCheckout = () => {
                     </div>
 
                     <div
-                        class="mt-6 flex justify-end border-t border-slate-100 pt-5"
+                        class="mt-6 flex justify-end border-t border-clay-border pt-5"
                     >
                         <PrimaryButton :disabled="profileForm.processing" type="submit">
                             <Save class="mr-2 h-4 w-4" />
@@ -1161,8 +1143,7 @@ const updateExpectedCheckout = () => {
                         </PrimaryButton>
                     </div>
                 </form>
-
-                <!-- Family -->
+<!-- Family -->
                 <form
                     v-else-if="activeTab === 'family'"
                     class="p-5 md:p-6"
@@ -1181,12 +1162,10 @@ const updateExpectedCheckout = () => {
 
                     <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
                         <!-- Father -->
-                        <section
-                            class="rounded-2xl border border-blue-200 bg-blue-50/50 p-5"
-                        >
+                        <section class="clay-card border-blue-200 bg-blue-50/50 p-5">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-brand-blue-700"
+                                    class="flex h-10 w-10 items-center justify-center rounded-xl clay-pressed text-brand-blue-700"
                                 >
                                     <UserRound class="h-5 w-5" />
                                 </div>
@@ -1210,7 +1189,7 @@ const updateExpectedCheckout = () => {
                                         v-model="profileForm.father_name"
                                         type="text"
                                         maxlength="100"
-                                        class="mt-1 w-full rounded-xl border-slate-300 bg-white text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                        class="mt-1 w-full clay-input"
                                     />
 
                                     <InputError
@@ -1234,7 +1213,7 @@ const updateExpectedCheckout = () => {
                                             type="text"
                                             maxlength="20"
                                             readonly
-                                            class="w-full cursor-not-allowed bg-slate-50 rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                            class="w-full cursor-not-allowed clay-input bg-clay-100 pl-10"
                                         />
                                     </div>
 
@@ -1258,7 +1237,7 @@ const updateExpectedCheckout = () => {
                                             v-model="profileForm.father_email"
                                             type="email"
                                             maxlength="320"
-                                            class="w-full rounded-xl border-slate-300 bg-white py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                            class="w-full clay-input pl-10"
                                         />
                                     </div>
 
@@ -1273,12 +1252,10 @@ const updateExpectedCheckout = () => {
                         </section>
 
                         <!-- Mother -->
-                        <section
-                            class="rounded-2xl border border-purple-200 bg-purple-50/50 p-5"
-                        >
+                        <section class="clay-card border-purple-200 bg-purple-50/50 p-5">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-purple-700"
+                                    class="flex h-10 w-10 items-center justify-center rounded-xl clay-pressed text-purple-700"
                                 >
                                     <UserRound class="h-5 w-5" />
                                 </div>
@@ -1304,7 +1281,7 @@ const updateExpectedCheckout = () => {
                                         v-model="profileForm.mother_name"
                                         type="text"
                                         maxlength="100"
-                                        class="mt-1 w-full rounded-xl border-slate-300 bg-white text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                        class="mt-1 w-full clay-input"
                                     />
 
                                     <InputError
@@ -1328,7 +1305,7 @@ const updateExpectedCheckout = () => {
                                             type="text"
                                             maxlength="20"
                                             readonly
-                                            class="w-full cursor-not-allowed bg-slate-50 rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                            class="w-full cursor-not-allowed clay-input bg-clay-100 pl-10"
                                         />
                                     </div>
 
@@ -1357,7 +1334,7 @@ const updateExpectedCheckout = () => {
                         <div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
                             <div
                                 v-if="registrationApplication?.guardian1_name"
-                                class="rounded-xl border border-slate-200 p-4"
+                                class="clay-card p-4"
                             >
                                 <p class="text-sm font-bold text-slate-900">
                                     {{ registrationApplication.guardian1_name }}
@@ -1391,7 +1368,7 @@ const updateExpectedCheckout = () => {
 
                             <div
                                 v-if="registrationApplication?.guardian2_name"
-                                class="rounded-xl border border-slate-200 p-4"
+                                class="clay-card p-4"
                             >
                                 <p class="text-sm font-bold text-slate-900">
                                     {{ registrationApplication.guardian2_name }}
@@ -1426,7 +1403,7 @@ const updateExpectedCheckout = () => {
                     </div>
 
                     <div
-                        class="mt-6 flex justify-end border-t border-slate-100 pt-5"
+                        class="mt-6 flex justify-end border-t border-clay-border pt-5"
                     >
                         <PrimaryButton :disabled="profileForm.processing" type="submit">
                             <Save class="mr-2 h-4 w-4" />
@@ -1457,9 +1434,7 @@ const updateExpectedCheckout = () => {
                         <div
                             class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
                         >
-                            <div
-                                class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
-                            >
+                            <div class="clay-card border-blue-200 bg-blue-50 p-5">
                                 <Building2 class="h-6 w-6 text-brand-blue-700" />
 
                                 <p
@@ -1473,9 +1448,7 @@ const updateExpectedCheckout = () => {
                                 </p>
                             </div>
 
-                            <div
-                                class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5"
-                            >
+                            <div class="clay-card border-indigo-200 bg-indigo-50 p-5">
                                 <Home class="h-6 w-6 text-indigo-700" />
 
                                 <p
@@ -1495,9 +1468,7 @@ const updateExpectedCheckout = () => {
                                 </p>
                             </div>
 
-                            <div
-                                class="rounded-2xl border border-purple-200 bg-purple-50 p-5"
-                            >
+                            <div class="clay-card border-purple-200 bg-purple-50 p-5">
                                 <BedDouble class="h-6 w-6 text-purple-700" />
 
                                 <p
@@ -1513,9 +1484,7 @@ const updateExpectedCheckout = () => {
                                 </p>
                             </div>
 
-                            <div
-                                class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
-                            >
+                            <div class="clay-card border-emerald-200 bg-emerald-50 p-5">
                                 <BedDouble class="h-6 w-6 text-emerald-700" />
 
                                 <p
@@ -1533,7 +1502,7 @@ const updateExpectedCheckout = () => {
                         </div>
 
                         <div
-                            class="mt-6 grid grid-cols-1 gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 md:grid-cols-2 xl:grid-cols-3"
+                            class="mt-6 grid grid-cols-1 gap-5 clay-card p-5 md:grid-cols-2 xl:grid-cols-3"
                         >
                             <div>
                                 <p class="text-xs text-slate-500">
@@ -1570,7 +1539,7 @@ const updateExpectedCheckout = () => {
                                     id="expected_check_out_date"
                                     v-model="stayForm.expected_check_out_date"
                                     type="date"
-                                    class="mt-1 w-full rounded-xl border-slate-300 bg-white text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                    class="mt-1 w-full clay-input"
                                 />
 
                                 <InputError
@@ -1628,7 +1597,7 @@ const updateExpectedCheckout = () => {
                             </div>
                         </div>
 
-                        <div class="mt-6 flex justify-end border-t border-slate-100 pt-5">
+                        <div class="mt-6 flex justify-end border-t border-clay-border pt-5">
                             <PrimaryButton :disabled="stayForm.processing" type="submit">
                                 <Save class="mr-2 h-4 w-4" />
 
@@ -1643,7 +1612,7 @@ const updateExpectedCheckout = () => {
 
                     <div
                         v-else
-                        class="mt-6 rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center"
+                        class="mt-6 clay-card border-dashed border-slate-300 px-6 py-14 text-center"
                     >
                         <Building2 class="mx-auto h-12 w-12 text-slate-300" />
 
@@ -1678,7 +1647,7 @@ const updateExpectedCheckout = () => {
                         <div
                             class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
                         >
-                            <div class="rounded-xl border border-slate-200 p-4">
+                            <div class="clay-card p-4">
                                 <p class="text-xs text-slate-500">
                                     Application Number
                                 </p>
@@ -1690,7 +1659,7 @@ const updateExpectedCheckout = () => {
                                 </p>
                             </div>
 
-                            <div class="rounded-xl border border-slate-200 p-4">
+                            <div class="clay-card p-4">
                                 <p class="text-xs text-slate-500">
                                     Application Status
                                 </p>
@@ -1704,7 +1673,7 @@ const updateExpectedCheckout = () => {
                                 </p>
                             </div>
 
-                            <div class="rounded-xl border border-slate-200 p-4">
+                            <div class="clay-card p-4">
                                 <p class="text-xs text-slate-500">
                                     Preferred Room Type
                                 </p>
@@ -1720,9 +1689,7 @@ const updateExpectedCheckout = () => {
                         </div>
 
                         <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-                            <section
-                                class="rounded-2xl border border-red-200 bg-red-50/50 p-5"
-                            >
+                            <section class="clay-card border-red-200 bg-red-50/50 p-5">
                                 <h3
                                     class="flex items-center gap-2 text-sm font-bold text-red-900"
                                 >
@@ -1763,9 +1730,7 @@ const updateExpectedCheckout = () => {
                                 </div>
                             </section>
 
-                            <section
-                                class="rounded-2xl border border-amber-200 bg-amber-50/50 p-5"
-                            >
+                            <section class="clay-card border-amber-200 bg-amber-50/50 p-5">
                                 <h3 class="text-sm font-bold text-amber-900">
                                     Special Achievements
                                 </h3>
@@ -1808,7 +1773,7 @@ const updateExpectedCheckout = () => {
                                         :src="
                                             registrationApplication.student_photo_url
                                         "
-                                        class="aspect-square w-full rounded-xl border border-slate-200 object-cover"
+                                        class="aspect-square w-full rounded-xl border border-clay-border object-cover"
                                     />
 
                                     <p
@@ -1827,7 +1792,7 @@ const updateExpectedCheckout = () => {
                                         :src="
                                             registrationApplication.father_photo_url
                                         "
-                                        class="aspect-square w-full rounded-xl border border-slate-200 object-cover"
+                                        class="aspect-square w-full rounded-xl border border-clay-border object-cover"
                                     />
 
                                     <p
@@ -1846,7 +1811,7 @@ const updateExpectedCheckout = () => {
                                         :src="
                                             registrationApplication.mother_photo_url
                                         "
-                                        class="aspect-square w-full rounded-xl border border-slate-200 object-cover"
+                                        class="aspect-square w-full rounded-xl border border-clay-border object-cover"
                                     />
 
                                     <p
@@ -1865,7 +1830,7 @@ const updateExpectedCheckout = () => {
                                         :src="
                                             registrationApplication.family_photo1_url
                                         "
-                                        class="aspect-square w-full rounded-xl border border-slate-200 object-cover"
+                                        class="aspect-square w-full rounded-xl border border-clay-border object-cover"
                                     />
 
                                     <p
@@ -1884,7 +1849,7 @@ const updateExpectedCheckout = () => {
                                         :src="
                                             registrationApplication.family_photo2_url
                                         "
-                                        class="aspect-square w-full rounded-xl border border-slate-200 object-cover"
+                                        class="aspect-square w-full rounded-xl border border-clay-border object-cover"
                                     />
 
                                     <p
@@ -1903,7 +1868,7 @@ const updateExpectedCheckout = () => {
                                         :src="
                                             registrationApplication.guardian_photo_url
                                         "
-                                        class="aspect-square w-full rounded-xl border border-slate-200 object-cover"
+                                        class="aspect-square w-full rounded-xl border border-clay-border object-cover"
                                     />
 
                                     <p
@@ -1917,7 +1882,7 @@ const updateExpectedCheckout = () => {
 
                         <div
                             v-if="registrationApplication.admin_remarks"
-                            class="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                            class="mt-6 clay-card border-blue-200 bg-blue-50 p-5"
                         >
                             <p
                                 class="text-xs font-semibold uppercase tracking-wide text-brand-blue-600"
@@ -1935,7 +1900,7 @@ const updateExpectedCheckout = () => {
 
                     <div
                         v-else
-                        class="mt-6 rounded-2xl border border-dashed border-slate-300 px-6 py-14 text-center"
+                        class="mt-6 clay-card border-dashed border-slate-300 px-6 py-14 text-center"
                     >
                         <FileText class="mx-auto h-12 w-12 text-slate-300" />
 
@@ -1959,12 +1924,10 @@ const updateExpectedCheckout = () => {
                     </div>
 
                     <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-                        <section
-                            class="rounded-2xl border border-slate-200 p-5"
-                        >
+                        <section class="clay-card p-5">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                    class="flex h-11 w-11 items-center justify-center rounded-xl clay-pressed text-brand-blue-600"
                                 >
                                     <LockKeyhole class="h-5 w-5" />
                                 </div>
@@ -1989,7 +1952,7 @@ const updateExpectedCheckout = () => {
 
                             <button
                                 type="button"
-                                class="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                                class="mt-5 inline-flex items-center gap-2 rounded-xl clay-btn-primary"
                                 @click="openPasswordModal"
                             >
                                 <KeyRound class="h-4 w-4" />
@@ -1997,12 +1960,10 @@ const updateExpectedCheckout = () => {
                             </button>
                         </section>
 
-                        <section
-                            class="rounded-2xl border border-slate-200 p-5"
-                        >
+                        <section class="clay-card p-5">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                                    class="flex h-11 w-11 items-center justify-center rounded-xl clay-pressed text-emerald-600"
                                 >
                                     <CheckCircle2 class="h-5 w-5" />
                                 </div>
@@ -2103,18 +2064,18 @@ const updateExpectedCheckout = () => {
                     <img
                         v-if="photoPreview"
                         :src="photoPreview"
-                        class="mx-auto h-40 w-40 rounded-3xl border border-slate-200 object-cover"
+                        class="mx-auto h-40 w-40 rounded-3xl border border-clay-border object-cover"
                     />
 
                     <div
                         v-else
-                        class="mx-auto flex h-40 w-40 items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50"
+                        class="mx-auto flex h-40 w-40 items-center justify-center rounded-3xl border border-dashed border-slate-300 clay-pressed"
                     >
                         <Camera class="h-10 w-10 text-slate-300" />
                     </div>
 
                     <label
-                        class="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
+                        class="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl clay-btn-secondary"
                     >
                         <Camera class="h-4 w-4" />
                         Choose Photo
@@ -2138,11 +2099,11 @@ const updateExpectedCheckout = () => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 border-t border-clay-border pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary"
                         @click="photoOpen = false"
                     >
                         Cancel
@@ -2182,7 +2143,7 @@ const updateExpectedCheckout = () => {
                                 "
                                 required
                                 autocomplete="current-password"
-                                class="w-full rounded-xl border-slate-300 pr-11 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="w-full clay-input pr-11"
                             />
 
                             <button
@@ -2216,7 +2177,7 @@ const updateExpectedCheckout = () => {
                                 :type="showPassword ? 'text' : 'password'"
                                 required
                                 autocomplete="new-password"
-                                class="w-full rounded-xl border-slate-300 pr-11 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="w-full clay-input pr-11"
                             />
 
                             <button
@@ -2249,7 +2210,7 @@ const updateExpectedCheckout = () => {
                                 "
                                 required
                                 autocomplete="new-password"
-                                class="w-full rounded-xl border-slate-300 pr-11 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                class="w-full clay-input pr-11"
                             />
 
                             <button
@@ -2272,11 +2233,11 @@ const updateExpectedCheckout = () => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 border-t border-clay-border pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary"
                         @click="passwordOpen = false"
                     >
                         Cancel

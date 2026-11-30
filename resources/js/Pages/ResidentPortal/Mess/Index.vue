@@ -51,11 +51,11 @@ const meals = [
         icon: Coffee,
         time: "Morning",
         cardClass:
-            "border-amber-200 bg-amber-50",
+            "clay-card border-clay-border",
         iconClass:
-            "bg-amber-100 text-amber-700",
+            "bg-clay-100 text-amber-700",
         titleClass:
-            "text-amber-900",
+            "text-slate-900",
     },
     {
         key: "lunch",
@@ -63,11 +63,11 @@ const meals = [
         icon: Soup,
         time: "Afternoon",
         cardClass:
-            "border-emerald-200 bg-emerald-50",
+            "clay-card border-clay-border",
         iconClass:
-            "bg-emerald-100 text-emerald-700",
+            "bg-clay-100 text-emerald-700",
         titleClass:
-            "text-emerald-900",
+            "text-slate-900",
     },
     {
         key: "snacks",
@@ -75,11 +75,11 @@ const meals = [
         icon: Cookie,
         time: "Evening",
         cardClass:
-            "border-purple-200 bg-purple-50",
+            "clay-card border-clay-border",
         iconClass:
-            "bg-purple-100 text-purple-700",
+            "bg-clay-100 text-purple-700",
         titleClass:
-            "text-purple-900",
+            "text-slate-900",
     },
     {
         key: "dinner",
@@ -87,11 +87,11 @@ const meals = [
         icon: Moon,
         time: "Night",
         cardClass:
-            "border-blue-200 bg-blue-50",
+            "clay-card border-clay-border",
         iconClass:
-            "bg-blue-100 text-brand-blue-700",
+            "bg-clay-100 text-brand-blue-700",
         titleClass:
-            "text-brand-blue-900",
+            "text-slate-900",
     },
 ];
 
@@ -327,33 +327,34 @@ const splitItems = (items) => {
     <ResidentLayout title="Mess Menu">
         <div class="space-y-6">
             <!-- Hero -->
-            <section
-                class="overflow-hidden rounded-3xl border border-orange-200 bg-[linear-gradient(135deg,#7c2d12_0%,#ea580c_52%,#f59e0b_100%)] text-white shadow-xl"
-            >
+            <section class="clay-card bg-clay-50 relative overflow-hidden">
                 <div
-                    class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8"
+                    class="absolute inset-0 bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)] opacity-10"
+                />
+                <div
+                    class="relative flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8"
                 >
                     <div>
                         <div
                             class="flex items-center gap-3"
                         >
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-black/10"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl clay-raised"
                             >
                                 <UtensilsCrossed
-                                    class="h-7 w-7"
+                                    class="h-7 w-7 text-brand-blue-600"
                                 />
                             </div>
 
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.18em] text-white"
+                                    class="text-xs font-bold uppercase tracking-[0.18em] text-slate-600"
                                 >
                                     Hostel Dining
                                 </p>
 
                                 <h1
-                                    class="mt-1 text-2xl font-extrabold text-white md:text-3xl"
+                                    class="mt-1 text-2xl font-extrabold text-slate-900 md:text-3xl"
                                 >
                                     Weekly Mess Menu
                                 </h1>
@@ -361,7 +362,7 @@ const splitItems = (items) => {
                         </div>
 
                         <p
-                            class="mt-5 max-w-2xl text-sm font-medium leading-6 text-white"
+                            class="mt-5 max-w-2xl text-sm font-medium leading-6 text-slate-600"
                         >
                             Check today's meals and the
                             complete weekly menu for your
@@ -372,7 +373,7 @@ const splitItems = (items) => {
                             class="mt-5 flex flex-wrap items-center gap-2"
                         >
                             <span
-                                class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-black/10 px-4 py-2.5 text-xs font-semibold text-white"
+                                class="inline-flex items-center gap-2 rounded-xl clay-raised px-4 py-2.5 text-xs font-semibold text-slate-700"
                             >
                                 <CalendarDays
                                     class="h-4 w-4"
@@ -383,7 +384,7 @@ const splitItems = (items) => {
 
                             <span
                                 v-if="building"
-                                class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-black/10 px-4 py-2.5 text-xs font-semibold text-white"
+                                class="inline-flex items-center gap-2 rounded-xl clay-raised px-4 py-2.5 text-xs font-semibold text-slate-700"
                             >
                                 <UtensilsCrossed
                                     class="h-4 w-4"
@@ -395,17 +396,17 @@ const splitItems = (items) => {
                     </div>
 
                     <div
-                        class="grid grid-cols-2 gap-3 rounded-2xl border border-white/20 bg-black/10 p-4"
+                        class="grid grid-cols-2 gap-3 rounded-2xl clay-pressed p-4"
                     >
                         <div class="text-center">
                             <p
-                                class="text-2xl font-black text-white"
+                                class="text-2xl font-black text-slate-900"
                             >
                                 {{ totalMealsThisWeek }}
                             </p>
 
                             <p
-                                class="mt-1 text-[10px] font-bold uppercase tracking-wide text-white"
+                                class="mt-1 text-[10px] font-bold uppercase tracking-wide text-slate-500"
                             >
                                 Meals Listed
                             </p>
@@ -413,13 +414,13 @@ const splitItems = (items) => {
 
                         <div class="text-center">
                             <p
-                                class="text-2xl font-black text-white"
+                                class="text-2xl font-black text-slate-900"
                             >
                                 {{ completeDays }}/7
                             </p>
 
                             <p
-                                class="mt-1 text-[10px] font-bold uppercase tracking-wide text-white"
+                                class="mt-1 text-[10px] font-bold uppercase tracking-wide text-slate-500"
                             >
                                 Complete Days
                             </p>
@@ -431,7 +432,7 @@ const splitItems = (items) => {
             <!-- No building warning -->
             <section
                 v-if="!building"
-                class="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5"
+                class="clay-card border-amber-200 bg-amber-50 p-5"
             >
                 <AlertCircle
                     class="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
@@ -491,7 +492,7 @@ const splitItems = (items) => {
                     </div>
 
                     <span
-                        class="inline-flex w-fit rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700"
+                        class="inline-flex w-fit rounded-full clay-raised px-3 py-1.5 text-xs font-semibold text-emerald-700"
                     >
                         Today's meals
                     </span>
@@ -504,10 +505,8 @@ const splitItems = (items) => {
                     <article
                         v-for="meal in meals"
                         :key="meal.key"
-                        class="rounded-2xl border p-5 shadow-sm"
-                        :class="
-                            meal.cardClass
-                        "
+                        :class="meal.cardClass"
+                        class="clay-card p-5"
                     >
                         <div
                             class="flex items-start justify-between gap-3"
@@ -578,7 +577,7 @@ const splitItems = (items) => {
                                         meal.key,
                                     ).special_notes
                                 "
-                                class="mt-4 rounded-xl border border-white/60 bg-white/60 p-3"
+                                class="mt-4 rounded-xl clay-pressed p-3"
                             >
                                 <p
                                     class="flex items-start gap-2 text-xs leading-5 text-slate-700"
@@ -607,7 +606,7 @@ const splitItems = (items) => {
 
                 <div
                     v-else
-                    class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"
+                    class="clay-card border-dashed border-slate-300 px-6 py-12 text-center"
                 >
                     <UtensilsCrossed
                         class="mx-auto h-10 w-10 text-slate-300"
@@ -630,11 +629,11 @@ const splitItems = (items) => {
 
             <!-- Week navigation -->
             <section
-                class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-3 rounded-2xl clay-card p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
             >
                 <button
                     type="button"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-secondary"
                     @click="previousWeek"
                 >
                     <ChevronLeft
@@ -652,7 +651,7 @@ const splitItems = (items) => {
 
                     <button
                         type="button"
-                        class="mt-1 text-xs font-semibold text-indigo-600 hover:underline"
+                        class="mt-1 text-xs font-semibold text-brand-blue-600 hover:underline"
                         @click="currentWeek"
                     >
                         Go to current week
@@ -661,7 +660,7 @@ const splitItems = (items) => {
 
                 <button
                     type="button"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-secondary"
                     @click="nextWeek"
                 >
                     Next Week
@@ -673,14 +672,14 @@ const splitItems = (items) => {
 
             <!-- Weekly menu desktop -->
             <section
-                class="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:block"
+                class="hidden overflow-hidden rounded-2xl clay-card shadow-sm lg:block"
             >
                 <div class="overflow-x-auto">
                     <table
                         class="min-w-[1100px] w-full text-sm"
                     >
                         <thead
-                            class="bg-slate-50"
+                            class="bg-clay-100"
                         >
                             <tr>
                                 <th
@@ -695,7 +694,7 @@ const splitItems = (items) => {
                                     class="min-w-36 px-4 py-4 text-left"
                                     :class="
                                         day.isToday
-                                            ? 'bg-indigo-50'
+                                            ? 'bg-brand-blue-50'
                                             : ''
                                     "
                                 >
@@ -703,7 +702,7 @@ const splitItems = (items) => {
                                         class="text-xs font-bold"
                                         :class="
                                             day.isToday
-                                                ? 'text-indigo-700'
+                                                ? 'text-brand-blue-700'
                                                 : 'text-slate-700'
                                         "
                                     >
@@ -716,7 +715,7 @@ const splitItems = (items) => {
                                         class="mt-1 text-[10px]"
                                         :class="
                                             day.isToday
-                                                ? 'text-indigo-500'
+                                                ? 'text-brand-blue-500'
                                                 : 'text-slate-400'
                                         "
                                     >
@@ -727,7 +726,7 @@ const splitItems = (items) => {
                                         v-if="
                                             day.isToday
                                         "
-                                        class="mt-2 inline-flex rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] font-bold text-white"
+                                        class="mt-2 inline-flex rounded-full bg-brand-blue-600 px-2 py-0.5 text-[9px] font-bold text-white"
                                     >
                                         Today
                                     </span>
@@ -743,7 +742,7 @@ const splitItems = (items) => {
                                 :key="meal.key"
                             >
                                 <td
-                                    class="bg-slate-50/60 px-4 py-5 align-top"
+                                    class="bg-clay-100/60 px-4 py-5 align-top"
                                 >
                                     <div
                                         class="flex items-center gap-2"
@@ -786,7 +785,7 @@ const splitItems = (items) => {
                                     class="px-4 py-4 align-top"
                                     :class="
                                         day.isToday
-                                            ? 'bg-indigo-50/40'
+                                            ? 'bg-brand-blue-50/40'
                                             : ''
                                     "
                                 >
@@ -830,7 +829,7 @@ const splitItems = (items) => {
                                                 )
                                                     .special_notes
                                             "
-                                            class="mt-3 rounded-lg bg-amber-50 p-2 text-[10px] leading-4 text-amber-700"
+                                            class="mt-3 rounded-lg clay-pressed p-2 text-[10px] leading-4 text-amber-700"
                                         >
                                             {{
                                                 menuFor(
@@ -862,18 +861,18 @@ const splitItems = (items) => {
                 <article
                     v-for="day in days"
                     :key="day.date"
-                    class="overflow-hidden rounded-2xl border bg-white shadow-sm"
+                    class="overflow-hidden rounded-2xl clay-card shadow-sm"
                     :class="
                         day.isToday
-                            ? 'border-indigo-300 ring-2 ring-indigo-100'
-                            : 'border-slate-200'
+                            ? 'ring-2 ring-brand-blue-100'
+                            : ''
                     "
                 >
                     <div
                         class="flex items-center justify-between border-b px-5 py-4"
                         :class="
                             day.isToday
-                                ? 'border-indigo-100 bg-indigo-50'
+                                ? 'border-brand-blue-100 bg-brand-blue-50'
                                 : 'border-slate-100 bg-slate-50'
                         "
                     >
@@ -882,7 +881,7 @@ const splitItems = (items) => {
                                 class="text-sm font-bold"
                                 :class="
                                     day.isToday
-                                        ? 'text-indigo-900'
+                                        ? 'text-brand-blue-900'
                                         : 'text-slate-900'
                                 "
                             >
@@ -898,7 +897,7 @@ const splitItems = (items) => {
 
                         <span
                             v-if="day.isToday"
-                            class="rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-bold text-white"
+                            class="rounded-full bg-brand-blue-600 px-3 py-1 text-[10px] font-bold text-white"
                         >
                             Today
                         </span>
@@ -990,7 +989,7 @@ const splitItems = (items) => {
                                                 )
                                                     .special_notes
                                             "
-                                            class="mt-3 rounded-lg bg-amber-50 p-2 text-[10px] leading-4 text-amber-700"
+                                            class="mt-3 rounded-lg clay-pressed p-2 text-[10px] leading-4 text-amber-700"
                                         >
                                             {{
                                                 menuFor(
@@ -1017,7 +1016,7 @@ const splitItems = (items) => {
 
             <!-- Note -->
             <section
-                class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                class="clay-card border-blue-200 bg-blue-50 p-5"
             >
                 <AlertCircle
                     class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-700"

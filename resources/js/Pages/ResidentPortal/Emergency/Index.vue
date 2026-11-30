@@ -76,7 +76,7 @@ const categories = [
         description:
             "Injury, severe illness, breathing issue, unconsciousness or urgent medical help.",
         icon: HeartPulse,
-        className: "border-red-200 bg-red-50 text-red-700",
+        className: "clay-badge-danger",
     },
     {
         value: "fire",
@@ -84,7 +84,7 @@ const categories = [
         description:
             "Fire, smoke, burning smell, electrical spark or gas-related danger.",
         icon: Flame,
-        className: "border-orange-200 bg-orange-50 text-orange-700",
+        className: "clay-badge-warning",
     },
     {
         value: "theft",
@@ -92,14 +92,14 @@ const categories = [
         description:
             "Theft, missing belongings, suspicious person or attempted break-in.",
         icon: ShieldAlert,
-        className: "border-amber-200 bg-amber-50 text-amber-700",
+        className: "clay-badge-warning",
     },
     {
         value: "stuck_in_lift",
         label: "Stuck in Lift",
         description: "Lift is stuck or you are unable to exit safely.",
         icon: AlertOctagon,
-        className: "border-purple-200 bg-purple-50 text-purple-700",
+        className: "clay-badge-info",
     },
     {
         value: "need_food",
@@ -107,7 +107,7 @@ const categories = [
         description:
             "Food is urgently required due to illness, isolation or another emergency.",
         icon: Utensils,
-        className: "border-green-200 bg-green-50 text-green-700",
+        className: "clay-badge-success",
     },
     {
         value: "disaster",
@@ -115,7 +115,7 @@ const categories = [
         description:
             "Flooding, earthquake, structural damage or another major emergency.",
         icon: Waves,
-        className: "border-blue-200 bg-blue-50 text-brand-blue-700",
+        className: "clay-badge-primary",
     },
     {
         value: "domestic_violence",
@@ -123,14 +123,14 @@ const categories = [
         description:
             "Immediate support is needed regarding abuse or domestic violence.",
         icon: UserRoundX,
-        className: "border-rose-200 bg-rose-50 text-rose-700",
+        className: "clay-badge-danger",
     },
     {
         value: "threat",
         label: "Threat",
         description: "Someone is threatening, stalking or intimidating you.",
         icon: ShieldAlert,
-        className: "border-red-200 bg-red-50 text-red-700",
+        className: "clay-badge-danger",
     },
     {
         value: "violence",
@@ -138,7 +138,7 @@ const categories = [
         description:
             "Physical fight, assault or violent behaviour is occurring.",
         icon: AlertTriangle,
-        className: "border-red-200 bg-red-50 text-red-700",
+        className: "clay-badge-danger",
     },
     {
         value: "suicidal",
@@ -146,7 +146,7 @@ const categories = [
         description:
             "You or someone nearby may be at immediate risk of self-harm.",
         icon: Brain,
-        className: "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700",
+        className: "clay-badge-danger",
     },
     {
         value: "mental_depression",
@@ -154,7 +154,7 @@ const categories = [
         description:
             "Severe distress, panic, depression or urgent emotional support is needed.",
         icon: Brain,
-        className: "border-indigo-200 bg-indigo-50 text-indigo-700",
+        className: "clay-badge-primary",
     },
     {
         value: "others",
@@ -162,7 +162,7 @@ const categories = [
         description:
             "Any urgent situation that does not match the available categories.",
         icon: HelpCircle,
-        className: "border-slate-200 bg-slate-50 text-slate-700",
+        className: "clay-badge-info",
     },
 ];
 
@@ -186,9 +186,9 @@ const statusOptions = [
 ];
 
 const statusClasses = {
-    active: "border-red-200 bg-red-50 text-red-700",
-    escalated: "border-amber-200 bg-amber-50 text-amber-700",
-    resolved: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    active: "clay-badge-danger",
+    escalated: "clay-badge-warning",
+    resolved: "clay-badge-success",
 };
 
 const statusIcon = (status) => {
@@ -336,34 +336,34 @@ const activeAlert = computed(() => {
         <div class="space-y-6">
             <!-- Emergency hero -->
             <section
-                class="overflow-hidden rounded-3xl border border-red-200 bg-gradient-to-br from-red-700 via-red-600 to-rose-600 text-white shadow-xl"
+                class="overflow-hidden rounded-3xl bg-clay-50 border border-clay-200 shadow-clay-raised p-6 md:p-8"
             >
                 <div
-                    class="grid grid-cols-1 gap-8 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8"
+                    class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-center"
                 >
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl clay-bg-gradient-primary"
                             >
-                                <Siren class="h-8 w-8" />
+                                <Siren class="h-8 w-8 text-white" />
                             </div>
 
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.2em] text-red-100"
+                                    class="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue-700"
                                 >
                                     Emergency Assistance
                                 </p>
 
-                                <h1 class="mt-1 text-2xl font-bold md:text-3xl">
+                                <h1 class="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">
                                     Need urgent help?
                                 </h1>
                             </div>
                         </div>
 
                         <p
-                            class="mt-5 max-w-2xl text-sm leading-6 text-red-100"
+                            class="mt-5 max-w-2xl text-sm leading-6 text-slate-600"
                         >
                             Raise an SOS alert only when immediate assistance is
                             required. Your resident details and current hostel
@@ -372,7 +372,7 @@ const activeAlert = computed(() => {
 
                         <div
                             v-if="currentStay"
-                            class="mt-5 inline-flex flex-wrap items-center gap-2 rounded-xl bg-white/10 px-4 py-3 text-xs text-red-50"
+                            class="mt-5 inline-flex flex-wrap items-center gap-2 rounded-xl clay-bg-primary px-4 py-3 text-xs text-brand-blue-700"
                         >
                             <MapPin class="h-4 w-4" />
 
@@ -395,7 +395,7 @@ const activeAlert = computed(() => {
                     <button
                         type="button"
                         :disabled="hasActiveAlert"
-                        class="group relative flex h-36 w-36 shrink-0 flex-col items-center justify-center rounded-full border-8 border-white/20 bg-white text-red-700 shadow-2xl transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 md:h-40 md:w-40"
+                        class="group relative flex h-36 w-36 shrink-0 flex-col items-center justify-center rounded-full border-4 clay-bg-primary shadow-clay-raised text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 md:h-40 md:w-40"
                         @click="openAlertModal"
                     >
                         <Siren
@@ -418,14 +418,14 @@ const activeAlert = computed(() => {
             <!-- Active alert -->
             <section
                 v-if="activeAlert"
-                class="overflow-hidden rounded-2xl border border-red-300 bg-red-50 shadow-sm"
+                class="overflow-hidden rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5"
             >
                 <div
-                    class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
+                    class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                     <div class="flex items-start gap-4">
                         <div
-                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700"
+                            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl clay-bg-primary text-white"
                         >
                             <component
                                 :is="statusIcon(activeAlert.status)"
@@ -435,7 +435,7 @@ const activeAlert = computed(() => {
 
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <h2 class="text-base font-bold text-red-900">
+                                <h2 class="text-base font-bold text-slate-900">
                                     {{ activeAlert.category_label }}
                                 </h2>
 
@@ -447,7 +447,7 @@ const activeAlert = computed(() => {
                                 </span>
                             </div>
 
-                            <p class="mt-1 text-xs text-red-700">
+                            <p class="mt-1 text-xs text-slate-500">
                                 Raised
                                 {{ formatDateTime(activeAlert.created_at) }}
                                 ·
@@ -457,7 +457,7 @@ const activeAlert = computed(() => {
                                 }}
                             </p>
 
-                            <p class="mt-2 text-sm leading-6 text-red-800">
+                            <p class="mt-2 text-sm leading-6 text-slate-700">
                                 {{
                                     activeAlert.description ||
                                     "Emergency assistance requested."
@@ -472,7 +472,7 @@ const activeAlert = computed(() => {
                                 alert: activeAlert.id,
                             })
                         "
-                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-800"
+                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl clay-btn-primary px-4 py-2.5 text-sm font-semibold text-white"
                     >
                         Track Alert
                         <ChevronRight class="h-4 w-4" />
@@ -483,43 +483,41 @@ const activeAlert = computed(() => {
             <!-- Safety warning -->
             <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div
-                    class="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+                    class="rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5"
                 >
-                    <AlertTriangle class="h-6 w-6 text-amber-700" />
+                    <AlertTriangle class="h-6 w-6 text-amber-600" />
 
-                    <h3 class="mt-3 text-sm font-bold text-amber-900">
+                    <h3 class="mt-3 text-sm font-bold text-slate-900">
                         Use for genuine emergencies
                     </h3>
 
-                    <p class="mt-1 text-xs leading-5 text-amber-700">
+                    <p class="mt-1 text-xs leading-5 text-slate-600">
                         Routine maintenance and normal complaints should be
                         submitted from the Complaints section.
                     </p>
                 </div>
 
-                <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-                    <MapPin class="h-6 w-6 text-brand-blue-700" />
+                <div class="rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5">
+                    <MapPin class="h-6 w-6 text-brand-blue-600" />
 
-                    <h3 class="mt-3 text-sm font-bold text-brand-blue-900">
+                    <h3 class="mt-3 text-sm font-bold text-slate-900">
                         Mention your exact location
                     </h3>
 
-                    <p class="mt-1 text-xs leading-5 text-brand-blue-700">
+                    <p class="mt-1 text-xs leading-5 text-slate-600">
                         Update the location field if you are not currently in
                         your assigned room.
                     </p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
-                >
-                    <MessageSquareText class="h-6 w-6 text-emerald-700" />
+                <div class="rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5">
+                    <MessageSquareText class="h-6 w-6 text-emerald-600" />
 
-                    <h3 class="mt-3 text-sm font-bold text-emerald-900">
+                    <h3 class="mt-3 text-sm font-bold text-slate-900">
                         Give brief, useful details
                     </h3>
 
-                    <p class="mt-1 text-xs leading-5 text-emerald-700">
+                    <p class="mt-1 text-xs leading-5 text-slate-600">
                         Describe what happened and whether anyone is injured or
                         in immediate danger.
                     </p>
@@ -557,18 +555,18 @@ const activeAlert = computed(() => {
                     ]"
                     :key="item.key"
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4 text-left transition hover:-translate-y-0.5 hover:shadow-clay-pressed"
                     :class="
                         filterStatus === item.key
-                            ? 'border-red-400 ring-2 ring-red-100'
-                            : 'border-slate-200'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : ''
                     "
                     @click="
                         filterStatus = item.key;
                         applyFilters();
                     "
                 >
-                    <component :is="item.icon" class="h-5 w-5 text-red-600" />
+                    <component :is="item.icon" class="h-5 w-5 text-brand-blue-600" />
 
                     <p class="mt-3 text-2xl font-bold text-slate-900">
                         {{ item.count || 0 }}
@@ -582,12 +580,12 @@ const activeAlert = computed(() => {
 
             <!-- Filters -->
             <section
-                class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+                class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4"
             >
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <select
                         v-model="filterStatus"
-                        class="w-full rounded-xl border-slate-300 text-sm focus:border-red-500 focus:ring-red-500 sm:w-auto"
+                        class="w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 sm:w-auto clay-input"
                         @change="applyFilters"
                     >
                         <option
@@ -601,7 +599,7 @@ const activeAlert = computed(() => {
 
                     <select
                         v-model="filterCategory"
-                        class="w-full rounded-xl border-slate-300 text-sm focus:border-red-500 focus:ring-red-500 sm:w-auto"
+                        class="w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 sm:w-auto clay-input"
                         @change="applyFilters"
                     >
                         <option value="all">All Categories</option>
@@ -620,7 +618,7 @@ const activeAlert = computed(() => {
                             filterStatus !== 'all' || filterCategory !== 'all'
                         "
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                         @click="clearFilters"
                     >
                         <X class="h-4 w-4" />
@@ -634,13 +632,13 @@ const activeAlert = computed(() => {
                 <article
                     v-for="alert in alerts.data"
                     :key="alert.id"
-                    class="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md"
+                    class="overflow-hidden rounded-2xl bg-white border border-clay-200 shadow-clay-raised transition hover:shadow-clay-pressed"
                     :class="
                         alert.status === 'active'
                             ? 'border-red-300'
                             : alert.status === 'escalated'
                               ? 'border-amber-300'
-                              : 'border-slate-200'
+                              : ''
                     "
                 >
                     <div class="p-5">
@@ -649,7 +647,7 @@ const activeAlert = computed(() => {
                         >
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl clay-bg-primary text-white"
                                 >
                                     <component
                                         :is="categoryIcon(alert.category)"
@@ -684,7 +682,7 @@ const activeAlert = computed(() => {
                         </div>
 
                         <div
-                            class="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2"
+                            class="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-clay-50 p-4 sm:grid-cols-2"
                         >
                             <div>
                                 <p class="text-xs text-slate-400">Location</p>
@@ -723,10 +721,10 @@ const activeAlert = computed(() => {
                                 alert.status === 'resolved' &&
                                 alert.resolution_notes
                             "
-                            class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+                            class="mt-4 rounded-xl clay-bg-success p-4"
                         >
                             <p
-                                class="text-xs font-semibold uppercase tracking-wide text-emerald-600"
+                                class="text-xs font-semibold uppercase tracking-wide text-emerald-700"
                             >
                                 Resolution
                             </p>
@@ -740,7 +738,7 @@ const activeAlert = computed(() => {
                     </div>
 
                     <div
-                        class="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-5 py-3"
+                        class="flex items-center justify-between border-t border-clay-100 bg-clay-50 px-5 py-3"
                     >
                         <p class="text-[10px] text-slate-400">
                             Alert #{{ alert.id }}
@@ -752,7 +750,7 @@ const activeAlert = computed(() => {
                                     alert: alert.id,
                                 })
                             "
-                            class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-red-300 hover:text-red-700"
+                            class="inline-flex items-center gap-2 rounded-lg clay-btn-secondary px-3 py-2 text-xs font-semibold"
                         >
                             View Details
                             <ChevronRight class="h-4 w-4" />
@@ -764,7 +762,7 @@ const activeAlert = computed(() => {
             <!-- Empty -->
             <section
                 v-else
-                class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+                class="rounded-2xl bg-white border-2 border-dashed border-clay-200 p-6 py-16 text-center"
             >
                 <ShieldAlert class="mx-auto h-12 w-12 text-slate-300" />
 
@@ -790,8 +788,8 @@ const activeAlert = computed(() => {
                         class="rounded-lg px-3 py-2 text-xs font-medium"
                         :class="
                             link.active
-                                ? 'bg-red-600 text-white'
-                                : 'bg-white text-slate-600 hover:bg-slate-100'
+                                ? 'clay-bg-primary text-white'
+                                : 'bg-white text-slate-600 hover:bg-clay-50'
                         "
                         preserve-scroll
                     />
@@ -828,7 +826,7 @@ const activeAlert = computed(() => {
                                 :class="
                                     form.category === category.value
                                         ? `${category.className} ring-2 ring-offset-1`
-                                        : 'border-slate-200 bg-white hover:border-red-200'
+                                        : 'border-clay-200 bg-white hover:border-brand-blue-200'
                                 "
                             >
                                 <input
@@ -879,7 +877,7 @@ const activeAlert = computed(() => {
                                 v-model="form.location"
                                 type="text"
                                 maxlength="200"
-                                class="w-full rounded-xl border-slate-300 py-2.5 pl-10 text-sm focus:border-red-500 focus:ring-red-500"
+                                class="w-full rounded-xl border-clay-300 bg-white py-2.5 pl-10 text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                                 placeholder="Example: Main Building, Room 202, Bathroom"
                             />
                         </div>
@@ -901,7 +899,7 @@ const activeAlert = computed(() => {
                             v-model="form.description"
                             rows="5"
                             maxlength="3000"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-red-500 focus:ring-red-500"
+                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                             placeholder="Briefly explain what happened, who needs help and whether anyone is injured..."
                         ></textarea>
 
@@ -916,7 +914,7 @@ const activeAlert = computed(() => {
                         </div>
                     </div>
 
-                    <div class="rounded-xl border border-red-200 bg-red-50 p-4">
+                    <div class="rounded-xl clay-bg-danger p-4">
                         <p class="text-xs font-semibold leading-5 text-red-700">
                             By submitting this alert, you confirm that immediate
                             hostel assistance is required. Your resident and
@@ -926,17 +924,17 @@ const activeAlert = computed(() => {
                 </div>
 
                 <div
-                    class="flex shrink-0 justify-end gap-3 border-t border-slate-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end gap-3 border-t border-clay-100 bg-white px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                         @click="createOpen = false"
                     >
                         Cancel
                     </button>
 
-                    <PrimaryButton class="!bg-red-600 hover:!bg-red-700" type="submit">
+                    <PrimaryButton class="!clay-bg-danger hover:!bg-red-700" type="submit">
                         <Siren class="mr-2 h-4 w-4" />
                         Continue
                     </PrimaryButton>
@@ -953,10 +951,10 @@ const activeAlert = computed(() => {
                 </p>
 
                 <div
-                    class="mt-2 rounded-2xl border border-red-200 bg-red-50 p-2"
+                    class="mt-2 rounded-2xl clay-bg-danger p-2"
                 >
                     <p
-                        class="text-xs font-semibold uppercase tracking-wide text-red-500"
+                        class="text-xs font-semibold uppercase tracking-wide text-red-700"
                     >
                         Emergency Type
                     </p>
@@ -973,7 +971,7 @@ const activeAlert = computed(() => {
                     </div>
 
                     <p
-                        class="mt-4 text-xs font-semibold uppercase tracking-wide text-red-500"
+                        class="mt-4 text-xs font-semibold uppercase tracking-wide text-red-700"
                     >
                         Location
                     </p>
@@ -986,7 +984,7 @@ const activeAlert = computed(() => {
                 <div class="mt-6 flex justify-center gap-3">
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                         @click="
                             confirmOpen = false;
                             createOpen = true;
@@ -998,7 +996,7 @@ const activeAlert = computed(() => {
                     <button
                         type="button"
                         :disabled="form.processing"
-                        class="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-50"
+                        class="inline-flex items-center gap-2 rounded-xl clay-bg-danger px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-50"
                         @click="submitAlert"
                     >
                         <Siren class="h-4 w-4" />

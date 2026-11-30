@@ -134,27 +134,27 @@ const labelize = (value) => {
 };
 
 const paymentModeClasses = {
-    cash: "bg-emerald-100 text-emerald-700",
-    card: "bg-indigo-100 text-indigo-700",
-    razorpay: "bg-blue-100 text-brand-blue-700",
-    upi: "bg-purple-100 text-purple-700",
-    bank_transfer: "bg-cyan-100 text-cyan-700",
-    online: "bg-sky-100 text-sky-700",
+    cash: "clay-badge-success",
+    card: "clay-badge-info",
+    razorpay: "clay-badge-primary",
+    upi: "clay-badge-purple",
+    bank_transfer: "clay-badge-cyan",
+    online: "clay-badge-sky",
 };
 
 const paymentModeClass = (mode) => {
-    return paymentModeClasses[mode] || "bg-slate-100 text-slate-600";
+    return paymentModeClasses[mode] || "clay-badge-neutral";
 };
 
 const invoiceStatusClasses = {
-    paid: "bg-emerald-100 text-emerald-700",
-    unpaid: "bg-amber-100 text-amber-700",
-    partial: "bg-blue-100 text-brand-blue-700",
-    overdue: "bg-red-100 text-red-700",
+    paid: "clay-badge-success",
+    unpaid: "clay-badge-warning",
+    partial: "clay-badge-info",
+    overdue: "clay-badge-danger",
 };
 
 const invoiceStatusClass = (status) => {
-    return invoiceStatusClasses[status] || "bg-slate-100 text-slate-600";
+    return invoiceStatusClasses[status] || "clay-badge-neutral";
 };
 </script>
 
@@ -164,9 +164,7 @@ const invoiceStatusClass = (status) => {
     <ResidentLayout title="Payments">
         <div class="space-y-6">
             <!-- Header -->
-            <section
-                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between"
-            >
+            <section class="clay-card p-5 md:flex md:items-center md:justify-between">
                 <div>
                     <h2 class="text-xl font-bold text-slate-900">
                         My Payments
@@ -177,10 +175,10 @@ const invoiceStatusClass = (status) => {
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 mt-4 md:mt-0">
                     <Link
                         :href="route('resident.billing.index')"
-                        class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                        class="inline-flex items-center gap-2 rounded-xl clay-btn-secondary"
                     >
                         <ReceiptText class="h-4 w-4" />
                         Billing
@@ -192,9 +190,7 @@ const invoiceStatusClass = (status) => {
             <section
                 class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
             >
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <p
@@ -214,16 +210,14 @@ const invoiceStatusClass = (status) => {
                         </div>
 
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"
+                            class="flex h-11 w-11 items-center justify-center rounded-xl clay-pressed text-emerald-700"
                         >
                             <WalletCards class="h-5 w-5" />
                         </div>
                     </div>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <p
@@ -242,16 +236,14 @@ const invoiceStatusClass = (status) => {
                         </div>
 
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-700"
+                            class="flex h-11 w-11 items-center justify-center rounded-xl clay-pressed text-amber-700"
                         >
                             <CreditCard class="h-5 w-5" />
                         </div>
                     </div>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <p
@@ -270,16 +262,14 @@ const invoiceStatusClass = (status) => {
                         </div>
 
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"
+                            class="flex h-11 w-11 items-center justify-center rounded-xl clay-pressed text-indigo-700"
                         >
                             <WalletCards class="h-5 w-5" />
                         </div>
                     </div>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                >
+                <div class="clay-card p-5">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <p
@@ -299,7 +289,7 @@ const invoiceStatusClass = (status) => {
                         </div>
 
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-brand-blue-700"
+                            class="flex h-11 w-11 items-center justify-center rounded-xl clay-pressed text-brand-blue-700"
                         >
                             <CalendarDays class="h-5 w-5" />
                         </div>
@@ -308,11 +298,9 @@ const invoiceStatusClass = (status) => {
             </section>
 
             <!-- Filters and table -->
-            <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
+            <section class="clay-card">
                 <div
-                    class="flex flex-col gap-3 border-b border-slate-100 p-4 md:flex-row md:items-center md:justify-between"
+                    class="flex flex-col gap-3 border-b border-clay-border p-4 md:flex-row md:items-center md:justify-between"
                 >
                     <div class="relative w-full md:max-w-md">
                         <Search
@@ -322,7 +310,7 @@ const invoiceStatusClass = (status) => {
                         <input
                             v-model="form.search"
                             type="text"
-                            class="w-full rounded-xl border-slate-300 py-2.5 pl-10 pr-4 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full clay-input pl-10 pr-4"
                             placeholder="Search receipt, transaction or invoice"
                         />
                     </div>
@@ -330,7 +318,7 @@ const invoiceStatusClass = (status) => {
                     <div class="flex flex-wrap items-center gap-2">
                         <select
                             v-model="form.sort"
-                            class="rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="clay-input"
                             @change="applyFilters"
                         >
                             <option value="newest">Newest First</option>
@@ -348,7 +336,7 @@ const invoiceStatusClass = (status) => {
 
                         <button
                             type="button"
-                            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                            class="inline-flex items-center gap-2 rounded-xl clay-btn-secondary"
                             @click="filterPanelOpen = !filterPanelOpen"
                         >
                             <SlidersHorizontal class="h-4 w-4" />
@@ -364,7 +352,7 @@ const invoiceStatusClass = (status) => {
                                 form.sort !== 'newest'
                             "
                             type="button"
-                            class="inline-flex items-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+                            class="inline-flex items-center gap-2 rounded-xl clay-btn-danger"
                             @click="clearFilters"
                         >
                             <X class="h-4 w-4" />
@@ -375,7 +363,7 @@ const invoiceStatusClass = (status) => {
 
                 <div
                     v-if="filterPanelOpen"
-                    class="grid grid-cols-1 gap-4 border-b border-slate-100 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4"
+                    class="grid grid-cols-1 gap-4 border-b border-clay-border clay-pressed p-4 sm:grid-cols-2 lg:grid-cols-4"
                 >
                     <div>
                         <label
@@ -386,7 +374,7 @@ const invoiceStatusClass = (status) => {
 
                         <select
                             v-model="form.payment_mode"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full clay-input"
                         >
                             <option value="">All Payment Modes</option>
 
@@ -410,7 +398,7 @@ const invoiceStatusClass = (status) => {
                         <input
                             v-model="form.date_from"
                             type="date"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full clay-input"
                         />
                     </div>
 
@@ -424,14 +412,14 @@ const invoiceStatusClass = (status) => {
                         <input
                             v-model="form.date_to"
                             type="date"
-                            class="w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="w-full clay-input"
                         />
                     </div>
 
                     <div class="flex items-end">
                         <button
                             type="button"
-                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl clay-btn-primary"
                             @click="applyFilters"
                         >
                             <ArrowDownWideNarrow class="h-4 w-4" />
@@ -443,7 +431,7 @@ const invoiceStatusClass = (status) => {
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-sm">
                         <thead
-                            class="border-b border-slate-100 bg-slate-50 text-xs uppercase tracking-wide text-slate-500"
+                            class="border-b border-clay-border bg-clay-100 text-xs uppercase tracking-wide text-slate-500"
                         >
                             <tr>
                                 <th class="px-5 py-3 text-left">Payment</th>
@@ -466,16 +454,16 @@ const invoiceStatusClass = (status) => {
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-clay-border">
                             <tr
                                 v-for="payment in payments.data"
                                 :key="payment.id"
-                                class="transition hover:bg-indigo-50/30"
+                                class="transition hover:bg-brand-blue-50/30"
                             >
                                 <td class="px-5 py-4">
                                     <div class="flex items-start gap-3">
                                         <div
-                                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"
+                                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl clay-pressed text-emerald-600"
                                         >
                                             <WalletCards class="h-5 w-5" />
                                         </div>
@@ -490,7 +478,7 @@ const invoiceStatusClass = (status) => {
                                                         },
                                                     )
                                                 "
-                                                class="truncate font-semibold text-slate-900 hover:text-indigo-700"
+                                                class="truncate font-semibold text-slate-900 hover:text-brand-blue-700"
                                             >
                                                 {{
                                                     payment.receipt_number ||
@@ -516,7 +504,7 @@ const invoiceStatusClass = (status) => {
                                                     invoice: payment.invoice.id,
                                                 })
                                             "
-                                            class="font-semibold text-indigo-600 hover:text-indigo-700"
+                                            class="font-semibold text-brand-blue-600 hover:text-brand-blue-700"
                                         >
                                             {{ payment.invoice.invoice_number }}
                                         </Link>
@@ -581,7 +569,7 @@ const invoiceStatusClass = (status) => {
                                 <td class="px-5 py-4 text-center">
                                     <div
                                         v-if="payment.proofs?.length"
-                                        class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold text-indigo-700"
+                                        class="inline-flex items-center gap-1 rounded-full clay-pressed text-indigo-700"
                                     >
                                         <FileImage class="h-3.5 w-3.5" />
 
@@ -612,7 +600,7 @@ const invoiceStatusClass = (status) => {
                                                     },
                                                 )
                                             "
-                                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-secondary"
                                             title="View payment"
                                         >
                                             <Eye class="h-4 w-4" />
@@ -646,7 +634,7 @@ const invoiceStatusClass = (status) => {
                 <!-- Pagination -->
                 <div
                     v-if="payments.links?.length > 3"
-                    class="flex flex-col gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+                    class="flex flex-col gap-3 border-t border-clay-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                     <p class="text-xs text-slate-500">
                         Showing
@@ -670,8 +658,8 @@ const invoiceStatusClass = (status) => {
                                 class="rounded-lg px-3 py-1.5 text-xs font-medium transition"
                                 :class="
                                     link.active
-                                        ? 'bg-indigo-600 text-white'
-                                        : 'text-slate-600 hover:bg-slate-100'
+                                        ? 'clay-btn-primary text-white'
+                                        : 'clay-btn-secondary'
                                 "
                                 preserve-scroll
                             />
@@ -679,7 +667,7 @@ const invoiceStatusClass = (status) => {
                             <span
                                 v-else
                                 v-html="link.label"
-                                class="cursor-not-allowed rounded-lg px-3 py-1.5 text-xs text-slate-300"
+                                class="cursor-not-allowed rounded-lg clay-btn-secondary text-slate-300"
                             />
                         </template>
                     </div>

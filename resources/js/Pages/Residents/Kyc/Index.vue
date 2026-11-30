@@ -38,7 +38,7 @@ const onSearch = () => {
 
     searchTimer = setTimeout(() => {
         router.get(
-            route("residents.kyc.index"),
+            route("kyc.index"),
             {
                 search: search.value || undefined,
             },
@@ -321,7 +321,7 @@ const formatDateTime = (value) => {
     <AuthenticatedLayout>
         <template #header>Residents / KYC</template>
 
-        <div class="space-y-5 clay-card p-6">
+        <div class="space-y-5 p-2">
             <div class="flex items-center justify-between">
                 <div>
                     <h1

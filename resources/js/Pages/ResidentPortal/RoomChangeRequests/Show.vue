@@ -29,10 +29,10 @@ const props = defineProps({
 });
 
 const statusClasses = {
-    pending: "border-amber-200 bg-amber-50 text-amber-700",
-    approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    rejected: "border-red-200 bg-red-50 text-red-700",
-    cancelled: "border-slate-200 bg-slate-100 text-slate-600",
+    pending: "clay-badge-warning",
+    approved: "clay-badge-success",
+    rejected: "clay-badge-danger",
+    cancelled: "clay-badge-neutral",
 };
 
 const statusIcon = computed(() => {
@@ -160,12 +160,10 @@ const cancelRequest = () => {
     <ResidentLayout title="Room Change Request">
         <div class="space-y-6">
             <!-- Back and actions -->
-            <section
-                class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
-            >
+            <section class="clay-card p-4 sm:flex sm:items-center sm:justify-between">
                 <Link
                     :href="route('resident.room-change-requests.index')"
-                    class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                    class="inline-flex w-fit items-center gap-2 rounded-xl clay-btn-secondary"
                 >
                     <ArrowLeft class="h-4 w-4" />
                     Back to Requests
@@ -174,7 +172,7 @@ const cancelRequest = () => {
                 <button
                     v-if="request.can_cancel"
                     type="button"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-danger"
                     @click="cancelRequest"
                 >
                     <X class="h-4 w-4" />
@@ -183,44 +181,42 @@ const cancelRequest = () => {
             </section>
 
             <!-- Header -->
-            <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
+            <section class="clay-card">
                 <div
-                    class="bg-gradient-to-r from-indigo-700 to-indigo-500 px-6 py-7 text-white"
+                    class="relative overflow-hidden bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)] px-6 py-7 text-white"
                 >
                     <div
-                        class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
+                        class="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
                     >
                         <div>
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15"
+                                    class="flex h-12 w-12 items-center justify-center rounded-xl clay-pressed"
                                 >
                                     <ArrowRightLeft class="h-6 w-6" />
                                 </div>
 
                                 <div>
                                     <p
-                                        class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-100"
+                                        class="text-xs font-semibold uppercase tracking-[0.18em] text-white/80"
                                     >
                                         Room Change Request
                                     </p>
 
-                                    <h1 class="mt-1 text-2xl font-bold">
+                                    <h1 class="mt-1 text-2xl font-bold text-white">
                                         Request #{{ request.id }}
                                     </h1>
                                 </div>
                             </div>
 
-                            <p class="mt-5 text-sm text-indigo-100">
+                            <p class="mt-5 text-sm text-white/80">
                                 Submitted
                                 {{ formatDateTime(request.created_at) }}
                             </p>
                         </div>
 
                         <span
-                            class="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-xs font-bold"
+                            class="inline-flex w-fit items-center gap-2 rounded-full clay-pressed px-4 py-2 text-xs font-bold"
                         >
                             <component :is="statusIcon" class="h-4 w-4" />
 
@@ -231,11 +227,9 @@ const cancelRequest = () => {
 
                 <!-- Room comparison -->
                 <div
-                    class="grid grid-cols-1 gap-5 border-b border-slate-100 p-6 lg:grid-cols-[1fr_auto_1fr]"
+                    class="grid grid-cols-1 gap-5 border-b border-clay-border p-6 lg:grid-cols-[1fr_auto_1fr]"
                 >
-                    <div
-                        class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
-                    >
+                    <div class="clay-card border-clay-border bg-clay-100 p-5">
                         <div class="flex items-center gap-2">
                             <MapPin class="h-5 w-5 text-slate-500" />
 
@@ -282,37 +276,35 @@ const cancelRequest = () => {
 
                     <div class="flex items-center justify-center">
                         <div
-                            class="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-100 text-indigo-700"
+                            class="flex h-11 w-11 items-center justify-center rounded-full clay-pressed text-brand-blue-600"
                         >
                             <ArrowRight class="h-5 w-5" />
                         </div>
                     </div>
 
-                    <div
-                        class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5"
-                    >
+                    <div class="clay-card border-brand-blue-200 bg-brand-blue-50 p-5">
                         <div class="flex items-center gap-2">
-                            <BedDouble class="h-5 w-5 text-indigo-600" />
+                            <BedDouble class="h-5 w-5 text-brand-blue-600" />
 
-                            <h2 class="text-sm font-bold text-indigo-900">
+                            <h2 class="text-sm font-bold text-brand-blue-900">
                                 Requested Room
                             </h2>
                         </div>
 
                         <p
-                            class="mt-4 text-base font-semibold leading-7 text-indigo-900"
+                            class="mt-4 text-base font-semibold leading-7 text-brand-blue-900"
                         >
                             {{ roomLabel(request.requested_room) }}
                         </p>
 
                         <div class="mt-5 grid grid-cols-2 gap-4">
                             <div>
-                                <p class="text-xs text-indigo-500">
+                                <p class="text-xs text-brand-blue-500">
                                     Bed Status
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold capitalize text-indigo-900"
+                                    class="mt-1 text-sm font-semibold capitalize text-brand-blue-900"
                                 >
                                     {{
                                         request.requested_room?.bed_status ||
@@ -322,12 +314,12 @@ const cancelRequest = () => {
                             </div>
 
                             <div>
-                                <p class="text-xs text-indigo-500">
+                                <p class="text-xs text-brand-blue-500">
                                     Standard Monthly Rent
                                 </p>
 
                                 <p
-                                    class="mt-1 text-sm font-semibold text-indigo-900"
+                                    class="mt-1 text-sm font-semibold text-brand-blue-900"
                                 >
                                     {{
                                         request.requested_room
@@ -352,9 +344,7 @@ const cancelRequest = () => {
                                 Reason for Room Change
                             </h2>
 
-                            <div
-                                class="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-5"
-                            >
+                            <div class="clay-card border-clay-border bg-clay-100 p-5">
                                 <p
                                     class="whitespace-pre-line text-sm leading-7 text-slate-700"
                                 >
@@ -369,11 +359,11 @@ const cancelRequest = () => {
                         <!-- Approved details -->
                         <div
                             v-if="request.status === 'approved'"
-                            class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5"
+                            class="clay-card border-emerald-200 bg-emerald-50 p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700"
+                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl clay-pressed text-emerald-700"
                                 >
                                     <CheckCircle2 class="h-5 w-5" />
                                 </div>
@@ -397,7 +387,7 @@ const cancelRequest = () => {
                             <div
                                 class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"
                             >
-                                <div class="rounded-xl bg-white p-4">
+                                <div class="clay-card p-4">
                                     <div class="flex items-center gap-2">
                                         <CalendarDays
                                             class="h-4 w-4 text-emerald-600"
@@ -417,7 +407,7 @@ const cancelRequest = () => {
                                     </p>
                                 </div>
 
-                                <div class="rounded-xl bg-white p-4">
+                                <div class="clay-card p-4">
                                     <div class="flex items-center gap-2">
                                         <ReceiptIndianRupee
                                             class="h-4 w-4 text-emerald-600"
@@ -440,7 +430,7 @@ const cancelRequest = () => {
 
                                 <div
                                     v-if="request.new_expected_check_out_date"
-                                    class="rounded-xl bg-white p-4"
+                                    class="clay-card p-4"
                                 >
                                     <p
                                         class="text-xs font-semibold text-emerald-600"
@@ -461,7 +451,7 @@ const cancelRequest = () => {
 
                                 <div
                                     v-if="request.new_stay"
-                                    class="rounded-xl bg-white p-4"
+                                    class="clay-card p-4"
                                 >
                                     <p
                                         class="text-xs font-semibold text-emerald-600"
@@ -481,11 +471,11 @@ const cancelRequest = () => {
                         <!-- Rejection -->
                         <div
                             v-else-if="request.status === 'rejected'"
-                            class="rounded-2xl border border-red-200 bg-red-50 p-5"
+                            class="clay-card border-red-200 bg-red-50 p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-600"
+                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl clay-pressed text-red-600"
                                 >
                                     <XCircle class="h-5 w-5" />
                                 </div>
@@ -510,11 +500,11 @@ const cancelRequest = () => {
                         <!-- Cancelled -->
                         <div
                             v-else-if="request.status === 'cancelled'"
-                            class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                            class="clay-card border-clay-border bg-clay-100 p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-600"
+                                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl clay-pressed text-slate-600"
                                 >
                                     <X class="h-5 w-5" />
                                 </div>
@@ -541,7 +531,7 @@ const cancelRequest = () => {
                         <!-- Pending -->
                         <div
                             v-else
-                            class="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+                            class="clay-card border-amber-200 bg-amber-50 p-5"
                         >
                             <div class="flex items-start gap-3">
                                 <Clock3
@@ -577,9 +567,7 @@ const cancelRequest = () => {
                                 Administration Notes
                             </h2>
 
-                            <div
-                                class="mt-3 rounded-2xl border border-blue-200 bg-blue-50 p-5"
-                            >
+                            <div class="clay-card border-blue-200 bg-blue-50 p-5">
                                 <p
                                     class="whitespace-pre-line text-sm leading-7 text-brand-blue-800"
                                 >
@@ -589,9 +577,9 @@ const cancelRequest = () => {
                         </div>
                     </div>
 
-                    <!-- Sidebar -->
+<!-- Sidebar -->
                     <aside class="space-y-4">
-                        <div class="rounded-2xl border border-slate-200 p-5">
+                        <div class="clay-card p-5">
                             <h2 class="text-sm font-bold text-slate-900">
                                 Request Status
                             </h2>
@@ -599,7 +587,7 @@ const cancelRequest = () => {
                             <div class="mt-5 space-y-5">
                                 <div class="flex items-start gap-3">
                                     <div
-                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-700"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-pressed text-brand-blue-600"
                                     >
                                         <ArrowRightLeft class="h-4 w-4" />
                                     </div>
@@ -626,13 +614,13 @@ const cancelRequest = () => {
                                         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
                                         :class="
                                             request.status === 'pending'
-                                                ? 'bg-amber-100 text-amber-700'
+                                                ? 'clay-badge-warning'
                                                 : request.status === 'approved'
-                                                  ? 'bg-emerald-100 text-emerald-700'
-                                                  : request.status ===
-                                                      'rejected'
-                                                    ? 'bg-red-100 text-red-700'
-                                                    : 'bg-slate-100 text-slate-600'
+                                                ? 'clay-badge-success'
+                                                : request.status ===
+                                                  'rejected'
+                                                ? 'clay-badge-danger'
+                                                : 'clay-badge-neutral'
                                         "
                                     >
                                         <component
@@ -684,7 +672,7 @@ const cancelRequest = () => {
                                     class="flex items-start gap-3"
                                 >
                                     <div
-                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-brand-blue-700"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-pressed text-brand-blue-600"
                                     >
                                         <UserCheck class="h-4 w-4" />
                                     </div>
@@ -707,7 +695,7 @@ const cancelRequest = () => {
                                     class="flex items-start gap-3"
                                 >
                                     <div
-                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+                                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full clay-badge-success"
                                     >
                                         <ShieldCheck class="h-4 w-4" />
                                     </div>
@@ -727,13 +715,13 @@ const cancelRequest = () => {
                             </div>
                         </div>
 
-                        <div class="rounded-2xl border border-slate-200 p-5">
+                        <div class="clay-card p-5">
                             <h2 class="text-sm font-bold text-slate-900">
                                 Billing Comparison
                             </h2>
 
                             <div class="mt-4 space-y-4">
-                                <div class="rounded-xl bg-slate-50 p-4">
+                                <div class="clay-card border-clay-border bg-clay-100 p-4">
                                     <p class="text-xs text-slate-400">
                                         Current Charge
                                     </p>
@@ -745,13 +733,13 @@ const cancelRequest = () => {
                                     </p>
                                 </div>
 
-                                <div class="rounded-xl bg-indigo-50 p-4">
-                                    <p class="text-xs text-indigo-500">
+                                <div class="clay-card border-brand-blue-200 bg-brand-blue-50 p-4">
+                                    <p class="text-xs text-brand-blue-500">
                                         Approved New Charge
                                     </p>
 
                                     <p
-                                        class="mt-1 text-sm font-bold text-indigo-900"
+                                        class="mt-1 text-sm font-bold text-brand-blue-900"
                                     >
                                         {{ newCharge }}
                                     </p>

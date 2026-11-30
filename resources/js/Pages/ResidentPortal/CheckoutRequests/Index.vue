@@ -122,67 +122,67 @@ watch(
 const statusMeta = {
     pending: {
         label: "Pending",
-        classes: "border-amber-200 bg-amber-50 text-amber-700",
+        classes: "clay-badge-warning",
     },
 
     under_admin_review: {
         label: "Under Admin Review",
-        classes: "border-blue-200 bg-blue-50 text-brand-blue-700",
+        classes: "clay-badge-primary",
     },
 
     assigned_to_warden: {
         label: "Assigned to Warden",
-        classes: "border-violet-200 bg-violet-50 text-violet-700",
+        classes: "clay-badge-primary",
     },
 
     warden_review_in_progress: {
         label: "Warden Review in Progress",
-        classes: "border-indigo-200 bg-indigo-50 text-indigo-700",
+        classes: "clay-badge-primary",
     },
 
     warden_approved: {
         label: "Warden Approved",
-        classes: "border-emerald-200 bg-emerald-50 text-emerald-700",
+        classes: "clay-badge-success",
     },
 
     warden_rejected: {
         label: "Warden Rejected",
-        classes: "border-red-200 bg-red-50 text-red-700",
+        classes: "clay-badge-danger",
     },
 
     admin_approved: {
         label: "Admin Approved",
-        classes: "border-emerald-200 bg-emerald-50 text-emerald-700",
+        classes: "clay-badge-success",
     },
 
     admin_rejected: {
         label: "Admin Rejected",
-        classes: "border-red-200 bg-red-50 text-red-700",
+        classes: "clay-badge-danger",
     },
 
     on_hold: {
         label: "On Hold",
-        classes: "border-orange-200 bg-orange-50 text-orange-700",
+        classes: "clay-badge-warning",
     },
 
     ready_for_exit: {
         label: "Ready for Exit",
-        classes: "border-teal-200 bg-teal-50 text-teal-700",
+        classes: "clay-badge-success",
     },
 
     completed: {
         label: "Checkout Completed",
-        classes: "border-slate-200 bg-slate-50 text-slate-700",
+        classes: "clay-badge-info",
     },
 
     cancelled: {
         label: "Cancelled",
-        classes: "border-slate-200 bg-slate-50 text-slate-600",
+        classes: "clay-badge-info",
     },
 
     expired: {
         label: "Expired",
-        classes: "border-slate-200 bg-slate-50 text-slate-600",
+        classes: "clay-badge-info",
     },
 };
 
@@ -308,7 +308,7 @@ const historyIcon = (action) => {
     <ResidentLayout title="Checkout Request">
         <div class="space-y-6">
             <section
-                class="overflow-hidden rounded-3xl border border-rose-200 bg-[linear-gradient(135deg,#881337_0%,#e11d48_52%,#fb7185_100%)] p-6 text-white shadow-xl md:p-8"
+                class="overflow-hidden rounded-3xl bg-white border border-clay-200 shadow-clay-raised p-6 md:p-8"
             >
                 <div
                     class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
@@ -316,20 +316,20 @@ const historyIcon = (action) => {
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-black/10"
+                                class="flex h-14 w-14 items-center justify-center rounded-2xl clay-bg-gradient-primary"
                             >
-                                <LogOut class="h-7 w-7" />
+                                <LogOut class="h-7 w-7 text-white" />
                             </div>
 
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.2em] text-white"
+                                    class="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue-700"
                                 >
                                     Departure Management
                                 </p>
 
                                 <h1
-                                    class="mt-1 text-2xl font-extrabold text-white md:text-3xl"
+                                    class="mt-1 text-2xl font-extrabold text-slate-900 md:text-3xl"
                                 >
                                     Checkout Requests
                                 </h1>
@@ -337,7 +337,7 @@ const historyIcon = (action) => {
                         </div>
 
                         <p
-                            class="mt-5 max-w-2xl text-sm font-medium leading-6 text-white"
+                            class="mt-5 max-w-2xl text-sm font-medium leading-6 text-slate-600"
                         >
                             Submit your planned checkout date at least 30 days
                             in advance and track the complete approval process.
@@ -347,7 +347,7 @@ const historyIcon = (action) => {
                     <button
                         type="button"
                         :disabled="!currentStay || Boolean(activeRequest)"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-rose-700 shadow-lg transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-primary px-5 py-3 text-sm font-bold text-white shadow-clay-raised transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
                         @click="openCreate"
                     >
                         <CalendarClock class="h-4 w-4" />
@@ -366,15 +366,15 @@ const historyIcon = (action) => {
                 class="grid grid-cols-1 gap-4 md:grid-cols-3"
             >
                 <div
-                    class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5"
+                    class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5"
                 >
-                    <Building2 class="h-5 w-5 text-indigo-700" />
+                    <Building2 class="h-5 w-5 text-brand-blue-600" />
 
-                    <p class="mt-3 text-xs text-indigo-600">
+                    <p class="mt-3 text-xs text-slate-500">
                         Current Accommodation
                     </p>
 
-                    <p class="mt-1 text-sm font-bold text-indigo-900">
+                    <p class="mt-1 text-sm font-bold text-slate-900">
                         {{ currentStay.building_name || "—" }}
                         · Room
                         {{ currentStay.room_number || "—" }}
@@ -383,36 +383,34 @@ const historyIcon = (action) => {
                     </p>
                 </div>
 
-                <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
-                    <CalendarDays class="h-5 w-5 text-brand-blue-700" />
+                <div class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5">
+                    <CalendarDays class="h-5 w-5 text-brand-blue-600" />
 
-                    <p class="mt-3 text-xs text-brand-blue-600">
+                    <p class="mt-3 text-xs text-slate-500">
                         Recommended Checkout Date
                     </p>
 
-                    <p class="mt-1 text-sm font-bold text-brand-blue-900">
+                    <p class="mt-1 text-sm font-bold text-slate-900">
                         {{ formatDate(policy.minimum_recommended_date) }}
                     </p>
 
-                    <p class="mt-1 text-[10px] text-brand-blue-600">
+                    <p class="mt-1 text-[10px] text-slate-500">
                         Minimum 30 days from today
                     </p>
                 </div>
 
-                <div
-                    class="rounded-2xl border border-amber-200 bg-amber-50 p-5"
-                >
-                    <IndianRupee class="h-5 w-5 text-amber-700" />
+                <div class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5">
+                    <IndianRupee class="h-5 w-5 text-amber-600" />
 
-                    <p class="mt-3 text-xs text-amber-600">
+                    <p class="mt-3 text-xs text-slate-500">
                         Current Outstanding
                     </p>
 
-                    <p class="mt-1 text-sm font-bold text-amber-900">
+                    <p class="mt-1 text-sm font-bold text-slate-900">
                         {{ money(outstandingSummary.amount) }}
                     </p>
 
-                    <p class="mt-1 text-[10px] text-amber-600">
+                    <p class="mt-1 text-[10px] text-slate-500">
                         {{ outstandingSummary.invoice_count }}
                         unpaid or partial invoice(s)
                     </p>
@@ -421,7 +419,7 @@ const historyIcon = (action) => {
 
             <div
                 v-if="activeRequest && activeRequest.status === 'completed'"
-                class="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4"
             >
                 <div
                     class="flex items-start gap-3"
@@ -449,7 +447,7 @@ const historyIcon = (action) => {
 
             <section
                 v-if="activeRequest"
-                class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5"
             >
                 <div
                     class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
@@ -461,7 +459,7 @@ const historyIcon = (action) => {
                             Active Checkout Request
                         </p>
 
-                        <h2 class="mt-1 text-lg font-bold text-brand-blue-900">
+                        <h2 class="mt-1 text-lg font-bold text-slate-900">
                             Planned checkout:
                             {{
                                 formatDate(
@@ -470,7 +468,7 @@ const historyIcon = (action) => {
                             }}
                         </h2>
 
-                        <p class="mt-2 text-sm text-brand-blue-700">
+                        <p class="mt-2 text-sm text-slate-600">
                             {{
                                 statusMeta[activeRequest.status]?.label ||
                                 humanize(activeRequest.status)
@@ -480,7 +478,7 @@ const historyIcon = (action) => {
 
                     <button
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white mr-2"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-primary px-4 py-2.5 text-sm font-semibold text-white"
                         @click="openDetails(activeRequest)"
                     >
                         View Progress
@@ -491,7 +489,7 @@ const historyIcon = (action) => {
 
             <div
                 v-if="activeRequest && activeRequest.status === 'ready_for_exit'"
-                class="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
+                class="mt-4 rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4"
             >
                 <div
                     class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
@@ -522,7 +520,7 @@ const historyIcon = (action) => {
                                 },
                             )
                         "
-                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white"
+                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl clay-bg-success px-4 py-2.5 text-xs font-bold text-white"
                     >
                         <KeyRound class="h-4 w-4" />
                         View Exit Pass
@@ -531,13 +529,13 @@ const historyIcon = (action) => {
             </div>
 
             <section
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                class="overflow-hidden rounded-2xl bg-white border border-clay-200 shadow-clay-raised"
             >
-                <div class="border-b border-slate-100 px-5 py-4">
+                <div class="border-b border-clay-100 px-5 py-4">
                     <h2
                         class="flex items-center gap-2 text-base font-bold text-slate-900"
                     >
-                        <History class="h-5 w-5 text-indigo-600" />
+                        <History class="h-5 w-5 text-brand-blue-600" />
 
                         Request History
                     </h2>
@@ -547,7 +545,7 @@ const historyIcon = (action) => {
                     </p>
                 </div>
 
-                <div v-if="requests.length" class="divide-y divide-slate-100">
+                <div v-if="requests.length" class="divide-y divide-clay-100">
                     <article
                         v-for="request in requests"
                         :key="request.id"
@@ -568,7 +566,7 @@ const historyIcon = (action) => {
                                     </p>
 
                                     <span
-                                        class="rounded-full border px-2.5 py-1 text-[10px] font-bold"
+                                        class="inline-flex w-fit rounded-full border px-2.5 py-1 text-[10px] font-bold"
                                         :class="
                                             statusMeta[request.status]?.classes
                                         "
@@ -581,7 +579,7 @@ const historyIcon = (action) => {
 
                                     <span
                                         v-if="request.is_short_notice"
-                                        class="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[10px] font-bold text-red-700"
+                                        class="clay-badge-danger"
                                     >
                                         Short Notice
                                     </span>
@@ -605,7 +603,7 @@ const historyIcon = (action) => {
                             <div class="flex flex-wrap gap-2">
                                 <button
                                     type="button"
-                                    class="rounded-xl border border-indigo-200 px-4 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
+                                    class="rounded-xl clay-btn-secondary px-4 py-2 text-xs font-semibold"
                                     @click="openDetails(request)"
                                 >
                                     View Details
@@ -625,7 +623,7 @@ const historyIcon = (action) => {
                                             },
                                         )
                                     "
-                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl clay-bg-success px-4 py-2.5 text-sm font-semibold text-white"
                                 >
                                     <KeyRound class="h-4 w-4" />
                                     Open Exit Pass
@@ -634,7 +632,7 @@ const historyIcon = (action) => {
                                 <button
                                     v-if="request.can_cancel"
                                     type="button"
-                                    class="rounded-xl border border-red-200 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-50"
+                                    class="rounded-xl clay-btn-danger px-4 py-2 text-xs font-semibold"
                                     @click="openCancel(request)"
                                 >
                                     Cancel Request
@@ -675,7 +673,7 @@ const historyIcon = (action) => {
                             type="date"
                             :min="policy.today"
                             required
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                         />
 
                         <InputError
@@ -684,7 +682,7 @@ const historyIcon = (action) => {
                         />
 
                         <div class="mt-3 grid grid-cols-2 gap-3">
-                            <div class="rounded-xl bg-slate-50 p-3">
+                            <div class="rounded-xl bg-clay-50 p-3">
                                 <p class="text-[10px] uppercase text-slate-400">
                                     Notice Given
                                 </p>
@@ -697,7 +695,7 @@ const historyIcon = (action) => {
                                 </p>
                             </div>
 
-                            <div class="rounded-xl bg-slate-50 p-3">
+                            <div class="rounded-xl bg-clay-50 p-3">
                                 <p class="text-[10px] uppercase text-slate-400">
                                     Required Notice
                                 </p>
@@ -714,7 +712,7 @@ const historyIcon = (action) => {
 
                     <div
                         v-if="isShortNotice"
-                        class="rounded-2xl border border-red-300 bg-red-50 p-5"
+                        class="rounded-2xl clay-bg-danger p-5"
                     >
                         <div class="flex items-start gap-3">
                             <ShieldAlert
@@ -733,12 +731,12 @@ const historyIcon = (action) => {
                         </div>
 
                         <label
-                            class="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-red-200 bg-white p-4"
+                            class="mt-4 flex cursor-pointer items-start gap-3 rounded-xl clay-bg-white border-clay-200 p-4"
                         >
                             <input
                                 v-model="form.short_notice_warning_accepted"
                                 type="checkbox"
-                                class="mt-0.5 rounded border-slate-300 text-red-600 focus:ring-red-500"
+                                class="mt-0.5 rounded border-clay-300 text-red-600 focus:ring-red-500"
                             />
 
                             <span
@@ -764,7 +762,7 @@ const historyIcon = (action) => {
                             rows="4"
                             required
                             maxlength="3000"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                             placeholder="Explain why you are planning to leave the hostel"
                         ></textarea>
 
@@ -781,7 +779,7 @@ const historyIcon = (action) => {
                             v-model="form.resident_notes"
                             rows="3"
                             maxlength="3000"
-                            class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                             placeholder="Optional details for the hostel administration"
                         ></textarea>
 
@@ -792,7 +790,7 @@ const historyIcon = (action) => {
                     </div>
 
                     <div
-                        class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4"
+                        class="flex items-start gap-3 rounded-xl clay-bg-warning p-4"
                     >
                         <AlertTriangle
                             class="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
@@ -807,11 +805,11 @@ const historyIcon = (action) => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 border-t border-clay-100 pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -852,11 +850,11 @@ const historyIcon = (action) => {
 
                 <div class="min-h-0 flex-1 space-y-6 overflow-y-auto p-6">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div class="rounded-xl border border-slate-200 p-4">
+                        <div class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4">
                             <p class="text-xs text-slate-500">Current Status</p>
 
                             <span
-                                class="mt-2 inline-flex rounded-full border px-3 py-1 text-xs font-bold"
+                                class="mt-2 inline-flex w-fit rounded-full border px-3 py-1 text-xs font-bold"
                                 :class="
                                     statusMeta[selectedRequest.status]?.classes
                                 "
@@ -868,7 +866,7 @@ const historyIcon = (action) => {
                             </span>
                         </div>
 
-                        <div class="rounded-xl border border-slate-200 p-4">
+                        <div class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4">
                             <p class="text-xs text-slate-500">Notice Period</p>
 
                             <p class="mt-2 text-sm font-bold text-slate-900">
@@ -882,7 +880,7 @@ const historyIcon = (action) => {
 
                     <div
                         v-if="selectedRequest.is_short_notice"
-                        class="rounded-xl border border-red-200 bg-red-50 p-4"
+                        class="rounded-xl clay-bg-danger p-4"
                     >
                         <p class="text-sm font-bold text-red-900">
                             Short-notice policy accepted
@@ -923,7 +921,7 @@ const historyIcon = (action) => {
                     </div>
 
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div class="rounded-xl border border-slate-200 p-4">
+                        <div class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4">
                             <p class="text-xs text-slate-500">Admin Review</p>
 
                             <p class="mt-1 text-sm font-bold text-slate-900">
@@ -935,7 +933,7 @@ const historyIcon = (action) => {
                             </p>
                         </div>
 
-                        <div class="rounded-xl border border-slate-200 p-4">
+                        <div class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4">
                             <p class="text-xs text-slate-500">Warden Review</p>
 
                             <p class="mt-1 text-sm font-bold text-slate-900">
@@ -947,7 +945,7 @@ const historyIcon = (action) => {
                             </p>
                         </div>
 
-                        <div class="rounded-xl border border-slate-200 p-4">
+                        <div class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4">
                             <p class="text-xs text-slate-500">Dues Clearance</p>
 
                             <p class="mt-1 text-sm font-bold text-slate-900">
@@ -959,7 +957,7 @@ const historyIcon = (action) => {
                             </p>
                         </div>
 
-                        <div class="rounded-xl border border-slate-200 p-4">
+                        <div class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4">
                             <p class="text-xs text-slate-500">
                                 Outstanding at Request
                             </p>
@@ -978,12 +976,12 @@ const historyIcon = (action) => {
                         <h3
                             class="flex items-center gap-2 text-sm font-bold text-slate-900"
                         >
-                            <History class="h-4 w-4 text-indigo-600" />
+                            <History class="h-4 w-4 text-brand-blue-600" />
                             Request Timeline
                         </h3>
 
                         <div
-                            class="mt-4 space-y-4 border-l-2 border-slate-200 pl-5"
+                            class="mt-4 space-y-4 border-l-2 border-clay-200 pl-5"
                         >
                             <div
                                 v-for="history in selectedRequest.histories"
@@ -991,14 +989,14 @@ const historyIcon = (action) => {
                                 class="relative"
                             >
                                 <div
-                                    class="absolute -left-[30px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white ring-2 ring-indigo-500"
+                                    class="absolute -left-[30px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white ring-2 ring-brand-blue-500"
                                 ></div>
 
-                                <div class="rounded-xl bg-slate-50 p-4">
+                                <div class="rounded-xl bg-clay-50 p-4">
                                     <div class="flex items-center gap-2">
                                         <component
                                             :is="historyIcon(history.action)"
-                                            class="h-4 w-4 text-indigo-600"
+                                            class="h-4 w-4 text-brand-blue-600"
                                         />
 
                                         <p
@@ -1025,11 +1023,11 @@ const historyIcon = (action) => {
                 </div>
 
                 <div
-                    class="flex justify-end border-t border-slate-100 px-6 py-4"
+                    class="flex justify-end border-t border-clay-100 px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary px-4 py-2 text-sm font-semibold"
                         @click="detailsOpen = false"
                     >
                         Close
@@ -1053,7 +1051,7 @@ const historyIcon = (action) => {
                         rows="5"
                         required
                         maxlength="2000"
-                        class="mt-1 w-full rounded-xl border-slate-300 text-sm focus:border-red-500 focus:ring-red-500"
+                        class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-red-500 focus:ring-red-500 focus:ring-1 clay-input"
                     ></textarea>
 
                     <InputError
@@ -1063,11 +1061,11 @@ const historyIcon = (action) => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 border-t border-clay-100 pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
+                        class="rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                         @click="cancelOpen = false"
                     >
                         Keep Request
@@ -1076,7 +1074,7 @@ const historyIcon = (action) => {
                     <button
                         type="submit"
                         :disabled="cancelForm.processing"
-                        class="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+                        class="rounded-xl clay-bg-danger px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
                     >
                         {{
                             cancelForm.processing

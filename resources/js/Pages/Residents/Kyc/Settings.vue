@@ -90,7 +90,7 @@ const destroyRequirement = (id) => {
     <AuthenticatedLayout>
         <template #header>Residents / KYC / Settings</template>
 
-        <div class="space-y-5">
+        <div class="space-y-5 p-2">
             <!-- Header -->
             <div class="flex items-center justify-between">
                 <div>
@@ -107,7 +107,7 @@ const destroyRequirement = (id) => {
                 </div>
                 <Link
                     href="/residents/kyc"
-                    class="px-3 py-2 text-sm rounded-lg border border-gray-300 flex items-center gap-1.5 text-gray-600 hover:bg-gray-50"
+                    class="clay-btn-secondary px-3 py-2 text-sm flex items-center gap-1.5"
                 >
                     <ArrowLeft class="h-3.5 w-3.5" /> Back to KYC
                 </Link>
@@ -118,7 +118,7 @@ const destroyRequirement = (id) => {
                 <button
                     v-if="!showAddForm"
                     @click="showAddForm = true"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
+                    class="clay-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm font-medium"
                 >
                     <Plus class="h-4 w-4" /> Add New Requirement
                 </button>
@@ -127,7 +127,7 @@ const destroyRequirement = (id) => {
             <!-- Add New Form -->
             <div
                 v-if="showAddForm"
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5 space-y-4"
+                class="clay-card p-5 space-y-4"
             >
                 <h3
                     class="text-sm font-semibold text-gray-900 flex items-center gap-2"
@@ -143,7 +143,7 @@ const destroyRequirement = (id) => {
                         <select
                             id="doc_type"
                             v-model="newRequirement.document_type"
-                            class="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
+                            class="clay-input w-full"
                         >
                             <option value="">Select Document Type</option>
                             <option value="aadhar_card">Aadhaar Card</option>
@@ -182,7 +182,7 @@ const destroyRequirement = (id) => {
                     <input
                         type="checkbox"
                         v-model="newRequirement.is_required"
-                        class="rounded border-gray-300 text-brand-blue-600"
+                        class="clay-input w-auto"
                     />
                     <span class="text-sm text-gray-700"
                         >Required by default</span
@@ -193,7 +193,7 @@ const destroyRequirement = (id) => {
                     <button
                         @click="showAddForm = false"
                         type="button"
-                        class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg"
+                        class="clay-btn-ghost px-4 py-2 text-sm"
                     >
                         Cancel
                     </button>
@@ -214,7 +214,7 @@ const destroyRequirement = (id) => {
             <!-- Existing Requirements List -->
             <form
                 @submit.prevent="submit"
-                class="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-100"
+                class="clay-card divide-y divide-clay-200"
             >
                 <div
                     v-if="!form.requirements.length"
@@ -230,7 +230,7 @@ const destroyRequirement = (id) => {
                 <div
                     v-for="(req, i) in form.requirements"
                     :key="req.id"
-                    class="flex items-center gap-3 px-5 py-4"
+                    class="flex items-center gap-3 px-5 py-4 transition-clay hover:bg-clay-100/50"
                     :class="{ 'opacity-50': !req.is_active }"
                 >
                     <!-- Reorder -->
@@ -239,7 +239,7 @@ const destroyRequirement = (id) => {
                             type="button"
                             @click="moveUp(i)"
                             :disabled="i === 0"
-                            class="p-0.5 rounded hover:bg-gray-100 disabled:opacity-30"
+                            class="clay-btn-ghost p-0.5 rounded"
                         >
                             <GripVertical class="h-3 w-3 text-gray-600" />
                         </button>
@@ -252,7 +252,7 @@ const destroyRequirement = (id) => {
                                 {{ req.label }}
                             </p>
                             <span
-                                class="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-700 font-mono"
+                                class="text-[10px] px-1.5 py-0.5 rounded bg-clay-100 text-gray-700 font-mono"
                             >
                                 {{ req.document_type }}
                             </span>
@@ -281,11 +281,11 @@ const destroyRequirement = (id) => {
                             <button
                                 type="button"
                                 @click="toggleActive(i)"
-                                class="relative inline-flex h-5 w-9 rounded-full transition-colors"
+                                class="relative inline-flex h-5 w-9 rounded-full transition-clay"
                                 :class="
                                     req.is_active
-                                        ? 'bg-blue-600'
-                                        : 'bg-gray-300'
+                                        ? 'bg-brand-blue-600'
+                                        : 'bg-clay-200'
                                 "
                             >
                                 <span
@@ -313,7 +313,7 @@ const destroyRequirement = (id) => {
                                 type="checkbox"
                                 :checked="req.is_required"
                                 @change="toggleRequired(i)"
-                                class="h-4 w-4 rounded border-gray-300 text-brand-blue-600 focus:ring-blue-500"
+                                class="clay-input h-4 w-4"
                             />
                             <span class="text-xs text-gray-700">Required</span>
                         </label>
@@ -322,7 +322,7 @@ const destroyRequirement = (id) => {
                         <button
                             type="button"
                             @click="destroyRequirement(req.id)"
-                            class="p-1.5 rounded-lg hover:bg-red-50 text-gray-600 hover:text-red-600"
+                            class="clay-btn-ghost p-1.5 rounded-lg text-red-600 hover:bg-red-50"
                         >
                             <Trash2 class="h-3.5 w-3.5" />
                         </button>
@@ -330,7 +330,7 @@ const destroyRequirement = (id) => {
                 </div>
             
             <!-- Save Button -->
-            <div v-if="form.requirements.length" class="flex justify-end p-4 border-t border-gray-100">
+            <div v-if="form.requirements.length" class="flex justify-end p-4 border-t border-clay-200 bg-clay-50">
                 <PrimaryButton :disabled="form.processing" type="submit">
                     <Save class="h-4 w-4 mr-1" />
                     {{ form.processing ? "Saving..." : "Save Changes" }}

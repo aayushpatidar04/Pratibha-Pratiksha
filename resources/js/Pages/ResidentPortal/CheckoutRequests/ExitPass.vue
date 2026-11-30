@@ -150,14 +150,14 @@ const humanize = (value) =>
         <div class="space-y-6">
             <Link
                 :href="route('resident.checkout-requests.index')"
-                class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-emerald-700"
+                class="inline-flex items-center gap-2 clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
             >
                 <ArrowLeft class="h-4 w-4" />
                 Back to Checkout Requests
             </Link>
 
             <section
-                class="overflow-hidden rounded-3xl border border-emerald-200 bg-[linear-gradient(135deg,#064e3b_0%,#059669_52%,#34d399_100%)] p-6 text-white shadow-xl"
+                class="overflow-hidden rounded-3xl bg-white border border-clay-200 shadow-clay-raised p-6 text-white"
             >
                 <div
                     class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
@@ -165,20 +165,20 @@ const humanize = (value) =>
                     <div>
                         <div class="flex items-center gap-4">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/15"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl clay-bg-gradient-success"
                             >
-                                <ShieldCheck class="h-7 w-7" />
+                                <ShieldCheck class="h-7 w-7 text-white" />
                             </div>
 
                             <div>
                                 <p
-                                    class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-100"
+                                    class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700"
                                 >
                                     Approved Checkout
                                 </p>
 
                                 <h1
-                                    class="mt-1 text-2xl font-bold text-white md:text-3xl"
+                                    class="mt-1 text-2xl font-bold text-slate-900 md:text-3xl"
                                 >
                                     Your Exit Pass
                                 </h1>
@@ -186,7 +186,7 @@ const humanize = (value) =>
                         </div>
 
                         <p
-                            class="mt-5 max-w-2xl text-sm leading-6 text-emerald-50"
+                            class="mt-5 max-w-2xl text-sm leading-6 text-slate-600"
                         >
                             Your checkout has received final approval. Present
                             the exit code below to the gate staff when you are
@@ -195,15 +195,15 @@ const humanize = (value) =>
                     </div>
 
                     <div
-                        class="rounded-2xl border border-white/20 bg-white/10 px-5 py-4"
+                        class="rounded-2xl clay-bg-primary px-5 py-4"
                     >
                         <p
-                            class="text-[10px] font-bold uppercase tracking-wide text-emerald-100"
+                            class="text-[10px] font-bold uppercase tracking-wide text-brand-blue-700"
                         >
                             Status
                         </p>
 
-                        <p class="mt-1 text-sm font-bold text-white">
+                        <p class="mt-1 text-sm font-bold text-brand-blue-900">
                             Ready for Exit
                         </p>
                     </div>
@@ -212,7 +212,7 @@ const humanize = (value) =>
 
             <section
                 v-if="tokenIsExpired"
-                class="rounded-2xl border border-red-300 bg-red-50 p-5"
+                class="rounded-2xl clay-bg-danger p-5"
             >
                 <div class="flex items-start gap-3">
                     <AlertTriangle
@@ -235,26 +235,26 @@ const humanize = (value) =>
             <section class="grid grid-cols-1 gap-6 xl:grid-cols-[1.2fr_1fr]">
                 <div class="space-y-6">
                     <section
-                        class="overflow-hidden rounded-3xl border border-emerald-200 bg-white shadow-lg"
+                        class="overflow-hidden rounded-3xl bg-white border border-clay-200 shadow-clay-raised"
                     >
                         <div
-                            class="border-b border-emerald-100 bg-emerald-50 px-6 py-5"
+                            class="border-b border-clay-100 bg-clay-50 px-6 py-5"
                         >
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"
+                                    class="flex h-11 w-11 items-center justify-center rounded-xl clay-bg-primary text-brand-blue-700"
                                 >
                                     <KeyRound class="h-5 w-5" />
                                 </div>
 
                                 <div>
                                     <h2
-                                        class="text-base font-bold text-emerald-900"
+                                        class="text-base font-bold text-slate-900"
                                     >
                                         Exit Authorization Code
                                     </h2>
 
-                                    <p class="mt-0.5 text-xs text-emerald-700">
+                                    <p class="mt-0.5 text-xs text-slate-500">
                                         Show this code only to authorized gate
                                         staff.
                                     </p>
@@ -264,16 +264,16 @@ const humanize = (value) =>
 
                         <div class="p-6">
                             <div
-                                class="rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50 px-5 py-8 text-center"
+                                class="rounded-2xl border-2 border-dashed border-clay-200 bg-clay-50 px-5 py-8 text-center"
                             >
                                 <p
-                                    class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600"
+                                    class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500"
                                 >
                                     Exit Code
                                 </p>
 
                                 <p
-                                    class="mt-4 break-all font-mono text-2xl font-black tracking-[0.18em] text-emerald-900 sm:text-3xl"
+                                    class="mt-4 break-all font-mono text-2xl font-black tracking-[0.18em] text-slate-900 sm:text-3xl"
                                 >
                                     {{ displayedCode }}
                                 </p>
@@ -283,7 +283,7 @@ const humanize = (value) =>
                                 >
                                     <button
                                         type="button"
-                                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                                         @click="revealCode = !revealCode"
                                     >
                                         <EyeOff
@@ -302,7 +302,7 @@ const humanize = (value) =>
 
                                     <button
                                         type="button"
-                                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-bg-success px-4 py-2.5 text-sm font-semibold text-white"
                                         @click="copyExitCode"
                                     >
                                         <Check v-if="copied" class="h-4 w-4" />
@@ -318,7 +318,7 @@ const humanize = (value) =>
                                 class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2"
                             >
                                 <div
-                                    class="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                                    class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4"
                                 >
                                     <p
                                         class="text-[10px] font-bold uppercase tracking-wide text-slate-400"
@@ -338,11 +338,11 @@ const humanize = (value) =>
                                 </div>
 
                                 <div
-                                    class="rounded-xl border p-4"
+                                    class="rounded-xl bg-white border border-clay-200 shadow-clay-raised p-4"
                                     :class="
                                         tokenIsExpired
-                                            ? 'border-red-200 bg-red-50'
-                                            : 'border-blue-200 bg-blue-50'
+                                            ? 'border-red-300 clay-bg-danger'
+                                            : 'border-brand-blue-300 clay-bg-primary'
                                     "
                                 >
                                     <p
@@ -376,7 +376,7 @@ const humanize = (value) =>
                     </section>
 
                     <section
-                        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                        class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5"
                     >
                         <h2
                             class="flex items-center gap-2 text-base font-bold text-slate-900"
@@ -391,13 +391,13 @@ const humanize = (value) =>
                             <img
                                 v-if="residentPhotoUrl"
                                 :src="residentPhotoUrl"
-                                class="h-24 w-24 shrink-0 rounded-2xl border border-slate-200 object-cover"
+                                class="h-24 w-24 shrink-0 rounded-2xl border border-clay-200 object-cover"
                                 alt="Resident photo"
                             />
 
                             <div
                                 v-else
-                                class="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-400"
+                                class="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-clay-50 text-slate-400"
                             >
                                 <UserRound class="h-10 w-10" />
                             </div>
@@ -422,7 +422,7 @@ const humanize = (value) =>
 
                     <section
                         v-if="exitPass.final_approval_notes"
-                        class="rounded-2xl border border-blue-200 bg-blue-50 p-5"
+                        class="rounded-2xl clay-bg-primary p-5"
                     >
                         <p
                             class="text-xs font-bold uppercase tracking-wide text-brand-blue-600"
@@ -440,7 +440,7 @@ const humanize = (value) =>
 
                 <aside class="space-y-6">
                     <section
-                        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                        class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5"
                     >
                         <h2
                             class="flex items-center gap-2 text-base font-bold text-slate-900"
@@ -499,7 +499,7 @@ const humanize = (value) =>
                             </div>
 
                             <div
-                                class="flex items-start justify-between gap-4 border-t border-slate-100 pt-4"
+                                class="flex items-start justify-between gap-4 border-t border-clay-100 pt-4"
                             >
                                 <span class="text-sm text-slate-500">
                                     Check-In
@@ -533,7 +533,7 @@ const humanize = (value) =>
                     </section>
 
                     <section
-                        class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                        class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5"
                     >
                         <h2
                             class="flex items-center gap-2 text-base font-bold text-slate-900"
@@ -578,7 +578,7 @@ const humanize = (value) =>
                             </div>
 
                             <div
-                                class="flex justify-between gap-4 border-t border-slate-100 pt-3"
+                                class="flex justify-between gap-4 border-t border-clay-100 pt-3"
                             >
                                 <span class="font-bold text-slate-900">
                                     Total
@@ -591,7 +591,7 @@ const humanize = (value) =>
                         </div>
 
                         <div
-                            class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+                            class="mt-4 rounded-xl clay-bg-success p-4"
                         >
                             <p
                                 class="text-[10px] font-bold uppercase tracking-wide text-emerald-600"
@@ -606,7 +606,7 @@ const humanize = (value) =>
                     </section>
 
                     <section
-                        class="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+                        class="rounded-2xl clay-bg-warning p-5"
                     >
                         <div class="flex items-start gap-3">
                             <LogOut
@@ -640,7 +640,7 @@ const humanize = (value) =>
                     </section>
 
                     <section
-                        class="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                        class="rounded-2xl bg-clay-50 p-5"
                     >
                         <div class="flex items-start gap-3">
                             <DoorOpen

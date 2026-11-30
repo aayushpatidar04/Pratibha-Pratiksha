@@ -652,7 +652,7 @@ const publishedDate = (notice) => {
                                 'all'
                         "
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-clay-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 clay-btn-secondary hover:bg-red-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-clay-lg clay-btn-ghost px-4 py-2.5 text-sm font-semibold text-red-600"
                         @click="clearFilters"
                     >
                         <X class="h-4 w-4" />
@@ -709,7 +709,7 @@ const publishedDate = (notice) => {
                     <div class="flex items-end">
                         <button
                             type="button"
-                            class="inline-flex w-full items-center justify-center rounded-clay-lg bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary hover:bg-brand-blue-700"
+                            class="inline-flex w-full items-center justify-center rounded-clay-lg clay-btn-primary px-4 py-2.5 text-sm font-semibold"
                             @click="applyFilters"
                         >
                             Apply Filters
@@ -959,7 +959,7 @@ const publishedDate = (notice) => {
                             'all'
                     "
                     type="button"
-                    class="mt-5 rounded-clay-xl bg-brand-blue-600 px-4 py-2.5 text-sm font-semibold text-white clay-btn-primary"
+                    class="mt-5 rounded-clay-xl clay-btn-primary px-4 py-2.5 text-sm font-semibold"
                     @click="clearFilters"
                 >
                     Clear Filters

@@ -291,23 +291,23 @@ const activeFilterCount = computed(() => {
 });
 
 const statusClasses = {
-    draft: "border-slate-200 bg-slate-100 text-slate-700",
+    draft: "clay-badge-info",
 
-    scheduled: "border-blue-200 bg-blue-50 text-brand-blue-700",
+    scheduled: "clay-badge-primary",
 
-    published: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    published: "clay-badge-success",
 
-    expired: "border-amber-200 bg-amber-50 text-amber-700",
+    expired: "clay-badge-warning",
 
-    archived: "border-gray-200 bg-gray-100 text-gray-600",
+    archived: "clay-badge-info",
 };
 
 const priorityClasses = {
-    normal: "border-slate-200 bg-slate-50 text-slate-600",
+    normal: "clay-badge-info",
 
-    important: "border-amber-200 bg-amber-50 text-amber-700",
+    important: "clay-badge-warning",
 
-    urgent: "border-red-200 bg-red-50 text-red-700",
+    urgent: "clay-badge-danger",
 };
 
 const applyFilters = () => {
@@ -643,18 +643,18 @@ const fileSize = (bytes) => {
         <div class="space-y-6">
             <!-- Header -->
             <section
-                class="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between"
+                class="flex flex-col gap-4 rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-5 md:flex-row md:items-center md:justify-between"
             >
                 <div>
                     <h1
-                        class="flex items-center gap-2 text-2xl font-bold text-gray-900"
+                        class="flex items-center gap-2 text-2xl font-bold text-slate-900"
                     >
-                        <Megaphone class="h-6 w-6 text-indigo-600" />
+                        <Megaphone class="h-6 w-6 text-brand-blue-600" />
 
                         Notices & Circulars
                     </h1>
 
-                    <p class="mt-1 text-sm text-gray-500">
+                    <p class="mt-1 text-sm text-slate-500">
                         Publish announcements to all residents, selected
                         hostels, or individual residents.
                     </p>
@@ -705,22 +705,22 @@ const fileSize = (bytes) => {
                     ]"
                     :key="item.key"
                     type="button"
-                    class="rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4 text-left transition hover:-translate-y-0.5 hover:shadow-clay-pressed"
                     :class="
                         filters.status === item.key
-                            ? 'border-indigo-400 ring-2 ring-indigo-100'
-                            : 'border-gray-100'
+                            ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
+                            : ''
                     "
                     @click="
                         filters.status = item.key;
                         applyFilters();
                     "
                 >
-                    <p class="text-2xl font-bold text-gray-900">
+                    <p class="text-2xl font-bold text-slate-900">
                         {{ item.count || 0 }}
                     </p>
 
-                    <p class="mt-1 text-xs text-gray-500">
+                    <p class="mt-1 text-xs text-slate-500">
                         {{ item.label }}
                     </p>
                 </button>
@@ -728,27 +728,27 @@ const fileSize = (bytes) => {
 
             <!-- Filters -->
             <section
-                class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
+                class="overflow-hidden rounded-2xl bg-white border border-clay-200 shadow-clay-raised"
             >
                 <div
                     class="flex flex-col gap-3 p-4 lg:flex-row lg:items-center"
                 >
                     <div class="relative flex-1">
                         <Search
-                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                         />
 
                         <input
                             v-model="filters.search"
                             type="text"
-                            class="w-full rounded-xl border-gray-300 py-2.5 pl-10 text-sm"
+                            class="w-full rounded-xl border-clay-300 bg-white py-2.5 pl-10 text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                             placeholder="Search title, summary or notice content"
                         />
                     </div>
 
                     <select
                         v-model="filters.status"
-                        class="rounded-xl border-gray-300 text-sm"
+                        class="rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                         @change="applyFilters"
                     >
                         <option
@@ -762,7 +762,7 @@ const fileSize = (bytes) => {
 
                     <button
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
                         @click="filterOpen = !filterOpen"
                     >
                         <Filter class="h-4 w-4" />
@@ -770,7 +770,7 @@ const fileSize = (bytes) => {
 
                         <span
                             v-if="activeFilterCount > 0"
-                            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-100 px-1.5 text-[10px] font-bold text-indigo-700"
+                            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-blue-100 px-1.5 text-[10px] font-bold text-brand-blue-700"
                         >
                             {{ activeFilterCount }}
                         </span>
@@ -779,7 +779,7 @@ const fileSize = (bytes) => {
                     <button
                         v-if="filters.search || activeFilterCount > 0"
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl clay-btn-danger px-4 py-2.5 text-sm font-semibold"
                         @click="clearFilters"
                     >
                         <X class="h-4 w-4" />
@@ -789,14 +789,14 @@ const fileSize = (bytes) => {
 
                 <div
                     v-if="filterOpen"
-                    class="grid grid-cols-1 gap-4 border-t border-gray-100 bg-gray-50 p-4 sm:grid-cols-2 lg:grid-cols-3"
+                    class="grid grid-cols-1 gap-4 border-t border-clay-100 bg-clay-50 p-4 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     <div>
                         <InputLabel value="Priority" />
 
                         <select
                             v-model="filters.priority"
-                            class="mt-1 w-full rounded-xl border-gray-300 text-sm"
+                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                         >
                             <option value="all">All Priorities</option>
 
@@ -815,7 +815,7 @@ const fileSize = (bytes) => {
 
                         <select
                             v-model="filters.category"
-                            class="mt-1 w-full rounded-xl border-gray-300 text-sm"
+                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
                         >
                             <option value="all">All Categories</option>
 
@@ -832,7 +832,7 @@ const fileSize = (bytes) => {
                     <div class="flex items-end">
                         <button
                             type="button"
-                            class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                            class="w-full rounded-xl clay-btn-primary px-4 py-2.5 text-sm font-semibold text-white"
                             @click="applyFilters"
                         >
                             Apply Filters
@@ -849,20 +849,20 @@ const fileSize = (bytes) => {
                 <article
                     v-for="notice in notices.data"
                     :key="notice.id"
-                    class="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    class="overflow-hidden rounded-2xl bg-white border border-clay-200 shadow-clay-raised transition hover:-translate-y-0.5 hover:shadow-clay-pressed"
                     :class="
                         notice.priority === 'urgent'
-                            ? 'border-red-200'
+                            ? 'border-red-300'
                             : notice.priority === 'important'
-                              ? 'border-amber-200'
-                              : 'border-gray-100'
+                              ? 'border-amber-300'
+                              : ''
                     "
                 >
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex min-w-0 items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl clay-bg-primary text-brand-blue-700"
                                 >
                                     <Megaphone class="h-5 w-5" />
                                 </div>
@@ -871,17 +871,17 @@ const fileSize = (bytes) => {
                                     <div class="flex items-center gap-2">
                                         <Pin
                                             v-if="notice.is_pinned"
-                                            class="h-4 w-4 shrink-0 text-indigo-600"
+                                            class="h-4 w-4 shrink-0 text-brand-blue-600"
                                         />
 
                                         <h2
-                                            class="truncate text-base font-bold text-gray-900"
+                                            class="truncate text-base font-bold text-slate-900"
                                         >
                                             {{ notice.title }}
                                         </h2>
                                     </div>
 
-                                    <p class="mt-1 text-xs text-gray-500">
+                                    <p class="mt-1 text-xs text-slate-500">
                                         {{ notice.category_label }}
                                         · Created
                                         {{ formatDateTime(notice.created_at) }}
@@ -890,7 +890,7 @@ const fileSize = (bytes) => {
                             </div>
 
                             <span
-                                class="inline-flex shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold"
+                                class="inline-flex shrink-0 w-fit rounded-full border px-2.5 py-1 text-[10px] font-bold"
                                 :class="statusClasses[notice.status]"
                             >
                                 {{ notice.status_label }}
@@ -899,14 +899,14 @@ const fileSize = (bytes) => {
 
                         <div class="mt-4 flex flex-wrap gap-2">
                             <span
-                                class="inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold"
+                                class="inline-flex w-fit rounded-full border px-2.5 py-1 text-[10px] font-bold"
                                 :class="priorityClasses[notice.priority]"
                             >
                                 {{ notice.priority_label }}
                             </span>
 
                             <span
-                                class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-[10px] font-semibold text-gray-600"
+                                class="inline-flex items-center gap-1 rounded-full clay-bg-primary px-2.5 py-1 text-[10px] font-semibold text-brand-blue-700"
                             >
                                 <Users class="h-3 w-3" />
                                 {{ audienceLabel(notice) }}
@@ -914,7 +914,7 @@ const fileSize = (bytes) => {
 
                             <span
                                 v-if="notice.requires_acknowledgement"
-                                class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-brand-blue-700"
+                                class="inline-flex items-center gap-1 rounded-full clay-bg-primary px-2.5 py-1 text-[10px] font-semibold text-brand-blue-700"
                             >
                                 <CheckCircle2 class="h-3 w-3" />
                                 Acknowledgement required
@@ -923,25 +923,25 @@ const fileSize = (bytes) => {
 
                         <p
                             v-if="notice.summary"
-                            class="mt-4 line-clamp-2 text-sm leading-6 text-gray-600"
+                            class="mt-4 line-clamp-2 text-sm leading-6 text-slate-600"
                         >
                             {{ notice.summary }}
                         </p>
 
                         <p
                             v-else
-                            class="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-6 text-gray-600"
+                            class="mt-4 line-clamp-3 whitespace-pre-line text-sm leading-6 text-slate-600"
                         >
                             {{ notice.content }}
                         </p>
 
                         <div
-                            class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-gray-50 p-4 text-xs"
+                            class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-clay-50 p-4 text-xs"
                         >
                             <div>
-                                <p class="text-gray-400">Publish Date</p>
+                                <p class="text-slate-400">Publish Date</p>
 
-                                <p class="mt-1 font-semibold text-gray-700">
+                                <p class="mt-1 font-semibold text-slate-700">
                                     {{
                                         formatDateTime(
                                             notice.publish_at ||
@@ -952,25 +952,25 @@ const fileSize = (bytes) => {
                             </div>
 
                             <div>
-                                <p class="text-gray-400">Expiry</p>
+                                <p class="text-slate-400">Expiry</p>
 
-                                <p class="mt-1 font-semibold text-gray-700">
+                                <p class="mt-1 font-semibold text-slate-700">
                                     {{ formatDateTime(notice.expires_at) }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-gray-400">Read Count</p>
+                                <p class="text-slate-400">Read Count</p>
 
-                                <p class="mt-1 font-semibold text-gray-700">
+                                <p class="mt-1 font-semibold text-slate-700">
                                     {{ notice.read_count }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-gray-400">Acknowledged</p>
+                                <p class="text-slate-400">Acknowledged</p>
 
-                                <p class="mt-1 font-semibold text-gray-700">
+                                <p class="mt-1 font-semibold text-slate-700">
                                     {{ notice.acknowledged_count }}
                                 </p>
                             </div>
@@ -978,7 +978,7 @@ const fileSize = (bytes) => {
 
                         <div
                             v-if="notice.attachments?.length"
-                            class="mt-4 flex items-center gap-2 text-xs text-gray-500"
+                            class="mt-4 flex items-center gap-2 text-xs text-slate-500"
                         >
                             <Paperclip class="h-4 w-4" />
 
@@ -990,11 +990,11 @@ const fileSize = (bytes) => {
                     </div>
 
                     <div
-                        class="flex items-center justify-end gap-2 border-t border-gray-100 bg-gray-50 px-5 py-3"
+                        class="flex items-center justify-end gap-2 border-t border-clay-100 bg-clay-50 px-5 py-3"
                     >
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-100"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-secondary"
                             title="View notice"
                             @click="openView(notice)"
                         >
@@ -1003,7 +1003,7 @@ const fileSize = (bytes) => {
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-white text-brand-blue-600 hover:bg-blue-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-primary"
                             title="Edit notice"
                             @click="openEdit(notice)"
                         >
@@ -1012,7 +1012,7 @@ const fileSize = (bytes) => {
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-danger"
                             title="Delete notice"
                             @click="destroyNotice(notice)"
                         >
@@ -1025,15 +1025,15 @@ const fileSize = (bytes) => {
             <!-- Empty -->
             <section
                 v-else
-                class="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center"
+                class="rounded-2xl bg-white border-2 border-dashed border-clay-200 p-6 py-16 text-center"
             >
-                <Megaphone class="mx-auto h-12 w-12 text-gray-300" />
+                <Megaphone class="mx-auto h-12 w-12 text-slate-300" />
 
-                <h3 class="mt-4 text-base font-bold text-gray-700">
+                <h3 class="mt-4 text-base font-bold text-slate-700">
                     No notices found
                 </h3>
 
-                <p class="mt-1 text-sm text-gray-500">
+                <p class="mt-1 text-sm text-slate-500">
                     Create your first announcement or adjust the filters.
                 </p>
 
@@ -1056,8 +1056,8 @@ const fileSize = (bytes) => {
                         class="rounded-lg px-3 py-2 text-xs font-medium"
                         :class="
                             link.active
-                                ? 'bg-indigo-600 text-white'
-                                : 'bg-white text-gray-600 hover:bg-gray-100'
+                                ? 'clay-bg-primary text-white'
+                                : 'bg-white text-slate-600 hover:bg-clay-50'
                         "
                         preserve-scroll
                     />
@@ -1065,7 +1065,7 @@ const fileSize = (bytes) => {
                     <span
                         v-else
                         v-html="link.label"
-                        class="cursor-not-allowed rounded-lg bg-white px-3 py-2 text-xs text-gray-300"
+                        class="cursor-not-allowed rounded-lg bg-white px-3 py-2 text-xs text-slate-300"
                     />
                 </template>
             </div>
