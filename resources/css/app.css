@@ -216,6 +216,11 @@
         box-shadow: 2px 2px 4px rgba(20, 184, 166, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
     }
 
+    .clay-badge-info {
+        @apply clay-badge bg-cyan-100 text-cyan-800 border border-cyan-200;
+        box-shadow: 2px 2px 4px rgba(6, 182, 212, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.8);
+    }
+    
     /* Claymorphism dropdown/menu */
     .clay-dropdown {
         @apply absolute z-50 mt-2 rounded-clay bg-white border border-clay-200 shadow-clay-raised-lg overflow-hidden;

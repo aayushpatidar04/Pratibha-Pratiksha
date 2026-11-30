@@ -1158,7 +1158,7 @@ const exportResidents = () => {
     <AuthenticatedLayout>
         <template #header>Residents</template>
 
-        <div class="space-y-4">
+        <div class="space-y-3 p-2">
             <!-- Top action bar -->
             <div
                 class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"
@@ -1170,41 +1170,43 @@ const exportResidents = () => {
                     <input
                         v-model="filters.search"
                         placeholder="Start typing (min 3 characters)"
-                        class="w-full pl-9 rounded-lg border-gray-300 text-sm"
+                        class="clay-input w-full pl-9"
                     />
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button
-                        class="px-3 py-2 text-xs rounded-lg bg-green-600 text-white flex items-center gap-1.5"
+                        class="clay-btn-secondary px-3 py-2.5 text-md flex items-center gap-1.5"
                         @click="bulkOpen = true"
                     >
                         <UploadCloud class="h-3.5 w-3.5" /> Bulk upload
                     </button>
-                    <PrimaryButton type="button" @click="createOpen = true"
+                    <PrimaryButton type="button" @click="createOpen = true" class="clay-btn-primary"
                         ><Plus class="h-4 w-4" /> Add new</PrimaryButton
                     >
                     <Link
                         href="/residents/kyc/settings"
-                        class="px-3 py-2 text-xs rounded-lg border border-gray-300 flex items-center gap-1.5 text-gray-600"
+                        class="clay-btn-secondary px-3 py-2.5 text-md flex items-center gap-1.5"
                     >
                         <Settings class="h-3.5 w-3.5" /> Settings
                     </Link>
                     <Link
                         href="/residents/past"
-                        class="px-3 py-2 text-xs rounded-lg border border-gray-300 flex items-center gap-1.5 text-gray-600"
+                        class="clay-btn-secondary px-3 py-2.5 text-md flex items-center gap-1.5"
                     >
                         <History class="h-3.5 w-3.5" /> Past Residents
                     </Link>
                     <Link
                         href="/residents/room-change-requests"
-                        class="px-3 py-2 text-xs rounded-lg bg-amber-400 text-white flex items-center gap-1.5"
+                        class="clay-btn-secondary px-3 py-2.5 text-md flex items-center gap-1.5"
+                        style="background: linear-gradient(135deg, #f59e0b, #d97706);"
                     >
                         <ArrowRightLeft class="h-3.5 w-3.5" /> Room Change
                         Requests
                     </Link>
                     <button
                         type="button"
-                        class="px-3 py-2 text-xs rounded-lg bg-indigo-600 text-white flex items-center gap-1.5 hover:bg-indigo-700"
+                        class="clay-btn-secondary px-3 py-2.5 text-md text-white flex items-center gap-1.5"
+                        style="background: linear-gradient(135deg, #80eba1, #1b780b);"
                         @click="exportOpen = true"
                     >
                         <Download class="h-3.5 w-3.5" />
@@ -1216,7 +1218,7 @@ const exportResidents = () => {
             <!-- Top-level tabs -->
             <div
                 v-if="studentWise"
-                class="flex gap-1 bg-white p-1 rounded-xl border border-gray-100 w-fit"
+                class="flex gap-1 clay-card p-1 w-fit"
             >
                 <button
                     v-for="t in [
@@ -1232,11 +1234,11 @@ const exportResidents = () => {
                     ]"
                     :key="t.key"
                     @click="switchTab(t.key)"
-                    class="px-4 py-2 rounded-lg text-sm font-medium"
+                    class="px-4 py-2 rounded-lg text-sm font-medium transition-clay"
                     :class="
                         tab === t.key
-                            ? 'bg-blue-600 text-white'
-                            : 'text-gray-600 hover:bg-gray-50'
+                            ? 'clay-btn-primary text-white'
+                            : 'text-gray-600 hover:bg-clay-100'
                     "
                 >
                     {{ t.label }}
@@ -1246,7 +1248,7 @@ const exportResidents = () => {
             <!-- Sub-tabs (Residents tab only) -->
             <div
                 v-if="tab === 'residents' && studentWise"
-                class="flex gap-5 border-b border-gray-200 text-sm"
+                class="flex gap-5 border-b border-clay-200 text-sm"
             >
                 <button
                     v-for="s in [
@@ -1259,11 +1261,11 @@ const exportResidents = () => {
                     ]"
                     :key="s.key"
                     @click="switchSub(s.key)"
-                    class="pb-2 -mb-px border-b-2"
+                    class="pb-2 -mb-px border-b-2 transition-clay"
                     :class="
                         sub === s.key
-                            ? 'border-blue-600 text-brand-blue-600 font-medium'
-                            : 'border-transparent text-gray-700'
+                            ? 'border-clay-gradient text-brand-blue-600 font-medium'
+                            : 'border-transparent text-gray-700 hover:text-brand-blue-600'
                     "
                 >
                     {{ s.label }}
@@ -1273,7 +1275,7 @@ const exportResidents = () => {
             <!-- Filters toggle + view switch -->
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <button
-                    class="px-3 py-1.5 text-xs rounded-lg border border-gray-300 flex items-center gap-1.5 text-gray-600"
+                    class="clay-btn-ghost px-3 py-1.5 text-xs flex items-center gap-1.5"
                     @click="showFilters = !showFilters"
                 >
                     <Filter class="h-3.5 w-3.5" /> Filters
@@ -1286,6 +1288,7 @@ const exportResidents = () => {
                             type="radio"
                             :checked="view === 'student'"
                             @change="switchView('student')"
+                            class="clay-input w-auto rounded-full px-3"
                         />
                         Student Wise
                     </label>
@@ -1296,6 +1299,7 @@ const exportResidents = () => {
                             type="radio"
                             :checked="view === 'hostel'"
                             @change="switchView('hostel')"
+                            class="clay-input w-auto rounded-full px-3"
                         />
                         Hostel Wise
                     </label>
@@ -1305,7 +1309,7 @@ const exportResidents = () => {
             <!-- Filters panel -->
             <div
                 v-if="showFilters"
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-4 space-y-3"
+                class="clay-card p-4 space-y-3"
             >
                 <div
                     v-if="studentWise"
@@ -1313,11 +1317,11 @@ const exportResidents = () => {
                 >
                     <span class="text-xs text-gray-700">Bookings:</span>
                     <button
-                        class="px-3 py-1 text-xs rounded-full border"
+                        class="px-3 py-1 text-xs rounded-full border transition-clay"
                         :class="
                             filters.bookings_filter === 'no_living_end_date'
-                                ? 'bg-blue-600 text-white border-blue-600'
-                                : 'border-gray-300 text-gray-600'
+                                ? 'bg-clay-gradient text-white border-transparent'
+                                : 'border-clay-200 text-gray-600 hover:bg-clay-100'
                         "
                         @click="toggleBookingFilter('no_living_end_date')"
                     >
@@ -1326,11 +1330,11 @@ const exportResidents = () => {
                         }})
                     </button>
                     <button
-                        class="px-3 py-1 text-xs rounded-full border"
+                        class="px-3 py-1 text-xs rounded-full border transition-clay"
                         :class="
                             filters.bookings_filter === 'leaving_7'
-                                ? 'bg-blue-600 text-white border-blue-600'
-                                : 'border-gray-300 text-gray-600'
+                                ? 'bg-clay-gradient text-white border-transparent'
+                                : 'border-clay-200 text-gray-600 hover:bg-clay-100'
                         "
                         @click="toggleBookingFilter('leaving_7')"
                     >
@@ -1339,11 +1343,11 @@ const exportResidents = () => {
                         }})
                     </button>
                     <button
-                        class="px-3 py-1 text-xs rounded-full border"
+                        class="px-3 py-1 text-xs rounded-full border transition-clay"
                         :class="
                             filters.bookings_filter === 'leaving_30'
-                                ? 'bg-blue-600 text-white border-blue-600'
-                                : 'border-gray-300 text-gray-600'
+                                ? 'bg-clay-gradient text-white border-transparent'
+                                : 'border-clay-200 text-gray-600 hover:bg-clay-100'
                         "
                         @click="toggleBookingFilter('leaving_30')"
                     >
@@ -1362,7 +1366,7 @@ const exportResidents = () => {
                         >
                         <select
                             v-model="filters.gender"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         >
                             <option value="">All</option>
                             <option value="male">Male</option>
@@ -1377,7 +1381,7 @@ const exportResidents = () => {
 
                         <select
                             v-model="filters.course"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         >
                             <option value="">All Courses</option>
 
@@ -1399,7 +1403,7 @@ const exportResidents = () => {
 
                         <select
                             v-model="filters.institute"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         >
                             <option value="">All Institutes</option>
 
@@ -1419,7 +1423,7 @@ const exportResidents = () => {
                         >
                         <select
                             v-model="filters.country"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         >
                             <option value="">All Countries</option>
                             <option
@@ -1438,7 +1442,7 @@ const exportResidents = () => {
                         >
                         <select
                             v-model="filters.state"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         >
                             <option value="">All States</option>
                             <option
@@ -1456,7 +1460,7 @@ const exportResidents = () => {
                         >
                         <select
                             v-model="filters.city"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         >
                             <option value="">All Cities</option>
                             <option
@@ -1475,20 +1479,20 @@ const exportResidents = () => {
                         <input
                             type="date"
                             v-model="filters.living_up_to"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input w-full"
                         />
                     </div>
                 </div>
 
                 <div class="flex justify-end gap-2">
                     <button
-                        class="px-4 py-1.5 text-sm rounded-lg border border-gray-300"
+                        class="clay-btn-ghost px-4 py-1.5 text-sm"
                         @click="clearFilters"
                     >
                         Clear
                     </button>
                     <button
-                        class="px-4 py-1.5 text-sm rounded-lg bg-blue-600 text-white"
+                        class="clay-btn-primary px-4 py-1.5 text-sm"
                         @click="applyFilters"
                     >
                         Apply
@@ -1499,10 +1503,10 @@ const exportResidents = () => {
             <!-- ================= STUDENT-WISE TABLE ================= -->
             <div
                 v-if="view === 'student' && studentWise"
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto"
+                class="clay-card overflow-x-auto"
             >
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-100 text-gray-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Id</th>
                             <th class="text-left px-4 py-3">Name</th>
@@ -1516,11 +1520,11 @@ const exportResidents = () => {
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y divide-clay-200">
                         <tr
                             v-for="(r, index) in studentWise.residents.data"
                             :key="r.id"
-                            class="group transition-colors duration-200 hover:bg-blue-50/50"
+                            class="group transition-colors duration-200 hover:bg-clay-100/50"
                         >
                             <td class="px-4 py-3 text-gray-600">
                                 {{
@@ -1534,24 +1538,24 @@ const exportResidents = () => {
                                 <div
                                     class="flex items-center gap-3 transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:scale-[1.025]"
                                 >
-                                    <div class="relative shrink-0">
+                                    <div class="relative shrink-0 clay-avatar">
                                         <img
                                             v-if="r.photo_url"
                                             :src="`/storage/${r.photo_url}`"
-                                            class="h-16 w-16 rounded-lg border border-gray-100 object-cover shadow-sm transition-all duration-200 group-hover:shadow-md"
+                                            class="h-16 w-16 rounded-lg border border-clay-200 object-cover shadow-clay-raised transition-all duration-200 group-hover:shadow-clay-pressed"
                                             :alt="`${r.first_name} ${r.last_name || ''}`"
                                         />
 
                                         <div
                                             v-else
-                                            class="flex h-16 w-16 items-center justify-center rounded-lg border border-gray-100 bg-gray-100 text-lg font-semibold text-gray-600 shadow-sm transition-all duration-200 group-hover:bg-blue-100 group-hover:text-brand-blue-600 group-hover:shadow-md"
+                                            class="flex h-16 w-16 items-center justify-center rounded-lg border border-clay-200 bg-clay-100 text-lg font-semibold text-gray-600 shadow-clay-raised transition-all duration-200 group-hover:bg-clay-200 group-hover:text-brand-blue-600 group-hover:shadow-clay-pressed"
                                         >
                                             {{ r.first_name?.charAt(0) }}
                                         </div>
 
                                         <button
                                             type="button"
-                                            class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-white shadow-sm transition-all duration-200 hover:scale-110 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                                            class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-clay-50 bg-brand-blue-600 text-white shadow-clay-raised transition-all duration-200 hover:scale-110 hover:bg-brand-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300"
                                             title="Quick contact"
                                             @click="openQuickContact(r, $event)"
                                         >
@@ -1666,203 +1670,203 @@ const exportResidents = () => {
                             >
                                 <button
                                     type="button"
-                                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-gray-100"
+                                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-clay-100 transition-clay"
                                     @click="toggleActions(r.id, $event)"
                                 >
                                     <MoreVertical
                                         class="h-4 w-4 text-gray-700"
                                     />
                                 </button>
-                                <Teleport to="body">
-                                    <div
-                                        v-if="openActionsFor === r.id"
-                                        :style="{
-                                            top: dropdownPosition.top,
-                                            left: dropdownPosition.left,
-                                            maxHeight: 'calc(100vh - 40px)',
-                                        }"
-                                        class="fixed z-[9999] w-72 overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-2xl"
-                                    >
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <div
-                                            class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-600"
-                                        >
-                                            Profile
-                                        </div>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <button
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            @click="openView(r)"
-                                        >
-                                            <Eye class="h-3.5 w-3.5" /> View
-                                            Details
-                                        </button>
-                                        <button
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            @click="openEdit(r)"
-                                        >
-                                            <Pencil class="h-3.5 w-3.5" /> Edit
-                                            Details
-                                        </button>
-                                        <Link
-                                            :href="`/residents/academic-details?search=${encodeURIComponent(r.first_name)}`"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            ><GraduationCap
-                                                class="h-3.5 w-3.5"
-                                            />
-                                            Edit Academic Details</Link
-                                        >
-                                        <Link
-                                            href="/residents/vehicles"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            ><Bike class="h-3.5 w-3.5" />
-                                            Vehicle Info</Link
-                                        >
-                                        <button
-                                            type="button"
-                                            class="flex w-full items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            @click="printResidentProfile(r)"
-                                        >
-                                            <Printer class="h-3.5 w-3.5" />
-                                            Print Resident Details
-                                        </button>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <div
-                                            class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-600"
-                                        >
-                                            Accommodation
-                                        </div>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <button
-                                            type="button"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            @click="openStayDates(r)"
-                                        >
-                                            <Calendar class="h-3.5 w-3.5" />
-                                            Edit Stay Dates
-                                        </button>
-                                        <Link
-                                            href="/residents/room-change-requests"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            ><ArrowRightLeft
-                                                class="h-3.5 w-3.5"
-                                            />
-                                            Room Change Request</Link
-                                        >
-                                        <Link
-                                            href="/checkinout"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                            ><LogOutIcon class="h-3.5 w-3.5" />
-                                            Check-Out</Link
-                                        >
-                                        <button
-                                            v-if="r.status === 'left' || r.status === 'left_out'"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-emerald-600 hover:bg-emerald-50"
-                                            @click.stop="openRejoinModal(r)"
-                                        >
-                                            <RefreshCw class="h-3.5 w-3.5" />
-                                            Rejoin
-                                        </button>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <div
-                                            class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-600"
-                                        >
-                                            Movement
-                                        </div>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <Link
-                                            href="#"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                        >
-                                            <ScanLine
-                                                class="h-3.5 w-3.5"
-                                            />Entry/Exit
-                                        </Link>
-                                        <Link
-                                            href="#"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                        >
-                                            <PlaneTakeoff
-                                                class="h-3.5 w-3.5"
-                                            />Leave History
-                                        </Link>
-                                        <Link
-                                            href="#"
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-gray-50"
-                                        >
-                                            <Footprints
-                                                class="h-3.5 w-3.5"
-                                            />Day Out
-                                        </Link>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <div
-                                            class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-600"
-                                        >
-                                            Records
-                                        </div>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <Link
-                                            :href="
-                                                route(
-                                                    'billing.resident.history',
-                                                    {
-                                                        resident: r.id,
-                                                    },
-                                                )
-                                            "
-                                            class="px-3 py-2 text-xs rounded-lg flex items-center gap-1.5 text-gray-600 hover:bg-gray-50"
-                                        >
-                                            <ReceiptText class="h-4 w-4" /> Bill
-                                            History
-                                        </Link>
-                                        <Link
-                                            :href="
-                                                route(
-                                                    'residents.amenity-override.edit',
-                                                    { resident: r.id },
-                                                )
-                                            "
-                                            class="px-3 py-2 text-xs rounded-lg flex items-center gap-1.5 text-gray-600 hover:bg-gray-50"
-                                        >
-                                            <Users class="h-4 w-4" /> Resident
-                                            Overrides
-                                        </Link>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <div
-                                            class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-600"
-                                        >
-                                            Documents
-                                        </div>
-                                        <div
-                                            class="border-t border-gray-200 my-1"
-                                        ></div>
-                                        <button
-                                            class="w-full flex items-center gap-2 px-3 py-2 text-xs text-red-600 hover:bg-red-50"
-                                            @click="destroy(r)"
-                                        >
-                                            <Trash2 class="h-3.5 w-3.5" />
-                                            Delete
-                                        </button>
-                                    </div>
-                                </Teleport>
+<Teleport to="body">
+                                     <div
+                                         v-if="openActionsFor === r.id"
+                                         :style="{
+                                             top: dropdownPosition.top,
+                                             left: dropdownPosition.left,
+                                             maxHeight: 'calc(80vh - 40px)',
+                                         }"
+                                         class="fixed z-[9999] w-72 overflow-y-auto rounded-xl border border-clay-200 bg-clay-50 clay-dropdown shadow-clay-pressed"
+                                     >
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <div
+                                             class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-clay-100 text-gray-600"
+                                         >
+                                             Profile
+                                         </div>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <button
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             @click="openView(r)"
+                                         >
+                                             <Eye class="h-3.5 w-3.5" /> View
+                                             Details
+                                         </button>
+                                         <button
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             @click="openEdit(r)"
+                                         >
+                                             <Pencil class="h-3.5 w-3.5" /> Edit
+                                             Details
+                                         </button>
+                                         <Link
+                                             :href="`/residents/academic-details?search=${encodeURIComponent(r.first_name)}`"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             ><GraduationCap
+                                                 class="h-3.5 w-3.5"
+                                             />
+                                             Edit Academic Details</Link
+                                         >
+                                         <Link
+                                             href="/residents/vehicles"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             ><Bike class="h-3.5 w-3.5" />
+                                             Vehicle Info</Link
+                                         >
+                                         <button
+                                             type="button"
+                                             class="flex w-full items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             @click="printResidentProfile(r)"
+                                         >
+                                             <Printer class="h-3.5 w-3.5" />
+                                             Print Resident Details
+                                         </button>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <div
+                                             class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-clay-100 text-gray-600"
+                                         >
+                                             Accommodation
+                                         </div>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <button
+                                             type="button"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             @click="openStayDates(r)"
+                                         >
+                                             <Calendar class="h-3.5 w-3.5" />
+                                             Edit Stay Dates
+                                         </button>
+                                         <Link
+                                             href="/residents/room-change-requests"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             ><ArrowRightLeft
+                                                 class="h-3.5 w-3.5"
+                                             />
+                                             Room Change Request</Link
+                                         >
+                                         <Link
+                                             href="/checkinout"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                             ><LogOutIcon class="h-3.5 w-3.5" />
+                                             Check-Out</Link
+                                         >
+                                         <button
+                                             v-if="r.status === 'left' || r.status === 'left_out'"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-emerald-600 hover:bg-emerald-50/50 transition-clay"
+                                             @click.stop="openRejoinModal(r)"
+                                         >
+                                             <RefreshCw class="h-3.5 w-3.5" />
+                                             Rejoin
+                                         </button>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <div
+                                             class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-clay-100 text-gray-600"
+                                         >
+                                             Movement
+                                         </div>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <Link
+                                             href="#"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                         >
+                                             <ScanLine
+                                                 class="h-3.5 w-3.5"
+                                             />Entry/Exit
+                                         </Link>
+                                         <Link
+                                             href="#"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                         >
+                                             <PlaneTakeoff
+                                                 class="h-3.5 w-3.5"
+                                             />Leave History
+                                         </Link>
+                                         <Link
+                                             href="#"
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-gray-700 hover:bg-clay-100 transition-clay"
+                                         >
+                                             <Footprints
+                                                 class="h-3.5 w-3.5"
+                                             />Day Out
+                                         </Link>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <div
+                                             class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-clay-100 text-gray-600"
+                                         >
+                                             Records
+                                         </div>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <Link
+                                             :href="
+                                                 route(
+                                                     'billing.resident.history',
+                                                     {
+                                                         resident: r.id,
+                                                     },
+                                                 )
+                                             "
+                                             class="px-3 py-2 text-xs rounded-lg flex items-center gap-1.5 text-gray-600 hover:bg-clay-100 transition-clay"
+                                         >
+                                             <ReceiptText class="h-4 w-4" /> Bill
+                                             History
+                                         </Link>
+                                         <Link
+                                             :href="
+                                                 route(
+                                                     'residents.amenity-override.edit',
+                                                     { resident: r.id },
+                                                 )
+                                             "
+                                             class="px-3 py-2 text-xs rounded-lg flex items-center gap-1.5 text-gray-600 hover:bg-clay-100 transition-clay"
+                                         >
+                                             <Users class="h-4 w-4" /> Resident
+                                             Overrides
+                                         </Link>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <div
+                                             class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide bg-clay-100 text-gray-600"
+                                         >
+                                             Documents
+                                         </div>
+                                         <div
+                                             class="border-t border-clay-200 my-1"
+                                         ></div>
+                                         <button
+                                             class="w-full flex items-center gap-2 px-3 py-2 text-xs text-red-600 hover:bg-red-50/50 transition-clay"
+                                             @click="destroy(r)"
+                                         >
+                                             <Trash2 class="h-3.5 w-3.5" />
+                                             Delete
+                                         </button>
+                                     </div>
+                                 </Teleport>
                             </td>
                         </tr>
                         <tr v-if="!studentWise.residents.data.length">
@@ -1878,7 +1882,7 @@ const exportResidents = () => {
 
                 <div
                     v-if="studentWise.residents.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
                 >
                     <template
                         v-for="link in studentWise.residents.links"
@@ -1888,11 +1892,11 @@ const exportResidents = () => {
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
+                            class="px-3 py-1 text-xs rounded-lg transition-clay"
                             :class="
                                 link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
+                                    ? 'bg-clay-gradient text-white shadow-clay-pressed'
+                                    : 'text-gray-600 hover:bg-clay-100'
                             "
                         />
                         <span
@@ -1909,20 +1913,20 @@ const exportResidents = () => {
                 <template v-if="hostelWise.buildings?.length">
                     <!-- Building tabs -->
                     <div
-                        class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm"
+                        class="overflow-hidden rounded-xl border border-clay-200 clay-card"
                     >
                         <div
-                            class="flex overflow-x-auto border-b border-gray-100 bg-gray-50 px-3 pt-3"
+                            class="flex overflow-x-auto border-b border-clay-200 bg-clay-100 px-3 pt-3"
                         >
                             <button
                                 v-for="building in hostelWise.buildings"
                                 :key="building.id"
                                 type="button"
-                                class="relative flex shrink-0 items-center gap-2 rounded-t-xl px-5 py-3 text-sm font-medium transition-colors"
+                                class="relative flex shrink-0 items-center gap-2 rounded-t-xl px-5 py-3 text-sm font-medium transition-clay"
                                 :class="
                                     activeBuildingId === building.id
-                                        ? 'bg-white text-brand-blue-700 shadow-sm'
-                                        : 'text-gray-700 hover:bg-white/70 hover:text-gray-800'
+                                        ? 'bg-clay-50 text-brand-blue-700 shadow-clay-raised'
+                                        : 'text-gray-700 hover:bg-clay-100 hover:text-gray-800'
                                 "
                                 @click="setActiveBuilding(building)"
                             >
@@ -1934,8 +1938,8 @@ const exportResidents = () => {
                                     class="rounded-full px-2 py-0.5 text-[10px] font-semibold"
                                     :class="
                                         activeBuildingId === building.id
-                                            ? 'bg-blue-100 text-brand-blue-700'
-                                            : 'bg-gray-200 text-gray-700'
+                                            ? 'bg-clay-gradient text-white'
+                                            : 'bg-clay-200 text-gray-700'
                                     "
                                 >
                                     {{ building.floors?.length ?? 0 }}
@@ -1948,7 +1952,7 @@ const exportResidents = () => {
 
                                 <span
                                     v-if="activeBuildingId === building.id"
-                                    class="absolute bottom-0 left-4 right-4 h-0.5 rounded-full bg-blue-600"
+                                    class="absolute bottom-0 left-4 right-4 h-0.5 rounded-full bg-clay-gradient"
                                 ></span>
                             </button>
                         </div>
@@ -1956,7 +1960,7 @@ const exportResidents = () => {
                         <!-- Active building header -->
                         <div
                             v-if="activeHostelBuilding"
-                            class="flex flex-col gap-3 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+                            class="flex flex-col gap-3 border-b border-clay-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
                         >
                             <div>
                                 <h2
@@ -1982,7 +1986,7 @@ const exportResidents = () => {
                                 </span>
 
                                 <span
-                                    class="rounded-full bg-gray-100 px-3 py-1.5 font-medium text-gray-600"
+                                    class="rounded-full bg-clay-100 px-3 py-1.5 font-medium text-gray-600"
                                 >
                                     {{
                                         (
@@ -2007,12 +2011,12 @@ const exportResidents = () => {
                             <div
                                 v-for="floor in activeHostelBuilding.floors"
                                 :key="floor.id"
-                                class="overflow-hidden rounded-xl border border-gray-200 bg-white"
+                                class="overflow-hidden rounded-xl border border-clay-200 clay-card"
                             >
                                 <!-- Floor accordion header -->
                                 <button
                                     type="button"
-                                    class="flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-colors hover:bg-gray-50"
+                                    class="flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-clay hover:bg-clay-100"
                                     @click="toggleFloor(floor.id)"
                                 >
                                     <div
@@ -2023,7 +2027,7 @@ const exportResidents = () => {
                                             :class="
                                                 isFloorOpen(floor.id)
                                                     ? 'bg-blue-100 text-brand-blue-700'
-                                                    : 'bg-gray-100 text-gray-700'
+                                                    : 'bg-clay-100 text-gray-700'
                                             "
                                         >
                                             <Building2 class="h-5 w-5" />
@@ -2070,7 +2074,7 @@ const exportResidents = () => {
                                             </span>
 
                                             <span
-                                                class="rounded-full bg-gray-100 px-2.5 py-1 font-medium text-gray-600"
+                                                class="rounded-full bg-clay-100 px-2.5 py-1 font-medium text-gray-600"
                                             >
                                                 {{
                                                     floorOccupancy(floor)
@@ -2094,7 +2098,7 @@ const exportResidents = () => {
                                 <!-- Floor accordion content -->
                                 <div
                                     v-show="isFloorOpen(floor.id)"
-                                    class="border-t border-gray-100 bg-gray-50/60 p-4"
+                                    class="border-t border-clay-200 bg-clay-100/60 p-4"
                                 >
                                     <div
                                         v-if="floor.rooms?.length"
@@ -2103,11 +2107,11 @@ const exportResidents = () => {
                                         <div
                                             v-for="room in floor.rooms"
                                             :key="room.id"
-                                            class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+                                            class="overflow-hidden rounded-xl border border-clay-200 clay-card shadow-clay-raised transition-all duration-200 hover:-translate-y-0.5 hover:border-clay-gradient hover:shadow-clay-pressed"
                                         >
                                             <!-- Room header -->
                                             <div
-                                                class="flex items-center justify-between border-b border-gray-100 px-4 py-3"
+                                                class="flex items-center justify-between border-b border-clay-200 px-4 py-3"
                                             >
                                                 <div
                                                     class="flex items-center gap-2"
@@ -2146,11 +2150,11 @@ const exportResidents = () => {
                                                 <div
                                                     v-for="bed in room.beds"
                                                     :key="bed.id"
-                                                    class="flex min-h-10 items-center gap-2 rounded-lg border border-gray-100 px-2.5 py-2 text-xs"
+                                                    class="flex min-h-10 items-center gap-2 rounded-lg border border-clay-200 px-2.5 py-2 text-xs transition-clay"
                                                     :class="
                                                         bed.resident
                                                             ? 'bg-blue-50/40'
-                                                            : 'bg-gray-50'
+                                                            : 'bg-clay-100'
                                                     "
                                                 >
                                                     <span
@@ -2168,7 +2172,7 @@ const exportResidents = () => {
                                                                     .photo_url
                                                             "
                                                             :src="`/storage/${bed.resident.photo_url}`"
-                                                            class="h-7 w-7 shrink-0 rounded-full border border-white object-cover shadow-sm"
+                                                            class="h-7 w-7 shrink-0 rounded-full border border-clay-50 object-cover shadow-clay-raised"
                                                             :alt="
                                                                 bed.resident
                                                                     .name
@@ -2211,7 +2215,7 @@ const exportResidents = () => {
 
                                                 <div
                                                     v-if="!room.beds?.length"
-                                                    class="rounded-lg border border-dashed border-gray-200 px-3 py-5 text-center text-xs text-gray-600"
+                                                    class="rounded-lg border border-dashed border-clay-200 px-3 py-5 text-center text-xs text-gray-600"
                                                 >
                                                     No beds configured
                                                 </div>
@@ -2221,7 +2225,7 @@ const exportResidents = () => {
 
                                     <div
                                         v-else
-                                        class="rounded-xl border border-dashed border-gray-200 bg-white px-4 py-10 text-center"
+                                        class="rounded-xl border border-dashed border-clay-200 clay-card px-4 py-10 text-center"
                                     >
                                         <DoorOpen
                                             class="mx-auto h-8 w-8 text-gray-300"
@@ -2243,7 +2247,7 @@ const exportResidents = () => {
 
                             <div
                                 v-if="!activeHostelBuilding.floors?.length"
-                                class="rounded-xl border border-dashed border-gray-200 px-4 py-12 text-center"
+                                class="rounded-xl border border-dashed border-clay-200 clay-card px-4 py-12 text-center"
                             >
                                 <Building2
                                     class="mx-auto h-9 w-9 text-gray-300"
@@ -2266,7 +2270,7 @@ const exportResidents = () => {
 
                 <div
                     v-else
-                    class="rounded-xl border border-gray-100 bg-white px-4 py-14 text-center shadow-sm"
+                    class="rounded-xl border border-clay-200 clay-card px-4 py-14 text-center"
                 >
                     <Building2 class="mx-auto h-10 w-10 text-gray-300" />
 
@@ -2286,21 +2290,21 @@ const exportResidents = () => {
         <Modal :show="viewOpen" @close="viewOpen = false" title="Resident Details">
             <div
                 v-if="viewing"
-                class="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden bg-white"
+                class="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden"
             >
                 <!-- Header -->
                 <div
-                    class="flex shrink-0 items-center gap-4 border-b border-gray-100 px-6 py-4"
+                    class="flex shrink-0 items-center gap-4 border-b border-clay-200 px-2 py-3"
                 >
                     <img
                         v-if="viewing.photo_url"
                         :src="`/storage/${viewing.photo_url}`"
-                        class="h-20 w-20 rounded-xl border border-gray-200 object-cover"
+                        class="h-20 w-20 rounded-xl border border-clay-200 object-cover clay-avatar"
                     />
 
                     <div
                         v-else
-                        class="flex h-20 w-20 items-center justify-center rounded-xl bg-gray-100 text-3xl font-semibold text-gray-700"
+                        class="flex h-20 w-20 items-center justify-center rounded-xl bg-clay-100 text-3xl font-semibold text-gray-700 clay-avatar"
                     >
                         {{ viewing.first_name?.charAt(0) }}
                     </div>
@@ -2335,7 +2339,7 @@ const exportResidents = () => {
                 </div>
 
                 <!-- Scrollable content -->
-                <div class="flex-1 space-y-3 overflow-y-auto p-6">
+                <div class="flex-1 space-y-3 overflow-y-auto p-2">
                     <!-- Basic information -->
                     <AccordionItem
                         v-model:open="residentSections.basic"
@@ -2799,11 +2803,11 @@ const exportResidents = () => {
 
                 <!-- Footer -->
                 <div
-                    class="flex shrink-0 justify-end border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end border-t border-clay-200 bg-clay-50 px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-5 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                        class="clay-btn-ghost px-5 py-2 text-sm font-medium"
                         @click="viewOpen = false"
                     >
                         Close
@@ -2816,30 +2820,30 @@ const exportResidents = () => {
             <form
                 v-if="editForm.id"
                 @submit.prevent="updateResident"
-                class="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden bg-white"
+                class="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden"
             >
                 <!-- Header -->
                 <div
-                    class="flex shrink-0 items-center gap-4 border-b border-gray-100 px-6 py-4"
+                    class="flex shrink-0 items-center gap-4 border-b border-clay-200 px-2 py-3"
                 >
-                    <div class="relative shrink-0">
+                    <div class="relative shrink-0 clay-avatar">
                         <img
                             v-if="photoPreview2"
                             :src="photoPreview2"
-                            class="h-20 w-20 rounded-xl border border-gray-200 object-cover"
+                            class="h-20 w-20 rounded-xl border border-clay-200 object-cover"
                             alt="Resident photo"
                         />
 
                         <div
                             v-else
-                            class="flex h-20 w-20 items-center justify-center rounded-xl bg-gray-100 text-3xl font-semibold text-gray-700"
+                            class="flex h-20 w-20 items-center justify-center rounded-xl bg-clay-100 text-3xl font-semibold text-gray-700"
                         >
                             {{ editForm.first_name?.charAt(0) || "R" }}
                         </div>
 
                         <label
                             for="resident-edit-photo"
-                            class="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-blue-600 text-white shadow-sm transition hover:bg-blue-700"
+                            class="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-clay-50 bg-brand-blue-600 text-white shadow-clay-raised transition hover:bg-brand-blue-700"
                             title="Change photo"
                         >
                             <Upload class="h-4 w-4" />
@@ -2855,10 +2859,6 @@ const exportResidents = () => {
                     </div>
 
                     <div class="min-w-0 flex-1">
-                        <h2 class="truncate text-xl font-bold text-gray-900">
-                            Edit Resident
-                        </h2>
-
                         <p class="mt-0.5 truncate text-sm text-gray-700">
                             {{ editForm.first_name }}
                             {{ editForm.last_name }}
@@ -2869,20 +2869,12 @@ const exportResidents = () => {
                             hostel details.
                         </p>
                     </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
-                        @click="editOpen = false"
-                    >
-                        Close
-                    </button>
                 </div>
 
                 <!-- Global validation errors -->
                 <div
                     v-if="Object.keys(editForm.errors).length"
-                    class="mx-6 mt-4 rounded-lg border border-red-200 bg-red-50 p-3"
+                    class="mx-2 mt-4 rounded-lg border border-red-200 bg-red-50 p-2"
                 >
                     <p class="text-sm font-semibold text-red-700">
                         Please correct the highlighted fields.
@@ -2900,18 +2892,18 @@ const exportResidents = () => {
 
                 <!-- Tabs -->
                 <div
-                    class="shrink-0 overflow-x-auto border-b border-gray-100 px-6 pt-4"
+                    class="shrink-0 overflow-x-auto border-b border-clay-200 px-6 pt-4"
                 >
                     <div class="flex min-w-max gap-1">
                         <button
                             v-for="tab in tabs"
                             :key="tab.key"
                             type="button"
-                            class="inline-flex items-center gap-2 rounded-t-lg border-b-2 px-4 py-3 text-sm font-medium transition-colors"
+                            class="inline-flex items-center gap-2 rounded-t-lg border-b-2 px-4 py-3 text-sm font-medium transition-clay"
                             :class="
                                 activeTab === tab.key
-                                    ? 'border-blue-600 bg-blue-50 text-brand-blue-700'
-                                    : 'border-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-800'
+                                    ? 'border-clay-gradient bg-clay-100 text-brand-blue-700'
+                                    : 'border-transparent text-gray-700 hover:bg-clay-100 hover:text-gray-800'
                             "
                             @click="activeTab = tab.key"
                         >
@@ -3709,7 +3701,7 @@ const exportResidents = () => {
 
                 <!-- Modal footer -->
                 <div
-                    class="flex shrink-0 items-center justify-between gap-3 border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 items-center justify-between gap-3 border-t border-clay-200 bg-clay-50 px-6 py-4"
                 >
                     <p class="text-xs text-gray-600">
                         Fields marked with * are required.
@@ -3718,7 +3710,7 @@ const exportResidents = () => {
                     <div class="flex items-center gap-2">
                         <button
                             type="button"
-                            class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                            class="clay-btn-ghost px-4 py-2 text-sm font-medium"
                             :disabled="editForm.processing"
                             @click="editOpen = false"
                         >
@@ -3741,24 +3733,17 @@ const exportResidents = () => {
         </Modal>
 
         <!-- Add Resident modal -->
-        <Modal :show="createOpen" @close="createOpen = false" maxWidth="2xl">
+        <Modal :show="createOpen" @close="createOpen = false" maxWidth="2xl" title="Add New Resident">
             <form
                 @submit.prevent="submitCreate"
-                class="flex w-full flex-col overflow-hidden bg-white"
+                class="flex w-full flex-col overflow-hidden"
             >
-                <!-- Fixed header -->
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        Add New Resident
-                    </h2>
-
-                    <p class="mt-1 text-sm text-gray-700">
-                        Enter resident details and optionally assign a room.
-                    </p>
-                </div>
+                <p class="mt-1 text-sm text-gray-700">
+                    Enter resident details and optionally assign a room.
+                </p>
 
                 <!-- Scrollable content -->
-                <div class="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+                <div class="min-h-0 flex-1 overflow-y-auto px-2 py-3">
                     <div class="space-y-5">
                         <div class="flex items-center gap-4">
                             <div>
@@ -4759,7 +4744,7 @@ const exportResidents = () => {
 
                 <!-- Fixed footer -->
                 <div
-                    class="flex shrink-0 items-center justify-between gap-3 border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 items-center justify-between gap-3 border-t border-clay-200 bg-clay-50 px-6 py-4"
                 >
                     <p class="hidden text-xs text-gray-600 sm:block">
                         Fields marked with * are required.
@@ -4768,7 +4753,7 @@ const exportResidents = () => {
                     <div class="flex items-center gap-2">
                         <button
                             type="button"
-                            class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                            class="clay-btn-ghost px-4 py-2 text-sm font-medium"
                             :disabled="createForm.processing"
                             @click="createOpen = false"
                         >
@@ -4791,25 +4776,18 @@ const exportResidents = () => {
         </Modal>
 
         <!-- Bulk Upload modal -->
-        <Modal :show="bulkOpen" @close="closeBulkModal" maxWidth="2xl">
+        <Modal :show="bulkOpen" @close="closeBulkModal" maxWidth="2xl" title="Bulk Upload Residents">
             <form
                 @submit.prevent="submitBulk"
                 class="flex max-h-[92vh] flex-col overflow-hidden"
             >
-                <!-- Header -->
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        Bulk Upload Residents
-                    </h2>
-
-                    <p class="mt-1 text-sm text-gray-700">
-                        Import resident profiles, current stays, historical
-                        stays and security-deposit records.
-                    </p>
-                </div>
+                <p class="mt-1 text-sm text-gray-700">
+                    Import resident profiles, current stays, historical
+                    stays and security-deposit records.
+                </p>
 
                 <!-- Body -->
-                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-3">
                     <div
                         class="rounded-xl border border-blue-200 bg-blue-50 p-4"
                     >
@@ -5042,11 +5020,11 @@ const exportResidents = () => {
 
                 <!-- Footer -->
                 <div
-                    class="flex shrink-0 justify-end gap-2 border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end gap-2 border-t border-clay-200 bg-clay-50 px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                        class="clay-btn-ghost px-4 py-2 text-sm font-medium"
                         :disabled="bulkForm.processing"
                         @click="closeBulkModal"
                     >
@@ -5067,43 +5045,29 @@ const exportResidents = () => {
             </form>
         </Modal>
 
-        <Modal :show="stayDatesOpen" @close="closeStayDates" maxWidth="lg">
+        <Modal :show="stayDatesOpen" @close="closeStayDates" maxWidth="lg" title="Edit Stay Dates">
             <form
                 v-if="stayDatesResident && stayDatesResident.current_stay"
                 @submit.prevent="submitStayDates"
                 class="flex max-h-[90vh] flex-col overflow-hidden"
             >
-                <!-- Header -->
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
-                    <div class="flex items-start gap-3">
-                        <div
-                            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-blue-600"
-                        >
-                            <Calendar class="h-5 w-5" />
-                        </div>
+                <div>
 
-                        <div>
-                            <h2 class="text-lg font-semibold text-gray-900">
-                                Edit Stay Dates
-                            </h2>
-
-                            <p class="mt-0.5 text-sm text-gray-700">
-                                {{ stayDatesResident.first_name }}
-                                {{ stayDatesResident.last_name }}
-                                ·
-                                {{
-                                    stayDatesResident.current_stay.room
-                                        ?.room_number
-                                        ? `Room ${stayDatesResident.current_stay.room.room_number}`
-                                        : "Room not available"
-                                }}
-                            </p>
-                        </div>
-                    </div>
+                    <p class="mt-0.5 text-sm text-gray-700">
+                        {{ stayDatesResident.first_name }}
+                        {{ stayDatesResident.last_name }}
+                        ·
+                        {{
+                            stayDatesResident.current_stay.room
+                                ?.room_number
+                                ? `Room ${stayDatesResident.current_stay.room.room_number}`
+                                : "Room not available"
+                        }}
+                    </p>
                 </div>
 
                 <!-- Body -->
-                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
+                <div class="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-3">
                     <div
                         class="rounded-xl border border-blue-100 bg-blue-50 p-4"
                     >
@@ -5324,11 +5288,11 @@ const exportResidents = () => {
 
                 <!-- Footer -->
                 <div
-                    class="flex shrink-0 justify-end gap-2 border-t border-gray-100 bg-white px-6 py-4"
+                    class="flex shrink-0 justify-end gap-2 border-t border-clay-200 bg-clay-50 px-6 py-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                        class="clay-btn-ghost px-4 py-2 text-sm font-medium"
                         :disabled="stayDatesForm.processing"
                         @click="closeStayDates"
                     >
@@ -5352,11 +5316,11 @@ const exportResidents = () => {
         <Modal
             :show="bulkResultOpen"
             @close="bulkResultOpen = false"
-            maxWidth="3xl"
+            maxWidth="3xl" title="Bulk Import Completed"
         >
-            <div class="flex max-h-[90vh] flex-col overflow-hidden bg-white">
+            <div class="flex max-h-[90vh] flex-col overflow-hidden clay-modal">
                 <!-- Header -->
-                <div class="border-b border-gray-200 px-6 py-4">
+                <div class="border-b border-clay-200 px-2 py-3">
                     <div class="flex items-center gap-3">
                         <div
                             class="flex h-12 w-12 items-center justify-center rounded-full bg-green-100"
@@ -5365,10 +5329,6 @@ const exportResidents = () => {
                         </div>
 
                         <div>
-                            <h2 class="text-lg font-semibold text-gray-900">
-                                Bulk Import Completed
-                            </h2>
-
                             <p class="text-sm text-gray-700">
                                 Resident import finished successfully.
                             </p>
@@ -5377,7 +5337,7 @@ const exportResidents = () => {
                 </div>
 
                 <!-- Body -->
-                <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div class="flex-1 overflow-y-auto p-2 space-y-3">
                     <!-- Summary -->
                     <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
                         <div class="rounded-xl border p-4">
@@ -5543,7 +5503,7 @@ const exportResidents = () => {
                 <!-- Footer -->
 
                 <div
-                    class="flex justify-end gap-2 border-t border-gray-200 px-6 py-4"
+                    class="flex justify-end gap-2 border-t border-clay-200 px-6 py-4"
                 >
                     <PrimaryButton
                         type="button"
@@ -5562,21 +5522,21 @@ const exportResidents = () => {
         >
             <div
                 v-if="quickContactResident"
-                class="overflow-hidden rounded-xl bg-white"
+                class="overflow-hidden rounded-xl"
             >
                 <div
-                    class="flex items-center gap-4 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-white px-6 py-5"
+                    class="flex items-center gap-4 border-b border-clay-200 bg-gradient-to-r from-blue-50 to-white px-2 py-3"
                 >
                     <img
                         v-if="quickContactResident.photo_url"
                         :src="`/storage/${quickContactResident.photo_url}`"
-                        class="h-16 w-16 rounded-xl border border-white object-cover shadow-sm"
+                        class="h-16 w-16 rounded-xl border border-white object-cover shadow-clay-raised clay-avatar"
                         alt="Resident photo"
                     />
 
                     <div
                         v-else
-                        class="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-100 text-xl font-bold text-brand-blue-700"
+                        class="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-100 text-xl font-bold text-brand-blue-700 clay-avatar"
                     >
                         {{ quickContactResident.first_name?.charAt(0) || "R" }}
                     </div>
@@ -5734,68 +5694,68 @@ const exportResidents = () => {
                         </button>
                     </div>
 
-                    <div
-                        v-if="copiedField"
-                        class="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-center text-xs font-medium text-green-700"
-                    >
-                        {{
-                            copiedField === "email"
-                                ? "Email copied"
-                                : copiedField === "whatsapp"
-                                  ? "WhatsApp number copied"
-                                  : "Phone number copied"
-                        }}
-                    </div>
-                </div>
-
-                <div
-                    class="flex justify-end border-t border-gray-100 bg-gray-50 px-6 py-4"
+<div
+                    v-if="copiedField"
+                    class="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-center text-xs font-medium text-green-700"
                 >
-                    <button
-                        type="button"
-                        class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
-                        @click="closeQuickContact"
-                    >
-                        Close
-                    </button>
+                    {{
+                        copiedField === "email"
+                            ? "Email copied"
+                            : copiedField === "whatsapp"
+                              ? "WhatsApp number copied"
+                              : "Phone number copied"
+                    }}
                 </div>
             </div>
+
+            <div
+                class="flex justify-end border-t border-clay-200 bg-clay-50 px-6 py-4"
+            >
+                <button
+                    type="button"
+                    class="clay-btn-ghost px-4 py-2 text-sm font-medium"
+                    @click="closeQuickContact"
+                >
+                    Close
+                </button>
+            </div>
+        </div>
         </Modal>
 
         <Modal :show="exportOpen" @close="exportOpen = false" title="Export Residents">
-            <div class="p-2 space-y-2">
-                <p class="text-xs text-gray-600 mt-1">
-                    Select the columns you want to include in the CSV
-                    export. Current search and filters will also be applied.
+        <div class="p-2 space-y-2">
+            <p class="text-xs text-gray-600 mt-1">
+                Select the columns you want to include in the CSV
+                export. Current search and filters will also be applied.
+            </p>
+
+            <!-- Selection controls -->
+            <div
+                class="flex items-center justify-between border-b border-clay-200 pb-3"
+            >
+                <p class="text-xs text-gray-600">
+                    {{ selectedExportColumns.length }}
+                    / {{ exportColumns.length }} columns selected
                 </p>
 
-                <!-- Selection controls -->
-                <div
-                    class="flex items-center justify-between border-b border-gray-200 pb-3"
-                >
-                    <p class="text-xs text-gray-600">
-                        {{ selectedExportColumns.length }}
-                        / {{ exportColumns.length }} columns selected
-                    </p>
+                <div class="flex gap-2">
+                    <button
+                        type="button"
+                        class="text-xs text-brand-blue-600 hover:underline"
+                        @click="selectAllExportColumns"
+                    >
+                        Select All
+                    </button>
 
-                    <div class="flex gap-2">
-                        <button
-                            type="button"
-                            class="text-xs text-brand-blue-600 hover:underline"
-                            @click="selectAllExportColumns"
-                        >
-                            Select All
-                        </button>
-
-                        <button
-                            type="button"
-                            class="text-xs text-gray-600 hover:underline"
-                            @click="clearAllExportColumns"
-                        >
-                            Clear
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        class="text-xs text-gray-600 hover:underline"
+                        @click="clearAllExportColumns"
+                    >
+                        Clear
+                    </button>
                 </div>
+            </div>
 
                 <!-- Column groups -->
                 <div class="space-y-4 max-h-[60vh] overflow-y-auto">
@@ -5871,7 +5831,7 @@ const exportResidents = () => {
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="clay-btn-ghost px-4 py-2 text-sm rounded-lg"
                         @click="exportOpen = false"
                     >
                         Cancel
@@ -5880,7 +5840,8 @@ const exportResidents = () => {
                     <button
                         type="button"
                         :disabled="selectedExportColumns.length === 0"
-                        class="px-4 py-2 text-sm rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                        class="clay-btn-secondary px-4 py-2 text-sm text-white rounded-lg flex items-center gap-2"
+                        style="background: linear-gradient(135deg, #4f46e5, #4338ca);"
                         @click="exportResidents"
                     >
                         <Download class="h-4 w-4" />
@@ -5891,8 +5852,8 @@ const exportResidents = () => {
         </Modal>
 
         <!-- Rejoin Modal -->
-        <Modal :show="rejoinOpen" @close="rejoinOpen = false" max-width="md">
-            <div v-if="rejoinTarget" class="p-6">
+        <Modal :show="rejoinOpen" @close="rejoinOpen = false" max-width="lg" title="Rejoin Resident">
+            <div v-if="rejoinTarget" class="p-2">
                 <div class="flex items-center gap-3 mb-4">
                     <div
                         class="h-10 w-10 rounded-lg bg-emerald-100 flex items-center justify-center"
@@ -5900,9 +5861,6 @@ const exportResidents = () => {
                         <RefreshCw class="h-5 w-5 text-emerald-600" />
                     </div>
                     <div>
-                        <h3 class="text-lg font-semibold text-gray-900">
-                            Rejoin Resident
-                        </h3>
                         <p class="text-sm text-gray-500">
                             {{
                                 rejoinTarget.first_name +
@@ -5935,7 +5893,7 @@ const exportResidents = () => {
                             type="number"
                             min="0"
                             step="0.01"
-                            class="w-full rounded-lg border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm"
+                            class="clay-input w-full"
                         />
                     </div>
 
@@ -5950,7 +5908,7 @@ const exportResidents = () => {
                             rows="3"
                             maxlength="500"
                             placeholder="Reason for rejoining..."
-                            class="w-full rounded-lg border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm"
+                            class="clay-input w-full"
                         ></textarea>
                     </div>
                 </div>
@@ -5958,7 +5916,7 @@ const exportResidents = () => {
                 <div class="mt-6 flex justify-end gap-3">
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        class="clay-btn-ghost px-4 py-2 text-sm font-medium"
                         @click="rejoinOpen = false"
                     >
                         Cancel
@@ -5966,7 +5924,8 @@ const exportResidents = () => {
                     <button
                         type="button"
                         :disabled="rejoinLoading"
-                        class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+                        class="clay-btn-secondary px-4 py-2 text-sm text-white font-medium flex items-center gap-2"
+                        style="background: linear-gradient(135deg, #10b981, #059669);"
                         @click="submitRejoin"
                     >
                         <RefreshCw

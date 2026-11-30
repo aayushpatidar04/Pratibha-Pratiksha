@@ -540,7 +540,7 @@ const openCreate = () => {
             </form>
         </Modal>
 
-        <Modal :show="editOpen" @close="editOpen = false" :title="`Edit Room ${editing.room_number}`">
+        <Modal :show="editOpen" @close="editOpen = false" :title="`Edit Room ${editForm.room_number}`">
             <form
                 @submit.prevent="submitEdit"
                 class="p-2 space-y-3"
