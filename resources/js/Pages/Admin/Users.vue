@@ -775,7 +775,7 @@ const savePermissions = () => {
         <Modal
             :show="permOpen"
             maxWidth="2xl"
-            @close="closePermissions"
+            @close="closePermissions" title="Manage Permissions"
         >
             <div
                 v-if="permUser"
@@ -783,7 +783,7 @@ const savePermissions = () => {
             >
                 <!-- Header -->
                 <div
-                    class="shrink-0 border-b border-slate-200 bg-white px-6 py-5"
+                    class="shrink-0 border-b border-slate-200 bg-white px-2 py-3"
                 >
                     <div
                         class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between"
@@ -800,11 +800,6 @@ const savePermissions = () => {
                             </div>
 
                             <div>
-                                <h2
-                                    class="text-lg font-bold text-slate-900"
-                                >
-                                    Manage Permissions
-                                </h2>
 
                                 <p
                                     class="mt-1 text-sm font-semibold text-slate-700"
