@@ -285,7 +285,7 @@ const total = computed(() => {
     <Head :title="`Edit Invoice ${invoice.invoice_number}`" />
 
     <AuthenticatedLayout>
-        <Transition
+<Transition
             enter-active-class="transition ease-out duration-300"
             enter-from-class="opacity-0 translate-y-2"
             enter-to-class="opacity-100 translate-y-0"
@@ -298,11 +298,11 @@ const total = computed(() => {
                 class="fixed top-5 right-5 z-[9999] w-full max-w-sm"
             >
                 <div
-                    class="rounded-lg shadow-lg border p-4 flex items-start gap-3"
+                    class="clay-card p-4 flex items-start gap-3"
                     :class="
                         toast.type === 'success'
-                            ? 'bg-green-50 border-green-200 text-green-800'
-                            : 'bg-red-50 border-red-200 text-red-800'
+                            ? 'clay-border-success'
+                            : 'clay-border-error'
                     "
                 >
                     <!-- Icon -->
@@ -339,7 +339,7 @@ const total = computed(() => {
                     </div>
     
                     <!-- Message -->
-                    <div class="flex-1 text-sm font-medium">
+                    <div class="flex-1 text-sm font-medium text-gray-800">
                         {{ toast.message }}
                     </div>
     
@@ -347,7 +347,7 @@ const total = computed(() => {
                     <button
                         type="button"
                         @click="closeToast"
-                        class="flex-shrink-0 opacity-60 hover:opacity-100"
+                        class="flex-shrink-0 opacity-60 hover:opacity-100 text-gray-600"
                     >
                         ×
                     </button>
@@ -379,7 +379,7 @@ const total = computed(() => {
         </template>
         <Link
             :href="route('billing.index')"
-            class="text-sm text-gray-600 hover:text-gray-900 inline-flex items-center gap-1"
+            class="clay-btn-secondary text-sm inline-flex items-center gap-1"
         >
             <ArrowLeft class="w-4 h-4" /> Back to billing
         </Link>
@@ -389,7 +389,7 @@ const total = computed(() => {
                 <!-- Locked notice -->
                 <div
                     v-if="amountLocked"
-                    class="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3"
+                    class="clay-card clay-border-warning p-4 flex items-start gap-3"
                 >
                     <AlertTriangle
                         class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0"
@@ -409,39 +409,42 @@ const total = computed(() => {
 
                 <form
                     @submit.prevent="submit"
-                    class="bg-white shadow rounded-lg p-6 space-y-6"
+                    class="clay-card p-6 space-y-6"
                 >
                     <!-- ─── Resident / Application toggle ─── -->
                     <div>
                         <InputLabel value="Invoice For" />
-                        <div class="flex gap-4 mt-2">
-                            <label class="inline-flex items-center gap-2">
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center gap-2 clay-btn-secondary px-3 py-2">
                                 <input
                                     type="radio"
                                     value="resident"
                                     v-model="form.invoice_for"
                                     :disabled="fieldsLocked"
+                                    class="text-brand-blue-600"
                                 />
                                 <span>Resident</span>
                             </label>
-                            <label class="inline-flex items-center gap-2">
+                            <label class="inline-flex items-center gap-2 clay-btn-secondary px-3 py-2">
                                 <input
                                     type="radio"
                                     value="application"
                                     v-model="form.invoice_for"
                                     :disabled="fieldsLocked"
+                                    class="text-brand-blue-600"
                                 />
                                 <span>Application (Pre-booking)</span>
                             </label>
                             <label
                                 v-if="feeType === 'donation'"
-                                class="inline-flex items-center gap-2"
+                                class="inline-flex items-center gap-2 clay-btn-ghost px-3 py-2"
                             >
                                 <input
                                     type="radio"
                                     value="donation"
                                     v-model="form.invoice_for"
                                     :disabled="fieldsLocked"
+                                    class="text-brand-blue-600"
                                 />
                                 <span>No resident (standalone)</span>
                             </label>
@@ -453,7 +456,7 @@ const total = computed(() => {
                         <select
                             id="resident_id"
                             v-model="form.resident_id"
-                            class="mt-1 block w-full border-gray-300 rounded-md"
+                            class="clay-input mt-1"
                             :disabled="fieldsLocked"
                         >
                             <option value="">Select resident...</option>
@@ -485,12 +488,10 @@ const total = computed(() => {
                             <div
                                 v-for="(item, index) in editableItems"
                                 :key="index"
-                                class="flex items-start gap-2"
+                                class="flex items-center gap-2"
                             >
                                 <!-- Item type tag -->
-                                <span
-                                    class="inline-flex items-center px-2 py-2 rounded-md text-xs font-medium bg-gray-100 text-gray-700 min-w-[80px] justify-center"
-                                >
+                                <span class="clay-badge clay-badge-info text-md min-w-[80px] justify-center">
                                     {{
                                         item.item_type === "amenity"
                                             ? (
@@ -509,7 +510,7 @@ const total = computed(() => {
                                             ? 'e.g. Cooler, WiFi'
                                             : 'Charge name'
                                     "
-                                    class="flex-1 min-w-0 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm"
+                                    class="clay-input flex-1 min-w-0 text-sm"
                                     :disabled="amountLocked"
                                 />
 
@@ -519,7 +520,7 @@ const total = computed(() => {
                                     type="text"
                                     v-model="item.amenity_type"
                                     placeholder="cooler"
-                                    class="w-24 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm"
+                                    class="clay-input w-24 text-sm"
                                     :disabled="amountLocked"
                                 />
 
@@ -529,7 +530,7 @@ const total = computed(() => {
                                     step="0.01"
                                     min="0"
                                     v-model.number="item.amount"
-                                    class="w-32 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm text-right"
+                                    class="clay-input w-32 text-sm text-right"
                                     :disabled="amountLocked"
                                 />
 
@@ -541,7 +542,7 @@ const total = computed(() => {
                                     "
                                     type="button"
                                     @click="removeItem(index)"
-                                    class="p-2 text-red-600 hover:bg-red-50 rounded"
+                                    class="clay-btn-ghost p-2 text-red-600"
                                     title="Remove item"
                                 >
                                     <Trash2 class="w-4 h-4" />
@@ -556,7 +557,7 @@ const total = computed(() => {
                         >
                             <select
                                 v-model="newItemType"
-                                class="rounded-md border-gray-300 text-sm"
+                                class="clay-input text-sm"
                             >
                                 <option
                                     v-for="opt in itemTypeOptions"
@@ -569,7 +570,7 @@ const total = computed(() => {
                             <button
                                 type="button"
                                 @click="addItem"
-                                class="inline-flex items-center gap-1 px-3 py-2 text-sm rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200"
+                                class="clay-btn-secondary inline-flex items-center gap-1 px-3 py-2 text-sm"
                             >
                                 <Plus class="w-4 h-4" /> Add
                             </button>
