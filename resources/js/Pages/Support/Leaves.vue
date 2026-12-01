@@ -383,28 +383,11 @@ const destroy = (l) => {
             </form>
         </Modal>
 
-        <Modal :show="viewOpen" @close="closeView">
-            <div v-if="selectedLeave" class="p-6 max-h-[85vh] overflow-y-auto">
-                <!-- Header -->
-                <div class="flex items-start justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-xl font-semibold text-clay-900">
-                            Leave Request Details
-                        </h2>
-
-                        <p class="mt-1 text-sm text-gray-500">
-                            Request #{{ selectedLeave.id }}
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="h-9 w-9 rounded-clay-lg hover:bg-clay-100 flex items-center justify-center"
-                        @click="closeView"
-                    >
-                        <X class="h-5 w-5 text-gray-500" />
-                    </button>
-                </div>
+        <Modal :show="viewOpen" @close="closeView" title="Leave Request Details">
+            <div v-if="selectedLeave" class="p-2 max-h-[85vh] overflow-y-auto">
+                <p class="my-1 text-sm text-gray-500">
+                    Request #{{ selectedLeave.id }}
+                </p>
 
                 <!-- Resident / Final Status -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

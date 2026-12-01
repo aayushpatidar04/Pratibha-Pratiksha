@@ -116,7 +116,21 @@ const openHistory = (complaint) => {
 <template>
     <Head title="Complaints" />
     <AuthenticatedLayout>
-        <template #header>Student Support / Complaints</template>
+        <template #header>
+            <div class="flex items-center gap-3">
+                <div>
+                    <h1
+                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                    >
+                        <MessageSquareWarning class="h-6 w-6 text-brand-blue-600" />
+                        Complaints
+                    </h1>
+                    <p class="text-sm text-gray-700 mt-0.5">
+                        Track and resolve resident complaints
+                    </p>
+                </div>
+            </div>
+        </template>
 
         <div class="space-y-5">
             <div
@@ -139,33 +153,25 @@ const openHistory = (complaint) => {
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
-                >
+                <div class="clay-card p-3 text-center">
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.open }}
                     </p>
                     <p class="text-xs text-gray-600">Open</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
-                >
+                <div class="clay-card p-3 text-center">
                     <p class="text-lg font-bold text-brand-blue-600">
                         {{ stats.inProgress }}
                     </p>
                     <p class="text-xs text-gray-600">In Progress</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
-                >
+                <div class="clay-card p-3 text-center">
                     <p class="text-lg font-bold text-green-600">
                         {{ stats.resolved }}
                     </p>
                     <p class="text-xs text-gray-600">Resolved</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
-                >
+                <div class="clay-card p-3 text-center">
                     <p class="text-lg font-bold text-red-600">
                         {{ stats.urgent }}
                     </p>
@@ -177,7 +183,7 @@ const openHistory = (complaint) => {
                 <select
                     v-model="filters.status"
                     @change="applyFilters"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="clay-input text-sm"
                 >
                     <option value="all">All Status</option>
                     <option value="open">Open</option>
@@ -189,7 +195,7 @@ const openHistory = (complaint) => {
                 <select
                     v-model="filters.priority"
                     @change="applyFilters"
-                    class="rounded-lg border-gray-300 text-sm"
+                    class="clay-input text-sm"
                 >
                     <option value="all">All Priorities</option>
                     <option value="low">Low</option>
@@ -199,11 +205,9 @@ const openHistory = (complaint) => {
                 </select>
             </div>
 
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
-            >
+            <div class="clay-card overflow-hidden">
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-gray-700 text-xs uppercase clay-border-b">
                         <tr>
                             <th class="text-left px-4 py-3">Complaint</th>
                             <th class="text-left px-4 py-3">Resident</th>
@@ -212,7 +216,7 @@ const openHistory = (complaint) => {
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y clay-border">
                         <tr v-for="c in complaints.data" :key="c.id">
                             <td class="px-4 py-3">
                                 <p class="font-medium text-gray-900">
@@ -234,7 +238,7 @@ const openHistory = (complaint) => {
                             <td class="px-4 py-3">
                                 <button
                                     type="button"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-brand-blue-700"
+                                    class="clay-btn-ghost inline-flex items-center gap-2 px-3 py-2 text-xs font-medium"
                                     @click="openStatusUpdate(c)"
                                 >
                                     <span
@@ -264,7 +268,7 @@ const openHistory = (complaint) => {
                             <td class="px-4 py-3 text-right">
                                 <button
                                     type="button"
-                                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-blue-50"
+                                    class="h-8 w-8 inline-flex items-center justify-center"
                                     title="View update history"
                                     @click="openHistory(c)"
                                 >
@@ -272,10 +276,10 @@ const openHistory = (complaint) => {
                                 </button>
 
                                 <button
-                                    class="h-8 w-8 inline-flex items-center justify-center rounded-lg hover:bg-red-50"
+                                    class="h-8 w-8 inline-flex items-center justify-center text-red-500"
                                     @click="destroy(c)"
                                 >
-                                    <Trash2 class="h-3.5 w-3.5 text-red-500" />
+                                    <Trash2 class="h-3.5 w-3.5" />
                                 </button>
                             </td>
                         </tr>
@@ -291,7 +295,7 @@ const openHistory = (complaint) => {
                 </table>
                 <div
                     v-if="complaints.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 clay-border-t"
                 >
                     <template
                         v-for="link in complaints.links"
@@ -301,12 +305,7 @@ const openHistory = (complaint) => {
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
-                            :class="
-                                link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
-                            "
+                            class="clay-btn-ghost px-3 py-1 text-xs"
                         />
                         <span
                             v-else
@@ -325,7 +324,7 @@ const openHistory = (complaint) => {
                     <select
                         v-model="createForm.resident_id"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input text-sm"
                     >
                         <option value="" disabled>Select resident</option>
                         <option
@@ -342,7 +341,7 @@ const openHistory = (complaint) => {
                         <InputLabel value="Category *" />
                         <select
                             v-model="createForm.category"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input text-sm"
                         >
                             <option value="electrical">Electrical</option>
                             <option value="plumbing">Plumbing</option>
@@ -358,7 +357,7 @@ const openHistory = (complaint) => {
                         <InputLabel value="Priority *" />
                         <select
                             v-model="createForm.priority"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input text-sm"
                         >
                             <option value="low">Low</option>
                             <option value="medium">Medium</option>
@@ -378,13 +377,13 @@ const openHistory = (complaint) => {
                         v-model="createForm.description"
                         rows="3"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input"
                     ></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel
@@ -411,9 +410,7 @@ const openHistory = (complaint) => {
                     {{ reviewingComplaint.resident?.last_name }}
                 </p>
 
-                <div
-                    class="my-5 rounded-xl border border-gray-100 bg-gray-50 p-4"
-                >
+                <div class="my-5 clay-card p-4">
                     <div class="grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p class="text-xs text-gray-500">Category</p>
@@ -459,7 +456,7 @@ const openHistory = (complaint) => {
                         <select
                             v-model="reviewForm.status"
                             required
-                            class="mt-1 w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input mt-1"
                         >
                             <option value="open">Open</option>
 
@@ -495,7 +492,7 @@ const openHistory = (complaint) => {
                             v-model="reviewForm.resolution_notes"
                             rows="5"
                             maxlength="5000"
-                            class="mt-1 w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input mt-1"
                             :placeholder="
                                 reviewForm.status === 'resolved'
                                     ? 'Explain the work completed and how the problem was resolved...'
@@ -549,11 +546,11 @@ const openHistory = (complaint) => {
                 </div>
 
                 <div
-                    class="mt-6 flex justify-end gap-3 border-t border-gray-100 pt-4"
+                    class="mt-6 flex justify-end gap-3 clay-border-t pt-4"
                 >
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700"
+                        class="clay-btn-secondary"
                         @click="reviewOpen = false"
                     >
                         Cancel
@@ -580,7 +577,7 @@ const openHistory = (complaint) => {
                     <div
                         v-for="update in historyComplaint.updates"
                         :key="update.id"
-                        class="rounded-xl border border-gray-100 bg-gray-50 p-4"
+                        class="clay-card p-4"
                     >
                         <div
                             class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
@@ -627,7 +624,7 @@ const openHistory = (complaint) => {
                 <div class="mt-6 flex justify-end">
                     <button
                         type="button"
-                        class="rounded-lg border border-gray-300 px-4 py-2 text-sm"
+                        class="clay-btn-secondary"
                         @click="historyOpen = false"
                     >
                         Close
