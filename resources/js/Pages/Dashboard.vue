@@ -1,6 +1,6 @@
 <script setup>
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import { Head, usePage } from "@inertiajs/vue3";
+import { Head, usePage, router } from "@inertiajs/vue3";
 
 import { ref, onMounted, onBeforeUnmount } from "vue";
 
@@ -267,6 +267,7 @@ const cards = [
         sub: () => `${props.stats.buildings.active} active`,
         icon: Building2,
         color: "blue",
+        route: "buildings.index",
     },
     {
         label: "Active Residents",
@@ -274,6 +275,8 @@ const cards = [
         sub: () => `${props.stats.residents.total} total`,
         icon: Users,
         color: "green",
+        route: "residents.index",
+        filter: { status: "active" },
     },
     {
         label: "Occupancy Rate",
@@ -281,6 +284,7 @@ const cards = [
         sub: () => "of total capacity",
         icon: TrendingUp,
         color: "amber",
+        route: "analytics.index",
     },
     {
         label: "Vacant Beds",
@@ -288,22 +292,26 @@ const cards = [
         sub: () => `of ${props.stats.beds.total} total`,
         icon: BedDouble,
         color: "green",
+        route: "rooms.index",
+        filter: { vacancy: "true" },
     },
-    {
-        label: "Fee Collection",
-        value: () =>
-            "₹" +
-            Number(props.stats.fees.paidAmount || 0).toLocaleString("en-IN"),
-        sub: () => `${props.stats.fees.pending} pending invoices`,
-        icon: Wallet,
-        color: "blue",
-    },
+    // {
+    //     label: "Fee Collection",
+    //     value: () =>
+    //         "₹" +
+    //         Number(props.stats.fees.paidAmount || 0).toLocaleString("en-IN"),
+    //     sub: () => `${props.stats.fees.pending} pending invoices`,
+    //     icon: Wallet,
+    //     color: "blue",
+    // },
     {
         label: "Open Complaints",
         value: () => pendingComplaintsCount.value,
         sub: () => `${props.stats.complaints.resolved} resolved`,
         icon: MessageSquareWarning,
         color: "red",
+        route: "complaints.index",
+        filter: { status: "open" },
     },
     {
         label: "Pending Leaves",
@@ -311,6 +319,8 @@ const cards = [
         sub: () => `${props.stats.leaves.approved} approved`,
         icon: CalendarDays,
         color: "purple",
+        route: "leaves.index",
+        filter: { final_status: "parent_approval_pending" },
     },
     {
         label: "Pending Checkouts",
@@ -318,6 +328,8 @@ const cards = [
         sub: () => `${props.stats.checkouts.readyForExit} ready for exit`,
         icon: LogOut,
         color: "amber",
+        route: "checkout-requests.index",
+        filter: { status: "pending" },
     },
     {
         label: "Room Changes",
@@ -325,6 +337,8 @@ const cards = [
         sub: () => `${props.stats.roomChanges.approved} approved`,
         icon: ClipboardList,
         color: "indigo",
+        route: "room-change-requests.index",
+        filter: { status: "pending" },
     },
     {
         label: "Active Notices",
@@ -335,6 +349,8 @@ const cards = [
                 : "no ack required",
         icon: Inbox,
         color: "blue",
+        route: "notices.index",
+        filter: { status: "published" },
     },
     {
         label: "Emergency Alerts",
@@ -345,6 +361,8 @@ const cards = [
                 : "all clear",
         icon: Siren,
         color: "red",
+        route: "emergency.index",
+        filter: { status: "active" },
     },
     {
         label: "Applications",
@@ -352,6 +370,8 @@ const cards = [
         sub: () => `${props.stats.applications.approved} approved`,
         icon: UserCheck,
         color: "teal",
+        route: "admin.registrations.index",
+        filter: { status: "pending" },
     },
 ];
 
@@ -366,6 +386,17 @@ const colorClasses = {
 };
 
 const maxTrend = () => Math.max(...props.occupancyTrend.map((m) => m.total), 1);
+
+// Navigation functions for stat cards
+const navigateTo = (url) => {
+    router.visit(url);
+};
+
+const navigateWithFilter = (baseRoute, params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    const url = route(baseRoute) + (query ? `?${query}` : '');
+    router.visit(url);
+};
 
 const statusColors = {
     open: "clay-badge-red",
@@ -448,8 +479,9 @@ const activityColor = (color) => {
                 <div
                     v-for="card in cards"
                     :key="card.label"
-                    class="clay-card-brand p-4 relative overflow-hidden"
+                    class="clay-card-brand p-4 relative overflow-hidden cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200"
                     :class="colorClasses[card.color].border"
+                    @click="card.filter ? navigateWithFilter(card.route, card.filter) : navigateTo(route(card.route))"
                 >
                     <div class="absolute inset-0 bg-gradient-to-br from-transparent via-white/50 to-transparent" />
                     <div class="relative flex items-start justify-between">
@@ -462,14 +494,21 @@ const activityColor = (color) => {
                             <component :is="card.icon" class="h-4.5 w-4.5" />
                         </div>
                     </div>
+                    <!-- Click indicator -->
+                    <div class="absolute bottom-0 right-0 opacity-0 hover:opacity-100 transition-opacity duration-200 p-2">
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
+                    </div>
                 </div>
             </div>
 
             <!-- Row 1: Occupancy Trend + Session Billing -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 <!-- Occupancy Trend -->
-                <div class="lg:col-span-2 clay-card-brand p-5 border-brand-blue-200">
-                    <h2 class="text-sm font-semibold text-clay-900 mb-4">Occupancy Trend</h2>
+                <div class="lg:col-span-2 clay-card-brand p-5 border-brand-blue-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateTo(route('analytics.index'))">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-clay-900">Occupancy Trend</h2>
+                        <ChevronRight class="w-4 h-4 text-clay-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </div>
                     <div class="flex items-end gap-2 h-40">
                         <div
                             v-for="m in occupancyTrend"
@@ -491,10 +530,13 @@ const activityColor = (color) => {
                 </div>
 
                 <!-- Session-wise Billing -->
-                <div class="clay-card-brand p-5 border-brand-green-200">
+                <div class="clay-card-brand p-5 border-brand-green-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateTo(route('billing.index'))">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900">Collection</h2>
-                        <span class="text-xs font-medium text-brand-green-700 clay-badge-green">{{ sessionBilling?.collectionRate ?? 0 }}%</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium text-brand-green-700 clay-badge-green">{{ sessionBilling?.collectionRate ?? 0 }}%</span>
+                            <ChevronRight class="w-4 h-4 text-clay-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </div>
                     </div>
 
                     <!-- Donut Chart -->
@@ -540,15 +582,13 @@ const activityColor = (color) => {
             <!-- Row 2: Complaints + Checkout Requests -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <!-- Open Complaints -->
-                <div class="clay-card-brand p-5 border-red-200">
+                <div class="clay-card-brand p-5 border-red-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('complaints.index', { status: 'open' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <AlertTriangle class="w-4 h-4 text-red-500" />
                             Open Complaints
                         </h2>
-                        <a href="support/complaints" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -583,15 +623,13 @@ const activityColor = (color) => {
                 </div>
 
                 <!-- Checkout Requests -->
-                <div class="clay-card-brand p-5 border-amber-200">
+                <div class="clay-card-brand p-5 border-amber-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('checkout-requests.index', { status: 'pending' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <LogOut class="w-4 h-4 text-amber-500" />
                             Checkout Requests
                         </h2>
-                        <a :href="route('checkout-requests.index')" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -629,15 +667,13 @@ const activityColor = (color) => {
             <!-- Row 3: Leaves + Room Changes + Notices -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <!-- Leave Requests -->
-                <div class="clay-card-brand p-5 border-purple-200">
+                <div class="clay-card-brand p-5 border-purple-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('leaves.index', { final_status: 'parent_approval_pending' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <CalendarDays class="w-4 h-4 text-purple-500" />
                             Leave Requests
                         </h2>
-                        <a :href="route('leaves.index')" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -675,15 +711,13 @@ const activityColor = (color) => {
                 </div>
 
                 <!-- Room Change Requests -->
-                <div class="clay-card-brand p-5 border-indigo-200">
+                <div class="clay-card-brand p-5 border-indigo-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('room-change-requests.index', { status: 'pending' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <ClipboardList class="w-4 h-4 text-indigo-500" />
                             Room Change Requests
                         </h2>
-                        <a :href="route('room-change-requests.index')" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -716,15 +750,13 @@ const activityColor = (color) => {
                 </div>
 
                 <!-- Notices -->
-                <div class="clay-card-brand p-5 border-brand-blue-200">
+                <div class="clay-card-brand p-5 border-brand-blue-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('notices.index', { status: 'published' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <Inbox class="w-4 h-4 text-brand-blue-500" />
                             Published Notices
                         </h2>
-                        <a href="notices" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -760,15 +792,13 @@ const activityColor = (color) => {
                 </div>
 
                 <!-- Emergency Alerts -->
-                <div class="clay-card-brand p-5 border-red-200">
+                <div class="clay-card-brand p-5 border-red-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('emergency.index', { status: 'active' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <Siren class="w-4 h-4 text-red-500" />
                             Emergency Alerts
                         </h2>
-                        <a href="support/emergency" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -800,15 +830,13 @@ const activityColor = (color) => {
                 </div>
 
                 <!-- Registration Applications -->
-                <div class="clay-card-brand p-5 border-teal-200">
+                <div class="clay-card-brand p-5 border-teal-200 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200" @click="navigateWithFilter('admin.registrations.index', { status: 'pending' })">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                             <UserCheck class="w-4 h-4 text-teal-500" />
                             Applications
                         </h2>
-                        <a href="registrations" class="text-xs text-brand-blue-600 hover:text-brand-blue-700 flex items-center gap-0.5 transition-colors">
-                            See All <ChevronRight class="w-3 h-3" />
-                        </a>
+                        <ChevronRight class="w-4 h-4 text-clay-400" />
                     </div>
                     <div class="space-y-3">
                         <div
@@ -863,7 +891,7 @@ const activityColor = (color) => {
             </div>
 
             <!-- Row 5: MIS Reports -->
-            <div class="clay-card-brand p-5 border-clay-200">
+            <!-- <div class="clay-card-brand p-5 border-clay-200">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm font-semibold text-clay-900 flex items-center gap-2">
                         <FileText class="w-4 h-4 text-brand-blue-500" />
@@ -896,7 +924,7 @@ const activityColor = (color) => {
                     </div>
                     <div v-if="!misReports?.length" class="text-sm text-clay-600 text-center py-4 clay-empty">No reports available</div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </AuthenticatedLayout>
 </template>
