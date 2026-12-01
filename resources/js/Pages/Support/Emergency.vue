@@ -35,7 +35,22 @@ const resolve = (a) =>
 <template>
     <Head title="Emergency Alerts" />
     <AuthenticatedLayout>
-        <template #header>Student Support / Emergency Alerts</template>
+        <template #header>
+            <div class="flex items-center gap-3">
+                <div>
+                    <h1
+                        class="text-2xl font-bold text-gray-900 flex items-center gap-2"
+                    >
+                        <AlertTriangle class="h-6 w-6 text-red-600" /> Emergency
+                        Alerts
+                    </h1>
+                    <p class="text-sm text-gray-700 mt-0.5">
+                        Respond quickly to active emergencies raised by
+                        residents
+                    </p>
+                </div>
+            </div>
+        </template>
 
         <div class="space-y-5">
             <div
@@ -59,25 +74,19 @@ const resolve = (a) =>
             </div>
 
             <div class="grid grid-cols-3 gap-3">
-                <div
-                    class="bg-white rounded-xl border border-red-100 p-3 text-center"
-                >
+                <div class="clay-card clay-border-error p-3 text-center">
                     <p class="text-lg font-bold text-red-600">
                         {{ stats.active }}
                     </p>
                     <p class="text-xs text-gray-600">Active</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
-                >
+                <div class="clay-card clay-border-warning p-3 text-center">
                     <p class="text-lg font-bold text-amber-600">
                         {{ stats.escalated }}
                     </p>
                     <p class="text-xs text-gray-600">Escalated</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-3 text-center"
-                >
+                <div class="clay-card clay-border-success p-3 text-center">
                     <p class="text-lg font-bold text-green-600">
                         {{ stats.resolved }}
                     </p>
@@ -85,11 +94,9 @@ const resolve = (a) =>
                 </div>
             </div>
 
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
-            >
+            <div class="clay-card overflow-hidden">
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-gray-700 text-xs uppercase clay-border-b">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
                             <th class="text-left px-4 py-3">Category</th>
@@ -98,7 +105,7 @@ const resolve = (a) =>
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y clay-border">
                         <tr
                             v-for="a in alerts.data"
                             :key="a.id"
@@ -122,7 +129,7 @@ const resolve = (a) =>
                             <td class="px-4 py-3 text-right">
                                 <button
                                     v-if="a.status === 'active'"
-                                    class="text-xs font-medium text-green-600 hover:underline inline-flex items-center gap-1"
+                                    class="clay-btn-success inline-flex items-center gap-1 text-xs font-medium"
                                     @click="resolve(a)"
                                 >
                                     <CheckCircle2 class="h-3.5 w-3.5" /> Mark
@@ -142,19 +149,14 @@ const resolve = (a) =>
                 </table>
                 <div
                     v-if="alerts.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 clay-border-t"
                 >
                     <template v-for="link in alerts.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
-                            :class="
-                                link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
-                            "
+                            class="clay-btn-ghost px-3 py-1 text-xs"
                         />
                         <span
                             v-else
@@ -173,7 +175,7 @@ const resolve = (a) =>
                     <select
                         v-model="createForm.resident_id"
                         required
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input text-sm"
                     >
                         <option value="" disabled>Select resident</option>
                         <option
@@ -189,7 +191,7 @@ const resolve = (a) =>
                     <InputLabel value="Category *" />
                     <select
                         v-model="createForm.category"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input text-sm"
                     >
                         <option value="medical">Medical</option>
                         <option value="fire">Fire</option>
@@ -218,13 +220,13 @@ const resolve = (a) =>
                     <InputLabel value="Description" /><textarea
                         v-model="createForm.description"
                         rows="3"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input"
                     ></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
-                        class="px-4 py-2 text-sm rounded-lg border border-gray-300"
+                        class="clay-btn-secondary"
                         @click="createOpen = false"
                     >
                         Cancel
