@@ -44,7 +44,8 @@ const formatCurrency = (amount) => {
             <div class="flex items-center gap-3">
                 <Link
                     :href="route('billing.index')"
-                    class="p-2 rounded-lg hover:bg-gray-100 text-gray-700"
+                    class="clay-btn-ghost p-2 rounded-lg"
+                    aria-label="Back to billing"
                 >
                     <ArrowLeft class="h-5 w-5" />
                 </Link>
@@ -64,33 +65,25 @@ const formatCurrency = (amount) => {
         <div class="space-y-6">
             <!-- Summary Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-4 text-center"
-                >
+                <div class="clay-card p-4 text-center">
                     <p class="text-lg font-bold">
                         {{ formatCurrency(summary.totalBilled) }}
                     </p>
                     <p class="text-xs text-gray-600">Total Billed</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-4 text-center"
-                >
+                <div class="clay-card p-4 text-center">
                     <p class="text-lg font-bold text-green-600">
                         {{ formatCurrency(summary.totalPaid) }}
                     </p>
                     <p class="text-xs text-gray-600">Total Paid</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-4 text-center"
-                >
+                <div class="clay-card p-4 text-center">
                     <p class="text-lg font-bold text-purple-600">
                         {{ formatCurrency(summary.totalLateFees) }}
                     </p>
                     <p class="text-xs text-gray-600">Late Fees</p>
                 </div>
-                <div
-                    class="bg-white rounded-xl border border-gray-100 p-4 text-center"
-                >
+                <div class="clay-card p-4 text-center">
                     <p class="text-lg font-bold text-amber-600">
                         {{ summary.pendingInvoices }}
                     </p>
@@ -99,9 +92,7 @@ const formatCurrency = (amount) => {
             </div>
 
             <!-- All Payments -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-            >
+            <div class="clay-card p-5">
                 <h2
                     class="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2"
                 >
@@ -111,7 +102,7 @@ const formatCurrency = (amount) => {
                     <div
                         v-for="payment in payments"
                         :key="payment.id"
-                        class="flex items-center justify-between p-3 rounded-lg bg-gray-50"
+                        class="clay-card p-3 flex items-center justify-between"
                     >
                         <div>
                             <p class="text-sm font-medium text-gray-900">
@@ -156,7 +147,7 @@ const formatCurrency = (amount) => {
                                     :key="proof.id"
                                     :href="`/storage/${proof.file_path}`"
                                     target="_blank"
-                                    class="p-1.5 rounded bg-white border hover:bg-gray-50"
+                                    class="clay-btn-ghost p-1.5"
                                     title="View Proof"
                                 >
                                     <Receipt class="h-3 w-3 text-gray-700" />
@@ -174,16 +165,14 @@ const formatCurrency = (amount) => {
             </div>
 
             <!-- Invoice History -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
-            >
+            <div class="clay-card overflow-hidden">
                 <h2
-                    class="text-sm font-semibold text-gray-900 p-4 border-b flex items-center gap-2"
+                    class="text-sm font-semibold text-gray-900 p-4 clay-border-b flex items-center gap-2"
                 >
                     <Receipt class="h-4 w-4 text-brand-blue-600" /> Invoice History
                 </h2>
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
+                    <thead class="bg-clay-50 text-gray-700 text-xs uppercase clay-border-b">
                         <tr>
                             <th class="text-left px-4 py-3">Invoice</th>
                             <th class="text-left px-4 py-3">Period</th>
@@ -194,7 +183,7 @@ const formatCurrency = (amount) => {
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y clay-border">
                         <tr v-for="inv in invoices.data" :key="inv.id">
                             <td class="px-4 py-3 font-medium text-gray-900">
                                 {{ inv.invoice_number }}
@@ -265,19 +254,14 @@ const formatCurrency = (amount) => {
                 </table>
                 <div
                     v-if="invoices.links?.length > 3"
-                    class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"
+                    class="flex items-center justify-center gap-1 py-3 clay-border-t"
                 >
                     <template v-for="link in invoices.links" :key="link.label">
                         <Link
                             v-if="link.url"
                             :href="link.url"
                             v-html="link.label"
-                            class="px-3 py-1 text-xs rounded-lg"
-                            :class="
-                                link.active
-                                    ? 'bg-blue-600 text-white'
-                                    : 'text-gray-600 hover:bg-gray-100'
-                            "
+                            class="clay-btn-ghost px-3 py-1 text-xs"
                         />
                         <span
                             v-else
