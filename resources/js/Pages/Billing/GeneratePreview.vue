@@ -101,7 +101,8 @@ const formatCurrency = (amount) => {
             <div class="flex items-center gap-3">
                 <Link
                     :href="route('billing.config.index')"
-                    class="p-2 rounded-lg hover:bg-gray-100 text-gray-700"
+                    class="clay-btn-ghost p-2 rounded-lg"
+                    aria-label="Back to billing config"
                 >
                     <ArrowLeft class="h-5 w-5" />
                 </Link>
@@ -118,9 +119,7 @@ const formatCurrency = (amount) => {
 
         <div class="space-y-5">
             <!-- Config Summary -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-5"
-            >
+            <div class="clay-card p-5">
                 <h3
                     class="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2"
                 >
@@ -129,38 +128,38 @@ const formatCurrency = (amount) => {
                 <div class="flex flex-wrap gap-2">
                     <span
                         v-if="config.rent_enabled"
-                        class="px-2 py-1 bg-blue-50 text-brand-blue-700 text-xs rounded-full"
-                        >Rent</span
+                        class="clay-badge clay-badge-info px-2 py-1 text-xs"
+                    >Rent</span
                     >
                     <span
                         v-if="config.mess_enabled"
-                        class="px-2 py-1 bg-green-50 text-green-700 text-xs rounded-full"
-                        >Mess</span
+                        class="clay-badge clay-badge-green px-2 py-1 text-xs"
+                    >Mess</span
                     >
                     <span
                         v-if="config.cooler_enabled"
-                        class="px-2 py-1 bg-cyan-50 text-cyan-700 text-xs rounded-full"
-                        >Cooler</span
+                        class="clay-badge clay-badge-info px-2 py-1 text-xs"
+                    >Cooler</span
                     >
                     <span
                         v-if="config.laundry_enabled"
-                        class="px-2 py-1 bg-purple-50 text-purple-700 text-xs rounded-full"
-                        >Laundry</span
+                        class="clay-badge clay-badge-amber px-2 py-1 text-xs"
+                    >Laundry</span
                     >
                     <span
                         v-if="config.wifi_enabled"
-                        class="px-2 py-1 bg-indigo-50 text-indigo-700 text-xs rounded-full"
-                        >WiFi</span
+                        class="clay-badge clay-badge-info px-2 py-1 text-xs"
+                    >WiFi</span
                     >
                     <span
                         v-if="config.gym_enabled"
-                        class="px-2 py-1 bg-pink-50 text-pink-700 text-xs rounded-full"
-                        >Gym</span
+                        class="clay-badge clay-badge-amber px-2 py-1 text-xs"
+                    >Gym</span
                     >
                     <span
                         v-if="config.parking_enabled"
-                        class="px-2 py-1 bg-gray-50 text-gray-700 text-xs rounded-full"
-                        >Parking</span
+                        class="clay-badge clay-badge-red px-2 py-1 text-xs"
+                    >Parking</span
                     >
                 </div>
                 <p
@@ -172,9 +171,7 @@ const formatCurrency = (amount) => {
             </div>
 
             <!-- Select All -->
-            <div
-                class="flex items-center justify-between bg-white rounded-xl border border-gray-100 shadow-sm p-4"
-            >
+            <div class="clay-card p-4 flex items-center justify-between">
                 <label class="flex items-center gap-2 cursor-pointer">
                     <Checkbox
                         :checked="selectAll"
@@ -192,9 +189,7 @@ const formatCurrency = (amount) => {
             </div>
 
             <!-- Resident Search -->
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-4"
-            >
+            <div class="clay-card p-4">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h3 class="text-sm font-semibold text-gray-900">
@@ -215,7 +210,7 @@ const formatCurrency = (amount) => {
                             v-model="search"
                             type="text"
                             placeholder="Search residents..."
-                            class="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-9 pr-9 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+                            class="clay-input pl-9 pr-9"
                         />
 
                         <button
@@ -256,7 +251,7 @@ const formatCurrency = (amount) => {
                 <div
                     v-for="p in filteredPreview"
                     :key="p.resident_id"
-                    class="bg-white rounded-xl border border-gray-100 shadow-sm p-4"
+                    class="clay-card p-4"
                     :class="{ 'opacity-50': p.skip }"
                 >
                     <div class="flex items-start gap-3">
@@ -289,7 +284,7 @@ const formatCurrency = (amount) => {
                                 >
                                 <span
                                     v-if="p.has_override"
-                                    class="px-1.5 py-0.5 bg-purple-50 text-purple-700 text-[10px] rounded-full font-medium"
+                                    class="clay-badge clay-badge-amber px-1.5 py-0.5 text-[10px]"
                                 >
                                     Custom
                                 </span>
@@ -306,8 +301,8 @@ const formatCurrency = (amount) => {
                                     class="text-xs px-2 py-1 rounded-lg"
                                     :class="
                                         item.is_custom
-                                            ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                                            : 'bg-gray-50 text-gray-600'
+                                            ? 'clay-badge clay-badge-amber'
+                                            : 'clay-badge clay-badge-green'
                                     "
                                 >
                                     {{ item.label }}:
@@ -327,7 +322,7 @@ const formatCurrency = (amount) => {
 
                 <div
                     v-if="filteredPreview.length === 0"
-                    class="rounded-xl border border-dashed border-gray-200 bg-white p-8 text-center"
+                    class="clay-border-dashed rounded-xl bg-clay-50 p-8 text-center"
                 >
                     <Search
                         class="mx-auto h-8 w-8 text-gray-300"
