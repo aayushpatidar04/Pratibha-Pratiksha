@@ -63,7 +63,8 @@ const submit = () => form.post(route("billing.config.store"));
             <div class="flex items-center gap-3">
                 <Link
                     :href="route('billing.config.index')"
-                    class="p-2 rounded-lg hover:bg-gray-100 text-gray-700"
+                    class="clay-btn-ghost p-2 rounded-lg"
+                    aria-label="Back to billing config"
                 >
                     <ArrowLeft class="h-5 w-5" />
                 </Link>
@@ -79,9 +80,7 @@ const submit = () => form.post(route("billing.config.store"));
         </template>
 
         <form @submit.prevent="submit" class="max-w-2xl space-y-6">
-            <div
-                class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-5"
-            >
+            <div class="clay-card p-6 space-y-5">
                 <!-- Month & Year -->
                 <div class="grid grid-cols-2 gap-4">
                     <div>
@@ -98,7 +97,7 @@ const submit = () => form.post(route("billing.config.store"));
                         <InputLabel value="Month *" />
                         <select
                             v-model="form.month"
-                            class="w-full rounded-lg border-gray-300 text-sm"
+                            class="clay-input"
                             required
                         >
                             <option v-for="m in 12" :key="m" :value="m">
@@ -149,11 +148,11 @@ const submit = () => form.post(route("billing.config.store"));
                     <InputLabel value="Included Amenities" />
                     <div class="grid grid-cols-2 gap-3 mt-2">
                         <label
-                            class="flex items-center gap-2 p-3 rounded-lg border cursor-pointer transition-colors"
+                            class="flex items-center gap-2 p-3 rounded-lg clay-border cursor-pointer transition-colors"
                             :class="
                                 form.rent_enabled
-                                    ? 'border-blue-300 bg-blue-50'
-                                    : 'border-gray-200 hover:border-gray-300'
+                                    ? 'clay-border-primary bg-clay-50'
+                                    : 'hover:clay-border-primary'
                             "
                         >
                             <input
@@ -165,11 +164,11 @@ const submit = () => form.post(route("billing.config.store"));
                         </label>
                         <div>
                             <label
-                                class="flex items-center gap-2 p-3 rounded-lg border cursor-pointer transition-colors"
+                                class="flex items-center gap-2 p-3 rounded-lg clay-border cursor-pointer transition-colors"
                                 :class="
                                     form.mess_enabled
-                                        ? 'border-green-300 bg-green-50'
-                                        : 'border-gray-200 hover:border-gray-300'
+                                        ? 'clay-border-success bg-green-50'
+                                        : 'hover:clay-border-primary'
                                 "
                             >
                                 <input
@@ -197,11 +196,11 @@ const submit = () => form.post(route("billing.config.store"));
                         </div>
                         <div>
                             <label
-                                class="flex items-center gap-2 p-3 rounded-lg border cursor-pointer transition-colors"
+                                class="flex items-center gap-2 p-3 rounded-lg clay-border cursor-pointer transition-colors"
                                 :class="
                                     form.cooler_enabled
-                                        ? 'border-cyan-300 bg-cyan-50'
-                                        : 'border-gray-200 hover:border-gray-300'
+                                        ? 'clay-border-info bg-cyan-50'
+                                        : 'hover:clay-border-primary'
                                 "
                             >
                                 <input
@@ -235,7 +234,7 @@ const submit = () => form.post(route("billing.config.store"));
                         <button
                             type="button"
                             @click="addCustomCharge"
-                            class="text-sm text-brand-blue-600 flex items-center gap-1 hover:text-brand-blue-700"
+                            class="clay-btn-secondary text-sm flex items-center gap-1"
                         >
                             <Plus class="h-4 w-4" /> Add Charge
                         </button>
@@ -259,7 +258,7 @@ const submit = () => form.post(route("billing.config.store"));
                         <button
                             type="button"
                             @click="removeCustomCharge(i)"
-                            class="p-2 text-red-600 hover:bg-red-50 rounded-lg mt-0.5"
+                            class="clay-btn-ghost p-2 text-red-600 mt-0.5"
                         >
                             <Trash2 class="h-4 w-4" />
                         </button>
@@ -273,7 +272,7 @@ const submit = () => form.post(route("billing.config.store"));
                 </div>
 
                 <!-- Late Fee -->
-                <div class="p-4 rounded-lg border border-gray-200 bg-gray-50">
+                <div class="clay-card p-4 border border-gray-200 bg-gray-50">
                     <label class="flex items-center gap-2 mb-3">
                         <input
                             type="checkbox"
@@ -304,7 +303,7 @@ const submit = () => form.post(route("billing.config.store"));
                     <textarea
                         v-model="form.notes"
                         rows="2"
-                        class="w-full rounded-lg border-gray-300 text-sm"
+                        class="clay-input"
                         placeholder="Any special instructions for this month..."
                     ></textarea>
                 </div>
@@ -313,7 +312,7 @@ const submit = () => form.post(route("billing.config.store"));
             <div class="flex justify-end gap-3">
                 <Link
                     :href="route('billing.config.index')"
-                    class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg border border-gray-300"
+                    class="clay-btn-secondary"
                 >
                     Cancel
                 </Link>
