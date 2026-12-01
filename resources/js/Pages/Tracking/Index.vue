@@ -63,7 +63,7 @@ const submit = () =>
                             class="px-3 py-2 rounded-clay-lg text-sm border flex items-center gap-1.5 clay-btn-secondary"
                             :class="
                                 form.log_type === 'entry'
-                                    ? 'bg-brand-green-600 text-white border-brand-green-600'
+                                    ? 'bg-brand-green-600 text-green-600 border-brand-green-600'
                                     : ''
                             "
                         >
@@ -75,7 +75,7 @@ const submit = () =>
                             class="px-3 py-2 rounded-clay-lg text-sm border flex items-center gap-1.5 clay-btn-secondary"
                             :class="
                                 form.log_type === 'exit'
-                                    ? 'bg-red-600 text-white border-red-600'
+                                    ? 'bg-red-600 text-red-600 border-red-600'
                                     : ''
                             "
                         >
