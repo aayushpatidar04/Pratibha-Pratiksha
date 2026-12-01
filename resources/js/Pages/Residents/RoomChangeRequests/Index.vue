@@ -73,6 +73,63 @@ const vacantBeds = computed(
 );
 const residentSearch = ref("");
 const showResidentDropdown = ref(false);
+let convertTimer = null;
+
+const convertToHindi = () => {
+    clearTimeout(convertTimer);
+
+    convertTimer = setTimeout(async () => {
+        const textToConvert = residentSearch.value;
+
+        if (!textToConvert || !textToConvert.trim()) return;
+
+        try {
+            // Split address by comma
+            const parts = textToConvert.split(",");
+
+            const convertedParts = await Promise.all(
+                parts.map(async (part) => {
+                    const trimmedPart = part.trim();
+
+                    // If the complete part is numeric, don't convert it
+                    if (/^\d+$/.test(trimmedPart)) {
+                        return trimmedPart;
+                    }
+
+                    // Otherwise convert the part to Hindi
+                    try {
+                        const response = await fetch(
+                            `https://inputtools.google.com/request?text=${encodeURIComponent(trimmedPart)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                        );
+
+                        const data = await response.json();
+
+                        if (
+                            data &&
+                            data[0] === "SUCCESS" &&
+                            data[1]?.[0]?.[1]?.[0]
+                        ) {
+                            return data[1][0][1][0];
+                        }
+                    } catch (error) {
+                        console.error(
+                            `Failed to transliterate "${trimmedPart}":`,
+                            error,
+                        );
+                    }
+
+                    // If API fails, keep original text
+                    return trimmedPart;
+                }),
+            );
+
+            // Join all parts back with comma + space
+            residentSearch.value = convertedParts.join(", ");
+        } catch (error) {
+            console.error("Transliteration failed:", error);
+        }
+    }, 500);
+};
 
 const filteredResidents = computed(() => {
     if (!residentSearch.value) return props.residents;
@@ -447,6 +504,7 @@ const submitReview = () => {
                                         placeholder="Search resident..."
                                         class="w-full pl-8 pr-3 py-1.5 rounded-md border-gray-300 text-xs"
                                         @click.stop
+                                        @input="convertToHindi"
                                     />
                                 </div>
                             </div>
