@@ -514,24 +514,24 @@ const activityColor = (color) => {
                             <span class="font-medium text-clay-900 text-right">{{ sessionBilling?.name ?? "-" }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-clay-700">Total Amount</span>
-                            <span class="font-semibold text-clay-900">{{ formatCurrency(sessionBilling?.totalAmount) }}</span>
+                            <span class="text-clay-700">Total Bills</span>
+                            <span class="font-semibold text-clay-900">{{ (sessionBilling?.totalBills ?? 0).toLocaleString() }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-clay-700">Total Paid</span>
-                            <span class="font-semibold text-brand-green-600">{{ formatCurrency(sessionBilling?.paidAmount) }}</span>
+                            <span class="text-clay-700">Paid Bills</span>
+                            <span class="font-semibold text-brand-green-600">{{ (sessionBilling?.paidBills ?? 0).toLocaleString() }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-clay-700">Total Pending</span>
-                            <span class="font-semibold text-red-600">{{ formatCurrency(sessionBilling?.pendingAmount) }}</span>
+                            <span class="text-clay-700">Pending Bills</span>
+                            <span class="font-semibold text-red-600">{{ (sessionBilling?.pendingBills ?? 0).toLocaleString() }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-clay-700">Total Refund</span>
-                            <span class="font-semibold text-clay-900">{{ formatCurrency(sessionBilling?.refundAmount) }}</span>
+                            <span class="text-clay-700">Refunded Bills</span>
+                            <span class="font-semibold text-clay-900">{{ (sessionBilling?.refundedBills ?? 0).toLocaleString() }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
                             <span class="text-clay-700">Bills Processed</span>
-                            <span class="font-semibold text-clay-900">{{ sessionBilling?.billsProcessed ?? 0 }}/{{ sessionBilling?.totalBills ?? 0 }}</span>
+                            <span class="font-semibold text-clay-900">{{ (sessionBilling?.billsProcessed ?? 0).toLocaleString() }}/{{ (sessionBilling?.totalBills ?? 0).toLocaleString() }}</span>
                         </div>
                     </div>
                 </div>

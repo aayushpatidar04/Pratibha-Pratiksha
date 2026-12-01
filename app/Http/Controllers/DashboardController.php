@@ -156,6 +156,9 @@ class DashboardController extends Controller
         $pendingAmount = max($totalAmount - $paidAmount, 0);
 
         $totalBills = (clone $sessionInvoices)->count();
+        $paidBills = (clone $sessionInvoices)->where('status', 'paid')->count();
+        $pendingBills = (clone $sessionInvoices)->whereIn('status', ['pending', 'partial'])->count();
+        $refundedBills = (clone $sessionInvoices)->where('refund_status', 'refunded')->count();
         $billsProcessed = (clone $sessionInvoices)
             ->whereIn('status', ['paid', 'partial'])
             ->count();
@@ -170,6 +173,9 @@ class DashboardController extends Controller
             'pendingAmount' => $pendingAmount,
             'refundAmount' => $refundAmount,
             'totalBills' => $totalBills,
+            'paidBills' => $paidBills,
+            'pendingBills' => $pendingBills,
+            'refundedBills' => $refundedBills,
             'billsProcessed' => $billsProcessed,
             'collectionRate' => $totalAmount > 0
                 ? round(($paidAmount / $totalAmount) * 100)
