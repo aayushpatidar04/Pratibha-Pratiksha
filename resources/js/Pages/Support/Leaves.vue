@@ -10,6 +10,7 @@ import Badge from "@/Components/Badge.vue";
 import { Head, useForm, router, Link } from "@inertiajs/vue3";
 import { ref, reactive } from "vue";
 import { CalendarDays, Plus, Check, X, Eye, Trash2 } from "lucide-vue-next";
+import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 const props = defineProps({
     leaves: Object,
@@ -303,22 +304,14 @@ const destroy = (l) => {
         <Modal :show="createOpen" @close="createOpen = false" title="New Leave Request">
             <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
-                    <InputLabel value="Resident *" />
-                    <select
+                    <ResidentSelect
                         v-model="createForm.resident_id"
-                        required
-                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
-                    >
-                        <option value="" disabled>Select resident</option>
-                        <option
-                            v-for="r in residents"
-                            :key="r.id"
-                            :value="r.id"
-                        >
-                            {{ r.first_name }} {{ r.last_name }}
-                        </option>
-                    </select>
-                    <InputError :message="createForm.errors.resident_id" class="mt-1" />
+                        :residents="residents"
+                        :required="true"
+                        label="Resident *"
+                        placeholder="Select resident"
+                        :error="createForm.errors.resident_id"
+                    />
                 </div>
                 <div>
                     <InputLabel value="Leave Type *" />

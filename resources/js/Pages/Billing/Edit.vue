@@ -16,6 +16,7 @@ import {
     Plus,
     Trash2,
 } from "lucide-vue-next";
+import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 const props = defineProps({
     invoice: { type: Object, required: true },
@@ -452,27 +453,13 @@ const total = computed(() => {
                     </div>
 
                     <div v-if="form.invoice_for === 'resident'">
-                        <InputLabel for="resident_id" value="Resident" />
-                        <select
-                            id="resident_id"
+                        <ResidentSelect
                             v-model="form.resident_id"
-                            class="clay-input mt-1"
+                            :residents="residents"
                             :disabled="fieldsLocked"
-                        >
-                            <option value="">Select resident...</option>
-                            <option
-                                v-for="r in residents"
-                                :key="r.id"
-                                :value="r.id"
-                            >
-                                {{ r.first_name }} {{ r.last_name }} ({{
-                                    r.resident_code
-                                }})
-                            </option>
-                        </select>
-                        <InputError
-                            :message="form.errors.resident_id"
-                            class="mt-1"
+                            :error="form.errors.resident_id"
+                            label="Resident"
+                            placeholder="Select resident..."
                         />
                     </div>
 

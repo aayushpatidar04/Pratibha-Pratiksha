@@ -8,6 +8,7 @@ import Badge from "@/Components/Badge.vue";
 import { Head, useForm, router, Link } from "@inertiajs/vue3";
 import { ref, reactive } from "vue";
 import { Bike, Plus, Trash2, Pencil } from "lucide-vue-next";
+import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 const props = defineProps({
     vehicles: Object,
@@ -208,23 +209,13 @@ const destroy = (v) => {
         <Modal :show="createOpen" @close="createOpen = false" title="Add Vehicle">
             <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
-                    <InputLabel value="Resident *" />
-                    <select
+                    <ResidentSelect
                         v-model="createForm.resident_id"
-                        required
-                        class="w-full rounded-clay-sm border-clay-200 text-sm clay-input"
-                    >
-                        <option value="" disabled>Select resident</option>
-                        <option
-                            v-for="r in residents"
-                            :key="r.id"
-                            :value="r.id"
-                        >
-                            {{ r.first_name }} {{ r.last_name }} ({{
-                                r.resident_code
-                            }})
-                        </option>
-                    </select>
+                        :residents="residents"
+                        :required="true"
+                        label="Resident *"
+                        placeholder="Select resident"
+                    />
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>

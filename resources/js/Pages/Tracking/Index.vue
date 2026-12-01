@@ -5,6 +5,7 @@ import PrimaryButton from "@/Components/PrimaryButton.vue";
 import Badge from "@/Components/Badge.vue";
 import { Head, useForm } from "@inertiajs/vue3";
 import { UserCheck, LogIn, LogOut } from "lucide-vue-next";
+import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 defineProps({ logs: Object, residents: Array });
 
@@ -38,23 +39,13 @@ const submit = () =>
                     class="flex flex-col sm:flex-row items-end gap-3"
                 >
                     <div class="flex-1 w-full">
-                        <InputLabel value="Resident" />
-                        <select
+                        <ResidentSelect
                             v-model="form.resident_id"
-                            required
-                            class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
-                        >
-                            <option value="" disabled>Select resident</option>
-                            <option
-                                v-for="r in residents"
-                                :key="r.id"
-                                :value="r.id"
-                            >
-                                {{ r.first_name }} {{ r.last_name }} ({{
-                                    r.resident_code
-                                }})
-                            </option>
-                        </select>
+                            :residents="residents"
+                            :required="true"
+                            label="Resident"
+                            placeholder="Select resident"
+                        />
                     </div>
                     <div class="flex gap-2">
                         <button

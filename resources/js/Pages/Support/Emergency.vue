@@ -8,6 +8,7 @@ import Badge from "@/Components/Badge.vue";
 import { Head, useForm, router, Link } from "@inertiajs/vue3";
 import { ref } from "vue";
 import { AlertTriangle, Plus, CheckCircle2 } from "lucide-vue-next";
+import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 const props = defineProps({ alerts: Object, stats: Object, residents: Array });
 
@@ -171,21 +172,13 @@ const resolve = (a) =>
         <Modal :show="createOpen" @close="createOpen = false" title="Raise Emergency Alert">
             <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
-                    <InputLabel value="Resident *" />
-                    <select
+                    <ResidentSelect
                         v-model="createForm.resident_id"
-                        required
-                        class="clay-input text-sm"
-                    >
-                        <option value="" disabled>Select resident</option>
-                        <option
-                            v-for="r in residents"
-                            :key="r.id"
-                            :value="r.id"
-                        >
-                            {{ r.first_name }} {{ r.last_name }}
-                        </option>
-                    </select>
+                        :residents="residents"
+                        :required="true"
+                        label="Resident *"
+                        placeholder="Select resident"
+                    />
                 </div>
                 <div>
                     <InputLabel value="Category *" />
