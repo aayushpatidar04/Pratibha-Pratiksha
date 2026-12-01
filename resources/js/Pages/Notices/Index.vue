@@ -748,7 +748,7 @@ const fileSize = (bytes) => {
 
                     <select
                         v-model="filters.status"
-                        class="rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input"
+                        class="w-auto rounded-xl border-clay-300 bg-white text-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 focus:ring-1 clay-input pr-8"
                         @change="applyFilters"
                     >
                         <option
@@ -994,16 +994,16 @@ const fileSize = (bytes) => {
                     >
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-secondary"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100"
                             title="View notice"
                             @click="openView(notice)"
                         >
-                            <Eye class="h-4 w-4" />
+                            <Eye class="h-4 w-4"/>
                         </button>
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-primary"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-blue-50 text-brand-blue-700 hover:bg-brand-blue-100"
                             title="Edit notice"
                             @click="openEdit(notice)"
                         >
@@ -1012,7 +1012,7 @@ const fileSize = (bytes) => {
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-danger"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-700 hover:bg-red-100"
                             title="Delete notice"
                             @click="destroyNotice(notice)"
                         >
@@ -2057,17 +2057,17 @@ const fileSize = (bytes) => {
                     />
 
                     <span
-                        class="text-xs font-semibold uppercase tracking-wider text-indigo-100"
+                        class="text-xs font-semibold uppercase tracking-wider text-brand-blue-600"
                     >
                         {{ viewingNotice.category_label }}
                     </span>
                 </div>
 
-                <h2 class="mt-2 text-2xl font-bold">
+                <h2 class="mt-1 text-2xl font-bold">
                     {{ viewingNotice.title }}
                 </h2>
 
-                <p class="mt-2 text-xs text-indigo-100">
+                <p class="mt-1 text-xs text-brand-blue-600">
                     Created by
                     {{ viewingNotice.created_by || "System" }}
                     ·
