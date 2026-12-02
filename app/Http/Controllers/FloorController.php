@@ -19,8 +19,24 @@ class FloorController extends Controller
             $query->where('building_id', $buildingId);
         }
 
+        $floors = $query->get()->map(function ($floor) {
+            // Calculate total_rooms from rooms table
+            $totalRooms = $floor->rooms()->count();
+
+            return [
+                'id' => $floor->id,
+                'building_id' => $floor->building_id,
+                'floor_number' => $floor->floor_number,
+                'name' => $floor->name,
+                'total_rooms' => $totalRooms,
+                'building' => $floor->building,
+                'created_at' => $floor->created_at,
+                'updated_at' => $floor->updated_at,
+            ];
+        });
+
         return Inertia::render('Infrastructure/Floors', [
-            'floors' => $query->get(),
+            'floors' => $floors,
             'buildings' => Building::orderBy('name')->get(['id', 'name', 'code']),
             'filters' => $request->only('building_id'),
         ]);
