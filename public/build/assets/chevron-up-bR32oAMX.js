@@ -1,1 +1,0 @@
-import{t as e}from"./createLucideIcon-CsF2PZv5.js";var t=e(`chevron-up`,[[`path`,{d:`m18 15-6-6-6 6`,key:`153udz`}]]);export{t};

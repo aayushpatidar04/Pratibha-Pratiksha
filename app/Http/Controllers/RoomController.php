@@ -22,7 +22,7 @@ class RoomController extends Controller
         $query = Room::with([
             'building',
             'floor',
-            'beds',
+            'beds.resident',
         ]);
 
         if ($search = $request->string('search')->toString()) {

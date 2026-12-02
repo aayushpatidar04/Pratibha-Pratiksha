@@ -44,9 +44,28 @@ const applyFilters = () => {
 
 const statusBadge = {
     available: "green",
-    occupied: "blue",
-    maintenance: "amber",
-    partially_occupied: "purple",
+    partially_occupied: "amber",
+    occupied: "red",
+    maintenance: "gray",
+};
+
+const statusColors = {
+    available: "text-brand-green-600",
+    partially_occupied: "text-amber-600",
+    occupied: "text-red-600",
+    maintenance: "text-clay-600",
+};
+
+const statusFilterColors = {
+    available: "bg-brand-green-100 text-brand-green-700 border-brand-green-200",
+    partially_occupied: "bg-amber-100 text-amber-700 border-amber-200",
+    occupied: "bg-red-100 text-red-700 border-red-200",
+    maintenance: "bg-clay-100 text-clay-700 border-clay-200",
+};
+
+const applyStatusFilter = (status) => {
+    filters.status = filters.status === status ? "all" : status;
+    applyFilters();
 };
 
 const createOpen = ref(false);
@@ -209,7 +228,9 @@ const openCreate = () => {
 
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div
-                    class="clay-card p-3 text-center"
+                    class="clay-card p-3 text-center cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                    :class="filters.status === 'all' ? 'ring-2 ring-brand-blue-500' : ''"
+                    @click="filters.status = 'all'; applyFilters()"
                 >
                     <p class="text-lg font-bold text-clay-900">
                         {{ stats.total }}
@@ -217,7 +238,9 @@ const openCreate = () => {
                     <p class="text-xs text-clay-600">Total Rooms</p>
                 </div>
                 <div
-                    class="clay-card p-3 text-center"
+                    class="clay-card p-3 text-center cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                    :class="filters.status === 'available' ? 'ring-2 ring-brand-green-500' : ''"
+                    @click="applyStatusFilter('available')"
                 >
                     <p class="text-lg font-bold text-brand-green-600">
                         {{ stats.available }}
@@ -225,25 +248,31 @@ const openCreate = () => {
                     <p class="text-xs text-clay-600">Available</p>
                 </div>
                 <div
-                    class="clay-card p-3 text-center"
+                    class="clay-card p-3 text-center cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                    :class="filters.status === 'occupied' ? 'ring-2 ring-red-500' : ''"
+                    @click="applyStatusFilter('occupied')"
                 >
-                    <p class="text-lg font-bold text-brand-blue-600">
+                    <p class="text-lg font-bold text-red-600">
                         {{ stats.occupied }}
                     </p>
                     <p class="text-xs text-clay-600">Occupied</p>
                 </div>
                 <div
-                    class="clay-card p-3 text-center"
+                    class="clay-card p-3 text-center cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                    :class="filters.status === 'partially_occupied' ? 'ring-2 ring-amber-500' : ''"
+                    @click="applyStatusFilter('partially_occupied')"
                 >
-                    <p class="text-lg font-bold text-purple-600">
+                    <p class="text-lg font-bold text-amber-600">
                         {{ stats.partiallyOccupied }}
                     </p>
                     <p class="text-xs text-clay-600">Partially Occupied</p>
                 </div>
                 <div
-                    class="clay-card p-3 text-center"
+                    class="clay-card p-3 text-center cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                    :class="filters.status === 'maintenance' ? 'ring-2 ring-clay-500' : ''"
+                    @click="applyStatusFilter('maintenance')"
                 >
-                    <p class="text-lg font-bold text-amber-600">
+                    <p class="text-lg font-bold text-clay-600">
                         {{ stats.maintenance }}
                     </p>
                     <p class="text-xs text-clay-600">Maintenance</p>
@@ -279,10 +308,10 @@ const openCreate = () => {
                 >
                     <option value="all">All Status</option>
                     <option value="available">Available</option>
-                    <option value="occupied">Occupied</option>
                     <option value="partially_occupied">
                         Partially Occupied
                     </option>
+                    <option value="occupied">Occupied</option>
                     <option value="maintenance">Maintenance</option>
                 </select>
             </div>
@@ -322,24 +351,47 @@ const openCreate = () => {
                             r.monthly_rent_per_bed
                         }}/bed
                     </p>
+
+                    <!-- Occupied Residents -->
+                    <div v-if="r.beds?.some(b => b.resident)" class="mb-3 p-2.5 rounded-clay-sm bg-clay-50 border border-clay-100">
+                        <p class="text-[10px] font-semibold text-clay-500 uppercase tracking-wide mb-1.5">Occupied Beds</p>
+                        <div class="space-y-1">
+                            <div
+                                v-for="bed in r.beds.filter(b => b.resident)"
+                                :key="bed.id"
+                                class="flex items-center gap-2 text-xs"
+                            >
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-clay-200 text-clay-600 font-medium text-[9px]">
+                                    {{ bed.bed_number }}
+                                </span>
+                                <span class="text-clay-700 font-medium truncate">
+                                    {{ bed.resident?.first_name }} {{ bed.resident?.last_name }}
+                                </span>
+                                <span v-if="bed.resident?.resident_code" class="text-clay-400 text-[10px] ml-auto">
+                                    {{ bed.resident.resident_code }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="mb-3">
                         <div
                             v-if="r.room_asset_details?.length"
                             class="flex flex-wrap gap-1.5"
                         >
-<span
-                                    v-for="asset in r.room_asset_details"
-                                    :key="asset.inventory_id"
-                                    class="inline-flex items-center gap-1 rounded-clay-md bg-clay-50 px-2 py-1 text-[10px] font-medium text-clay-600"
-                                >
-                                    <Boxes class="h-3 w-3" />
+                            <span
+                                v-for="asset in r.room_asset_details"
+                                :key="asset.inventory_id"
+                                class="inline-flex items-center gap-1 rounded-clay-md bg-clay-50 px-2 py-1 text-[10px] font-medium text-clay-600"
+                            >
+                                <Boxes class="h-3 w-3" />
 
-                                    {{ asset.item_name }}
+                                {{ asset.item_name }}
 
-                                    <span class="text-clay-600">
-                                        × {{ asset.quantity }}
-                                    </span>
+                                <span class="text-clay-600">
+                                    × {{ asset.quantity }}
                                 </span>
+                            </span>
                         </div>
 
                         <p v-else class="text-xs text-clay-600">
