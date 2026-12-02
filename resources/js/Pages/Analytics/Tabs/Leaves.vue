@@ -131,6 +131,18 @@ const toggleBuilding = (id) => {
             ? null
             : id;
 };
+
+// Navigation to leaves page with filters
+const navigateToLeaves = (status = null) => {
+    const params = {};
+    if (status) {
+        params.final_status = status;
+    }
+    router.get("/support/leaves", params, {
+        preserveState: false,
+        preserveScroll: false,
+    });
+};
 </script>
 
 <template>
@@ -190,7 +202,10 @@ const toggleBuilding = (id) => {
 
         <!-- Summary cards -->
         <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <div class="clay-card p-5">
+            <div
+                class="clay-card p-5 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves()"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-brand-blue-100 text-brand-blue-600">
                     <CalendarCheck class="h-5 w-5" />
                 </div>
@@ -208,7 +223,10 @@ const toggleBuilding = (id) => {
                 </p>
             </div>
 
-            <div class="clay-card p-5">
+            <div
+                class="clay-card p-5 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('approved')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-brand-green-100 text-brand-green-600">
                     <CheckCircle2 class="h-5 w-5" />
                 </div>
@@ -226,7 +244,10 @@ const toggleBuilding = (id) => {
                 </p>
             </div>
 
-            <div class="clay-card p-5">
+            <div
+                class="clay-card p-5 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('parent_approval_pending')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-amber-100 text-amber-600">
                     <Clock3 class="h-5 w-5" />
                 </div>
@@ -244,7 +265,10 @@ const toggleBuilding = (id) => {
                 </p>
             </div>
 
-            <div class="clay-card p-5">
+            <div
+                class="clay-card p-5 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('approved')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-purple-100 text-purple-600">
                     <UserRoundCheck class="h-5 w-5" />
                 </div>
@@ -262,7 +286,10 @@ const toggleBuilding = (id) => {
                 </p>
             </div>
 
-            <div class="clay-card p-5">
+            <div
+                class="clay-card p-5 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('approved')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-indigo-100 text-indigo-600">
                     <Percent class="h-5 w-5" />
                 </div>
@@ -283,7 +310,10 @@ const toggleBuilding = (id) => {
 
         <!-- Request status breakdown -->
         <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div class="flex items-center gap-4 rounded-clay-sm border border-red-100 bg-red-50 p-4">
+            <div
+                class="flex items-center gap-4 rounded-clay-sm border border-red-100 bg-red-50 p-4 cursor-pointer hover:shadow-clay-raised transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('rejected')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-white text-red-600">
                     <XCircle class="h-5 w-5" />
                 </div>
@@ -299,7 +329,10 @@ const toggleBuilding = (id) => {
                 </div>
             </div>
 
-            <div class="flex items-center gap-4 rounded-clay-sm border border-clay-200 bg-clay-100 p-4">
+            <div
+                class="flex items-center gap-4 rounded-clay-sm border border-clay-200 bg-clay-100 p-4 cursor-pointer hover:shadow-clay-raised transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('cancelled')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-white text-clay-600">
                     <XCircle class="h-5 w-5" />
                 </div>
@@ -315,7 +348,10 @@ const toggleBuilding = (id) => {
                 </div>
             </div>
 
-            <div class="flex items-center gap-4 rounded-clay-sm border border-orange-100 bg-orange-50 p-4">
+            <div
+                class="flex items-center gap-4 rounded-clay-sm border border-orange-100 bg-orange-50 p-4 cursor-pointer hover:shadow-clay-raised transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToLeaves('expired')"
+            >
                 <div class="flex h-10 w-10 items-center justify-center rounded-clay-lg bg-white text-orange-600">
                     <Clock3 class="h-5 w-5" />
                 </div>
@@ -434,7 +470,7 @@ const toggleBuilding = (id) => {
 
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
             <!-- Approved leave frequency -->
-            <section class="clay-card p-5">
+            <!-- <section class="clay-card p-5">
                 <h2 class="text-sm font-semibold text-clay-900">
                     Approved Leave Frequency
                 </h2>
@@ -464,10 +500,10 @@ const toggleBuilding = (id) => {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> -->
 
             <!-- Leave type breakdown -->
-            <section class="clay-card p-5">
+            <section class="clay-card p-5 col-span-2">
                 <h2 class="text-sm font-semibold text-clay-900">
                     Approved Leaves by Type
                 </h2>

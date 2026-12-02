@@ -1227,6 +1227,7 @@ class AnalyticsController extends Controller
             'emergency_leave' => 'Emergency Leave',
             'day_out' => 'Day Out',
             'night_pass' => 'Night Pass',
+            'monthly_leave' => 'Monthly Leave'
         ])->map(function (string $label, string $type) use ($approvedLeaves) {
             return [
                 'type' => $type,
