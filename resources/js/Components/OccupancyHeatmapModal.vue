@@ -43,21 +43,9 @@ watch(
 </script>
 
 <template>
-    <Modal :show="show" @close="emit('close')" maxWidth="lg">
-        <div class="flex flex-col max-h-[80vh]">
-            <div
-                class="flex items-center justify-between px-5 py-4 bg-blue-600 text-white rounded-t-xl"
-            >
-                <h2 class="font-semibold">
-                    Occupancy Details Of Unit: {{ roomType }} —
-                    {{ buildingName }}
-                </h2>
-                <button @click="emit('close')"><X class="h-4 w-4" /></button>
-            </div>
-
-            <div class="px-5 py-4 overflow-y-auto">
-                <HeatmapGrid :floors="floors" :loading="loading" />
-            </div>
+    <Modal :show="show" @close="emit('close')" maxWidth="lg" :title="`Occupancy Details Of Unit: ${roomType} — ${buildingName}`">
+        <div class="overflow-y-auto">
+            <HeatmapGrid :floors="floors" :loading="loading" />
         </div>
     </Modal>
 </template>

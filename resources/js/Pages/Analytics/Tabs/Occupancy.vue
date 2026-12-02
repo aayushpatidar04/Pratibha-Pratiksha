@@ -695,7 +695,7 @@ const toggleRoom = (roomId) => {
             <!-- Hostel-wise cards -->
             <template v-if="sectionMode === 'hostel'">
                 <div class="grid gap-3" :class="horizontalView ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'">
-                    <div v-for="b in filteredBuildings" :key="b.id" class="border border-clay-200 rounded-clay-sm p-4 clay-card">
+                    <div v-for="b in filteredBuildings" :key="b.id" class="border border-clay-200 rounded-clay-sm p-4 clay-card" :class="expandedBuilding === b.id ? 'bg-green-200' : ''">
                         <button class="w-full flex items-center justify-between gap-3" @click="toggleBuilding(b.id)">
                             <div class="flex items-center gap-3">
                                 <div class="text-left">
@@ -732,7 +732,7 @@ const toggleRoom = (roomId) => {
                                 class="px-3 py-1.5"
                                 :class="
                                     tableMode === 'bed'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-brand-blue-600 text-white'
                                         : 'text-gray-600'
                                 "
                                 @click="tableMode = 'bed'"
@@ -743,7 +743,7 @@ const toggleRoom = (roomId) => {
                                 class="px-3 py-1.5"
                                 :class="
                                     tableMode === 'room'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-brand-blue-600 text-white'
                                         : 'text-gray-600'
                                 "
                                 @click="tableMode = 'room'"
@@ -754,7 +754,7 @@ const toggleRoom = (roomId) => {
                                 class="px-3 py-1.5"
                                 :class="
                                     tableMode === 'full'
-                                        ? 'bg-blue-600 text-white'
+                                        ? 'bg-brand-blue-600 text-white'
                                         : 'text-gray-600'
                                 "
                                 @click="tableMode = 'full'"
@@ -799,12 +799,12 @@ const toggleRoom = (roomId) => {
                                     <th class="text-left px-3 py-2">
                                         Partially Occupied
                                     </th>
-                                    <th class="text-left px-3 py-2">
+                                    <!-- <th class="text-left px-3 py-2">
                                         Male Occupied
                                     </th>
                                     <th class="text-left px-3 py-2">
                                         Female Occupied
-                                    </th>
+                                    </th> -->
                                     <th class="text-left px-3 py-2">Vacant</th>
                                     <th class="text-left px-3 py-2">
                                         Total students
@@ -833,12 +833,12 @@ const toggleRoom = (roomId) => {
                                     <td class="px-3 py-2">
                                         {{ row.partially_occupied }}
                                     </td>
-                                    <td class="px-3 py-2">
+                                    <!-- <td class="px-3 py-2">
                                         {{ row.male_occupied }}
                                     </td>
                                     <td class="px-3 py-2">
                                         {{ row.female_occupied }}
-                                    </td>
+                                    </td> -->
                                     <td class="px-3 py-2">{{ row.vacant }}</td>
                                     <td class="px-3 py-2">
                                         {{ row.total_students }}
@@ -901,11 +901,11 @@ const toggleRoom = (roomId) => {
                                     <th class="text-left px-3 py-2">
                                         Vacant Beds
                                     </th>
-                                    <th class="text-left px-3 py-2">
+                                    <!-- <th class="text-left px-3 py-2">
                                         Male Occupied
-                                    </th>
+                                    </th> -->
                                     <th class="text-left px-3 py-2">
-                                        Female Occupied
+                                        Occupied
                                     </th>
                                     <th class="text-left px-3 py-2">
                                         Total students
@@ -934,11 +934,11 @@ const toggleRoom = (roomId) => {
                                     <td class="px-3 py-2">
                                         {{ row.vacant_beds }}
                                     </td>
-                                    <td class="px-3 py-2">
+                                    <!-- <td class="px-3 py-2">
                                         {{ row.male_occupied }}
-                                    </td>
+                                    </td> -->
                                     <td class="px-3 py-2">
-                                        {{ row.female_occupied }}
+                                        {{ row.female_occupied + row.male_occupied }}
                                     </td>
                                     <td class="px-3 py-2">
                                         {{ row.total_students }}
