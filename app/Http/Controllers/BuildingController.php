@@ -24,7 +24,27 @@ class BuildingController extends Controller
             $query->where('status', $status);
         }
 
-        $buildings = $query->orderBy('name')->get();
+        $buildings = $query->orderBy('name')->get()->map(function ($building) {
+            // Calculate total_capacity and occupied from rooms
+            $rooms = $building->rooms;
+            $totalCapacity = $rooms->sum('capacity');
+            $occupied = $rooms->sum('occupied_beds');
+
+            return [
+                'id' => $building->id,
+                'name' => $building->name,
+                'code' => $building->code,
+                'type' => $building->type,
+                'address' => $building->address,
+                'total_floors' => $building->total_floors,
+                'total_rooms' => $rooms->count(),
+                'total_capacity' => $totalCapacity,
+                'occupied' => $occupied,
+                'status' => $building->status,
+                'created_at' => $building->created_at,
+                'updated_at' => $building->updated_at,
+            ];
+        });
 
         return Inertia::render('Infrastructure/Buildings', [
             'buildings' => $buildings,

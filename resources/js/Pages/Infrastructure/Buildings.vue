@@ -8,7 +8,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import Badge from '@/Components/Badge.vue';
 import { Head, useForm, router } from '@inertiajs/vue3';
 import { ref, reactive } from 'vue';
-import { Building2, Plus, Search, Pencil, Trash2, MapPin, BedDouble, Layers } from 'lucide-vue-next';
+import { Building2, Plus, Search, Pencil, Trash2, MapPin, DoorOpen, Layers } from 'lucide-vue-next';
 
 const props = defineProps({ buildings: Array, filters: Object });
 
@@ -132,14 +132,14 @@ const destroy = (b) => {
                             <p class="text-[10px] text-clay-600">Floors</p>
                         </div>
                         <div class="text-center p-2 bg-clay-50 rounded-clay-md">
-                            <BedDouble class="h-3.5 w-3.5 mx-auto mb-1 text-clay-600" />
+                            <DoorOpen class="h-3.5 w-3.5 mx-auto mb-1 text-clay-600" />
                             <p class="text-sm font-semibold">{{ b.total_rooms }}</p>
                             <p class="text-[10px] text-clay-600">Rooms</p>
                         </div>
-                        <div class="text-center p-2 bg-clay-50 rounded-clay-md">
+                        <div class="text-center py-2 bg-clay-50 rounded-clay-md">
                             <Building2 class="h-3.5 w-3.5 mx-auto mb-1 text-clay-600" />
-                            <p class="text-sm font-semibold">{{ b.occupied }}</p>
-                            <p class="text-[10px] text-clay-600">Occupied</p>
+                            <p class="text-sm font-semibold">{{ b.occupied }} / {{ b.total_capacity ?? b.capacity ?? '-' }}</p>
+                            <p class="text-[10px] text-clay-600">Occupied / Capacity</p>
                         </div>
                     </div>
 

@@ -132,7 +132,7 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
             </form>
         </Modal>
 
-        <Modal :show="editOpen" @close="editOpen = false" title="Edit Floor">
+        <Modal :show="editOpen" @close="editOpen = false" title="Edit Floor">12
             <form @submit.prevent="submitEdit" class="p-2 space-y-3" v-if="editing">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
