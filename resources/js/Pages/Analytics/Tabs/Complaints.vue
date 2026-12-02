@@ -82,6 +82,21 @@ const aggregateSuccessRate = computed(() =>
         ? Math.round((aggregate.value.resolved / aggregate.value.raised) * 100)
         : 0,
 );
+
+// Navigation to complaints page with filters
+const navigateToComplaints = (status = null, priority = null) => {
+    const params = {};
+    if (status) {
+        params.status = status;
+    }
+    if (priority) {
+        params.priority = priority;
+    }
+    router.get("/support/complaints", params, {
+        preserveState: false,
+        preserveScroll: false,
+    });
+};
 </script>
 
 <template>
@@ -129,7 +144,10 @@ const aggregateSuccessRate = computed(() =>
 
         <!-- Summary cards -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="clay-card p-4 flex items-center gap-3">
+            <div
+                class="clay-card p-4 flex items-center gap-3 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToComplaints()"
+            >
                 <HandMetal class="h-5 w-5 text-brand-blue-500" />
                 <div>
                     <p class="text-xl font-bold text-clay-900">
@@ -138,7 +156,10 @@ const aggregateSuccessRate = computed(() =>
                     <p class="text-[11px] text-clay-600">Complaints Raised</p>
                 </div>
             </div>
-            <div class="clay-card p-4 flex items-center gap-3">
+            <div
+                class="clay-card p-4 flex items-center gap-3 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToComplaints('resolved')"
+            >
                 <ThumbsUp class="h-5 w-5 text-pink-500" />
                 <div>
                     <p class="text-xl font-bold text-clay-900">
@@ -147,7 +168,10 @@ const aggregateSuccessRate = computed(() =>
                     <p class="text-[11px] text-clay-600">Complaints Resolved</p>
                 </div>
             </div>
-            <div class="clay-card p-4 flex items-center gap-3">
+            <div
+                class="clay-card p-4 flex items-center gap-3 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToComplaints('open')"
+            >
                 <Clock class="h-5 w-5 text-amber-500" />
                 <div>
                     <p class="text-xl font-bold text-clay-900">
@@ -156,7 +180,10 @@ const aggregateSuccessRate = computed(() =>
                     <p class="text-[11px] text-clay-600">Complaints Pending</p>
                 </div>
             </div>
-            <div class="clay-card p-4 flex items-center gap-3">
+            <div
+                class="clay-card p-4 flex items-center gap-3 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
+                @click="navigateToComplaints('rejected')"
+            >
                 <ThumbsDown class="h-5 w-5 text-cyan-500" />
                 <div>
                     <p class="text-xl font-bold text-clay-900">
