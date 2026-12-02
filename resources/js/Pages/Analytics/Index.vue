@@ -3,14 +3,16 @@ import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 import Occupancy from "@/Pages/Analytics/Tabs/Occupancy.vue";
 import Leaves from "@/Pages/Analytics/Tabs/Leaves.vue";
 import Complaints from "@/Pages/Analytics/Tabs/Complaints.vue";
+import AvailabilityForecast from "@/Pages/Analytics/Tabs/AvailabilityForecast.vue";
 import { Head } from "@inertiajs/vue3";
 import { ref } from "vue";
-import { Users, CalendarClock, MessageCircleWarning } from "lucide-vue-next";
+import { Users, CalendarClock, MessageCircleWarning, BedDouble } from "lucide-vue-next";
 
 defineProps({
     occupancy: Object,
     leaves: Object,
     complaints: Object,
+    availabilityForecast: Object,
     buildings: Array,
     filterOptions: Object,
 });
@@ -20,6 +22,7 @@ const tabs = [
     { key: "occupancy", label: "Occupancy", icon: Users },
     { key: "leaves", label: "Leaves", icon: CalendarClock },
     { key: "complaints", label: "Complains", icon: MessageCircleWarning },
+    { key: "availabilityForecast", label: "Availability Forecast", icon: BedDouble },
 ];
 </script>
 
@@ -59,8 +62,13 @@ const tabs = [
                 :buildings="buildings"
             />
             <Complaints
-                v-else
+                v-else-if="tab === 'complaints'"
                 :complaints="complaints"
+                :buildings="buildings"
+            />
+            <AvailabilityForecast
+                v-else
+                :availability-forecast="availabilityForecast"
                 :buildings="buildings"
             />
         </div>

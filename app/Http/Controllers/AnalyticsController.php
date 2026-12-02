@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Building;
+use App\Models\CheckoutRequest;
 use App\Models\Complaint;
 use App\Models\LeaveRequest;
 use App\Models\Resident;
@@ -31,6 +32,7 @@ class AnalyticsController extends Controller
             'occupancy' => fn() => $this->occupancyData($request),
             'leaves' => fn() => $this->leavesData($request),
             'complaints' => fn() => $this->complaintsData($request),
+            'availabilityForecast' => fn() => $this->availabilityForecastData($request),
         ]);
     }
 
@@ -1320,6 +1322,271 @@ class AnalyticsController extends Controller
             'success_rate' => $raised > 0 ? round(($resolved / $raised) * 100) : 0,
             'hostel_wise' => $hostelWise,
             'by_priority' => $byPriority,
+        ];
+    }
+
+    /**
+     * Availability Forecast tab.
+     *
+     * Forecasts room/bed availability after N days based on active
+     * checkout requests (not completed, cancelled, rejected or expired)
+     * whose requested_checkout_date falls within the forecast window.
+     *
+     * Returns building → floor → room hierarchy with:
+     * - current occupancy
+     * - projected vacant beds after the forecast period
+     * - checkout details (resident, date, status)
+     */
+    protected function availabilityForecastData(Request $request): array
+    {
+        $days = (int) $request->input('forecast_days', 7);
+        $days = max(1, min(365, $days));
+
+        $today = Carbon::today();
+        $forecastDate = $today->copy()->addDays($days);
+
+        /*
+         * Active checkout requests whose requested checkout date is
+         * within [today, forecastDate].
+         */
+        $checkoutRequests = CheckoutRequest::query()
+            ->active()
+            ->whereDate('requested_checkout_date', '>=', $today)
+            ->whereDate('requested_checkout_date', '<=', $forecastDate)
+            ->with([
+                'resident:id,first_name,last_name,resident_code,gender',
+                'stay:id,resident_id,building_id,floor_id,room_id,bed_id',
+                'stay.building:id,name',
+                'stay.floor:id,name,floor_number',
+                'stay.room:id,room_number,room_type,capacity',
+                'stay.bed:id,bed_number',
+            ])
+            ->orderBy('requested_checkout_date')
+            ->get();
+
+        /*
+         * Group checkout requests by room_id for quick lookup.
+         */
+        $checkoutsByRoom = $checkoutRequests
+            ->groupBy(fn($cr) => $cr->stay?->room_id)
+            ->filter();
+
+        /*
+         * Load full building → floor → room → bed hierarchy.
+         */
+        $buildings = Building::query()
+            ->with([
+                'floors' => function ($floorQuery) {
+                    $floorQuery
+                        ->orderBy('floor_number')
+                        ->with([
+                            'rooms' => function ($roomQuery) {
+                                $roomQuery
+                                    ->orderBy('room_number')
+                                    ->with([
+                                        'beds' => function ($bedQuery) {
+                                            $bedQuery->orderBy('bed_number');
+                                        },
+                                    ]);
+                            },
+                        ]);
+                },
+            ])
+            ->orderBy('name')
+            ->get();
+
+        /*
+         * Summary calculations.
+         */
+        $totalRooms = 0;
+        $totalBeds = 0;
+        $currentlyOccupiedBeds = 0;
+        $currentlyVacantBeds = 0;
+        $projectedVacantBeds = 0;
+        $roomsBecomingAvailable = 0;
+        $bedsBecomingAvailable = 0;
+
+        $buildingData = $buildings->map(function ($building) use (
+            $checkoutsByRoom,
+            &$totalRooms,
+            &$totalBeds,
+            &$currentlyOccupiedBeds,
+            &$currentlyVacantBeds,
+            &$projectedVacantBeds,
+            &$roomsBecomingAvailable,
+            &$bedsBecomingAvailable
+        ) {
+            $buildingTotalBeds = 0;
+            $buildingOccupiedBeds = 0;
+            $buildingVacantBeds = 0;
+            $buildingProjectedVacant = 0;
+
+            $floors = $building->floors->map(function ($floor) use (
+                $checkoutsByRoom,
+                &$buildingTotalBeds,
+                &$buildingOccupiedBeds,
+                &$buildingVacantBeds,
+                &$buildingProjectedVacant,
+                &$totalRooms,
+                &$totalBeds,
+                &$currentlyOccupiedBeds,
+                &$currentlyVacantBeds,
+                &$projectedVacantBeds,
+                &$roomsBecomingAvailable,
+                &$bedsBecomingAvailable
+            ) {
+                $rooms = $floor->rooms->map(function ($room) use (
+                    $checkoutsByRoom,
+                    &$buildingTotalBeds,
+                    &$buildingOccupiedBeds,
+                    &$buildingVacantBeds,
+                    &$buildingProjectedVacant,
+                    &$totalRooms,
+                    &$totalBeds,
+                    &$currentlyOccupiedBeds,
+                    &$currentlyVacantBeds,
+                    &$projectedVacantBeds,
+                    &$roomsBecomingAvailable,
+                    &$bedsBecomingAvailable
+                ) {
+                    $capacity = (int) $room->capacity;
+                    $occupiedBeds = (int) $room->occupied_beds;
+                    $vacantBeds = max(0, $capacity - $occupiedBeds);
+
+                    $totalRooms++;
+                    $totalBeds += $capacity;
+                    $currentlyOccupiedBeds += $occupiedBeds;
+                    $currentlyVacantBeds += $vacantBeds;
+
+                    $buildingTotalBeds += $capacity;
+                    $buildingOccupiedBeds += $occupiedBeds;
+                    $buildingVacantBeds += $vacantBeds;
+
+                    /*
+                     * Checkouts for this room.
+                     */
+                    $roomCheckouts = $checkoutsByRoom->get($room->id, collect());
+
+                    $bedsBecomingAvailable = $roomCheckouts->count();
+                    $projectedVacant = $vacantBeds + $bedsBecomingAvailable;
+                    $projectedOccupied = max(0, $capacity - $projectedVacant);
+
+                    $projectedVacantBeds += $projectedVacant;
+                    $buildingProjectedVacant += $projectedVacant;
+
+                    if ($bedsBecomingAvailable > 0) {
+                        $bedsBecomingAvailable += $bedsBecomingAvailable;
+                        if ($projectedOccupied === 0) {
+                            $roomsBecomingAvailable++;
+                        }
+                    }
+
+                    /*
+                     * Determine projected status.
+                     */
+                    $projectedStatus = match (true) {
+                        $projectedVacant <= 0 => 'vacant',
+                        $projectedVacant >= $capacity => 'occupied',
+                        default => 'partially_occupied',
+                    };
+
+                    /*
+                     * Build checkout details list.
+                     */
+                    $checkoutDetails = $roomCheckouts->map(function ($cr) {
+                        return [
+                            'checkout_request_id' => $cr->id,
+                            'resident_id' => $cr->resident_id,
+                            'resident_name' => trim(
+                                ($cr->resident?->first_name ?? '') . ' ' .
+                                ($cr->resident?->last_name ?? '')
+                            ),
+                            'resident_code' => $cr->resident?->resident_code,
+                            'gender' => $cr->resident?->gender,
+                            'requested_checkout_date' => optional($cr->requested_checkout_date)->toDateString(),
+                            'status' => $cr->status,
+                            'reason' => $cr->reason,
+                            'is_short_notice' => $cr->is_short_notice,
+                        ];
+                    })->values();
+
+                    return [
+                        'id' => $room->id,
+                        'room_number' => $room->room_number,
+                        'room_type' => $room->room_type,
+                        'capacity' => $capacity,
+                        'occupied_beds' => $occupiedBeds,
+                        'vacant_beds' => $vacantBeds,
+                        'status' => $occupiedBeds <= 0 ? 'vacant' : ($occupiedBeds >= $capacity ? 'occupied' : 'partially_occupied'),
+                        'projected_vacant_beds' => $projectedVacant,
+                        'projected_occupied_beds' => $projectedOccupied,
+                        'projected_status' => $projectedStatus,
+                        'beds_becoming_available' => $bedsBecomingAvailable,
+                        'checkouts' => $checkoutDetails,
+                    ];
+                })->values();
+
+                return [
+                    'id' => $floor->id,
+                    'name' => $floor->name,
+                    'floor_number' => $floor->floor_number,
+                    'rooms' => $rooms,
+                ];
+            })->values();
+
+            $buildingProjectedOccupied = max(0, $buildingTotalBeds - $buildingProjectedVacant);
+
+            return [
+                'id' => $building->id,
+                'name' => $building->name,
+                'capacity' => $buildingTotalBeds,
+                'occupied_beds' => $buildingOccupiedBeds,
+                'vacant_beds' => $buildingVacantBeds,
+                'projected_vacant_beds' => $buildingProjectedVacant,
+                'projected_occupied_beds' => $buildingProjectedOccupied,
+                'floors' => $floors,
+            ];
+        })->values();
+
+        /*
+         * All upcoming checkouts (flat list for the timeline).
+         */
+        $upcomingCheckouts = $checkoutRequests->map(function ($cr) {
+            return [
+                'checkout_request_id' => $cr->id,
+                'resident_name' => trim(
+                    ($cr->resident?->first_name ?? '') . ' ' .
+                    ($cr->resident?->last_name ?? '')
+                ),
+                'resident_code' => $cr->resident?->resident_code,
+                'building_name' => $cr->stay?->building?->name,
+                'floor_name' => $cr->stay?->floor?->name,
+                'room_number' => $cr->stay?->room?->room_number,
+                'bed_number' => $cr->stay?->bed?->bed_number,
+                'requested_checkout_date' => optional($cr->requested_checkout_date)->toDateString(),
+                'status' => $cr->status,
+                'reason' => $cr->reason,
+            ];
+        })->values();
+
+        return [
+            'forecast_days' => $days,
+            'forecast_date' => $forecastDate->toDateString(),
+            'today' => $today->toDateString(),
+            'summary' => [
+                'total_rooms' => $totalRooms,
+                'total_beds' => $totalBeds,
+                'currently_occupied_beds' => $currentlyOccupiedBeds,
+                'currently_vacant_beds' => $currentlyVacantBeds,
+                'projected_vacant_beds' => $projectedVacantBeds,
+                'projected_occupied_beds' => max(0, $totalBeds - $projectedVacantBeds),
+                'beds_becoming_available' => $checkoutRequests->count(),
+                'rooms_becoming_fully_available' => $roomsBecomingAvailable,
+                'current_occupancy_rate' => $totalBeds > 0 ? round(($currentlyOccupiedBeds / $totalBeds) * 100) : 0,
+                'projected_occupancy_rate' => $totalBeds > 0 ? round((max(0, $totalBeds - $projectedVacantBeds) / $totalBeds) * 100) : 0,
+            ],
+            'buildings' => $buildingData,
+            'upcoming_checkouts' => $upcomingCheckouts,
         ];
     }
 
