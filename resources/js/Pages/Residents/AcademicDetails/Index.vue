@@ -128,8 +128,8 @@ const submitEdit = () =>
                             <th class="text-left px-4 py-3">Course</th>
                             <th class="text-left px-4 py-3">Institute</th>
                             <th class="text-left px-4 py-3">Batch</th>
-                            <th class="text-left px-4 py-3">Year</th>
-                            <th class="text-left px-4 py-3">Roll No</th>
+                            <!-- <th class="text-left px-4 py-3">Year</th>
+                            <th class="text-left px-4 py-3">Roll No</th> -->
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
@@ -167,12 +167,12 @@ const submitEdit = () =>
                             <td class="px-4 py-3 text-clay-600">
                                 {{ r.batch || "—" }}
                             </td>
-                            <td class="px-4 py-3 text-clay-600">
+                            <!-- <td class="px-4 py-3 text-clay-600">
                                 {{ r.year || "—" }}
                             </td>
                             <td class="px-4 py-3 text-clay-600">
                                 {{ r.roll_number || "—" }}
-                            </td>
+                            </td> -->
                             <td class="px-4 py-3 text-right">
                                 <button
                                     class="h-8 w-8 inline-flex items-center justify-center rounded-clay-lg hover:bg-clay-100"
