@@ -19,6 +19,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -67,7 +68,15 @@ class RegistrationController extends Controller
     public function store(Request $request, NotificationService $notificationService)
     {
         $validated = $request->validate([
-            'student_name' => 'required|string|max:255',
+            'student_name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('registration_applications')
+                    ->where('student_mobile', $request->student_mobile)
+                    ->whereNull('deleted_at')
+                    ->whereNot('status', 'rejected'),
+            ],
             'father_name' => 'required|string|max:255',
             'mother_name' => 'required|string|max:255',
             'dob' => 'required|date|before:today',
