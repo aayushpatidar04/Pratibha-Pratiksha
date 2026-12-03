@@ -934,19 +934,6 @@ const submitSecurityDepositRefund = () => {
         <!-- Create modal -->
         <Modal :show="createOpen" @close="createOpen = false" title="Create Checkout Request">
             <form class="space-y-5 p-6" @submit.prevent="submitCreate">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Create a request on behalf of a resident.
-                        </p>
-                    </div>
-
-                    <button type="button" @click="createOpen = false">
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
-
                 <div>
                     <InputLabel value="Resident Stay *" />
 

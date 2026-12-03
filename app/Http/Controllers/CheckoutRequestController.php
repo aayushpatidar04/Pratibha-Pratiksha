@@ -517,6 +517,9 @@ class CheckoutRequestController extends Controller
     public function show(
         CheckoutRequest $checkoutRequest
     ): Response {
+        // Refresh the outstanding amount in real-time before showing
+        $this->refreshOutstandingAmount($checkoutRequest);
+
         $checkoutRequest->load([
             'resident:id,resident_code,first_name,last_name,phone,email,photo_url,status',
 
@@ -1517,6 +1520,10 @@ class CheckoutRequestController extends Controller
                 (float) $checkoutRequest
                     ->outstanding_amount_at_request,
 
+            'current_outstanding_amount' =>
+                (float) $checkoutRequest
+                    ->outstanding_amount_at_request,
+
             'asset_damage_charge' =>
                 (float) $checkoutRequest
                     ->asset_damage_charge,
@@ -1752,6 +1759,10 @@ class CheckoutRequestController extends Controller
                 $request->dues_clearance_status,
 
             'outstanding_amount_at_request' =>
+                (float) $request
+                    ->outstanding_amount_at_request,
+
+            'current_outstanding_amount' =>
                 (float) $request
                     ->outstanding_amount_at_request,
 
@@ -2014,9 +2025,26 @@ class CheckoutRequestController extends Controller
                                 $history->created_at,
                         ]
                     )
-                    ->values(),
+->values(),
         ];
     }
 
+    /**
+     * Refresh the outstanding amount for a checkout request in real-time.
+     * Calculates current outstanding dues and updates the checkout request.
+     */
+    protected function refreshOutstandingAmount(CheckoutRequest $checkoutRequest): void
+    {
+        $currentOutstanding = $this->calculateOutstandingAmount($checkoutRequest->resident_id);
 
+        // Update the outstanding amount and dues clearance status
+        $checkoutRequest->update([
+            'outstanding_amount_at_request' => $currentOutstanding,
+            'dues_clearance_status' => $currentOutstanding > 0 ? 'dues_pending' : 'clear',
+        ]);
+
+        // Reload the model to get updated values
+        $checkoutRequest->refresh();
+    }
 }
+

@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\CheckoutRequest;
+use App\Models\FeeInvoice;
 use App\Models\User;
+use App\Services\CheckoutRequestHistoryService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -49,6 +51,17 @@ class CheckoutApprovalService
                 'dues_clearance_status' =>
                     'Outstanding dues must be cleared or waived before final approval.',
             ]);
+        }
+
+        // Check current outstanding amount (real-time) unless waived
+        if ($validated['dues_clearance_status'] !== 'waived') {
+            $currentOutstanding = $this->calculateCurrentOutstanding($checkoutRequest->resident_id);
+            if ($currentOutstanding > 0) {
+                throw ValidationException::withMessages([
+                    'dues_clearance_status' =>
+                        'Cannot approve: Resident has outstanding dues of ₹' . number_format($currentOutstanding, 2) . '. Please clear all dues or mark as waived before final approval.',
+                ]);
+            }
         }
 
         return DB::transaction(function () use (
@@ -227,6 +240,27 @@ class CheckoutApprovalService
                 'histories',
             ]);
         });
+    }
+
+    /**
+     * Calculate current outstanding amount for a resident in real-time.
+     */
+    protected function calculateCurrentOutstanding(int $residentId): float
+    {
+        return round(
+            FeeInvoice::query()
+                ->where('resident_id', $residentId)
+                ->whereIn('status', ['unpaid', 'partial', 'overdue'])
+                ->get(['amount', 'paid_amount'])
+                ->sum(
+                    fn(FeeInvoice $invoice) =>
+                    max(
+                        0,
+                        (float) $invoice->amount - (float) $invoice->paid_amount
+                    )
+                ),
+            2
+        );
     }
 
     public function hold(
