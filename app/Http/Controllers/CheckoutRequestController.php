@@ -1308,6 +1308,7 @@ class CheckoutRequestController extends Controller
                 ->whereIn(
                     'status',
                     [
+                        'pending',
                         'unpaid',
                         'partial',
                         'overdue',
