@@ -20,6 +20,7 @@ class DisciplinaryAction extends Model
         'witnesses',
         'warning_level',
         'action_taken',
+        'incident_proof',
         'follow_up_date',
         'status',
         'parent_notified',

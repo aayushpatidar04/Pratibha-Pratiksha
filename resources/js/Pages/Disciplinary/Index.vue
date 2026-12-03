@@ -7,7 +7,7 @@ import PrimaryButton from "@/Components/PrimaryButton.vue";
 import Badge from "@/Components/Badge.vue";
 import { Head, useForm, router, Link } from "@inertiajs/vue3";
 import { ref } from "vue";
-import { Gavel, Plus } from "lucide-vue-next";
+import { Gavel, Plus, FileText, Download, Eye, X } from "lucide-vue-next";
 import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 defineProps({ actions: Object, stats: Object, residents: Array });
@@ -28,7 +28,17 @@ const createForm = useForm({
     description: "",
     warning_level: "verbal",
     action_taken: "",
+    incident_proof: null,
 });
+
+const editOpen = ref(false);
+const editForm = useForm({
+    id: null,
+    status: "open",
+    incident_proof: null,
+    _method: "put",
+});
+
 const submitCreate = () =>
     createForm.post("/disciplinary", {
         onSuccess: () => {
@@ -39,6 +49,40 @@ const submitCreate = () =>
 
 const resolve = (a) =>
     router.put(`/disciplinary/${a.id}`, { status: "resolved" });
+
+const openEdit = (a) => {
+    editForm.id = a.id;
+    editForm.status = a.status;
+    editForm.incident_proof = null;
+    editOpen.value = true;
+};
+
+const submitEdit = () =>
+    editForm.put(`/disciplinary/${editForm.id}`, {
+        onSuccess: () => {
+            editOpen.value = false;
+            editForm.reset();
+        },
+    });
+
+const downloadProof = (a) => {
+    window.location.href = `/disciplinary/${a.id}/proof/download`;
+};
+
+const removeProof = (a) => {
+    if (!confirm('Remove this proof file?')) return;
+    router.post(`/disciplinary/${a.id}/proof/remove`, {
+        onSuccess: () => {},
+    });
+};
+
+const formatFileSize = (bytes) => {
+    if (!bytes) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+};
 </script>
 
 <template>
@@ -95,6 +139,7 @@ const resolve = (a) =>
                             <th class="text-left px-4 py-3">Incident</th>
                             <th class="text-left px-4 py-3">Level</th>
                             <th class="text-left px-4 py-3">Status</th>
+                            <th class="text-left px-4 py-3">Proof</th>
                             <th class="text-right px-4 py-3">Actions</th>
                         </tr>
                     </thead>
@@ -122,19 +167,43 @@ const resolve = (a) =>
                                     a.status
                                 }}</Badge>
                             </td>
+                            <td class="px-4 py-3">
+                                <div v-if="a.incident_proof" class="flex items-center gap-2">
+                                    <FileText class="h-4 w-4 text-brand-blue-600" />
+                                    <span class="text-xs text-clay-600 truncate max-w-[150px]">
+                                        {{ a.incident_proof.split('/').pop() }}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        @click="downloadProof(a)"
+                                        class="text-xs text-brand-blue-600 hover:underline flex items-center gap-1"
+                                    >
+                                        <Download class="h-3 w-3" /> View
+                                    </button>
+                                </div>
+                                <span v-else class="text-xs text-clay-400">No proof</span>
+                            </td>
                             <td class="px-4 py-3 text-right">
-                                <button
-                                    v-if="a.status === 'open'"
-                                    class="text-xs font-medium text-green-600 hover:underline"
-                                    @click="resolve(a)"
-                                >
-                                    Resolve
-                                </button>
+                                <div class="flex items-center justify-end gap-2">
+                                    <button
+                                        v-if="a.status === 'open'"
+                                        class="text-xs font-medium text-green-600 hover:underline"
+                                        @click="resolve(a)"
+                                    >
+                                        Resolve
+                                    </button>
+                                    <button
+                                        class="text-xs font-medium text-brand-blue-600 hover:underline"
+                                        @click="openEdit(a)"
+                                    >
+                                        Edit
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                         <tr v-if="!actions.data.length">
                             <td
-                                colspan="5"
+                                colspan="6"
                                 class="px-4 py-10 text-center text-clay-600"
                             >
                                 No disciplinary records
@@ -168,6 +237,7 @@ const resolve = (a) =>
             </div>
         </div>
 
+        <!-- Create Modal -->
         <Modal :show="createOpen" @close="createOpen = false" title="Log Disciplinary Incident">
             <form @submit.prevent="submitCreate" class="p-2 space-y-3">
                 <div>
@@ -216,6 +286,24 @@ const resolve = (a) =>
                         class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
                     ></textarea>
                 </div>
+                <div>
+                    <InputLabel value="Incident Proof" />
+                    <div class="relative">
+                        <input
+                            type="file"
+                            @change="createForm.incident_proof = $event.target.files[0]"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                            class="w-full text-sm text-clay-600 file:mr-4 file:py-2 file:px-4 file:rounded-clay-lg file:border-0 file:text-sm file:font-medium file:bg-brand-blue-50 file:text-brand-blue-700 hover:file:bg-brand-blue-100"
+                        />
+                        <div v-if="createForm.incident_proof" class="mt-2 flex items-center gap-2 text-sm text-clay-600">
+                            <FileText class="h-4 w-4" />
+                            <span>{{ createForm.incident_proof.name }}</span>
+                            <span>({{ formatFileSize(createForm.incident_proof.size) }})</span>
+                            <button type="button" @click="createForm.incident_proof = null" class="text-red-500 hover:underline">Remove</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-clay-500 mt-1">Max 5MB. Allowed: JPG, PNG, WebP, PDF</p>
+                </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button
                         type="button"
@@ -226,6 +314,54 @@ const resolve = (a) =>
                     </button>
                     <PrimaryButton :disabled="createForm.processing" type="submit"
                         >Save Record</PrimaryButton
+                    >
+                </div>
+            </form>
+        </Modal>
+
+        <!-- Edit Modal -->
+        <Modal :show="editOpen" @close="editOpen = false" title="Update Disciplinary Record">
+            <form @submit.prevent="submitEdit" class="p-2 space-y-3">
+                <div>
+                    <InputLabel value="Status *" />
+                    <select
+                        v-model="editForm.status"
+                        class="w-full rounded-clay-lg border-clay-200 text-sm clay-input"
+                        required
+                    >
+                        <option value="open">Open</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div>
+                    <InputLabel value="Incident Proof" />
+                    <div class="relative">
+                        <input
+                            type="file"
+                            @change="editForm.incident_proof = $event.target.files[0]"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf"
+                            class="w-full text-sm text-clay-600 file:mr-4 file:py-2 file:px-4 file:rounded-clay-lg file:border-0 file:text-sm file:font-medium file:bg-brand-blue-50 file:text-brand-blue-700 hover:file:bg-brand-blue-100"
+                        />
+                        <div v-if="editForm.incident_proof" class="mt-2 flex items-center gap-2 text-sm text-clay-600">
+                            <FileText class="h-4 w-4" />
+                            <span>{{ editForm.incident_proof.name }}</span>
+                            <span>({{ formatFileSize(editForm.incident_proof.size) }})</span>
+                            <button type="button" @click="editForm.incident_proof = null" class="text-red-500 hover:underline">Remove</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-clay-500 mt-1">Max 5MB. Allowed: JPG, PNG, WebP, PDF. Leave empty to keep current.</p>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button
+                        type="button"
+                        class="px-4 py-2 text-sm rounded-clay-lg border border-clay-200 clay-btn-secondary"
+                        @click="editOpen = false"
+                    >
+                        Cancel
+                    </button>
+                    <PrimaryButton :disabled="editForm.processing" type="submit"
+                        >Update Record</PrimaryButton
                     >
                 </div>
             </form>

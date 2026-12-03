@@ -275,6 +275,7 @@ Route::middleware(['auth', 'user.active'])->group(function () {
     Route::get('/disciplinary', [DisciplinaryActionController::class, 'index'])->name('disciplinary.index')->middleware('permission:disciplinary,view');
     Route::post('/disciplinary', [DisciplinaryActionController::class, 'store'])->name('disciplinary.store')->middleware('permission:disciplinary,create');
     Route::put('/disciplinary/{disciplinaryAction}', [DisciplinaryActionController::class, 'update'])->name('disciplinary.update')->middleware('permission:disciplinary,edit');
+    Route::get('/disciplinary/{disciplinaryAction}/proof/download', [DisciplinaryActionController::class, 'downloadProof'])->name('disciplinary.proof.download')->middleware('permission:disciplinary,view');
 
     // Admin / Users & Permissions — super admin only, everywhere, gated via admin_users module.
     Route::get('/admin/users', [UserController::class, 'index'])->name('admin.users.index')->middleware('permission:admin_users,view');
