@@ -33,13 +33,13 @@ const tabs = [
 
         <div class="space-y-5">
             <div
-                class="flex gap-2 clay-card p-1.5 rounded-clay-lg w-fit"
+                class="flex gap-2 clay-card p-1.5 rounded-clay-lg w-full overflow-x-auto hide-scrollbar"
             >
                 <button
                     v-for="t in tabs"
                     :key="t.key"
                     @click="tab = t.key"
-                    class="flex items-center gap-2 px-4 py-2 rounded-clay-lg text-sm font-medium transition"
+                    class="flex items-center gap-2 px-4 py-2 rounded-clay-lg text-sm font-medium transition whitespace-nowrap flex-shrink-0"
                     :class="
                         tab === t.key
                             ? 'bg-brand-blue-600 text-white'

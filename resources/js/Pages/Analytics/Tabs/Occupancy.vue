@@ -582,7 +582,7 @@ const toggleRoom = (roomId) => {
 
         <!-- Building/Room-wise chart -->
         <div class="clay-card p-5">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h2 class="text-sm font-semibold text-clay-900">
                     {{
                         chartMode === "building" ? "Building-Wise" : "Room-Wise"
@@ -1631,7 +1631,7 @@ const toggleRoom = (roomId) => {
                 <div class="p-5 space-y-4">
                     <!-- Location -->
                     <div
-                        class="grid grid-cols-3 gap-2"
+                        class="grid grid-cols-2 sm:grid-cols-3 gap-2"
                     >
                         <div
                             class="rounded-clay-sm bg-clay-100 border border-clay-200 p-3"

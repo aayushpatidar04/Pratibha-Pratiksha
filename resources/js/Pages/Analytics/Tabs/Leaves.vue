@@ -201,7 +201,7 @@ const navigateToLeaves = (status = null) => {
         </section>
 
         <!-- Summary cards -->
-        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <section class="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <div
                 class="clay-card p-5 cursor-pointer hover:shadow-clay-raised-lg transition-all duration-200 hover:-translate-y-0.5"
                 @click="navigateToLeaves()"
@@ -428,7 +428,7 @@ const navigateToLeaves = (status = null) => {
 
                     <div
                         v-if="expandedBuilding === building.building_id"
-                        class="grid grid-cols-3 gap-2 border-t border-brand-blue-100 p-4"
+                        class="grid grid-cols-2 sm:grid-cols-3 gap-2 border-t border-brand-blue-100 p-4"
                     >
                         <div class="rounded-clay-sm clay-card p-3 text-center">
                             <p class="text-lg font-bold text-brand-green-700">

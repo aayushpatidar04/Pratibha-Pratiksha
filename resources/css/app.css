@@ -375,4 +375,13 @@
     .focus-visible-ring:focus-visible {
         @apply outline-none ring-2 ring-brand-blue-500 ring-offset-2 ring-offset-white;
     }
+
+    .hide-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
 }
