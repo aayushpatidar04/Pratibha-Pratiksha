@@ -429,7 +429,7 @@ const invoiceStatusClass = (status) => {
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="min-w-full text-sm">
+                    <table class="w-full min-w-[700px] text-sm">
                         <thead
                             class="border-b border-clay-border bg-clay-100 text-xs uppercase tracking-wide text-slate-500"
                         >

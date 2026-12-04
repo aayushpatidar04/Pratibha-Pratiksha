@@ -398,7 +398,7 @@ const submitPaymentProof = () => {
 
                     <div class="mt-4 overflow-hidden rounded-clay-xl clay-card">
                         <div class="overflow-x-auto">
-                            <table class="min-w-full text-sm">
+                            <table class="w-full min-w-[700px] text-sm">
                                 <thead class="bg-clay-50 text-xs uppercase tracking-wide text-clay-500">
                                     <tr>
                                         <th class="px-4 py-3 text-left">

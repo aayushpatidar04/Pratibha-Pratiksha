@@ -874,7 +874,8 @@ function selectApplication(id) {
                     </div>
                 </div>
 
-                <table class="w-full text-sm">
+                <div class="overflow-x-auto">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Invoice</th>
@@ -1312,6 +1313,7 @@ function selectApplication(id) {
                         </tr>
                     </tbody>
                 </table>
+                </div>
                 <div
                     v-if="invoices.links?.length > 3"
                     class="flex items-center justify-center gap-1 py-3 border-t border-clay-200"
@@ -1745,12 +1747,12 @@ function selectApplication(id) {
                         <div
                             v-for="(item, index) in createForm.donation_items"
                             :key="index"
-                            class="flex items-center gap-2"
+                            class="flex flex-wrap items-center gap-2"
                         >
                             <TextInput
                                 v-model="item.description"
                                 placeholder="Description (e.g. General Donation, Festival Fund)"
-                                class="flex-1 min-w-[400px] text-sm"
+                                class="flex-1 min-w-[180px] text-sm"
                             />
                             <TextInput
                                 type="number"

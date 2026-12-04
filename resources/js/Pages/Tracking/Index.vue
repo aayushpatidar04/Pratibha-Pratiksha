@@ -80,9 +80,9 @@ const submit = () =>
             </div>
 
             <div
-                class="clay-card overflow-hidden"
+                class="clay-card overflow-x-auto"
             >
-                <table class="w-full text-sm">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>

@@ -206,8 +206,8 @@ const openHistory = (complaint) => {
                 </select>
             </div>
 
-            <div class="clay-card overflow-hidden">
-                <table class="w-full text-sm">
+            <div class="clay-card overflow-x-auto">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-gray-700 text-xs uppercase clay-border-b">
                         <tr>
                             <th class="text-left px-4 py-3">Complaint</th>

@@ -171,7 +171,8 @@ const formatCurrency = (amount) => {
                 >
                     <Receipt class="h-4 w-4 text-brand-blue-600" /> Invoice History
                 </h2>
-                <table class="w-full text-sm">
+                <div class="overflow-x-auto">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-gray-700 text-xs uppercase clay-border-b">
                         <tr>
                             <th class="text-left px-4 py-3">Invoice</th>
@@ -252,6 +253,7 @@ const formatCurrency = (amount) => {
                         </tr>
                     </tbody>
                 </table>
+                </div>
                 <div
                     v-if="invoices.links?.length > 3"
                     class="flex items-center justify-center gap-1 py-3 clay-border-t"

@@ -143,7 +143,8 @@ const copyText = async (text, key) => {
                 <div class="px-5 py-3 border-b border-clay-200">
                     <h2 class="text-sm font-semibold text-clay-900">Recent Messages</h2>
                 </div>
-                <table class="w-full text-sm">
+                <div class="overflow-x-auto">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-2">To</th>
@@ -166,6 +167,7 @@ const copyText = async (text, key) => {
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </AuthenticatedLayout>

@@ -359,7 +359,8 @@ const submitReview = () => {
             <div
                 class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
             >
-                <table class="w-full text-sm">
+                <div class="overflow-x-auto">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-gray-50 text-gray-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
@@ -445,6 +446,7 @@ const submitReview = () => {
                         </tr>
                     </tbody>
                 </table>
+                </div>
                 <div
                     v-if="requests.links?.length > 3"
                     class="flex items-center justify-center gap-1 py-3 border-t border-gray-100"

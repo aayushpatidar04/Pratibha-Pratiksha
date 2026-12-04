@@ -1507,7 +1507,7 @@ const exportResidents = () => {
                 v-if="view === 'student' && studentWise"
                 class="clay-card overflow-x-auto"
             >
-                <table class="w-full text-sm">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-100 text-gray-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Id</th>
@@ -1687,7 +1687,7 @@ const exportResidents = () => {
                                              left: dropdownPosition.left,
                                              maxHeight: 'calc(80vh - 40px)',
                                          }"
-                                         class="fixed z-[9999] w-72 overflow-y-auto rounded-xl border border-clay-200 bg-clay-50 clay-dropdown shadow-clay-pressed"
+                                         class="fixed z-[9999] w-[calc(100vw-2rem)] sm:w-72 overflow-y-auto rounded-xl border border-clay-200 bg-clay-50 clay-dropdown shadow-clay-pressed"
                                      >
                                          <div
                                              class="border-t border-clay-200 my-1"
@@ -5437,8 +5437,8 @@ const exportResidents = () => {
                         </div>
 
                         <div class="overflow-hidden rounded-xl border">
-                            <div class="max-h-[350px] overflow-y-auto">
-                                <table class="min-w-full text-sm">
+                            <div class="max-h-[350px] overflow-y-auto overflow-x-auto">
+                                <table class="w-full min-w-[700px] text-sm">
                                     <thead
                                         class="sticky top-0 bg-gray-50 text-xs uppercase text-gray-600"
                                     >

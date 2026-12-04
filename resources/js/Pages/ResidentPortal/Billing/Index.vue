@@ -540,7 +540,7 @@ const balanceClass = (balance) => {
 
                 <!-- Invoice table -->
                 <div class="overflow-x-auto">
-                    <table class="min-w-full text-sm">
+                    <table class="w-full min-w-[700px] text-sm">
                         <thead
                             class="border-b border-clay-200 bg-clay-50 text-xs uppercase tracking-wide text-clay-500"
                         >

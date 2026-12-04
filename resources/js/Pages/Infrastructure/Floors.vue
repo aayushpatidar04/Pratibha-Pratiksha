@@ -64,8 +64,8 @@ const buildingName = (id) => props.buildings.find((b) => b.id === id)?.name || '
                 <option v-for="b in buildings" :key="b.id" :value="b.id">{{ b.name }}</option>
             </select>
 
-            <div class="clay-card overflow-hidden">
-                <table class="w-full text-sm">
+            <div class="clay-card overflow-x-auto">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-clay-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Floor</th>

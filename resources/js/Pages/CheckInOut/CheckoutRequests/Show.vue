@@ -415,7 +415,7 @@ const humanize = (value) =>
                                     </p>
                                 </div>
 
-                                <div class="mt-4 grid grid-cols-3 gap-3">
+                                <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <div
                                         class="rounded-xl bg-emerald-50 p-3 text-center"
                                     >

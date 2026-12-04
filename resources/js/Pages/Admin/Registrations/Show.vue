@@ -666,7 +666,7 @@ watch(
                             <Phone class="w-4 h-4 text-brand-blue-500" />
                             Contact
                         </h3>
-                        <div class="grid grid-cols-3 gap-4 text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                             <div>
                                 <span class="font-medium">Student: </span>
                                 <span class="text-gray-700">{{
@@ -697,7 +697,7 @@ watch(
                             />
                             Academic
                         </h3>
-                        <div class="grid grid-cols-3 gap-4 text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                             <div>
                                 <span class="font-medium">Institution: </span>
                                 <span class="text-gray-700">{{

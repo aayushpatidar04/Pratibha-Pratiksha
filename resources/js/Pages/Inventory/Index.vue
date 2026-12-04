@@ -113,9 +113,9 @@ const destroy = (item) => {
             </div>
 
             <div
-                class="clay-card overflow-hidden"
+                class="clay-card overflow-x-auto"
             >
-                <table class="w-full text-sm">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-50 text-xs uppercase text-clay-700">
                         <tr>
                             <th class="px-4 py-3 text-left">Item</th>

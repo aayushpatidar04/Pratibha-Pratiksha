@@ -88,7 +88,7 @@ const cell = (row, col) => {
             </div>
 
             <div class="clay-card overflow-x-auto">
-                <table class="w-full text-sm">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-100 text-clay-700 text-xs uppercase">
                         <tr>
                             <th

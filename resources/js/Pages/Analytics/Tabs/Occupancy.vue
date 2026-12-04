@@ -782,7 +782,7 @@ const toggleRoom = (roomId) => {
                         v-if="tableMode === 'room'"
                         class="overflow-x-auto border border-clay-200 rounded-clay-sm"
                     >
-                        <table class="w-full text-sm">
+                        <table class="w-full min-w-[700px] text-sm">
                             <thead
                                 class="bg-clay-100 text-clay-700 text-xs uppercase"
                             >
@@ -884,7 +884,7 @@ const toggleRoom = (roomId) => {
                         v-else-if="tableMode === 'bed'"
                         class="overflow-x-auto border border-clay-200 rounded-clay-sm"
                     >
-                        <table class="w-full text-sm">
+                        <table class="w-full min-w-[700px] text-sm">
                             <thead
                                 class="bg-clay-100 text-clay-700 text-xs uppercase"
                             >

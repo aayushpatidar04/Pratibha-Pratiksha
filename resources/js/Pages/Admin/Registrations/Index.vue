@@ -215,7 +215,7 @@ const formatCurrency = (amount) =>
                 class="bg-white rounded-2xl border border-clay-200 shadow-clay-raised overflow-hidden"
             >
                 <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
+                    <table class="w-full min-w-[700px] text-sm text-left">
                         <thead
                             class="bg-clay-50 text-slate-500 font-medium border-b border-clay-100"
                         >

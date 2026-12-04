@@ -352,7 +352,7 @@ const formatDateTime = (value) => {
                 KYC properly.
             </div>
 
-            <div class="grid grid-cols-3 gap-3 max-w-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg">
                 <div
                     class="clay-card p-3 text-center"
                 >
@@ -392,9 +392,9 @@ const formatDateTime = (value) => {
             </div>
 
             <div
-                class="clay-card overflow-hidden"
+                class="clay-card overflow-x-auto"
             >
-                <table class="w-full text-sm">
+                <table class="w-full min-w-[700px] text-sm">
                     <thead class="bg-clay-100 text-gray-700 text-xs uppercase">
                         <tr>
                             <th class="text-left px-4 py-3">Resident</th>
