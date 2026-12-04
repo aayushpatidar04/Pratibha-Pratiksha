@@ -235,32 +235,50 @@ const openActionsFor = ref(null);
 
 const dropdownPosition = ref({
     top: "0px",
+    bottom: "auto",
     left: "0px",
+    maxHeight: "none",
 });
-
-const MENU_HEIGHT = 400; // max-h-[400px]
 
 const toggleActions = (id, event) => {
     const rect = event.currentTarget.getBoundingClientRect();
 
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const spaceAbove = rect.top;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const gap = 8; // spacing between button and menu
+    const margin = 12; // keep menu away from screen edges
 
-    let top;
+    // Menu width mirrors the CSS: (100vw - 2rem) on mobile, 18rem (288px) on sm+
+    const menuWidth = Math.min(vw - 32, vw < 640 ? vw - 32 : 288);
 
-    if (spaceBelow < MENU_HEIGHT && spaceAbove > spaceBelow) {
-        // Open upward
-        top = rect.top - MENU_HEIGHT;
+    // Clamp horizontal position so the menu never leaves the viewport
+    let left = rect.right - menuWidth;
+    left = Math.max(margin, Math.min(left, vw - menuWidth - margin));
+
+    const spaceBelow = vh - rect.bottom - gap;
+    const spaceAbove = rect.top - gap;
+
+    let position;
+
+    if (spaceBelow < 240 && spaceAbove > spaceBelow) {
+        // Not enough room below -> anchor to the button's top and grow upward
+        position = {
+            top: "auto",
+            bottom: `${vh - rect.top + gap}px`,
+            left: `${left}px`,
+            maxHeight: `${Math.max(160, spaceAbove)}px`,
+        };
     } else {
-        // Open downward
-        top = rect.bottom + 8;
+        // Open downward, capped to the available space (scrolls internally)
+        position = {
+            top: `${rect.bottom + gap}px`,
+            bottom: "auto",
+            left: `${left}px`,
+            maxHeight: `${Math.max(160, spaceBelow)}px`,
+        };
     }
 
-    dropdownPosition.value = {
-        top: `${Math.max(10, top)}px`,
-        left: `${rect.right - 288}px`,
-    };
-
+    dropdownPosition.value = position;
     openActionsFor.value = id;
 };
 
@@ -1684,8 +1702,9 @@ const exportResidents = () => {
                                          v-if="openActionsFor === r.id"
                                          :style="{
                                              top: dropdownPosition.top,
+                                             bottom: dropdownPosition.bottom,
                                              left: dropdownPosition.left,
-                                             maxHeight: 'calc(80vh - 40px)',
+                                             maxHeight: dropdownPosition.maxHeight,
                                          }"
                                          class="fixed z-[9999] w-[calc(100vw-2rem)] sm:w-72 overflow-y-auto rounded-xl border border-clay-200 bg-clay-50 clay-dropdown shadow-clay-pressed"
                                      >
