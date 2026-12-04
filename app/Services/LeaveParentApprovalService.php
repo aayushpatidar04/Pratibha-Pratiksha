@@ -120,6 +120,12 @@ class LeaveParentApprovalService
             now()->addDays(7)
         );
 
+        // Meta URL buttons append a dynamic suffix to a fixed base URL
+        // (e.g. https://pratibha-pratiksha.intouchsoftwaresolution.in/{{1}}).
+        // Send path + query only so the base URL is not duplicated.
+        $approveSuffix = $this->pathOnly($approveUrl);
+        $rejectSuffix = $this->pathOnly($rejectUrl);
+
         $resident = $leave->resident;
 
         $payload = [
@@ -175,7 +181,7 @@ class LeaveParentApprovalService
                         'parameters' => [
                             [
                                 'type' => 'text',
-                                'text' => $approveUrl,
+                                'text' => $approveSuffix,
                             ],
                         ],
                     ],
@@ -188,7 +194,7 @@ class LeaveParentApprovalService
                         'parameters' => [
                             [
                                 'type' => 'text',
-                                'text' => $rejectUrl,
+                                'text' => $rejectSuffix,
                             ],
                         ],
                     ],
@@ -254,6 +260,19 @@ class LeaveParentApprovalService
         }
 
         return $phone;
+    }
+
+    /**
+     * Return only the path + query of a URL (no scheme/host) so Meta can
+     * append it to the template's fixed base URL, e.g.
+     * https://pratibha-pratiksha.intouchsoftwaresolution.in/{{1}}.
+     */
+    private function pathOnly(string $url): string
+    {
+        $path = parse_url($url, PHP_URL_PATH) ?: '/';
+        $query = parse_url($url, PHP_URL_QUERY);
+
+        return $query ? $path . '?' . $query : $path;
     }
 
     /*

@@ -72,7 +72,7 @@ return [
 
         'template_language' => env(
             'META_WHATSAPP_TEMPLATE_LANGUAGE',
-            'en_US'
+            'hi'
         ),
 
         'verify_token' => env(

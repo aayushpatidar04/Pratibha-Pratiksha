@@ -402,7 +402,7 @@
     <div class="receipt-wrapper">
         <div class="receipt-page" id="receiptPdf">
             <div class="center">
-                <img src="{{ $logoUrl }}" class="logo" alt="प्रतिभा प्रतिष्ठान" crossorigin="anonymous">
+                <img src="{{ $logoUrl }}" class="logo" alt="प्रतिभा प्रतीक्षा" crossorigin="anonymous">
 
                 <div class="subtitle">
                     कन्या छात्रावास 13 ,उदय नगर इंदौर-452016 (म. प्र.)

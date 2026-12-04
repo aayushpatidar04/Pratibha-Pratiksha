@@ -111,7 +111,7 @@
 <body>
     <div class="receipt">
         <div class="center">
-            <div class="title">प्रतिभा प्रतिष्ठान, इंदौर</div>
+            <div class="title">प्रतिभा प्रतीक्षा, इंदौर</div>
             <div class="subtitle">
                 श्री चंद्रप्रभ दिगंबर जैन मंदिर 11-12, उदयनगर बिचौली मर्दाना रोड,<br>
                 फीनिक्स अस्पताल के पीछे इंदौर-452016 म.प्र
