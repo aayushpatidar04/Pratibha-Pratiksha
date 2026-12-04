@@ -631,7 +631,7 @@ class BillingController extends Controller
             403
         );
 
-        if ((float) $invoice->balance_amount <= 0) {
+        if ((float) $invoice->balance_due <= 0) {
             return back()->with(
                 'error',
                 'This invoice has no outstanding balance.'

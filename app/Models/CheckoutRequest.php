@@ -382,6 +382,6 @@ class CheckoutRequest extends Model
             'stay_id'
         )
             ->where('resident_id', $this->resident_id)
-            ->where('fee_type', 'security-deposit');
+            ->where('fee_type', 'security_deposit');
     }
 }

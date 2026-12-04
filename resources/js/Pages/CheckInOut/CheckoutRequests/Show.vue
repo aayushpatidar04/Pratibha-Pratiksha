@@ -73,10 +73,10 @@ const rejectForm = useForm({
 });
 
 const wardenSuggestedCharge = computed(() =>
-    props.checkoutRequest.inventory_reviews.reduce(
+    (props.checkoutRequest.inventory_reviews?.reduce(
         (total, item) => total + Number(item.damage_charge || 0),
         0,
-    ),
+    ) ?? 0),
 );
 
 const finalCharges = computed(

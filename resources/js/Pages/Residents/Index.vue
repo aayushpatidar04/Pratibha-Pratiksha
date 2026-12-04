@@ -458,7 +458,7 @@ const updateResident = () => {
 
             onSuccess: () => {
                 editOpen.value = false;
-                photoPreview.value = null;
+                photoPreview2.value = null;
                 editForm.reset();
             },
         });
@@ -471,6 +471,7 @@ const currentTab = computed(() => tabs.find((t) => t.key === activeTab.value));
 // ------------------------------------------------------------------
 const createOpen = ref(false);
 const photoPreview = ref(null);
+const photoName = ref("");
 const createForm = useForm({
     first_name: "",
     last_name: "",
@@ -513,6 +514,7 @@ const onPhotoChange = (e) => {
     const file = e.target.files[0];
     createForm.photo = file || null;
     photoPreview.value = file ? URL.createObjectURL(file) : null;
+    photoName.value = file ? file.name : "";
 };
 const floorsForBuilding = computed(() =>
     props.floors.filter(

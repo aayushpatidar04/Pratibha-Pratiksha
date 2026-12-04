@@ -912,9 +912,13 @@ class ProfileController extends Controller
 
     public function updateExpectedCheckoutDate(Request $request, ResidentStay $stay): RedirectResponse
     {
+        $resident = Auth::guard('resident')->user();
+        abort_unless($resident, 401);
+        abort_unless((int) $stay->resident_id === (int) $resident->id, 403);
+
         $validated = $request->validate([
                 'expected_check_out_date' => [
-                    'nullable', 'date', 'after_or_equal:' . $stay->check_in_date->toDateString(),
+                    'nullable', 'date', 'after_or_equal:' . optional($stay->check_in_date)->toDateString(),
                 ],
             ]);
         if ($stay->actual_check_out_date || !in_array($stay->status, ['active', 'upcoming'], true)) {
