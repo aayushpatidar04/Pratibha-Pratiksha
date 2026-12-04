@@ -224,7 +224,42 @@ await FirebaseMessaging.instance.deleteToken();
 ```
 and the next `identify` will register the new one.
 
-### 3.8 iOS specifics (if applicable)
+### 3.8 WebView file downloads, new windows & close (IMPORTANT)
+
+A Flutter WebView **ignores** the HTML `download` attribute, **blocks** `window.open` / `target="_blank"`, and **blocks** `window.close()`. The web app now detects the WebView and routes these through the native shell instead. Handle these extra message types in the **same** `NativeBridge` channel:
+
+| Message `type` | Payload | Native action |
+|----------------|---------|---------------|
+| `download` | `{ url, filename }` | Download the file (Android `DownloadManager`, iOS `URLSession` → share sheet) |
+| `open` | `{ url }` | Open the URL in a new WebView screen / external browser |
+| `close` | — | Close the current WebView screen (`Navigator.pop`) |
+| `saveFile` | `{ filename, data }` | `data` is a **base64 data URI**; decode and write to a file, then share/save |
+
+**Android (`webview_flutter` / native) example:**
+```dart
+// inside the NativeBridge handler
+final map = jsonDecode(msg.message);
+switch (map['type']) {
+  case 'download':
+    // url = map['url'], filename = map['filename']
+    await _downloadWithDownloadManager(map['url'], map['filename']);
+    break;
+  case 'open':
+    await controller.loadRequest(Uri.parse(map['url'])); // or launch external
+    break;
+  case 'close':
+    Navigator.of(context).maybePop();
+    break;
+  case 'saveFile':
+    await _saveBase64DataUri(map['data'], map['filename']); // decode + write + share
+    break;
+}
+```
+> `saveFile.data` looks like `data:application/pdf;base64,JVBERi0x...` — strip the prefix, `base64Decode` the rest, write to a temp file, and open the share/save sheet.
+
+This makes **registration proof downloads**, **invoice PDF downloads (EN/HI/donation)**, the **invoice Close button**, and **"View payment receipt / Open file"** all work inside the WebView. In a normal browser they keep working as before (normal download / new tab / `window.close()`).
+
+### 3.9 iOS specifics (if applicable)
 - Enable **Push Notifications** capability in Xcode.
 - Upload the APNs key to Firebase.
 - Request permission and set `FirebaseMessaging.onMessage` for foreground display.

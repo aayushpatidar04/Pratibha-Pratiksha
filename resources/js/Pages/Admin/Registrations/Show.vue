@@ -8,6 +8,7 @@ import PrimaryButton from "@/Components/PrimaryButton.vue";
 import DangerButton from "@/Components/DangerButton.vue";
 import { Head, Link, useForm, router } from "@inertiajs/vue3";
 import { computed, ref, watch } from "vue";
+import { downloadFile, openExternal } from "@/nativeBridge";
 import {
     ArrowLeft,
     User,
@@ -100,16 +101,37 @@ const openRegistrationPaymentProof = () => {
     }
 
     if (registrationPaymentProofIsPdf.value) {
-        window.open(
-            registrationPaymentProofUrl.value,
-            "_blank",
-            "noopener,noreferrer",
-        );
+        openExternal(registrationPaymentProofUrl.value);
 
         return;
     }
 
     paymentProofOpen.value = true;
+};
+
+// Derive a sensible filename from the proof URL for native downloads.
+const registrationPaymentProofFileName = computed(() => {
+    const url = registrationPaymentProofUrl.value || "";
+
+    try {
+        const clean = url.split("?")[0];
+        const name = clean.substring(clean.lastIndexOf("/") + 1);
+
+        return name || `registration-proof.${registrationPaymentProofExtension.value || "jpg"}`;
+    } catch (e) {
+        return `registration-proof.${registrationPaymentProofExtension.value || "jpg"}`;
+    }
+});
+
+const downloadRegistrationPaymentProof = () => {
+    if (!registrationPaymentProofUrl.value) {
+        return;
+    }
+
+    downloadFile(
+        registrationPaymentProofUrl.value,
+        registrationPaymentProofFileName.value,
+    );
 };
 // --- Approve modal: pick building/floor/room/bed, see amenities + rent ---
 const approveOpen = ref(false);
@@ -390,14 +412,14 @@ watch(
                             Registration fee has been paid. Awaiting approval.
                         </p>
                         <p class="mt-2 text-xs text-gray-500">
-                            <a
+                            <button
                                 v-if="registrationFeePaymentId"
-                                :href="`/billing/payments/${registrationFeePaymentId}/receipt`"
-                                target="_blank"
+                                type="button"
+                                @click="openExternal(`/billing/payments/${registrationFeePaymentId}/receipt`)"
                                 class="text-brand-blue-700 hover:underline"
                             >
                                 View payment receipt →
-                            </a>
+                            </button>
                         </p>
                     </div>
 
@@ -542,14 +564,14 @@ watch(
                 >
                     View resident record →
                 </Link>
-                <a
+                <button
                     v-if="registrationFeePaymentId"
-                    :href="`/billing/payments/${registrationFeePaymentId}/receipt`"
-                    target="_blank"
+                    type="button"
+                    @click="openExternal(`/billing/payments/${registrationFeePaymentId}/receipt`)"
                     class="text-xs text-emerald-700 hover:underline mt-1 ml-4 inline-block"
                 >
                     View payment receipt →
-                </a>
+                </button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -988,15 +1010,14 @@ watch(
                                         View Proof
                                     </button>
 
-                                    <a
-                                        :href="registrationPaymentProofUrl"
-                                        target="_blank"
-                                        download
+                                    <button
+                                        type="button"
+                                        @click="downloadRegistrationPaymentProof"
                                         class="inline-flex items-center gap-2 rounded-lg clay-btn-secondary"
                                     >
                                         <Download class="h-4 w-4" />
                                         Download
-                                    </a>
+                                    </button>
                                 </div>
                             </div>
 
@@ -1629,27 +1650,26 @@ watch(
                             This proof cannot be previewed as an image.
                         </p>
 
-                        <a
-                            :href="registrationPaymentProofUrl"
-                            target="_blank"
+                        <button
+                            type="button"
+                            @click="openExternal(registrationPaymentProofUrl)"
                             class="mt-4 inline-flex items-center gap-2 rounded-lg clay-btn-primary"
                         >
                             <Eye class="h-4 w-4" />
                             Open File
-                        </a>
+                        </button>
                     </div>
                 </div>
 
                 <div class="mt-4 flex justify-end gap-2">
-                    <a
-                        :href="registrationPaymentProofUrl"
-                        target="_blank"
-                        download
+                    <button
+                        type="button"
+                        @click="downloadRegistrationPaymentProof"
                         class="inline-flex items-center gap-2 rounded-lg clay-btn-ghost"
                     >
                         <Download class="h-4 w-4" />
                         Download
-                    </a>
+                    </button>
 
                     <button
                         type="button"

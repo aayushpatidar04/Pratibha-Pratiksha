@@ -136,3 +136,53 @@ export async function clearDeviceToken() {
     }
     lastSyncedToken = null;
 }
+
+/*
+|--------------------------------------------------------------------------
+| WebView file download / new-window / close helpers
+|--------------------------------------------------------------------------
+|
+| A Flutter WebView ignores the HTML `download` attribute, blocks
+| `window.open`/`target="_blank"`, and blocks `window.close()`. These helpers
+| route those actions through the native shell when present, and fall back to
+| normal browser behaviour otherwise.
+|
+| Native contract (handle these in the Flutter `NativeBridge` channel):
+|   { type: "download", url, filename }   → DownloadManager / share sheet
+|   { type: "open", url }                 → open in a new WebView / external browser
+|   { type: "close" }                     → close the current WebView screen
+|   { type: "saveFile", filename, data }  → data is a base64 data URI; write to file
+*/
+
+export function downloadFile(url, filename) {
+    if (!url) return;
+    if (isWebView()) {
+        sendToNative({ type: "download", url, filename: filename || "" });
+        return;
+    }
+    // Browser fallback: normal anchor download.
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename || "";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+}
+
+export function openExternal(url) {
+    if (!url) return;
+    if (isWebView()) {
+        sendToNative({ type: "open", url });
+        return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
+export function closeWindow() {
+    if (isWebView()) {
+        sendToNative({ type: "close" });
+        return;
+    }
+    window.close();
+}

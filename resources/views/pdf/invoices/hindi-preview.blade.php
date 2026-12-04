@@ -390,7 +390,7 @@
             PDF डाउनलोड करें
         </button>
 
-        <button type="button" class="toolbar-button close-button" onclick="window.close()">
+        <button type="button" class="toolbar-button close-button" onclick="closeReceipt()">
             बंद करें
         </button>
 
@@ -807,6 +807,38 @@
     <script>
         const pdfFileName = @json($fileName);
 
+        // --- Flutter WebView bridge (downloads / close are blocked in WebView) ---
+        function inWebView() {
+            return !!(
+                window.NativeBridge ||
+                window.flutter_inappwebview ||
+                window.ReactNativeWebView ||
+                /wv|WebView|Flutter/i.test(navigator.userAgent)
+            );
+        }
+
+        function nativePost(obj) {
+            try {
+                if (window.NativeBridge && typeof window.NativeBridge.postMessage === "function") {
+                    window.NativeBridge.postMessage(JSON.stringify(obj));
+                } else if (window.flutter_inappwebview && typeof window.flutter_inappwebview.callHandler === "function") {
+                    window.flutter_inappwebview.callHandler("NativeBridge", obj);
+                } else if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+                    window.ReactNativeWebView.postMessage(JSON.stringify(obj));
+                }
+            } catch (e) {
+                console.warn("nativePost failed", e);
+            }
+        }
+
+        function closeReceipt() {
+            if (inWebView()) {
+                nativePost({ type: "close" });
+            } else {
+                window.close();
+            }
+        }
+
         async function waitForImages(element) {
             const images = Array.from(element.querySelectorAll("img"));
 
@@ -902,13 +934,25 @@
                 status.textContent =
                     "PDF डाउनलोड की जा रही है...";
 
-                await html2pdf()
-                    .set(options)
-                    .from(receipt)
-                    .save();
+                const worker = html2pdf().set(options).from(receipt);
 
-                status.textContent =
-                    "PDF सफलतापूर्वक डाउनलोड हो गई।";
+                if (inWebView()) {
+                    // WebView blocks blob downloads — hand the PDF to the native app.
+                    const dataUri = await worker.outputPdf("datauristring");
+
+                    nativePost({
+                        type: "saveFile",
+                        filename: pdfFileName,
+                        data: dataUri,
+                    });
+
+                    status.textContent = "PDF ऐप में सहेजी गई।";
+                } else {
+                    await worker.save();
+
+                    status.textContent =
+                        "PDF सफलतापूर्वक डाउनलोड हो गई।";
+                }
             } catch (error) {
                 console.error(
                     "Hindi receipt PDF generation failed:",
