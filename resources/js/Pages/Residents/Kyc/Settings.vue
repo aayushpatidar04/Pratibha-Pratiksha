@@ -92,8 +92,10 @@ const destroyRequirement = (id) => {
 
         <div class="space-y-5 p-2">
             <!-- Header -->
-            <div class="flex items-center justify-between">
-                <div>
+            <div
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+            >
+                <div class="min-w-0">
                     <h1
                         class="text-2xl font-bold text-gray-900 flex items-center gap-2"
                     >
@@ -136,7 +138,7 @@ const destroyRequirement = (id) => {
                     Requirement
                 </h3>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <InputLabel for="doc_type" value="Document Type" />
 
@@ -230,7 +232,7 @@ const destroyRequirement = (id) => {
                 <div
                     v-for="(req, i) in form.requirements"
                     :key="req.id"
-                    class="flex items-center gap-3 px-5 py-4 transition-clay hover:bg-clay-100/50"
+                    class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-5 py-4 transition-clay hover:bg-clay-100/50"
                     :class="{ 'opacity-50': !req.is_active }"
                 >
                     <!-- Reorder -->
@@ -246,8 +248,8 @@ const destroyRequirement = (id) => {
                     </div>
 
                     <!-- Info -->
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-2">
+                    <div class="flex-1 min-w-0 basis-full sm:basis-auto">
+                        <div class="flex flex-wrap items-center gap-2">
                             <p class="text-sm font-medium text-gray-900">
                                 {{ req.label }}
                             </p>
@@ -270,7 +272,9 @@ const destroyRequirement = (id) => {
                     </div>
 
                     <!-- Toggles -->
-                    <div class="flex items-center gap-4">
+                    <div
+                        class="flex items-center gap-4 flex-wrap w-full sm:w-auto justify-between sm:justify-end"
+                    >
                         <!-- Active/Inactive -->
                         <label class="flex items-center gap-1.5 cursor-pointer">
                             <input

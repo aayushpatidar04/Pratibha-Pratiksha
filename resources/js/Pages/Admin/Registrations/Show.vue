@@ -1598,33 +1598,18 @@ watch(
             :show="paymentProofOpen"
             maxWidth="4xl"
             @close="paymentProofOpen = false"
+            title="Registration Payment Proof"
         >
-            <div class="p-6">
-                <div class="mb-4 flex items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-lg font-semibold text-gray-900">
-                            Registration Payment Proof
-                        </h2>
-
-                        <p class="mt-1 text-sm text-gray-600">
-                            Uploaded by
-                            {{ application.student_name }}
-                            using
-                            <span class="font-semibold uppercase">
-                                {{ application.payment_method }}
-                            </span>
-                            payment.
-                        </p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="rounded-lg p-2 text-gray-500 hover:bg-clay-100"
-                        @click="paymentProofOpen = false"
-                    >
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+            <div class="p-2">
+                <p class="mt-1 text-sm text-gray-600">
+                    Uploaded by
+                    {{ application.student_name }}
+                    using
+                    <span class="font-semibold uppercase">
+                        {{ application.payment_method }}
+                    </span>
+                    payment.
+                </p>
 
                 <div class="overflow-hidden rounded-xl clay-border bg-clay-50">
                     <img
