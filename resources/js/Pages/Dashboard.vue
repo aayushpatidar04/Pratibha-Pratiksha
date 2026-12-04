@@ -452,13 +452,24 @@ const activityIcon = (icon) => {
 
 const activityColor = (color) => {
     const map = {
-        green: "clay-badge-green",
-        blue: "clay-badge-blue",
-        purple: "clay-badge-purple",
-        red: "clay-badge-red",
-        amber: "clay-badge-amber",
+        green: "border border-green-200",
+        blue: "border border-brand-blue-200",
+        purple: "border border-purple-200",
+        red: "border border-red-200",
+        amber: "border border-amber-200",
     };
     return map[color] || "clay-badge-gray";
+};
+
+const iconColor = (color) => {
+    const map = {
+        green: "text-green-600",
+        blue: "text-brand-blue-600",
+        purple: "text-purple-600",
+        red: "text-red-600",
+        amber: "text-amber-600",
+    };
+    return map[color] || "text-gray-600";
 };
 </script>
 
@@ -601,8 +612,8 @@ const activityColor = (color) => {
                                 class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="clay-avatar h-8 w-8 clay-badge-red">
-                                        <MessageSquareWarning class="h-4 w-4" />
+                                    <div class="clay-avatar h-8 w-8 border border-red-200">
+                                        <MessageSquareWarning class="h-4 w-4 text-red-500" />
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-sm font-medium text-clay-900 truncate">{{ complaint.category ?? complaint.complaintType }}</p>
@@ -642,8 +653,8 @@ const activityColor = (color) => {
                                 class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="clay-avatar h-8 w-8 clay-badge-amber">
-                                        <LogOut class="h-4 w-4" />
+                                    <div class="clay-avatar h-8 w-8 border border-amber-200">
+                                        <LogOut class="h-4 w-4 text-amber-500" />
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-sm font-medium text-clay-900 truncate">{{ checkout.residentName }}</p>
@@ -685,8 +696,8 @@ const activityColor = (color) => {
                                 :href="route('leaves.index', { final_status: leave.status })"
                                 class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
-                                <div class="clay-avatar h-8 w-8 clay-badge-purple">
-                                    <Users class="h-4 w-4" />
+                                <div class="clay-avatar h-8 w-8 border border-purple-200">
+                                    <Users class="h-4 w-4 text-purple-500" />
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center justify-between">
@@ -729,8 +740,8 @@ const activityColor = (color) => {
                                 :href="route('room-change-requests.index', { status: change.status })"
                                 class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
-                                <div class="clay-avatar h-8 w-8 clay-badge-indigo">
-                                    <ClipboardList class="h-4 w-4" />
+                                <div class="clay-avatar h-8 w-8 border border-indigo-200">
+                                    <ClipboardList class="h-4 w-4 text-indigo-500" />
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-sm font-medium text-clay-900 truncate">{{ change.residentName }}</p>
@@ -768,8 +779,8 @@ const activityColor = (color) => {
                                 :href="route('notices.index', { status: 'published' })"
                                 class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
-                                <div class="clay-avatar h-8 w-8 clay-badge-blue">
-                                    <Inbox class="h-4 w-4" />
+                                <div class="clay-avatar h-8 w-8 border border-brand-blue-200">
+                                    <Inbox class="h-4 w-4 text-brand-blue-500" />
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-1">
@@ -807,8 +818,8 @@ const activityColor = (color) => {
                             :key="alert.id"
                         >
                             <a href="support/emergency" class="flex items-start gap-3 p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200 bg-red-50/30 border-red-200">
-                                <div class="clay-avatar h-8 w-8 clay-badge-red">
-                                    <Siren class="h-4 w-4" />
+                                <div class="clay-avatar h-8 w-8 border border-red-200">
+                                    <Siren class="h-4 w-4 text-red-500" />
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-sm font-medium text-clay-900 truncate">{{ alert.residentName }}</p>
@@ -849,8 +860,8 @@ const activityColor = (color) => {
                                 class="flex items-center justify-between p-3 rounded-xl clay-card hover:shadow-clay-raised-lg transition-all duration-200 border-clay-200"
                             >
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="clay-avatar h-8 w-8 clay-badge-teal">
-                                        <UserCheck class="h-4 w-4" />
+                                    <div class="clay-avatar h-8 w-8 border border-teal-200">
+                                        <UserCheck class="h-4 w-4 text-teal-500" />
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-sm font-medium text-clay-900 truncate">{{ app.studentName }}</p>
@@ -878,7 +889,7 @@ const activityColor = (color) => {
                     <ul class="space-y-3">
                         <li v-for="a in recentActivity" :key="a.id + a.type" class="flex items-start gap-2 text-sm">
                             <div class="clay-avatar h-6 w-6 mt-0.5 shrink-0" :class="activityColor(a.color)">
-                                <component :is="activityIcon(a.icon)" class="h-3 w-3" />
+                                <component :is="activityIcon(a.icon)" class="h-3 w-3" :class="iconColor(a.color)" />
                             </div>
                             <div>
                                 <p class="text-clay-700"><span class="font-medium">{{ a.name }}</span> {{ a.action }}</p>
