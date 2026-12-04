@@ -29,7 +29,8 @@ import {
     X,
 } from "lucide-vue-next";
 
-import { computed, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref } from "vue";
+import { Html5Qrcode } from "html5-qrcode";
 
 const props = defineProps({
     verifiedRequest: {
@@ -196,23 +197,79 @@ const resetVerification = () => {
 
 /*
 |--------------------------------------------------------------------------
-| QR scanner hook
+| QR scanner (html5-qrcode + camera)
 |--------------------------------------------------------------------------
-|
-| This modal is ready for camera integration. When a scanner library returns
-| a decoded token, call applyScannedToken(decodedValue).
-|
 */
 
-const openScanner = () => {
+const scannerRegionId = "checkout-qr-reader";
+const scannerError = ref("");
+const scannerStarting = ref(false);
+let qrScanner = null;
+
+const stopScanner = async () => {
+    if (!qrScanner) {
+        return;
+    }
+
+    try {
+        if (qrScanner.isScanning) {
+            await qrScanner.stop();
+        }
+        qrScanner.clear();
+    } catch (e) {
+        // Ignore teardown errors.
+    }
+
+    qrScanner = null;
+};
+
+const startScanner = async () => {
+    scannerError.value = "";
+    scannerStarting.value = true;
+
+    try {
+        await nextTick();
+
+        if (!qrScanner) {
+            qrScanner = new Html5Qrcode(scannerRegionId, { verbose: false });
+        }
+
+        await qrScanner.start(
+            { facingMode: "environment" },
+            {
+                fps: 10,
+                qrbox: (w, h) => {
+                    const size = Math.max(120, Math.min(240, w - 24, h - 24));
+                    return { width: size, height: size };
+                },
+            },
+            (decodedText) => {
+                applyScannedToken(decodedText);
+            },
+            () => {
+                // Ignore per-frame "no QR found" noise.
+            },
+        );
+    } catch (e) {
+        console.warn("[QR] camera start failed", e);
+        scannerError.value =
+            "Could not start the camera. Allow camera access, or enter the exit code manually below.";
+    } finally {
+        scannerStarting.value = false;
+    }
+};
+
+const openScanner = async () => {
     scannerOpen.value = true;
+    await startScanner();
 };
 
-const closeScanner = () => {
+const closeScanner = async () => {
     scannerOpen.value = false;
+    await stopScanner();
 };
 
-const applyScannedToken = (decodedValue) => {
+const applyScannedToken = async (decodedValue) => {
     const token = String(decodedValue || "")
         .trim()
         .toUpperCase();
@@ -221,11 +278,17 @@ const applyScannedToken = (decodedValue) => {
         return;
     }
 
+    await stopScanner();
+
     verifyForm.exit_token = token;
     scannerOpen.value = false;
 
     verifyExitToken();
 };
+
+onBeforeUnmount(() => {
+    stopScanner();
+});
 
 const formatDate = (value) => {
     if (!value) {
@@ -942,37 +1005,59 @@ const humanize = (value) =>
             </form>
         </Modal>
 
-        <!-- Scanner placeholder -->
-        <Modal :show="scannerOpen" maxWidth="md" @close="closeScanner" title="Scan Exit QR Code">
+        <!-- QR scanner -->
+        <Modal
+            :show="scannerOpen"
+            maxWidth="md"
+            @close="closeScanner"
+            title="Scan Exit QR Code"
+        >
             <div class="p-6">
                 <p class="mt-1 text-sm text-slate-500">
-                    Camera scanning can be connected here using your
-                    preferred QR scanner library.
+                    Point the camera at the resident's exit QR code.
                 </p>
 
-                <div
-                    class="mt-6 rounded-2xl border border-dashed border-cyan-300 bg-cyan-50 px-6 py-14 text-center"
-                >
-                    <Camera class="mx-auto h-12 w-12 text-cyan-600" />
+                <div class="relative mt-4">
+                    <div
+                        :id="scannerRegionId"
+                        class="min-h-[260px] overflow-hidden rounded-2xl border border-cyan-200 bg-slate-900"
+                    ></div>
 
-                    <p class="mt-3 text-sm font-bold text-cyan-900">
-                        Camera scanner area
-                    </p>
-
-                    <p
-                        class="mx-auto mt-1 max-w-sm text-xs leading-5 text-cyan-700"
+                    <div
+                        v-if="scannerStarting"
+                        class="absolute inset-0 flex items-center justify-center rounded-2xl bg-slate-900/60 text-sm font-medium text-white"
                     >
-                        When the scanner decodes the QR, pass its value to:
-                    </p>
-
-                    <code
-                        class="mt-3 inline-block rounded-lg bg-white px-3 py-2 text-xs text-cyan-800"
-                    >
-                        applyScannedToken(decodedValue)
-                    </code>
+                        Starting camera…
+                    </div>
                 </div>
 
-                <div class="mt-6 flex justify-end">
+                <p v-if="scannerError" class="mt-3 text-sm text-red-600">
+                    {{ scannerError }}
+                </p>
+
+                <!-- Manual fallback -->
+                <div class="mt-5">
+                    <InputLabel
+                        for="manual_exit_token"
+                        value="Or enter Exit Code manually"
+                    />
+
+                    <TextInput
+                        id="manual_exit_token"
+                        v-model="verifyForm.exit_token"
+                        type="text"
+                        autocomplete="off"
+                        class="mt-1 w-full"
+                        @keyup.enter="applyScannedToken(verifyForm.exit_token)"
+                    />
+
+                    <InputError
+                        class="mt-1"
+                        :message="verifyForm.errors.exit_token"
+                    />
+                </div>
+
+                <div class="mt-6 flex justify-end gap-2">
                     <button
                         type="button"
                         class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700"
@@ -980,6 +1065,16 @@ const humanize = (value) =>
                     >
                         Close
                     </button>
+
+                    <PrimaryButton
+                        type="button"
+                        :disabled="
+                            scannerStarting || !verifyForm.exit_token?.trim()
+                        "
+                        @click="applyScannedToken(verifyForm.exit_token)"
+                    >
+                        Verify
+                    </PrimaryButton>
                 </div>
             </div>
         </Modal>

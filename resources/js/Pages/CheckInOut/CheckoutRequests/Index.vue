@@ -1086,19 +1086,10 @@ const submitSecurityDepositRefund = () => {
         <!-- Assign warden modal -->
         <Modal :show="assignOpen" maxWidth="lg" @close="assignOpen = false" title="Assign Warden">
             <form class="space-y-5 p-6" @submit.prevent="submitAssign">
-                <div class="flex items-start justify-between">
-                    <div>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Approve preliminary review and assign room and asset
-                            inspection.
-                        </p>
-                    </div>
-
-                    <button type="button" @click="assignOpen = false">
-                        <X class="h-5 w-5" />
-                    </button>
-                </div>
+                <p class="mt-1 text-sm text-slate-500">
+                    Approve preliminary review and assign room and asset
+                    inspection.
+                </p>
 
                 <div>
                     <InputLabel value="Warden *" />
