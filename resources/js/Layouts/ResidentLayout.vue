@@ -594,9 +594,9 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="relative flex items-center gap-2">
                     <!-- Notifications -->
-                    <div class="relative" data-notification-dropdown>
+                    <div data-notification-dropdown>
                         <button
                             type="button"
                             class="relative flex h-10 w-10 items-center justify-center rounded-xl clay-avatar text-clay-500 transition-colors"
@@ -622,9 +622,9 @@ onBeforeUnmount(() => {
                         >
                             <div
                                 v-if="notificationOpen"
-                                class="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-clay-lg clay-dropdown border-clay-200"
+                                class="absolute right-0 top-12 z-50 w-[calc(100vw-2rem)] max-w-sm max-h-[calc(100vh-6rem)] flex flex-col overflow-hidden rounded-clay-lg clay-dropdown border-clay-200"
                             >
-                                <div class="flex items-center justify-between border-b border-clay-100 px-4 py-3">
+                                <div class="flex shrink-0 items-center justify-between border-b border-clay-100 px-4 py-3">
                                     <div>
                                         <p class="text-sm font-bold text-clay-900">Notifications</p>
                                         <p class="text-[10px] text-clay-400">Recent portal activity</p>
@@ -659,7 +659,7 @@ onBeforeUnmount(() => {
 
                                 <Link
                                     :href="route('resident.notices.index')"
-                                    class="flex items-center justify-center gap-2 border-t border-clay-100 px-4 py-3 text-xs font-semibold text-brand-blue-600 hover:bg-brand-blue-50 transition-colors"
+                                    class="flex shrink-0 items-center justify-center gap-2 border-t border-clay-100 px-4 py-3 text-xs font-semibold text-brand-blue-600 hover:bg-brand-blue-50 transition-colors"
                                     @click="notificationOpen = false"
                                 >
                                     View All Notices

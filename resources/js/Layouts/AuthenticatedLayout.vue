@@ -737,7 +737,7 @@ const formatNotificationTime = (date) => {
                 </div>
                 <div class="relative ml-auto flex items-center gap-3">
                     <!-- Notification Bell -->
-                    <div class="relative">
+                    <div>
                         <button
                             type="button"
                             class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-clay-200 bg-white text-clay-500 transition-all duration-200 hover:bg-clay-50 hover:text-clay-700 hover:shadow-clay-raised-sm clay-avatar"
@@ -762,10 +762,10 @@ const formatNotificationTime = (date) => {
                         <!-- Notification dropdown -->
                         <div
                             v-if="notificationOpen"
-                            class="absolute right-0 mt-2 w-[380px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-clay-lg clay-dropdown border-clay-200"
+                            class="absolute right-0 top-full w-[380px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-6rem)] flex flex-col overflow-hidden rounded-clay-lg clay-dropdown border-clay-200"
                         >
                             <!-- Header -->
-                            <div class="flex items-center justify-between border-b border-clay-100 px-4 py-3">
+                            <div class="flex shrink-0 items-center justify-between border-b border-clay-100 px-4 py-3">
                                 <div>
                                     <h3 class="text-sm font-semibold text-clay-900">Notifications</h3>
                                     <p class="text-xs text-clay-500 mt-0.5">{{ unreadNotificationCount }} unread</p>
@@ -828,7 +828,7 @@ const formatNotificationTime = (date) => {
                             </div>
 
                             <!-- Footer -->
-                            <div v-if="notifications.length > 0" class="border-t border-clay-100 px-4 py-2.5 text-center">
+                            <div v-if="notifications.length > 0" class="shrink-0 border-t border-clay-100 px-4 py-2.5 text-center">
                                 <button type="button" class="text-xs font-medium text-clay-600 hover:text-clay-900" @click="notificationOpen = false">Close</button>
                             </div>
                         </div>
