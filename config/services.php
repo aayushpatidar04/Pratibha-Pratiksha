@@ -75,6 +75,13 @@ return [
             'hi'
         ),
 
+        // Fixed public base URL used in Meta URL-button templates, e.g.
+        // https://pratibha-pratiksha.intouchsoftwaresolution.in/{{1}}.
+        'base_url' => env(
+            'META_WHATSAPP_BASE_URL',
+            'https://pratibha-pratiksha.intouchsoftwaresolution.in'
+        ),
+
         'verify_token' => env(
             'META_WHATSAPP_VERIFY_TOKEN'
         ),

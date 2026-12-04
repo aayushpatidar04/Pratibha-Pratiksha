@@ -5,29 +5,25 @@ import InputLabel from '@/Components/InputLabel.vue';
 import TextInput from '@/Components/TextInput.vue';
 import Badge from '@/Components/Badge.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { MessageCircle, Send, Phone, Users, CheckCircle2 } from 'lucide-vue-next';
+import { MessageCircle, Send, Phone, Users, CheckCircle2, Copy, FileText } from 'lucide-vue-next';
+import { ref } from 'vue';
 
-defineProps({ recentMessages: Array, setting: Object });
-
-const templates = [
-    { id: 'welcome', name: 'Welcome Message', content: 'Welcome to the Hostel! Your stay has been confirmed. Room: {room}, Check-in: {date}. For any queries, contact us.' },
-    { id: 'rent_reminder', name: 'Rent Reminder', content: 'Dear {name}, your hostel fee of Rs {amount} is due on {dueDate}. Please make the payment to avoid late charges.' },
-    { id: 'leave_approved', name: 'Leave Approved', content: 'Dear {name}, your leave request from {fromDate} to {toDate} has been approved. Gate pass: {gatePass}.' },
-    { id: 'complaint_resolved', name: 'Complaint Resolved', content: 'Dear {name}, your complaint regarding {category} has been resolved. Please confirm.' },
-    { id: 'emergency', name: 'Emergency Alert', content: 'EMERGENCY ALERT: {message}. Please take necessary precautions.' },
-    { id: 'fee_receipt', name: 'Fee Receipt', content: 'Dear {name}, we have received your payment of Rs {amount}. Receipt: {receipt}. Thank you!' },
-];
+defineProps({ recentMessages: Array, setting: Object, metaTemplate: Object });
 
 const form = useForm({ recipient_type: 'individual', recipient_phone: '', content: '' });
-
-const applyTemplate = (e) => {
-    const t = templates.find((x) => x.id === e.target.value);
-    if (t) form.content = t.content;
-};
 
 const send = () => form.post('/whatsapp', { onSuccess: () => { form.reset('content', 'recipient_phone'); } });
 
 const statusColor = { sent: 'green', delivered: 'green', read: 'blue', failed: 'red', scheduled: 'amber' };
+
+const copied = ref('');
+const copyText = async (text, key) => {
+    try {
+        await navigator.clipboard.writeText(text);
+        copied.value = key;
+        setTimeout(() => { copied.value = ''; }, 2000);
+    } catch (e) { /* clipboard unavailable */ }
+};
 </script>
 
 <template>
@@ -77,14 +73,6 @@ const statusColor = { sent: 'green', delivered: 'green', read: 'blue', failed: '
                         </div>
 
                         <div>
-                            <InputLabel value="Use Template" />
-                            <select @change="applyTemplate" class="w-full rounded-clay-sm border-clay-300 text-sm clay-input">
-                                <option value="">Custom message</option>
-                                <option v-for="t in templates" :key="t.id" :value="t.id">{{ t.name }}</option>
-                            </select>
-                        </div>
-
-                        <div>
                             <InputLabel value="Message *" />
                             <textarea v-model="form.content" rows="5" required
                                 class="w-full rounded-clay-sm border-clay-300 text-sm clay-input"
@@ -97,18 +85,57 @@ const statusColor = { sent: 'green', delivered: 'green', read: 'blue', failed: '
                     </form>
                 </div>
 
-                <div class="clay-card p-5">
-                    <h2 class="text-sm font-semibold text-clay-900 mb-4">Gateway Status</h2>
-                    <div v-if="setting" class="space-y-2 text-sm">
-                        <p class="flex items-center gap-2 text-brand-green-600">
-                            <CheckCircle2 class="h-4 w-4" /> {{ setting.status }}
-                        </p>
-                        <p class="text-clay-700">{{ setting.phone_number }}</p>
-                        <p class="text-xs text-clay-600">{{ setting.messages_sent_today }} messages sent today</p>
+                <div class="space-y-5">
+                    <div class="clay-card p-5">
+                        <h2 class="text-sm font-semibold text-clay-900 mb-4">Gateway Status</h2>
+                        <div v-if="setting" class="space-y-2 text-sm">
+                            <p class="flex items-center gap-2 text-brand-green-600">
+                                <CheckCircle2 class="h-4 w-4" /> {{ setting.status }}
+                            </p>
+                            <p class="text-clay-700">{{ setting.phone_number }}</p>
+                            <p class="text-xs text-clay-600">{{ setting.messages_sent_today }} messages sent today</p>
+                        </div>
+                        <p v-else class="text-sm text-clay-600">No WhatsApp gateway connected yet. Configure the Meta WhatsApp provider in <code>.env</code> to enable live sending.</p>
                     </div>
-                    <p v-else class="text-sm text-clay-600">No WhatsApp gateway connected yet. Configure Baileys or
-                        another
-                        provider to enable live sending.</p>
+
+                    <div v-if="metaTemplate" class="clay-card p-5">
+                        <h2 class="text-sm font-semibold text-clay-900 mb-1 flex items-center gap-2">
+                            <FileText class="h-4 w-4 text-brand-blue-600" /> Meta Leave Template
+                        </h2>
+                        <p class="text-xs text-clay-600 mb-3">Create this template in Meta WhatsApp Manager (Utility category).</p>
+
+                        <dl class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <dt class="text-clay-600">Template name</dt>
+                                <dd class="flex items-center gap-1">
+                                    <code class="px-1.5 py-0.5 bg-clay-100 rounded">{{ metaTemplate.template_name }}</code>
+                                    <button type="button" @click="copyText(metaTemplate.template_name, 'name')" class="text-brand-blue-600 hover:underline">
+                                        {{ copied === 'name' ? 'Copied' : 'Copy' }}
+                                    </button>
+                                </dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <dt class="text-clay-600">Language</dt>
+                                <dd><code class="px-1.5 py-0.5 bg-clay-100 rounded">{{ metaTemplate.template_language }}</code></dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <dt class="text-clay-600">Category</dt>
+                                <dd><Badge color="blue">{{ metaTemplate.category }}</Badge></dd>
+                            </div>
+                        </dl>
+
+                        <div class="mt-3 pt-3 border-t border-clay-200">
+                            <p class="text-xs text-clay-600 mb-1">URL button input (both buttons):</p>
+                            <div class="flex items-center gap-1">
+                                <code class="flex-1 px-1.5 py-1 bg-clay-100 rounded text-[10px] break-all">{{ metaTemplate.button_url_input }}</code>
+                                <button type="button" @click="copyText(metaTemplate.button_url_input, 'url')" class="text-brand-blue-600 hover:underline text-xs shrink-0">
+                                    {{ copied === 'url' ? 'Copied' : 'Copy' }}
+                                </button>
+                            </div>
+                            <p class="text-[10px] text-clay-500 mt-2">Approve: <code>{{ metaTemplate.approve_route }}</code></p>
+                            <p class="text-[10px] text-clay-500">Reject: <code>{{ metaTemplate.reject_route }}</code></p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -132,7 +159,7 @@ const statusColor = { sent: 'green', delivered: 'green', read: 'blue', failed: '
                             <td class="px-4 py-2">
                                 <Badge :color="statusColor[m.status]">{{ m.status }}</Badge>
                             </td>
-                            <td class="px-4 py-2 text-xs text-clay-600">{{ new Date(m.sent_at).toLocaleString() }}</td>
+                            <td class="px-4 py-2 text-xs text-clay-600">{{ m.sent_at ? new Date(m.sent_at).toLocaleString() : '—' }}</td>
                         </tr>
                         <tr v-if="!recentMessages.length">
                             <td colspan="4" class="px-4 py-8 text-center text-clay-600">No messages sent yet</td>
