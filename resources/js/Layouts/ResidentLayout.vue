@@ -28,6 +28,7 @@ import {
     ChevronRight,
 } from "lucide-vue-next";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { identifyUser } from "@/nativeBridge";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 
 defineProps({
@@ -240,6 +241,9 @@ watch(
 onMounted(() => {
     document.addEventListener("keydown", handleEscape);
     document.addEventListener("click", handleDocumentClick);
+
+    // Register this device for push notifications in the Flutter WebView shell.
+    identifyUser(resident.value?.id ?? page.props.auth?.user?.id ?? null);
 });
 
 onBeforeUnmount(() => {

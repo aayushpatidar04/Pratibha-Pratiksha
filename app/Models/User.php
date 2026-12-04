@@ -133,6 +133,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Registered push-notification device tokens for this user.
+     */
+    public function deviceTokens()
+    {
+        return $this->hasMany(DeviceToken::class);
+    }
+
+    /**
      * Get unread notifications count
      */
     public function getUnreadNotificationCount()

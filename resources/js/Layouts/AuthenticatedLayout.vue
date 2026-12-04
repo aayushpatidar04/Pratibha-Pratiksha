@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { Link, usePage, router } from "@inertiajs/vue3";
 import ApplicationLogo from "@/Components/ApplicationLogo.vue";
 import { listenForNotifications, leaveUserChannel } from "@/echo";
+import { identifyUser } from "@/nativeBridge";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 
 import {
@@ -517,6 +518,10 @@ onMounted(async () => {
         authUserId,
         handleRealtimeNotification,
     );
+
+    // Register this device for push notifications when running in the
+    // Flutter WebView shell (no-op in a normal browser).
+    identifyUser(authUserId);
 });
 
 onBeforeUnmount(() => {

@@ -53,6 +53,16 @@ Route::prefix('resident')
                 [AuthenticatedSessionController::class, 'destroy']
             )->name('logout');
 
+            // Mobile / WebView push-notification device token registration.
+            Route::post(
+                '/device-tokens',
+                [\App\Http\Controllers\DeviceTokenController::class, 'store']
+            )->name('device-tokens.store');
+            Route::delete(
+                '/device-tokens',
+                [\App\Http\Controllers\DeviceTokenController::class, 'destroy']
+            )->name('device-tokens.destroy');
+
             Route::get(
                 '/password/first-change',
                 [AuthenticatedSessionController::class, 'firstChange']
