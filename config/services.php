@@ -65,16 +65,6 @@ return [
             'META_WHATSAPP_ACCESS_TOKEN'
         ),
 
-        'template_name' => env(
-            'META_WHATSAPP_TEMPLATE_NAME',
-            'resident_leave_parent_approval'
-        ),
-
-        'template_language' => env(
-            'META_WHATSAPP_TEMPLATE_LANGUAGE',
-            'hi'
-        ),
-
         // Fixed public base URL used in Meta URL-button templates, e.g.
         // https://pratibha-pratiksha.intouchsoftwaresolution.in/{{1}}.
         'base_url' => env(
@@ -89,6 +79,51 @@ return [
         'app_secret' => env(
             'META_WHATSAPP_APP_SECRET'
         ),
+
+        /*
+        |--------------------------------------------------------------------------
+        | WhatsApp Message Templates (defined in config, not .env)
+        |--------------------------------------------------------------------------
+        |
+        | Define every Meta WhatsApp template here by a logical key so new
+        | templates can be added without touching .env. Each template needs:
+        |
+        |   name         - exact template name registered in Meta WhatsApp Manager
+        |   language     - language code (e.g. 'hi', 'en_US')
+        |   category     - template category (Utility, Authentication, Marketing)
+        |   button_url_input - the URL-button input shown to admins (base_url + /{{1}})
+        |   body_params  - ordered list of body parameter placeholders
+        |   description  - human-readable description for the admin UI
+        |
+        | The LeaveParentApprovalService references templates by key
+        | (e.g. 'leave_parent_approval'), never by raw name.
+        */
+        'templates' => [
+
+            'leave_parent_approval' => [
+                'name' => 'resident_leave_parent_approval',
+                'language' => 'hi',
+                'category' => 'Utility',
+                'button_url_input' => '{{base_url}}/{{1}}',
+                'body_params' => [
+                    'resident_name',
+                    'leave_type',
+                    'from_date',
+                    'to_date',
+                    'destination',
+                    'reason',
+                ],
+                'description' => 'Parent leave approval request with Approve/Reject URL buttons',
+            ],
+
+            // Add future templates here without touching .env:
+            // 'some_other_template' => [
+            //     'name' => '...',
+            //     'language' => 'en_US',
+            //     'category' => 'Utility',
+            //     ...
+            // ],
+        ],
     ],
 
 ];

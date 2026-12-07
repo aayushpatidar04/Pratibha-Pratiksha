@@ -40,13 +40,6 @@ class LeaveParentApprovalService
             return $this->sendUsingMeta($leave, $parentPhone);
         }
 
-        /*
-        // BAILEYS: enable only after a real Baileys gateway exists.
-        if ($provider === 'baileys') {
-            return $this->sendUsingBaileys($leave, $parentPhone);
-        }
-        */
-
         Log::error('Unsupported WhatsApp provider.', [
             'provider' => $provider,
             'leave_id' => $leave->id,
@@ -59,6 +52,19 @@ class LeaveParentApprovalService
         LeaveRequest $leave,
         string $parentPhone
     ): bool {
+        $templateKey = 'leave_parent_approval';
+
+        $template = $this->getTemplateConfig($templateKey);
+
+        if (!$template) {
+            Log::error('Meta WhatsApp template not configured.', [
+                'template_key' => $templateKey,
+                'leave_id' => $leave->id,
+            ]);
+
+            return false;
+        }
+
         $graphUrl = rtrim(
             (string) config('services.meta_whatsapp.graph_url'),
             '/'
@@ -76,14 +82,8 @@ class LeaveParentApprovalService
             'services.meta_whatsapp.access_token'
         );
 
-        $templateName = config(
-            'services.meta_whatsapp.template_name'
-        );
-
-        $language = config(
-            'services.meta_whatsapp.template_language',
-            'en_US'
-        );
+        $templateName = $template['name'];
+        $language = $template['language'];
 
         if (
             !$version ||
@@ -92,7 +92,14 @@ class LeaveParentApprovalService
             !$templateName
         ) {
             Log::error('Meta WhatsApp configuration is incomplete.', [
+                'template_key' => $templateKey,
                 'leave_id' => $leave->id,
+                'missing' => array_filter([
+                    'graph_api_version' => $version,
+                    'phone_number_id' => $phoneNumberId,
+                    'access_token' => filled($accessToken) ? true : false,
+                    'template_name' => $templateName,
+                ]),
             ]);
 
             return false;
@@ -126,6 +133,8 @@ class LeaveParentApprovalService
         $approveSuffix = $this->pathOnly($approveUrl);
         $rejectSuffix = $this->pathOnly($rejectUrl);
 
+        \Log::info($approveSuffix);
+        \Log::info($rejectSuffix);
         $resident = $leave->resident;
 
         $payload = [
@@ -218,6 +227,8 @@ class LeaveParentApprovalService
             ) {
                 Log::error('Meta leave approval message failed.', [
                     'leave_id' => $leave->id,
+                    'template_key' => $templateKey,
+                    'template_name' => $templateName,
                     'http_status' => $response->status(),
                     'meta_error' => $response->json('error'),
                 ]);
@@ -231,6 +242,8 @@ class LeaveParentApprovalService
 
             Log::info('Meta leave approval template accepted.', [
                 'leave_id' => $leave->id,
+                'template_key' => $templateKey,
+                'template_name' => $templateName,
                 'message_id' => data_get(
                     $response->json(),
                     'messages.0.id'
@@ -243,11 +256,25 @@ class LeaveParentApprovalService
 
             Log::error('Exception sending Meta leave approval.', [
                 'leave_id' => $leave->id,
+                'template_key' => $templateKey,
                 'error' => $e->getMessage(),
             ]);
 
             return false;
         }
+    }
+
+    /**
+     * Retrieve a WhatsApp message template definition from config by logical key.
+     *
+     * Templates are defined in config/services.php under
+     * services.meta_whatsapp.templates so they can be managed without editing .env.
+     */
+    private function getTemplateConfig(string $key): ?array
+    {
+        $templates = config('services.meta_whatsapp.templates', []);
+
+        return $templates[$key] ?? null;
     }
 
     private function normalisePhone(string $phone): string

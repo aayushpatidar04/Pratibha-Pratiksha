@@ -100,6 +100,9 @@ class WhatsappController extends Controller
     /**
      * Meta WhatsApp template configuration surfaced to admins so they can
      * create the matching template in Meta WhatsApp Manager.
+     *
+     * Templates are defined in config/services.php under
+     * services.meta_whatsapp.templates so they can be managed without editing .env.
      */
     private function metaTemplateConfig(): array
     {
@@ -108,13 +111,22 @@ class WhatsappController extends Controller
             '/'
         );
 
+        $template = config(
+            'services.meta_whatsapp.templates.leave_parent_approval',
+            []
+        );
+
         return [
             'provider' => config('services.meta_whatsapp.provider', 'meta'),
-            'template_name' => config('services.meta_whatsapp.template_name', 'resident_leave_parent_approval'),
-            'template_language' => config('services.meta_whatsapp.template_language', 'hi'),
-            'category' => 'Utility',
+            'template_name' => $template['name'] ?? 'resident_leave_parent_approval',
+            'template_language' => $template['language'] ?? 'hi',
+            'category' => $template['category'] ?? 'Utility',
             'base_url' => $baseUrl,
-            'button_url_input' => $baseUrl . '/{{1}}',
+            'button_url_input' => str_replace(
+                '{{base_url}}',
+                $baseUrl,
+                $template['button_url_input'] ?? $baseUrl . '/{{1}}'
+            ),
             'approve_route' => '/leave-approval/{token}/approve',
             'reject_route' => '/leave-approval/{token}/reject',
         ];
