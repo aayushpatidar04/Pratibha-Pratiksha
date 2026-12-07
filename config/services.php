@@ -104,7 +104,7 @@ return [
                 'name' => 'resident_leave_parent_approval',
                 'language' => 'hi',
                 'category' => 'Utility',
-                'button_url_input' => '{{base_url}}/{{1}}',
+                'button_url_input' => '{{base_url}}',
                 'body_params' => [
                     'resident_name',
                     'leave_type',

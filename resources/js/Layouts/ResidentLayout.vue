@@ -310,10 +310,14 @@ onBeforeUnmount(() => {
         ></div>
 
         <!-- Sidebar -->
-        <aside
-            class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-clay-200 bg-white transition-transform duration-300 ease-clay clay-sidebar"
-            :class="mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-        >
+            <aside
+                class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-clay-200 bg-white transition-transform duration-300 ease-clay clay-sidebar"
+                :class="
+                    mobileSidebarOpen
+                        ? 'translate-x-0'
+                        : '-translate-x-full lg:translate-x-0'
+                "
+            >
             <div class="flex items-center justify-between border-b border-clay-100 px-5 py-4">
                 <Link
                     :href="route('resident.dashboard')"
