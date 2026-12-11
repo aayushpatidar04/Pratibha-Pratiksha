@@ -223,7 +223,7 @@
     
     /* Claymorphism dropdown/menu */
     .clay-dropdown {
-        @apply absolute z-50 mt-2 rounded-clay bg-white border border-clay-200 shadow-clay-raised-lg overflow-hidden;
+        @apply absolute z-50 mt-2 rounded-clay bg-white border border-clay-200 overflow-hidden;
     }
 
     .clay-dropdown-item {

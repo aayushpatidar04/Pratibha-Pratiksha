@@ -32,13 +32,17 @@ onBeforeUnmount(() => { document.removeEventListener("click", closeWhenOutside);
             class="flex items-center gap-3 rounded-xl clay-avatar p-1.5 transition-colors"
             @click.stop="open = !open"
         >
-            <div v-if="resident?.photo_url" class="h-9 w-9 rounded-lg object-cover ring-2 ring-white shadow-clay-raised-sm" style="background-image: url(/storage/{{ resident.photo_url }})"></div>
+            <div
+                v-if="resident?.photo_url"
+                class="h-9 w-9 rounded-lg bg-cover bg-center ring-2 ring-white shadow-clay-raised-sm"
+                :style="{ backgroundImage: `url('/storage/${resident.photo_url}')` }"
+            ></div>
             <div v-else class="clay-avatar-brand-blue h-9 w-9 font-bold text-brand-blue-700">
                 {{ resident?.first_name?.charAt(0) || "R" }}
             </div>
 
             <div class="hidden min-w-0 sm:block">
-                <p class="max-w-36 truncate text-sm font-semibold text-clay-900">{{ resident?.name }}</p>
+                <p class="max-w-36 truncate text-sm font-semibold text-clay-900">{{ resident?.first_name + " " + resident?.last_name }}</p>
                 <p class="truncate text-[10px] text-clay-400">{{ resident?.resident_code }}</p>
             </div>
 
@@ -58,7 +62,7 @@ onBeforeUnmount(() => { document.removeEventListener("click", closeWhenOutside);
                 class="absolute right-0 top-full z-50 mt-2 w-56 clay-dropdown border-clay-200 overflow-hidden"
             >
                 <div class="border-b border-clay-100 px-4 py-3">
-                    <p class="truncate text-sm font-semibold text-clay-900">{{ resident?.name }}</p>
+                    <p class="truncate text-sm font-semibold text-clay-900">{{ resident?.first_name + " " + resident?.last_name }}</p>
                     <p class="truncate text-xs text-clay-500">{{ resident?.email || resident?.phone }}</p>
                 </div>
 

@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
                     </div>
 
                     <div class="min-w-0">
-                        <p class="truncate text-sm font-semibold text-clay-900">{{ resident?.name }}</p>
+                        <p class="truncate text-sm font-semibold text-clay-900">{{ resident?.first_name + " " + resident?.last_name }}</p>
                         <p class="truncate text-xs text-clay-400">{{ resident?.resident_code }}</p>
                     </div>
                 </div>
