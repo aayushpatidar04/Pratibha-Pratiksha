@@ -374,6 +374,7 @@ const editForm = useForm({
     mother_phone: "",
     status: "",
     photo: null,
+    rent_amount: "",
 });
 
 const editOpen = ref(false);
@@ -449,6 +450,7 @@ const openEdit = (resident) => {
         mother_phone: resident.mother_phone,
         status: resident.status,
         photo: null,
+        rent_amount: resident.current_stay?.rent_amount ?? "",
     });
 
     editOpen.value = true;
@@ -3609,22 +3611,19 @@ const exportResidents = () => {
                                         </p>
                                     </div>
 
-                                    <div>
-                                        <p class="text-xs text-gray-600">
-                                            Monthly Rent
-                                        </p>
-
-                                        <p class="font-medium text-gray-900">
-                                            ₹{{
-                                                Number(
-                                                    viewing.current_stay
-                                                        .rent_amount || 0,
-                                                ).toLocaleString("en-IN", {
-                                                    minimumFractionDigits: 2,
-                                                })
-                                            }}
-                                        </p>
-                                    </div>
+                                     <div>
+                                         <InputLabel for="edit_rent_amount" value="Monthly Rent (₹)" />
+                                         <TextInput
+                                             id="edit_rent_amount"
+                                             v-model="editForm.rent_amount"
+                                             type="number"
+                                             min="0"
+                                             step="0.01"
+                                             class="w-full"
+                                             placeholder="Enter monthly rent"
+                                         />
+                                         <InputError :message="editForm.errors.rent_amount" />
+                                     </div>
 
                                     <div>
                                         <p class="text-xs text-gray-600">

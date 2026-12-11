@@ -424,6 +424,14 @@ class ResidentController extends Controller
 
         $resident->update($residentData);
 
+        // Update current stay's rent_amount if provided
+        if (isset($validated['rent_amount']) && $validated['rent_amount'] !== '') {
+            $currentStay = $resident->currentStay;
+            if ($currentStay) {
+                $currentStay->update(['rent_amount' => $validated['rent_amount']]);
+            }
+        }
+
         return back()->with('success', 'Resident updated successfully.');
     }
 
