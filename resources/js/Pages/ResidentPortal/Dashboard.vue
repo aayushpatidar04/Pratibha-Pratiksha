@@ -182,29 +182,29 @@ const hasUrgentAttention = computed(() => {
     <ResidentLayout title="Dashboard">
         <div class="space-y-6">
             <!-- Welcome -->
-            <section class="clay-card-brand p-6 md:p-8 rounded-clay-xl overflow-hidden relative">
-                <div class="absolute inset-0 bg-gradient-to-br from-brand-blue-500/10 via-transparent to-brand-green-500/10" />
+            <section class="clay-card-brand p-6 md:p-8 rounded-clay-xxl overflow-hidden relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-brand-blue-600 via-brand-blue-300 to-brand-green-600" />
                 <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <p class="text-sm font-medium text-white/80">Welcome back</p>
+                        <p class="text-sm font-medium text-clay-100">Welcome back</p>
 
-                        <h2 class="mt-1 text-2xl font-extrabold text-white md:text-3xl">{{ resident.name }}</h2>
+                        <h2 class="mt-1 text-2xl font-extrabold text-clay-900 md:text-3xl">{{ resident.name }}</h2>
 
                         <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-                            <span class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-semibold text-white">{{ resident.resident_code }}</span>
+                            <span class="rounded-full border border-clay-300 bg-clay-50/50 px-3 py-1.5 font-semibold text-clay-600">{{ resident.resident_code }}</span>
 
-                            <span v-if="resident.course" class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-semibold text-white">{{ resident.course }}</span>
+                            <span v-if="resident.course" class="rounded-full border border-clay-300 bg-clay-50/50 px-3 py-1.5 font-semibold text-clay-600">{{ resident.course }}</span>
 
-                            <span v-if="resident.institute" class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-semibold text-white">{{ resident.institute }}</span>
+                            <span v-if="resident.institute" class="rounded-full border border-clay-300 bg-clay-50/50 px-3 py-1.5 font-semibold text-clay-600">{{ resident.institute }}</span>
                         </div>
                     </div>
 
-                    <div v-if="currentStay" class="clay-card bg-white/10 backdrop-blur-sm border-white/20 rounded-clay-lg p-5">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-white/70">Current Accommodation</p>
+                    <div v-if="currentStay" class="bg-white/10 backdrop-blur-sm border border-brand-green-800 rounded-clay-lg p-5">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-clay-900">Current Accommodation</p>
 
-                        <p class="mt-2 text-lg font-bold text-white">{{ currentStay.building || "—" }}</p>
+                        <p class="mt-2 text-lg font-bold text-clay-900">{{ currentStay.building || "—" }}</p>
 
-                        <p class="mt-1 text-sm text-white/80">Floor {{ currentStay.floor || "—" }} · Room {{ currentStay.room || "—" }} · Bed {{ currentStay.bed || "—" }}</p>
+                        <p class="mt-1 text-sm text-clay-900">Floor {{ currentStay.floor || "—" }} · Room {{ currentStay.room || "—" }} · Bed {{ currentStay.bed || "—" }}</p>
                     </div>
                 </div>
             </section>
@@ -214,7 +214,7 @@ const hasUrgentAttention = computed(() => {
                 <Link
                     v-if="activeEmergency"
                     :href="route('resident.emergency.index')"
-                    class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-red-200 p-5 transition-all hover:shadow-clay-raised-lg"
+                    class="flex items-start gap-3 rounded-clay-xxl clay-card-brand border-red-200 p-5 transition-all hover:shadow-clay-raised-lg"
                 >
                     <Siren class="mt-0.5 h-6 w-6 shrink-0 text-red-700" />
 
@@ -529,7 +529,7 @@ const hasUrgentAttention = computed(() => {
 
             <!-- Service status -->
             <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <Link :href="route('resident.leaves.index')" class="rounded-clay-xl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-brand-blue-200">
+                <Link :href="route('resident.leaves.index')" class="rounded-clay-xxl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-brand-blue-200">
                     <div class="flex items-start justify-between">
                         <CalendarDays class="h-5 w-5 text-brand-blue-600" />
                         <span v-if="leaveSummary?.latest" class="rounded-full px-2 py-0.5 text-[10px] font-semibold" :class="statusClass(leaveSummary.latest.final_status)">{{ humanize(leaveSummary.latest.final_status) }}</span>
@@ -538,7 +538,7 @@ const hasUrgentAttention = computed(() => {
                     <p class="text-xs text-clay-500">Pending leave requests</p>
                 </Link>
 
-                <Link :href="route('resident.complaints.index')" class="rounded-clay-xl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-amber-200">
+                <Link :href="route('resident.complaints.index')" class="rounded-clay-xxl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-amber-200">
                     <div class="flex items-start justify-between">
                         <MessageSquareWarning class="h-5 w-5 text-amber-600" />
                         <span v-if="latestComplaint" class="rounded-full px-2 py-0.5 text-[10px] font-semibold" :class="statusClass(latestComplaint.status)">{{ humanize(latestComplaint.status) }}</span>
@@ -547,13 +547,13 @@ const hasUrgentAttention = computed(() => {
                     <p class="text-xs text-clay-500">Open complaints</p>
                 </Link>
 
-                <Link :href="route('resident.room-change-requests.index')" class="rounded-clay-xl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-purple-200">
+                <Link :href="route('resident.room-change-requests.index')" class="rounded-clay-xxl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-purple-200">
                     <Send class="h-5 w-5 text-purple-600" />
                     <p class="mt-3 text-2xl font-bold text-clay-900">{{ summaryCounts?.pending_requests || 0 }}</p>
                     <p class="text-xs text-clay-500">Pending room requests</p>
                 </Link>
 
-                <Link :href="route('resident.notices.index')" class="rounded-clay-xl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-brand-blue-200">
+                <Link :href="route('resident.notices.index')" class="rounded-clay-xxl clay-card border-clay-200 p-5 transition-all hover:shadow-clay-raised-lg hover:border-brand-blue-200">
                     <CircleAlert class="h-5 w-5 text-brand-blue-600" />
                     <p class="mt-3 text-2xl font-bold text-clay-900">{{ summaryCounts?.unread_notices || 0 }}</p>
                     <p class="text-xs text-clay-500">Unread notices</p>

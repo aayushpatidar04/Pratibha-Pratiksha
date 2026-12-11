@@ -135,7 +135,7 @@ const humanize = (value) => {
 
     <ResidentLayout title="My Stay">
         <div v-if="stay" class="space-y-6 clay-card p-6">
-            <section class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 55%, #22d3ee 100%);">
+            <section class="p-6 overflow-hidden rounded-clay-xxl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg" style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 55%, #22d3ee 100%);">
                 <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                     <div>
                         <p class="text-sm text-cyan-100">
@@ -165,7 +165,7 @@ const humanize = (value) => {
             </section>
 
             <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div class="rounded-clay-xl clay-card p-5">
+                <div class="rounded-clay-xxl clay-card p-5">
                     <Building2 class="h-6 w-6 text-brand-blue-600" />
 
                     <p class="mt-3 text-xs text-clay-400">
@@ -184,7 +184,7 @@ const humanize = (value) => {
                     </p>
                 </div>
 
-                <div class="rounded-clay-xl clay-card p-5">
+                <div class="rounded-clay-xxl clay-card p-5">
                     <DoorOpen class="h-6 w-6 text-brand-blue-600" />
 
                     <p class="mt-3 text-xs text-clay-400">Room</p>
@@ -198,7 +198,7 @@ const humanize = (value) => {
                     </p>
                 </div>
 
-                <div class="rounded-clay-xl clay-card p-5">
+                <div class="rounded-clay-xxl clay-card p-5">
                     <BedDouble class="h-6 w-6 text-brand-green-600" />
 
                     <p class="mt-3 text-xs text-clay-400">Bed</p>
@@ -212,7 +212,7 @@ const humanize = (value) => {
                     </p>
                 </div>
 
-                <div class="rounded-clay-xl clay-card p-5">
+                <div class="rounded-clay-xxl clay-card p-5">
                     <ShieldCheck class="h-6 w-6 text-amber-600" />
 
                     <p class="mt-3 text-xs text-clay-400">Security Deposit</p>
@@ -226,7 +226,7 @@ const humanize = (value) => {
             </section>
 
             <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
-                <section class="rounded-clay-xl clay-card">
+                <section class="rounded-clay-xxl clay-card">
                     <div class="border-b border-clay-200 px-5 py-4">
                         <h3 class="text-sm font-bold text-clay-900">
                             Stay Timeline
@@ -288,7 +288,7 @@ const humanize = (value) => {
                     </div>
                 </section>
 
-                <section class="rounded-clay-xl clay-card">
+                <section class="rounded-clay-xxl clay-card">
                     <div class="border-b border-clay-200 px-5 py-4">
                         <h3 class="text-sm font-bold text-clay-900">
                             Billing Information
@@ -355,7 +355,7 @@ const humanize = (value) => {
                 </section>
             </div>
 
-<section class="overflow-hidden rounded-clay-xl clay-card">
+            <section class="overflow-hidden rounded-clay-xxl clay-card">
                 <div class="flex flex-col gap-4 border-b border-clay-200 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 class="flex items-center gap-2 text-base font-bold text-clay-900">
@@ -377,7 +377,7 @@ const humanize = (value) => {
                 <div v-if="assignedAssets.length" class="p-5">
                     <!-- Summary -->
                     <div class="grid grid-cols-2 gap-3 md:grid-cols-5">
-                        <div class="rounded-clay-xl clay-card p-4">
+                        <div class="rounded-clay-xxl clay-card p-4">
                             <p class="text-2xl font-bold text-clay-900">
                                 {{ assetSummary.total_types || 0 }}
                             </p>
@@ -387,7 +387,7 @@ const humanize = (value) => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-xl clay-badge-blue p-4">
+                        <div class="rounded-clay-xxl clay-badge-blue p-4">
                             <p class="text-2xl font-bold text-brand-blue-700">
                                 {{ assetSummary.total_quantity || 0 }}
                             </p>
@@ -397,7 +397,7 @@ const humanize = (value) => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-xl clay-badge-blue p-4">
+                        <div class="rounded-clay-xxl clay-badge-blue p-4">
                             <p class="text-2xl font-bold text-brand-blue-700">
                                 {{ assetSummary.active_quantity || 0 }}
                             </p>
@@ -407,7 +407,7 @@ const humanize = (value) => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-xl clay-badge-amber p-4">
+                        <div class="rounded-clay-xxl clay-badge-amber p-4">
                             <p class="text-2xl font-bold text-amber-700">
                                 {{ assetSummary.damaged_quantity || 0 }}
                             </p>
@@ -415,7 +415,7 @@ const humanize = (value) => {
                             <p class="mt-1 text-xs text-amber-600">Damaged</p>
                         </div>
 
-                        <div class="rounded-clay-xl clay-badge-red p-4">
+                        <div class="rounded-clay-xxl clay-badge-red p-4">
                             <p class="text-2xl font-bold text-red-700">
                                 {{ assetSummary.missing_quantity || 0 }}
                             </p>
