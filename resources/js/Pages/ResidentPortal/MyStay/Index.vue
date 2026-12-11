@@ -387,7 +387,7 @@ const humanize = (value) => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-xxl clay-badge-blue p-4">
+                        <div class="rounded-clay-xxl clay-card bg-brand-blue-100 p-4">
                             <p class="text-2xl font-bold text-brand-blue-700">
                                 {{ assetSummary.total_quantity || 0 }}
                             </p>
@@ -397,7 +397,7 @@ const humanize = (value) => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-xxl clay-badge-blue p-4">
+                        <div class="rounded-clay-xxl clay-card bg-brand-blue-100 p-4">
                             <p class="text-2xl font-bold text-brand-blue-700">
                                 {{ assetSummary.active_quantity || 0 }}
                             </p>
@@ -407,7 +407,7 @@ const humanize = (value) => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-xxl clay-badge-amber p-4">
+                        <div class="rounded-clay-xxl clay-card bg-amber-100 p-4">
                             <p class="text-2xl font-bold text-amber-700">
                                 {{ assetSummary.damaged_quantity || 0 }}
                             </p>
@@ -415,7 +415,7 @@ const humanize = (value) => {
                             <p class="mt-1 text-xs text-amber-600">Damaged</p>
                         </div>
 
-                        <div class="rounded-clay-xxl clay-badge-red p-4">
+                        <div class="rounded-clay-xxl clay-card bg-red-100 p-4">
                             <p class="text-2xl font-bold text-red-700">
                                 {{ assetSummary.missing_quantity || 0 }}
                             </p>
@@ -426,7 +426,7 @@ const humanize = (value) => {
 
                     <!-- Asset cards -->
                     <div class="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-                        <article v-for="asset in assignedAssets" :key="asset.id" class="rounded-clay-xl clay-card p-5">
+                        <article v-for="asset in assignedAssets" :key="asset.id" class="clay-card p-5">
                             <div class="flex items-start justify-between gap-4">
                                 <div class="flex min-w-0 items-start gap-3">
                                     <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-clay-xl clay-badge-blue">
@@ -561,7 +561,7 @@ const humanize = (value) => {
                 </div>
             </section>
 
-            <section class="rounded-clay-xl clay-card">
+            <section class="rounded-clay-md clay-card">
                 <div class="border-b border-clay-200 px-5 py-4">
                     <h3 class="text-sm font-bold text-clay-900">
                         Check-in and Checkout Status
@@ -569,7 +569,7 @@ const humanize = (value) => {
                 </div>
 
                 <div class="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
-                    <div class="rounded-clay-xl clay-card p-4">
+                    <div class="rounded-clay-md clay-card p-4">
                         <div class="flex items-center gap-2">
                             <UserCheck class="h-5 w-5 text-brand-green-600" />
 
@@ -605,7 +605,7 @@ const humanize = (value) => {
                         </dl>
                     </div>
 
-                    <div class="rounded-clay-xl clay-card p-4">
+                    <div class="rounded-clay-md clay-card p-4">
                         <div class="flex items-center gap-2">
                             <CircleAlert class="h-5 w-5 text-amber-600" />
 
@@ -643,7 +643,7 @@ const humanize = (value) => {
                 </div>
             </section>
 
-            <section v-if="stay.notes || stay.checkout_notes" class="rounded-clay-xl clay-card p-5">
+            <section v-if="stay.notes || stay.checkout_notes" class="rounded-clay-md clay-card p-5">
                 <h3 class="text-sm font-bold text-clay-900">Stay Notes</h3>
 
                 <div class="mt-4 space-y-4">
