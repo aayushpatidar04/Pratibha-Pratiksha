@@ -73,14 +73,14 @@ const quickLinks = [
         description: "Invoices and dues",
         route: "resident.billing.index",
         icon: CreditCard,
-        classes: "clay-badge-cyan",
+        classes: "clay-badge-green",
     },
     {
         label: "Payments",
         description: "Payments and receipts",
         route: "resident.payments.index",
         icon: WalletCards,
-        classes: "clay-badge-green",
+        classes: "clay-badge-gray",
     },
     {
         label: "Leaves",
@@ -101,14 +101,14 @@ const quickLinks = [
         description: "Room transfer request",
         route: "resident.room-change-requests.index",
         icon: ArrowRightLeft,
-        classes: "clay-badge-purple",
+        classes: "clay-badge-green",
     },
     {
         label: "Documents",
         description: "KYC and records",
         route: "resident.documents.index",
         icon: FolderOpen,
-        classes: "clay-badge-cyan",
+        classes: "clay-badge-gray",
     },
     {
         label: "Notices",
@@ -122,7 +122,7 @@ const quickLinks = [
         description: "Update profile details",
         route: "resident.profile.index",
         icon: UserRound,
-        classes: "clay-badge-gray",
+        classes: "clay-badge-amber",
     },
 ];
 
@@ -235,7 +235,7 @@ const humanize = (value) => {
     <ResidentLayout title="Help & Support">
         <div class="space-y-6 clay-card p-6">
             <!-- Hero -->
-            <section class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg" style="background: linear-gradient(135deg, #0f766e 0%, #14b8a6 52%, #5eead4 100%);">
+            <section class="overflow-hidden rounded-clay-lg clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg" style="background: linear-gradient(135deg, #0f766e 0%, #14b8a6 52%, #5eead4 100%);">
                 <div class="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
                     <div>
                         <div class="flex items-center gap-3">
@@ -277,7 +277,7 @@ const humanize = (value) => {
             </section>
 
             <!-- Emergency warning -->
-            <section class="flex flex-col gap-4 rounded-clay-xl clay-badge-red p-5 sm:flex-row sm:items-center sm:justify-between">
+            <section class="flex flex-col gap-4 rounded-clay-lg clay-badge-red p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-3">
                     <ShieldAlert class="mt-0.5 h-6 w-6 shrink-0 text-red-700" />
 
@@ -307,8 +307,8 @@ const humanize = (value) => {
 
             <!-- Contact cards -->
             <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <article class="rounded-clay-xl clay-badge-blue p-5">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl clay-badge-blue">
+                <article class="rounded-clay-xl bg-brand-blue-100 p-5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl bg-brand-blue-200">
                         <Building2 class="h-5 w-5" />
                     </div>
 
@@ -333,8 +333,8 @@ const humanize = (value) => {
                     </div>
                 </article>
 
-                <article class="rounded-clay-xl clay-badge-green p-5">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl clay-badge-green">
+                <article class="rounded-clay-xl bg-brand-green-100 p-5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl bg-brand-green-200">
                         <MessageCircle class="h-5 w-5" />
                     </div>
 
@@ -352,8 +352,8 @@ const humanize = (value) => {
                     </a>
                 </article>
 
-                <article class="rounded-clay-xl clay-badge-purple p-5">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl clay-badge-purple">
+                <article class="rounded-clay-xl bg-purple-100 p-5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl bg-purple-200">
                         <UserRound class="h-5 w-5" />
                     </div>
 
@@ -378,8 +378,8 @@ const humanize = (value) => {
                     </div>
                 </article>
 
-                <article class="rounded-clay-xl clay-badge-amber p-5">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl clay-badge-amber">
+                <article class="rounded-clay-xl bg-amber-100 p-5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-clay-xl bg-amber-200">
                         <Clock3 class="h-5 w-5" />
                     </div>
 
@@ -399,7 +399,7 @@ const humanize = (value) => {
             </section>
 
             <!-- Address -->
-            <section class="flex items-start gap-3 rounded-clay-xl clay-card p-5">
+            <section class="flex items-start gap-3 rounded-clay-lg clay-card p-5">
                 <MapPin class="mt-0.5 h-5 w-5 shrink-0 text-brand-blue-600" />
 
                 <div>
@@ -414,7 +414,7 @@ const humanize = (value) => {
             </section>
 
             <!-- Quick links -->
-            <section class="rounded-clay-xl clay-card p-5">
+            <section class="rounded-clay-lg clay-card p-5">
                 <div>
                     <h2 class="text-base font-bold text-clay-900">
                         Quick Help
@@ -470,7 +470,7 @@ const humanize = (value) => {
                         </button>
 
                         <div v-if="expandedFaq === index" class="px-5 pb-5">
-                            <p class="rounded-clay-xl clay-card p-4 text-sm leading-6 text-clay-600">
+                            <p class="p-4 text-sm leading-6 text-clay-600">
                                 {{ faq.answer }}
                             </p>
                         </div>
@@ -525,7 +525,7 @@ const humanize = (value) => {
                             </div>
                         </div>
 
-                        <div v-if="request.resolution_notes" class="mt-4 rounded-clay-xl clay-badge-green p-3">
+                        <div v-if="request.resolution_notes" class="mt-4 rounded-clay-lg bg-brand-green-100 p-3">
                             <p class="text-[10px] font-bold uppercase tracking-wide text-brand-green-700">
                                 Administration Response
                             </p>

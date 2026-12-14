@@ -315,7 +315,7 @@ const invoiceStatusClass = (status) => {
                         />
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-2">
                         <select
                             v-model="form.sort"
                             class="clay-input"
@@ -600,7 +600,7 @@ const invoiceStatusClass = (status) => {
                                                     },
                                                 )
                                             "
-                                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg clay-btn-secondary"
+                                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-clay-200 text-clay-500 hover:border-brand-blue-300 hover:bg-brand-blue-50 hover:text-brand-blue-700"
                                             title="View payment"
                                         >
                                             <Eye class="h-4 w-4" />

@@ -235,7 +235,7 @@ const totalVehicles = computed(() => {
     <ResidentLayout title="My Vehicles">
         <div class="space-y-6">
             <section
-                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-cyan-200 text-white shadow-clay-raised-lg"
+                class="overflow-hidden rounded-clay-lg clay-card-brand border-brand-cyan-200 text-white shadow-clay-raised-lg"
                 style="background: linear-gradient(135deg, #164e63 0%, #0891b2 52%, #22d3ee 100%);"
             >
                 <div
@@ -327,7 +327,7 @@ const totalVehicles = computed(() => {
             </section>
 
             <section
-                class="rounded-clay-xl clay-card"
+                class="rounded-clay-xl clay-card p-4"
             >
                 <div
                     class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
@@ -355,7 +355,7 @@ const totalVehicles = computed(() => {
                     <article
                         v-for="vehicle in vehicles"
                         :key="vehicle.id"
-                        class="rounded-clay-xl clay-card border-clay-200 p-5 transition hover:shadow-clay-raised-lg"
+                        class="rounded-clay-lg clay-card border-clay-200 p-5 transition hover:shadow-clay-raised-lg"
                     >
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex items-start gap-3">
@@ -424,7 +424,7 @@ class="mt-1 text-sm font-semibold text-clay-800"
                         <button
                             v-if="vehicle.rc_file_url"
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-brand-blue-200 text-brand-blue-600 clay-btn-secondary hover:bg-brand-blue-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-brand-blue-200 text-brand-blue-600 hover:bg-brand-blue-50"
                             title="View RC"
                             @click="openRc(vehicle)"
                         >
@@ -438,7 +438,7 @@ class="mt-1 text-sm font-semibold text-clay-800"
                                     vehicle: vehicle.id,
                                 })
                             "
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-600 clay-btn-secondary hover:bg-clay-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-600 hover:bg-clay-50"
                             title="Download RC"
                         >
                             <Download class="h-4 w-4" />
@@ -446,7 +446,7 @@ class="mt-1 text-sm font-semibold text-clay-800"
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-amber-200 text-amber-600 clay-btn-secondary hover:bg-amber-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-amber-200 text-amber-600 hover:bg-amber-50"
                             title="Edit"
                             @click="openEdit(vehicle)"
                         >
@@ -455,7 +455,7 @@ class="mt-1 text-sm font-semibold text-clay-800"
 
                         <button
                             type="button"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-red-200 text-red-600 clay-btn-secondary hover:bg-red-50"
+                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-red-200 text-red-600 hover:bg-red-50"
                             title="Delete"
                             @click="destroyVehicle(vehicle)"
                         >

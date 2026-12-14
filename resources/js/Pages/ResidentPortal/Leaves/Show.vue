@@ -105,11 +105,11 @@ const cancelLeave = () => {
     <ResidentLayout title="Leave Details">
         <div class="space-y-6">
             <section
-                class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-3 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
             >
                 <Link
                     :href="route('resident.leaves.index')"
-                    class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    class="inline-flex w-fit items-center gap-2 clay-btn-secondary px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                 >
                     <ArrowLeft class="h-4 w-4" />
                     Back to Leaves

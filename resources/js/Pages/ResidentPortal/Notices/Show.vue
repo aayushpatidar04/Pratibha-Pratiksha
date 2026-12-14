@@ -175,7 +175,7 @@ const submitAcknowledgement = () => {
     <ResidentLayout title="Notice Details">
         <div class="space-y-6 clay-card p-6">
             <!-- Back -->
-            <section class="flex flex-col gap-3 rounded-clay-xl clay-card p-4 sm:flex-row sm:items-center sm:justify-between">
+            <section class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <Link
                     :href="route('resident.notices.index')"
                     class="inline-flex w-fit items-center gap-2 clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
@@ -204,7 +204,7 @@ const submitAcknowledgement = () => {
             </section>
 
             <!-- Main notice -->
-            <section class="overflow-hidden rounded-clay-2xl clay-card">
+            <section class="overflow-hidden rounded-clay-lg clay-card">
                 <div
                     class="px-6 py-7 text-white md:px-8"
                     :class="priorityHeaderClasses[notice.priority]"
@@ -348,7 +348,7 @@ const submitAcknowledgement = () => {
                                 Notice Details
                             </h2>
 
-                            <div class="mt-3 rounded-clay-xl clay-card p-5 md:p-6">
+                            <div class="mt-3 rounded-clay-md clay-card p-5 md:p-6">
                                 <p class="whitespace-pre-line break-words text-sm leading-7 text-clay-700">
                                     {{ notice.content }}
                                 </p>
@@ -378,7 +378,7 @@ const submitAcknowledgement = () => {
                                             },
                                         )
                                     "
-                                    class="group flex items-center justify-between gap-3 rounded-clay-xl clay-card transition hover:shadow-clay-raised-lg"
+                                    class="group flex items-center justify-between gap-3 rounded-clay-md p-2 clay-card transition hover:shadow-clay-raised-lg"
                                 >
                                     <div class="flex min-w-0 items-center gap-3">
                                         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-clay-lg clay-badge-blue group-hover:bg-white/50">
@@ -407,7 +407,7 @@ const submitAcknowledgement = () => {
                         <!-- Acknowledgement state -->
                         <div
                             v-if="notice.requires_acknowledgement"
-                            class="rounded-clay-xl clay-card p-5"
+                            class="rounded-clay-md clay-card p-5"
                             :class="
                                 notice.is_acknowledged
                                     ? 'border-emerald-200 bg-emerald-50'
@@ -475,9 +475,9 @@ const submitAcknowledgement = () => {
 
                     <!-- Sidebar -->
                     <aside class="space-y-4">
-                        <div class="rounded-clay-xl clay-card p-5">
+                        <div class="rounded-clay-md clay-card p-5">
                             <h2 class="text-sm font-bold text-slate-900">
-Reading Status
+                            Reading Status
                             </h2>
 
                             <div class="mt-5 space-y-5">
@@ -553,7 +553,7 @@ Reading Status
                             </div>
                         </div>
 
-                        <div class="rounded-clay-xl clay-card p-5">
+                        <div class="rounded-clay-md clay-card p-5">
                             <h2 class="text-sm font-bold text-clay-900">
                                 Notice Information
                             </h2>
@@ -589,7 +589,7 @@ Reading Status
                             </div>
                         </div>
 
-                        <div v-if="notice.priority === 'urgent'" class="rounded-clay-xl clay-badge-red p-5">
+                        <div v-if="notice.priority === 'urgent'" class="rounded-clay-md clay-badge-red p-5">
                             <AlertTriangle
                                 class="h-6 w-6 text-red-700"
                             />

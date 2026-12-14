@@ -300,7 +300,7 @@ const publishedDate = (notice) => {
         <div class="space-y-6">
             <!-- Header -->
             <section
-                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg"
+                class="overflow-hidden rounded-clay-lg clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg"
                 style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);"
             >
                 <div
@@ -382,7 +382,7 @@ const publishedDate = (notice) => {
                         stats.acknowledgement_pending || 0,
                     ) > 0
                 "
-                class="flex flex-col gap-4 rounded-clay-xl clay-card-brand border-amber-200 p-5 sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-4 rounded-clay-lg clay-card-brand border-amber-200 p-5 sm:flex-row sm:items-center sm:justify-between"
             >
                 <div class="flex items-start gap-3">
                     <AlertTriangle
@@ -598,7 +598,7 @@ const publishedDate = (notice) => {
 
             <!-- Search and filters -->
             <section
-                class="overflow-hidden rounded-clay-xl clay-card"
+                class="overflow-hidden rounded-clay-lg clay-card"
             >
                 <div
                     class="flex flex-col gap-3 p-4 lg:flex-row lg:items-center"
@@ -618,7 +618,7 @@ const publishedDate = (notice) => {
 
                     <select
                         v-model="filterForm.read_status"
-                        class="rounded-clay-lg border-clay-300 text-sm clay-input"
+                        class="w-auto rounded-clay-lg border-clay-300 text-sm clay-input"
                         @change="applyFilters"
                     >
                         <option
@@ -734,7 +734,7 @@ const publishedDate = (notice) => {
                             },
                         )
                     "
-                    class="group overflow-hidden rounded-clay-xl clay-card transition hover:shadow-clay-raised-lg"
+                    class="group overflow-hidden rounded-clay-lg clay-card transition hover:shadow-clay-raised-lg"
                     :class="[
                         notice.priority === 'urgent'
                             ? 'border-red-300'

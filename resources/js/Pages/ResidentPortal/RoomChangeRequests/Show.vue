@@ -160,7 +160,7 @@ const cancelRequest = () => {
     <ResidentLayout title="Room Change Request">
         <div class="space-y-6">
             <!-- Back and actions -->
-            <section class="clay-card p-4 sm:flex sm:items-center sm:justify-between">
+            <section class="p-4 sm:flex sm:items-center sm:justify-between">
                 <Link
                     :href="route('resident.room-change-requests.index')"
                     class="inline-flex w-fit items-center gap-2 rounded-xl clay-btn-secondary"

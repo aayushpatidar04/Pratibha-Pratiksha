@@ -165,7 +165,7 @@ const humanize = (value) =>
                     <div>
                         <div class="flex items-center gap-4">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl clay-bg-gradient-success"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)]"
                             >
                                 <ShieldCheck class="h-7 w-7 text-white" />
                             </div>
@@ -195,7 +195,7 @@ const humanize = (value) =>
                     </div>
 
                     <div
-                        class="rounded-2xl clay-bg-primary px-5 py-4"
+                        class="rounded-2xl bg-brand-green-100 px-5 py-4"
                     >
                         <p
                             class="text-[10px] font-bold uppercase tracking-wide text-brand-blue-700"

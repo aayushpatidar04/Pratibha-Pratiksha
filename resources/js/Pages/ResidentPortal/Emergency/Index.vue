@@ -186,9 +186,9 @@ const statusOptions = [
 ];
 
 const statusClasses = {
-    active: "clay-badge-danger",
-    escalated: "clay-badge-warning",
-    resolved: "clay-badge-success",
+    active: "clay-badge-red",
+    escalated: "clay-badge-amber",
+    resolved: "clay-badge-green",
 };
 
 const statusIcon = (status) => {
@@ -344,7 +344,7 @@ const activeAlert = computed(() => {
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl clay-bg-gradient-primary"
+                                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)]"
                             >
                                 <Siren class="h-8 w-8 text-white" />
                             </div>
@@ -395,7 +395,7 @@ const activeAlert = computed(() => {
                     <button
                         type="button"
                         :disabled="hasActiveAlert"
-                        class="group relative flex h-36 w-36 shrink-0 flex-col items-center justify-center rounded-full border-4 clay-bg-primary shadow-clay-raised text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 md:h-40 md:w-40"
+                        class="group relative flex h-36 w-36 shrink-0 flex-col items-center justify-center rounded-full border-4 bg-red-600 shadow-clay-raised text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 md:h-40 md:w-40"
                         @click="openAlertModal"
                     >
                         <Siren
@@ -418,7 +418,7 @@ const activeAlert = computed(() => {
             <!-- Active alert -->
             <section
                 v-if="activeAlert"
-                class="overflow-hidden rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5"
+                class="overflow-hidden rounded-lg bg-clay-50 border border-clay-200 shadow-clay-raised p-5"
             >
                 <div
                     class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
@@ -483,7 +483,7 @@ const activeAlert = computed(() => {
             <!-- Safety warning -->
             <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div
-                    class="rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5"
+                    class="rounded-lg bg-clay-50 border border-clay-200 shadow-clay-raised p-5"
                 >
                     <AlertTriangle class="h-6 w-6 text-amber-600" />
 
@@ -497,7 +497,7 @@ const activeAlert = computed(() => {
                     </p>
                 </div>
 
-                <div class="rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5">
+                <div class="rounded-lg bg-clay-50 border border-clay-200 shadow-clay-raised p-5">
                     <MapPin class="h-6 w-6 text-brand-blue-600" />
 
                     <h3 class="mt-3 text-sm font-bold text-slate-900">
@@ -510,7 +510,7 @@ const activeAlert = computed(() => {
                     </p>
                 </div>
 
-                <div class="rounded-2xl bg-clay-50 border border-clay-200 shadow-clay-raised p-5">
+                <div class="rounded-lg bg-clay-50 border border-clay-200 shadow-clay-raised p-5">
                     <MessageSquareText class="h-6 w-6 text-emerald-600" />
 
                     <h3 class="mt-3 text-sm font-bold text-slate-900">
@@ -580,7 +580,7 @@ const activeAlert = computed(() => {
 
             <!-- Filters -->
             <section
-                class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4"
+                class="rounded-lg bg-white border border-clay-200 shadow-clay-raised p-4"
             >
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <select
@@ -632,13 +632,15 @@ const activeAlert = computed(() => {
                 <article
                     v-for="alert in alerts.data"
                     :key="alert.id"
-                    class="overflow-hidden rounded-2xl bg-white border border-clay-200 shadow-clay-raised transition hover:shadow-clay-pressed"
+                    class="overflow-hidden rounded-2xl bg-white border shadow-clay-raised transition hover:shadow-clay-pressed"
                     :class="
                         alert.status === 'active'
                             ? 'border-red-300'
                             : alert.status === 'escalated'
                               ? 'border-amber-300'
-                              : ''
+                              : alert.status === 'resolved'
+                                ? 'border-green-300'
+                                : 'border-clay-200'
                     "
                 >
                     <div class="p-5">
@@ -647,7 +649,7 @@ const activeAlert = computed(() => {
                         >
                             <div class="flex items-start gap-3">
                                 <div
-                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl clay-bg-primary text-white"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)] text-white"
                                 >
                                     <component
                                         :is="categoryIcon(alert.category)"

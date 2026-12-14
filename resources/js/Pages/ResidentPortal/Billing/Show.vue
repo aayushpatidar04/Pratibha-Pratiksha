@@ -179,7 +179,7 @@ const submitPaymentProof = () => {
     <ResidentLayout title="Invoice Details">
         <div class="space-y-6 clay-card p-6">
             <!-- Navigation and actions -->
-            <section class="flex flex-col gap-3 rounded-clay-xl clay-card p-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
+            <section class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
                 <Link
                     :href="route('resident.billing.index')"
                     class="inline-flex w-fit items-center gap-2 clay-btn-secondary px-4 py-2.5 text-sm font-semibold"
@@ -216,7 +216,7 @@ const submitPaymentProof = () => {
             </section>
 
             <!-- Invoice document -->
-            <section class="overflow-hidden rounded-clay-2xl clay-card print:rounded-none print:border-0 print:shadow-none">
+            <section class="overflow-hidden clay-card print:rounded-none print:border-0 print:shadow-none">
                 <!-- Header -->
                 <div class="border-b border-clay-200 bg-gradient-to-r from-brand-blue-700 to-brand-blue-500 px-6 py-7 text-white sm:px-8">
                     <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -246,7 +246,7 @@ const submitPaymentProof = () => {
                             </p>
                         </div>
 
-                        <div class="rounded-clay-2xl bg-white/10 p-4 text-left backdrop-blur sm:min-w-56 sm:text-right">
+                        <div class="rounded-clay-lg bg-white/10 p-4 text-left backdrop-blur sm:min-w-56 sm:text-right">
                             <span class="inline-flex rounded-full border px-3 py-1 text-xs font-bold capitalize" :class="statusClass(invoice.status)">
                                 {{ labelize(invoice.status) }}
                             </span>
@@ -309,9 +309,9 @@ const submitPaymentProof = () => {
                     </div>
                 </div>
 
-<!-- Description and stay -->
+                <!-- Description and stay -->
                 <div class="grid grid-cols-1 gap-5 border-b border-clay-200 px-6 py-6 lg:grid-cols-2 sm:px-8">
-                    <div class="rounded-clay-xl clay-card p-5">
+                    <div class="rounded-clay-lg clay-card p-5">
                         <div class="flex items-center gap-2">
                             <FileText class="h-5 w-5 text-brand-blue-600" />
 
@@ -325,7 +325,7 @@ const submitPaymentProof = () => {
                         </p>
                     </div>
 
-                    <div v-if="invoice.stay" class="rounded-clay-xl clay-card p-5">
+                    <div v-if="invoice.stay" class="rounded-clay-lg clay-card p-5">
                         <div class="flex items-center gap-2">
                             <Building2 class="h-5 w-5 text-brand-blue-600" />
 
@@ -396,7 +396,7 @@ const submitPaymentProof = () => {
                         </span>
                     </div>
 
-                    <div class="mt-4 overflow-hidden rounded-clay-xl clay-card">
+                    <div class="mt-4 overflow-hidden">
                         <div class="overflow-x-auto">
                             <table class="w-full min-w-[700px] text-sm">
                                 <thead class="bg-clay-50 text-xs uppercase tracking-wide text-clay-500">
@@ -541,7 +541,7 @@ class="mt-1 text-xs text-clay-500"
             </section>
 
             <!-- Outstanding alert -->
-            <section v-if="Number(invoice.balance_amount) > 0" class="flex flex-col gap-4 rounded-clay-xl clay-badge-amber p-5 sm:flex-row sm:items-center sm:justify-between">
+            <section v-if="Number(invoice.balance_amount) > 0" class="flex flex-col gap-4 rounded-clay-lg clay-badge-amber p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-start gap-3">
                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-clay-xl clay-badge-amber">
                         <CircleAlert class="h-5 w-5" />
@@ -569,7 +569,7 @@ class="mt-1 text-xs text-clay-500"
             </section>
 
             <!-- Payment history -->
-            <section class="rounded-clay-xl clay-card">
+            <section class="rounded-clay-md clay-card">
                 <div class="flex flex-col gap-3 border-b border-clay-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 class="text-base font-bold text-clay-900">
@@ -616,7 +616,7 @@ class="mt-1 text-xs text-clay-500"
                                     </p>
                                 </div>
 
-                                <div class="mt-4 grid grid-cols-1 gap-3 rounded-clay-xl clay-card p-4 sm:grid-cols-2">
+                                <div class="mt-4 grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
                                     <div>
                                         <p class="text-xs text-slate-400">
                                             Transaction ID
@@ -717,7 +717,7 @@ class="mt-1 text-xs text-clay-500"
             </section>
 
             <!-- Invoice status timeline -->
-            <section class="rounded-clay-xl clay-card p-5">
+            <section class="rounded-clay-md clay-card p-5">
                 <h2 class="text-base font-bold text-clay-900">
                     Invoice Timeline
                 </h2>

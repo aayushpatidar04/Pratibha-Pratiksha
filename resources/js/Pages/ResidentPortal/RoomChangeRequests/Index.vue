@@ -153,11 +153,11 @@ const statusOptions = [
 ];
 
 const statusClasses = {
-    pending: "clay-badge-warning",
+    pending: "clay-badge-amber",
 
-    approved: "clay-badge-success",
+    approved: "clay-badge-green",
 
-    rejected: "clay-badge-danger",
+    rejected: "clay-badge-red",
 
     cancelled: "clay-badge-neutral",
 };
@@ -614,7 +614,7 @@ const requestedRoomLabel = (requestItem) => {
             </section>
 
             <!-- Filters -->
-            <section class="clay-card p-4">
+            <section class="p-4">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <div class="relative flex-1">
                         <Search
@@ -631,7 +631,7 @@ const requestedRoomLabel = (requestItem) => {
 
                     <select
                         v-model="filterForm.status"
-                        class="clay-input"
+                        class="w-auto clay-input pr-4"
                         @change="applyFilters"
                     >
                         <option
@@ -709,7 +709,7 @@ const requestedRoomLabel = (requestItem) => {
 
                         <!-- Room comparison -->
                         <div
-                            class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3"
+                            class="mt-5 mb-2 grid grid-cols-[1fr_auto_1fr] items-center gap-3"
                         >
                             <div
                                 class="min-w-0 clay-card border-clay-border p-4"
@@ -748,7 +748,7 @@ const requestedRoomLabel = (requestItem) => {
                             </div>
                         </div>
 
-                        <div class="clay-card border-clay-border p-4">
+                        <div class="clay-card border-clay-border p-4 mb-2">
                             <p class="text-xs font-semibold text-slate-500">
                                 Reason
                             </p>
@@ -765,7 +765,7 @@ const requestedRoomLabel = (requestItem) => {
                         <!-- Approval details -->
                         <div
                             v-if="requestItem.status === 'approved'"
-                            class="clay-card border-emerald-200 bg-emerald-50 p-4"
+                            class="clay-card border-emerald-200 bg-emerald-50 p-4 mb-2"
                         >
                             <div class="flex items-center gap-2">
                                 <CheckCircle2

@@ -382,9 +382,9 @@ const complaintLocation = (complaint) => {
 
     <ResidentLayout title="Complaints">
         <div class="space-y-6">
-<!-- Header -->
+            <!-- Header -->
             <section
-                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-amber-200 p-6 text-white shadow-clay-raised-lg"
+                class="overflow-hidden rounded-clay-lg clay-card-brand border-brand-amber-200 p-6 text-white shadow-clay-raised-lg"
                 style="background: linear-gradient(135deg, #9a3412 0%, #ea580c 55%, #fb923c 100%);"
             >
                 <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -429,7 +429,7 @@ const complaintLocation = (complaint) => {
             <!-- Current stay notice -->
             <section
                 v-if="currentStay"
-                class="flex flex-col gap-3 rounded-clay-xl clay-card-brand border-brand-blue-200 p-4 sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-3 rounded-clay-md clay-card-brand border-brand-blue-200 p-4 sm:flex-row sm:items-center sm:justify-between"
             >
                 <div class="flex items-start gap-3">
                     <div
@@ -461,7 +461,7 @@ const complaintLocation = (complaint) => {
 
             <section
                 v-else
-                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-amber-200 p-4"
+                class="flex items-start gap-3 rounded-clay-md clay-card-brand border-amber-200 p-4"
             >
                 <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
 
@@ -587,7 +587,7 @@ const complaintLocation = (complaint) => {
             <!-- Urgent warning -->
             <section
                 v-if="Number(stats.urgent_active || 0) > 0"
-                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-red-200 p-4"
+                class="flex items-start gap-3 rounded-clay-md clay-card-brand border-red-200 p-4"
             >
                 <Flame class="mt-0.5 h-5 w-5 shrink-0 text-red-700" />
 
@@ -608,7 +608,7 @@ const complaintLocation = (complaint) => {
 
             <!-- Filters -->
             <section
-                class="rounded-clay-xl clay-card"
+                class="rounded-clay-md clay-card"
             >
                 <div
                     class="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between"
@@ -626,7 +626,7 @@ const complaintLocation = (complaint) => {
                         />
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-2">
                         <select
                             v-model="filterForm.status"
                             class="rounded-clay-lg border-clay-300 text-sm clay-input"
@@ -739,7 +739,7 @@ const complaintLocation = (complaint) => {
                 <article
                     v-for="complaint in complaints.data"
                     :key="complaint.id"
-                    class="overflow-hidden rounded-clay-xl clay-card transition hover:shadow-clay-raised-lg"
+                    class="overflow-hidden rounded-clay-md clay-card transition hover:shadow-clay-raised-lg"
                     :class="
                         complaint.priority === 'urgent' &&
                         !['resolved', 'rejected'].includes(complaint.status)
@@ -835,13 +835,11 @@ const complaintLocation = (complaint) => {
                                 class="text-xs font-semibold uppercase tracking-wide text-brand-green-600"
                             >
                                 Resolution
+                                <span class="mt-1 line-clamp-2 text-sm text-brand-green-800">
+                                    {{ complaint.resolution_notes }}
+                                </span>
                             </p>
 
-                            <p
-                                class="mt-1 line-clamp-2 text-sm text-brand-green-800"
-                            >
-                                {{ complaint.resolution_notes }}
-                            </p>
                         </div>
 
                         <div

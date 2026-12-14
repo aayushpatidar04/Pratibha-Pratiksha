@@ -155,7 +155,7 @@ const balanceClass = (balance) => {
         <div class="space-y-6">
             <!-- Page heading -->
             <section
-                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 p-6 text-white shadow-clay-raised-lg"
+                class="overflow-hidden clay-card-brand border-brand-blue-200 p-6 text-white shadow-clay-raised-lg"
                 style="background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #38bdf8 100%);"
             >
                 <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -348,7 +348,7 @@ const balanceClass = (balance) => {
 
             <!-- Quick status filters -->
             <section
-                class="flex flex-wrap items-center gap-2 rounded-clay-xl clay-card"
+                class="flex flex-wrap items-center gap-2"
             >
                 <button
                     v-for="item in [
@@ -426,7 +426,7 @@ const balanceClass = (balance) => {
                         />
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-2">
                         <select
                             v-model="form.sort"
                             class="rounded-clay-lg border-clay-300 text-sm clay-input"
@@ -691,15 +691,15 @@ const balanceClass = (balance) => {
                                                     invoice: invoice.id,
                                                 })
                                             "
-                                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-500 clay-btn-secondary hover:border-brand-blue-300 hover:bg-brand-blue-50 hover:text-brand-blue-700"
+                                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-500 hover:border-brand-blue-300 hover:bg-brand-blue-50 hover:text-brand-blue-700"
                                             title="View invoice"
                                         >
                                             <Eye class="h-4 w-4" />
                                         </Link>
 
                                         <a
-                                            :href="route('resident.billing.print.en', invoice.id)"
-                                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-500 clay-btn-secondary hover:border-brand-blue-300 hover:bg-brand-blue-50 hover:text-brand-blue-700"
+                                            :href="route('resident.billing.print.en', invoice.id)" target="_blank"
+                                            class="inline-flex h-9 w-9 items-center justify-center rounded-clay-lg border border-clay-200 text-clay-500 hover:border-brand-blue-300 hover:bg-brand-blue-50 hover:text-brand-blue-700"
                                             title="Download invoice"
                                         >
                                             <FileDown class="h-4 w-4" />

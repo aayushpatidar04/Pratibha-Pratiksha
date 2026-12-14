@@ -71,7 +71,7 @@ const isImage = (proof) => {
     <ResidentLayout title="Payment Details">
         <div class="space-y-6">
             <!-- Header -->
-            <div class="clay-card p-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div class="p-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <Link
                     :href="route('resident.payments.index')"
                     class="inline-flex items-center gap-2 rounded-xl clay-btn-secondary"

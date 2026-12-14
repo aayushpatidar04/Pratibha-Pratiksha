@@ -196,7 +196,7 @@ const locationLabel = computed(() => {
         <div class="space-y-6">
             <!-- Back -->
             <section
-                class="rounded-2xl bg-white border border-clay-200 shadow-clay-raised p-4"
+                class="p-4"
             >
                 <Link
                     :href="route('resident.emergency.index')"
@@ -209,7 +209,7 @@ const locationLabel = computed(() => {
 
             <!-- Main alert card -->
             <section
-                class="overflow-hidden rounded-3xl bg-white border border-clay-200 shadow-clay-raised"
+                class="overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)] border border-clay-200 shadow-clay-raised"
                 :class="
                     alert.status === 'active'
                         ? 'border-red-300'

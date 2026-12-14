@@ -316,7 +316,7 @@ const historyIcon = (action) => {
                     <div>
                         <div class="flex items-center gap-3">
                             <div
-                                class="flex h-14 w-14 items-center justify-center rounded-2xl clay-bg-gradient-primary"
+                                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#002375_0%,#045B29_100%)]"
                             >
                                 <LogOut class="h-7 w-7 text-white" />
                             </div>
@@ -623,7 +623,7 @@ const historyIcon = (action) => {
                                             },
                                         )
                                     "
-                                    class="inline-flex items-center justify-center gap-2 rounded-xl clay-bg-success px-4 py-2.5 text-sm font-semibold text-white"
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-green-800 px-4 py-2.5 text-sm font-semibold text-white"
                                 >
                                     <KeyRound class="h-4 w-4" />
                                     Open Exit Pass

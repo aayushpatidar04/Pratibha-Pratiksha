@@ -216,7 +216,7 @@ const typeIcon = (type) => {
     <ResidentLayout title="Leaves">
         <div class="space-y-6">
             <section
-                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-green-200 p-6 text-white shadow-clay-raised-lg"
+                class="overflow-hidden rounded-clay-lg clay-card-brand border-brand-green-200 p-6 text-white shadow-clay-raised-lg"
                 style="background: linear-gradient(135deg, #065f46 0%, #059669 55%, #34d399 100%);"
             >
                 <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -256,7 +256,7 @@ const typeIcon = (type) => {
 
             <div
                 v-if="!parentPhoneAvailable"
-                class="flex items-start gap-3 rounded-clay-xl clay-card-brand border-amber-200 p-4"
+                class="flex items-start gap-3 rounded-clay-md clay-card-brand border-amber-200 p-4"
             >
                 <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
 
@@ -304,7 +304,7 @@ const typeIcon = (type) => {
                     ]"
                     :key="item.key"
                     type="button"
-                    class="rounded-clay-xl clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
+                    class="rounded-clay-lg clay-card p-4 text-left transition hover:shadow-clay-raised-lg"
                     :class="
                         filters.status === item.key
                             ? 'border-brand-blue-400 ring-2 ring-brand-blue-100'
@@ -325,9 +325,7 @@ const typeIcon = (type) => {
                 </button>
             </section>
 
-            <section
-                class="rounded-clay-xl clay-card"
-            >
+            <section>
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <div class="relative flex-1">
                         <Search
@@ -344,7 +342,7 @@ const typeIcon = (type) => {
 
                     <select
                         v-model="filters.leave_type"
-                        class="rounded-clay-lg border-clay-300 text-sm clay-input"
+                        class="w-auto rounded-clay-lg border-clay-300 text-sm clay-input"
                         @change="applyFilters"
                     >
                         <option value="">All Leave Types</option>
@@ -381,7 +379,7 @@ const typeIcon = (type) => {
                 <article
                     v-for="leave in leaves.data"
                     :key="leave.id"
-                    class="overflow-hidden rounded-clay-xl clay-card border-clay-200 transition hover:shadow-clay-raised-lg"
+                    class="overflow-hidden rounded-clay-md clay-card border-clay-200 transition hover:shadow-clay-raised-lg"
                 >
                     <div class="p-5">
                         <div class="flex items-start justify-between gap-4">
@@ -429,7 +427,7 @@ const typeIcon = (type) => {
                         </div>
 
                         <div
-                            class="mt-4 grid grid-cols-2 gap-3 rounded-clay-lg clay-card p-4"
+                            class="mt-4 grid grid-cols-2 gap-3 rounded-clay-md clay-card p-4"
                         >
                             <div>
                                 <p class="text-xs text-clay-400">
@@ -474,7 +472,7 @@ const typeIcon = (type) => {
 
                         <div
                             v-if="leave.gate_pass_code"
-                            class="mt-4 rounded-clay-lg clay-card-brand border-brand-green-200 p-4"
+                            class="mt-4 rounded-clay-md clay-card-brand border-brand-green-200 p-4"
                         >
                             <p
                                 class="text-xs font-semibold uppercase tracking-wide text-brand-green-600"
@@ -577,7 +575,7 @@ const typeIcon = (type) => {
                             <label
                                 v-for="type in leaveTypes"
                                 :key="type.value"
-                                class="flex cursor-pointer items-start gap-3 rounded-clay-lg clay-card transition"
+                                class="flex cursor-pointer items-center gap-3 clay-card transition p-2"
                                 :class="
                                     form.leave_type === type.value
                                         ? 'border-brand-blue-500 clay-badge-blue ring-2 ring-brand-blue-100'
@@ -711,7 +709,7 @@ const typeIcon = (type) => {
                 </div>
 
                 <div
-                    class="sticky bottom-0 flex justify-end gap-3 border-t border-clay-200 clay-card px-6 py-4"
+                    class="sticky bottom-0 flex justify-end gap-3 border-t border-clay-200 px-6 py-4"
                 >
                     <button
                         type="button"
