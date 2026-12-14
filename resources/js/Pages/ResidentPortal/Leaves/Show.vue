@@ -14,8 +14,11 @@ import {
     Trash2,
     UserCheck,
     XCircle,
+    Eye,
+    EyeOff,
 } from "lucide-vue-next";
-import { ref } from "vue";
+import QRCode from "qrcode";
+import { ref, watch, computed } from "vue";
 
 const props = defineProps({
     leave: {
@@ -25,6 +28,60 @@ const props = defineProps({
 });
 
 const copied = ref(false);
+const revealCode = ref(false);
+const qrCodeUrl = ref(null);
+const qrGenerating = ref(false);
+
+const gatePassCode = computed(() => props.leave.gate_pass_code || "");
+
+const maskedGatePassCode = computed(() => {
+    const code = gatePassCode.value;
+
+    if (!code) {
+        return "No code available";
+    }
+
+    if (code.length <= 6) {
+        return "•".repeat(code.length);
+    }
+
+    return `${code.slice(0, 3)}${"•".repeat(
+        Math.max(4, code.length - 6),
+    )}${code.slice(-3)}`;
+});
+
+const displayedGatePassCode = computed(() =>
+    revealCode.value ? gatePassCode.value : maskedGatePassCode.value,
+);
+
+watch(revealCode, async (showing) => {
+    if (!showing) {
+        qrCodeUrl.value = null;
+        qrGenerating.value = false;
+        return;
+    }
+
+    if (!gatePassCode.value || qrCodeUrl.value) {
+        return;
+    }
+
+    qrGenerating.value = true;
+
+    try {
+        qrCodeUrl.value = await QRCode.toDataURL(gatePassCode.value, {
+            width: 300,
+            margin: 2,
+            color: {
+                dark: "#045B29",
+                light: "#FFFFFF",
+            },
+        });
+    } catch (error) {
+        console.warn("QR code generation failed", error);
+    } finally {
+        qrGenerating.value = false;
+    }
+});
 
 const formatDate = (value) => {
     if (!value) return "—";
@@ -67,11 +124,11 @@ const statusClasses = {
 };
 
 const copyGatePass = async () => {
-    if (!props.leave.gate_pass_code) {
+    if (!gatePassCode.value) {
         return;
     }
 
-    await navigator.clipboard.writeText(props.leave.gate_pass_code);
+    await navigator.clipboard.writeText(gatePassCode.value);
 
     copied.value = true;
 
@@ -226,13 +283,54 @@ const cancelLeave = () => {
                             </div>
 
                             <div
-                                class="mt-4 flex items-center justify-between gap-4 rounded-xl bg-white px-4 py-4"
+                                class="mt-4 flex flex-col items-center gap-4 rounded-xl bg-white px-4 py-4"
                             >
-                                <p
-                                    class="font-mono text-2xl font-bold tracking-widest text-emerald-800"
+                                <div class="flex items-center gap-3">
+                                    <p
+                                        class="font-mono text-2xl font-bold tracking-widest text-emerald-800"
+                                    >
+                                        {{ displayedGatePassCode }}
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        class="rounded-lg border border-emerald-200 px-3 py-2 text-xs font-semibold text-emerald-700"
+                                        @click="revealCode = !revealCode"
+                                    >
+                                        <EyeOff
+                                            v-if="revealCode"
+                                            class="h-4 w-4"
+                                        />
+
+                                        <Eye v-else class="h-4 w-4" />
+
+                                        {{
+                                            revealCode
+                                                ? "Hide"
+                                                : "Reveal"
+                                        }}
+                                    </button>
+                                </div>
+
+                                <div
+                                    v-if="qrCodeUrl"
+                                    class="mt-4 flex justify-center"
                                 >
-                                    {{ leave.gate_pass_code }}
-                                </p>
+                                    <img
+                                        :src="qrCodeUrl"
+                                        alt="Gate Pass QR"
+                                        class="w-48 h-48 rounded-xl border border-clay-200 bg-white p-2 shadow-clay-raised-sm"
+                                    />
+                                </div>
+
+                                <div
+                                    v-else-if="qrGenerating && revealCode"
+                                    class="mt-4 flex justify-center"
+                                >
+                                    <p class="text-xs text-emerald-600">
+                                        Generating QR code…
+                                    </p>
+                                </div>
 
                                 <button
                                     type="button"

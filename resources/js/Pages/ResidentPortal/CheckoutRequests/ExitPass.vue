@@ -24,7 +24,8 @@ import {
     UserRound,
 } from "lucide-vue-next";
 
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import QRCode from "qrcode";
 
 const props = defineProps({
     exitPass: {
@@ -35,6 +36,8 @@ const props = defineProps({
 
 const revealCode = ref(false);
 const copied = ref(false);
+const qrCodeUrl = ref(null);
+const qrGenerating = ref(false);
 
 const exitCode = computed(() => props.exitPass.exit_token || "");
 
@@ -84,6 +87,35 @@ const tokenIsExpired = computed(() => {
     }
 
     return new Date(expiresAt).getTime() < Date.now();
+});
+
+watch(revealCode, async (showing) => {
+    if (!showing) {
+        qrCodeUrl.value = null;
+        qrGenerating.value = false;
+        return;
+    }
+
+    if (!exitCode.value || qrCodeUrl.value) {
+        return;
+    }
+
+    qrGenerating.value = true;
+
+    try {
+        qrCodeUrl.value = await QRCode.toDataURL(exitCode.value, {
+            width: 300,
+            margin: 2,
+            color: {
+                dark: "#002375",
+                light: "#FFFFFF",
+            },
+        });
+    } catch (error) {
+        console.warn("QR code generation failed", error);
+    } finally {
+        qrGenerating.value = false;
+    }
 });
 
 const copyExitCode = async () => {
@@ -277,6 +309,26 @@ const humanize = (value) =>
                                 >
                                     {{ displayedCode }}
                                 </p>
+
+                                <div
+                                    v-if="qrCodeUrl"
+                                    class="mt-6 flex justify-center"
+                                >
+                                    <img
+                                        :src="qrCodeUrl"
+                                        alt="Exit Code QR"
+                                        class="w-48 h-48 rounded-xl border border-clay-200 bg-white p-2 shadow-clay-raised-sm"
+                                    />
+                                </div>
+
+                                <div
+                                    v-else-if="qrGenerating && revealCode.value"
+                                    class="mt-6 flex justify-center"
+                                >
+                                    <p class="text-xs text-slate-500">
+                                        Generating QR code…
+                                    </p>
+                                </div>
 
                                 <div
                                     class="mt-6 flex flex-col justify-center gap-3 sm:flex-row"
