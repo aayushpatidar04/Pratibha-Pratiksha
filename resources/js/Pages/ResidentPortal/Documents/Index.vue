@@ -271,7 +271,7 @@ const documentIcon = (document) => {
         <div class="space-y-6">
             <!-- Hero -->
             <section
-                class="overflow-hidden rounded-clay-2xl clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg"
+                class="overflow-hidden rounded-clay-lg clay-card-brand border-brand-blue-200 text-white shadow-clay-raised-lg"
                 style="background: linear-gradient(135deg, #172554 0%, #1d4ed8 52%, #3b82f6 100%);"
             >
                 <div
@@ -580,7 +580,7 @@ const documentIcon = (document) => {
 
                             <div
                                 v-if="item.document"
-                                class="mt-4 rounded-clay-lg clay-card p-3 text-xs text-clay-500"
+                                class="mt-4 p-3 text-xs text-clay-500"
                             >
                                 Uploaded
                                 {{ formatDateTime(item.document.uploaded_at) }}
@@ -778,7 +778,7 @@ const documentIcon = (document) => {
 
                         <select
                             v-model="filterForm.status"
-                            class="rounded-clay-lg border-clay-300 text-sm clay-input"
+                            class="w-auto rounded-clay-lg border-clay-300 text-sm clay-input"
                             @change="applyFilters"
                         >
                             <option value="all">All Statuses</option>
@@ -1045,7 +1045,7 @@ const documentIcon = (document) => {
         </Modal>
 
         <!-- Preview modal -->
-        <Modal :show="previewOpen" maxWidth="4xl" @close="previewOpen = false" :title="`${previewDocument.document_label}`">
+        <Modal :show="previewOpen" maxWidth="4xl" @close="previewOpen = false" :title="`${previewDocument?.document_label || 'Document'}`">
             <div v-if="previewDocument" class="p-2">
                 <p class="mt-1 text-sm text-clay-500">
                     {{ previewDocument.file_name }}
