@@ -634,22 +634,15 @@ const submitReview = () => {
         </Modal>
 
         <!-- Approve / Reject -->
-        <Modal :show="reviewOpen" @close="reviewOpen = false" maxWidth="2xl">
+        <Modal :show="reviewOpen" @close="reviewOpen = false" maxWidth="2xl" :title="`${reviewAction === 'approve' ? 'Approve Room Change' : 'Reject Room Change' }`">
             <form
                 v-if="reviewing"
                 @submit.prevent="submitReview"
                 class="flex max-h-[90vh] flex-col overflow-hidden"
             >
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
-                        {{
-                            reviewAction === "approve"
-                                ? "Approve Room Change"
-                                : "Reject Room Change"
-                        }}
-                    </h2>
+                <div class="shrink-0 border-b border-gray-100 px-6 py-1">
 
-                    <p class="mt-1 text-sm text-gray-700">
+                    <p class="text-sm text-gray-700">
                         {{ reviewing.resident?.first_name }}
                         {{ reviewing.resident?.last_name }}
                     </p>
@@ -922,13 +915,13 @@ const submitReview = () => {
         </Modal>
 
         <!-- View room change request -->
-        <Modal :show="viewOpen" @close="closeView" maxWidth="2xl">
+        <Modal :show="viewOpen" @close="closeView" maxWidth="2xl" title="Room Change Request">
             <div
                 v-if="viewing"
                 class="flex max-h-[90vh] flex-col overflow-hidden"
             >
                 <!-- Header -->
-                <div class="shrink-0 border-b border-gray-100 px-6 py-4">
+                <div class="shrink-0 border-b border-gray-100 px-6">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <div class="flex items-center gap-2">
@@ -941,11 +934,6 @@ const submitReview = () => {
                                 </div>
 
                                 <div>
-                                    <h2
-                                        class="text-lg font-semibold text-gray-900"
-                                    >
-                                        Room Change Request
-                                    </h2>
 
                                     <p class="text-xs text-gray-500 mt-0.5">
                                         Request #{{ viewing.id }}

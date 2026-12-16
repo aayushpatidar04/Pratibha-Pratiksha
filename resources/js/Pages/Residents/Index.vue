@@ -632,6 +632,90 @@ const onPhotoChange = (e) => {
     photoPreview.value = file ? URL.createObjectURL(file) : null;
     photoName.value = file ? file.name : "";
 };
+
+// Hindi transliteration for Add/Edit Resident modal fields (first/last
+// name, father/mother name, permanent address) — same Google Input Tools
+// approach as convertToHindi in Pages/Registration/Form.vue, generalized
+// to a target form + field. Timers are kept per form + field, so moving
+// to the next field does not cancel a pending conversion (the
+// Registration form uses one shared timer).
+const createConvertTimers = {};
+const editConvertTimers = {};
+
+const convertFormFieldToHindi = (timers, targetForm, field) => {
+    clearTimeout(timers[field]);
+
+    timers[field] = setTimeout(async () => {
+        const textToConvert = targetForm[field];
+
+        if (!textToConvert || !String(textToConvert).trim()) return;
+
+        try {
+            // Split by comma
+            const parts = String(textToConvert).split(",");
+
+            const convertedParts = await Promise.all(
+                parts.map(async (part) => {
+                    const trimmedPart = part.trim();
+
+                    // Numeric, or already Hindi (no Latin letters):
+                    // don't convert
+                    if (
+                        /^\d+$/.test(trimmedPart) ||
+                        !/[a-zA-Z]/.test(trimmedPart)
+                    ) {
+                        return trimmedPart;
+                    }
+
+                    // Otherwise convert the part to Hindi
+                    try {
+                        const response = await fetch(
+                            `https://inputtools.google.com/request?text=${encodeURIComponent(trimmedPart)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                        );
+
+                        const data = await response.json();
+
+                        if (
+                            data &&
+                            data[0] === "SUCCESS" &&
+                            data[1]?.[0]?.[1]?.[0]
+                        ) {
+                            return data[1][0][1][0];
+                        }
+                    } catch (error) {
+                        console.error(
+                            `Failed to transliterate "${trimmedPart}":`,
+                            error,
+                        );
+                    }
+
+                    // If API fails, keep original text
+                    return trimmedPart;
+                }),
+            );
+
+            // Skip if the user kept typing while the request was in
+            // flight (their next keystroke triggers a fresh conversion)
+            if (targetForm[field] !== textToConvert) return;
+
+            // Join all parts back with comma + space
+            targetForm[field] = convertedParts.join(", ");
+        } catch (error) {
+            console.error("Transliteration failed:", error);
+        }
+    }, 500);
+};
+
+const convertCreateToHindi = (field) =>
+    convertFormFieldToHindi(createConvertTimers, createForm, field);
+
+const convertEditToHindi = (field) =>
+    convertFormFieldToHindi(editConvertTimers, editForm, field);
+
+onBeforeUnmount(() => {
+    Object.values(createConvertTimers).forEach(clearTimeout);
+    Object.values(editConvertTimers).forEach(clearTimeout);
+});
 const floorsForBuilding = computed(() =>
     props.floors.filter(
         (f) => f.building_id === Number(createForm.building_id),
@@ -3077,6 +3161,7 @@ const exportResidents = () => {
                                 <TextInput
                                     id="edit_first_name"
                                     v-model="editForm.first_name"
+                                    @input="convertEditToHindi('first_name')"
                                     type="text"
                                     required
                                     class="w-full"
@@ -3095,6 +3180,7 @@ const exportResidents = () => {
                                 <TextInput
                                     id="edit_last_name"
                                     v-model="editForm.last_name"
+                                    @input="convertEditToHindi('last_name')"
                                     type="text"
                                     class="w-full"
                                     autocomplete="family-name"
@@ -3279,6 +3365,7 @@ const exportResidents = () => {
                                 <textarea
                                     id="edit_address"
                                     v-model="editForm.address"
+                                    @input="convertEditToHindi('address')"
                                     rows="3"
                                     class="w-full rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
                                     placeholder="Permanent address"
@@ -3468,6 +3555,9 @@ const exportResidents = () => {
                                     <TextInput
                                         id="edit_father_name"
                                         v-model="editForm.father_name"
+                                        @input="
+                                            convertEditToHindi('father_name')
+                                        "
                                         type="text"
                                         class="w-full"
                                     />
@@ -3542,6 +3632,9 @@ const exportResidents = () => {
                                     <TextInput
                                         id="edit_mother_name"
                                         v-model="editForm.mother_name"
+                                        @input="
+                                            convertEditToHindi('mother_name')
+                                        "
                                         type="text"
                                         class="w-full"
                                     />
@@ -4033,6 +4126,7 @@ const exportResidents = () => {
                                 <TextInput
                                     id="create_first_name"
                                     v-model="createForm.first_name"
+                                    @input="convertCreateToHindi('first_name')"
                                     type="text"
                                     required
                                     class="w-full"
@@ -4052,6 +4146,7 @@ const exportResidents = () => {
                                 <TextInput
                                     id="create_last_name"
                                     v-model="createForm.last_name"
+                                    @input="convertCreateToHindi('last_name')"
                                     type="text"
                                     class="w-full"
                                 />
@@ -4237,6 +4332,7 @@ const exportResidents = () => {
                                 <textarea
                                     id="create_address"
                                     v-model="createForm.address"
+                                    @input="convertCreateToHindi('address')"
                                     rows="3"
                                     class="w-full rounded-lg border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
                                     placeholder="Enter complete permanent address"
@@ -4432,6 +4528,9 @@ const exportResidents = () => {
                                     <TextInput
                                         id="create_father_name"
                                         v-model="createForm.father_name"
+                                        @input="
+                                            convertCreateToHindi('father_name')
+                                        "
                                         type="text"
                                         class="w-full"
                                     />
@@ -4500,6 +4599,9 @@ const exportResidents = () => {
                                     <TextInput
                                         id="create_mother_name"
                                         v-model="createForm.mother_name"
+                                        @input="
+                                            convertCreateToHindi('mother_name')
+                                        "
                                         type="text"
                                         class="w-full"
                                     />
