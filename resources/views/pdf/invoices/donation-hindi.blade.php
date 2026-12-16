@@ -520,13 +520,7 @@
         /*
          * Receipt date
          */
-        $receiptDate =
-            $payment?->payment_date
-            ? \Carbon\Carbon::parse($payment->payment_date)->format('d-m-Y')
-            : (
-                optional($invoice->created_at)->format('d-m-Y')
-                ?? now()->format('d-m-Y')
-            );
+        $receiptDate = optional($invoice->created_at)->format('d-m-Y');
 
         /*
          * Donation amount
