@@ -29,7 +29,7 @@ import {
     XCircle,
     ChevronDown,
 } from "lucide-vue-next";
-import { computed, ref, watch } from "vue";
+import { computed, ref, watch, onBeforeUnmount } from "vue";
 import { usePermissions } from "@/Composables/usePermissions";
 
 const props = defineProps({
@@ -239,6 +239,98 @@ const filteredEligibleResidents = computed(() => {
             .toLowerCase()
             .includes(q)
     );
+});
+
+// Always transliterate typed English to Hindi (Devanagari) via Google Input
+// Tools — same convertToHindi approach used elsewhere. Resident names are
+// stored in Devanagari, so converting the search text makes English typing
+// match them, in both the filter bar and the create-request resident
+// dropdown. The filter search re-runs via its watcher when the value
+// changes, and the dropdown filter is a computed, so both update
+// automatically after conversion. Timers are kept per search box. The
+// template passes only a string key: refs accessed in template expressions
+// are auto-unwrapped, so passing the ref itself would hand convertToHindi
+// the string value instead of the ref object.
+const searchRefs = {
+    filter: search,
+    resident: residentSearch,
+};
+
+const convertTimers = {
+    filter: null,
+    resident: null,
+};
+
+const convertToHindi = (timerKey) => {
+    const targetRef = searchRefs[timerKey];
+
+    clearTimeout(convertTimers[timerKey]);
+
+    // 300ms so the filter-search conversion settles before its 350ms
+    // watcher timer fires — the server then receives Hindi text directly.
+    convertTimers[timerKey] = setTimeout(async () => {
+        const textToConvert = targetRef.value;
+
+        if (!textToConvert || !textToConvert.trim()) return;
+
+        try {
+            // Split search by comma
+            const parts = textToConvert.split(",");
+
+            const convertedParts = await Promise.all(
+                parts.map(async (part) => {
+                    const trimmedPart = part.trim();
+
+                    // Numeric, or already Hindi (no Latin letters):
+                    // don't convert
+                    if (
+                        /^\d+$/.test(trimmedPart) ||
+                        !/[a-zA-Z]/.test(trimmedPart)
+                    ) {
+                        return trimmedPart;
+                    }
+
+                    // Otherwise convert the part to Hindi
+                    try {
+                        const response = await fetch(
+                            `https://inputtools.google.com/request?text=${encodeURIComponent(trimmedPart)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                        );
+
+                        const data = await response.json();
+
+                        if (
+                            data &&
+                            data[0] === "SUCCESS" &&
+                            data[1]?.[0]?.[1]?.[0]
+                        ) {
+                            return data[1][0][1][0];
+                        }
+                    } catch (error) {
+                        console.error(
+                            `Failed to transliterate "${trimmedPart}":`,
+                            error,
+                        );
+                    }
+
+                    // If API fails, keep original text
+                    return trimmedPart;
+                }),
+            );
+
+            // Skip if the user kept typing while the request was in
+            // flight (their next keystroke triggers a fresh conversion)
+            if (targetRef.value !== textToConvert) return;
+
+            // Join all parts back with comma + space
+            targetRef.value = convertedParts.join(", ");
+        } catch (error) {
+            console.error("Transliteration failed:", error);
+        }
+    }, 300);
+};
+
+onBeforeUnmount(() => {
+    Object.values(convertTimers).forEach(clearTimeout);
 });
 
 const selectedEligibleResidentLabel = computed(() => {
@@ -677,6 +769,7 @@ const submitSecurityDepositRefund = () => {
 
                         <input
                             v-model="search"
+                            @input="convertToHindi('filter')"
                             type="text"
                             placeholder="Search resident..."
                             class="w-full rounded-xl border-slate-300 pl-10 text-sm"
@@ -801,6 +894,22 @@ const submitSecurityDepositRefund = () => {
                                         {{
                                             formatDate(
                                                 request.requested_checkout_date,
+                                            )
+                                        }}
+                                    </p>
+
+                                    <p
+                                        v-if="
+                                            request.status === 'completed' &&
+                                            request.gate_verified_at &&
+                                            request.actual_checkout_at
+                                        "
+                                        class="mt-1 text-sm font-semibold text-emerald-700"
+                                    >
+                                        Actual exit:
+                                        {{
+                                            formatDate(
+                                                request.actual_checkout_at,
                                             )
                                         }}
                                     </p>
@@ -958,6 +1067,7 @@ const submitSecurityDepositRefund = () => {
                                     <Search class="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                                     <input
                                         v-model="residentSearch"
+                                        @input="convertToHindi('resident')"
                                         type="text"
                                         placeholder="Search resident..."
                                         class="w-full pl-9 pr-3 py-1.5 rounded-lg border-slate-300 text-xs"
@@ -1071,6 +1181,7 @@ const submitSecurityDepositRefund = () => {
                     </button>
 
                     <PrimaryButton
+                        type="submit"
                         :disabled="
                             createForm.processing ||
                             (isShortNotice &&

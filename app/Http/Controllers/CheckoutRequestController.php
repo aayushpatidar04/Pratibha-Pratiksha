@@ -1431,6 +1431,14 @@ class CheckoutRequestController extends Controller
                 $checkoutRequest
                     ->requested_at,
 
+            'gate_verified_at' =>
+                $checkoutRequest
+                    ->gate_verified_at,
+
+            'actual_checkout_at' =>
+                $checkoutRequest
+                    ->actual_checkout_at,
+
             'requested_by_type' =>
                 $checkoutRequest
                     ->requested_by_type,
