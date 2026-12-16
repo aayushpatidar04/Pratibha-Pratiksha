@@ -4,7 +4,7 @@ import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 import Checkbox from "@/Components/Checkbox.vue";
 import { Head, useForm, Link } from "@inertiajs/vue3";
-import { ref, computed } from "vue";
+import { onBeforeUnmount, ref, computed } from "vue";
 import {
     ArrowLeft,
     CheckCircle,
@@ -22,6 +22,71 @@ const props = defineProps({
 });
 
 const search = ref("");
+
+let convertTimer = null;
+
+const convertToHindi = () => {
+    clearTimeout(convertTimer);
+
+    convertTimer = setTimeout(async () => {
+        const textToConvert = search.value.trim();
+
+        if (!textToConvert) {
+            return;
+        }
+
+        const parts = textToConvert.split(",");
+
+        const convertedParts = await Promise.all(
+            parts.map(async (part) => {
+                const trimmedPart = part.trim();
+
+                if (
+                    !trimmedPart ||
+                    /^\d+$/.test(trimmedPart) ||
+                    !/[a-zA-Z]/.test(trimmedPart)
+                ) {
+                    return part;
+                }
+
+                try {
+                    const response = await fetch(
+                        `https://inputtools.google.com/request?text=${encodeURIComponent(
+                            trimmedPart,
+                        )}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                    );
+
+                    const data = await response.json();
+
+                    if (data?.[0] === "SUCCESS") {
+                        const hindi = data?.[1]?.[0]?.[1]?.[0];
+
+                        if (hindi) {
+                            return hindi;
+                        }
+                    }
+                } catch (error) {
+                    console.error("Hindi conversion failed:", error);
+                }
+
+                return part;
+            }),
+        );
+
+        if (search.value.trim() !== textToConvert) {
+            return;
+        }
+
+        search.value = convertedParts
+            .map((part) => part.trim())
+            .filter(Boolean)
+            .join(", ");
+    }, 300);
+};
+
+onBeforeUnmount(() => {
+    clearTimeout(convertTimer);
+});
 
 const filteredPreview = computed(() => {
     const term = search.value.trim().toLowerCase();
@@ -211,6 +276,7 @@ const formatCurrency = (amount) => {
                             type="text"
                             placeholder="Search residents..."
                             class="clay-input pl-9 pr-9"
+                            @input="convertToHindi"
                         />
 
                         <button

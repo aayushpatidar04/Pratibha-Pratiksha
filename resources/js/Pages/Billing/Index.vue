@@ -158,6 +158,7 @@ const toggleHindiSearch = () => {
 
 onBeforeUnmount(() => {
     clearTimeout(searchConvertTimer);
+    Object.values(donationConvertTimers).forEach(clearTimeout);
 });
 
 const applyFilters = async () => {
@@ -633,6 +634,108 @@ const convertApplicationSearchToHindi = () => {
             console.error("Transliteration failed:", error);
         }
     }, 500);
+};
+
+const donationConvertTimers = {};
+
+const transliterateToHindi = async (text) => {
+    const parts = text.split(",");
+
+    const convertedParts = await Promise.all(
+        parts.map(async (part) => {
+            const trimmedPart = part.trim();
+
+            if (
+                !trimmedPart ||
+                /^\d+$/.test(trimmedPart) ||
+                !/[a-zA-Z]/.test(trimmedPart)
+            ) {
+                return part;
+            }
+
+            try {
+                const response = await fetch(
+                    `https://inputtools.google.com/request?text=${encodeURIComponent(
+                        trimmedPart,
+                    )}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                );
+
+                const data = await response.json();
+
+                if (data?.[0] === "SUCCESS") {
+                    const hindi = data?.[1]?.[0]?.[1]?.[0];
+
+                    if (hindi) {
+                        return hindi;
+                    }
+                }
+            } catch (error) {
+                console.error("Hindi conversion failed:", error);
+            }
+
+            return part;
+        }),
+    );
+
+    return convertedParts
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .join(", ");
+};
+
+const convertDonationFieldToHindi = (timerKey, target, property) => {
+    clearTimeout(donationConvertTimers[timerKey]);
+
+    donationConvertTimers[timerKey] = setTimeout(async () => {
+        const textToConvert = String(target[property] || "").trim();
+
+        if (!textToConvert) {
+            return;
+        }
+
+        const converted = await transliterateToHindi(textToConvert);
+
+        if (String(target[property] || "").trim() !== textToConvert) {
+            return;
+        }
+
+        target[property] = converted;
+    }, 500);
+};
+
+const convertDonatorNameToHindi = () =>
+    convertDonationFieldToHindi("donator_name", createForm, "donator_name");
+
+const convertDonatorAddressToHindi = () =>
+    convertDonationFieldToHindi(
+        "donator_address",
+        createForm,
+        "donator_address",
+    );
+
+const donationItemTimers = new WeakMap();
+
+const convertDonationItemToHindi = (item) => {
+    clearTimeout(donationItemTimers.get(item));
+
+    donationItemTimers.set(
+        item,
+        setTimeout(async () => {
+            const textToConvert = String(item.description || "").trim();
+
+            if (!textToConvert) {
+                return;
+            }
+
+            const converted = await transliterateToHindi(textToConvert);
+
+            if (String(item.description || "").trim() !== textToConvert) {
+                return;
+            }
+
+            item.description = converted;
+        }, 500),
+    );
 };
 
 const filteredResidents = computed(() => {
@@ -1864,6 +1967,7 @@ function selectApplication(id) {
                                 v-model="item.description"
                                 placeholder="Description (e.g. General Donation, Festival Fund)"
                                 class="flex-1 min-w-[180px] text-sm"
+                                @input="convertDonationItemToHindi(item)"
                             />
                             <TextInput
                                 type="number"
@@ -1910,6 +2014,7 @@ function selectApplication(id) {
                             <TextInput
                                 v-model="createForm.donator_name"
                                 placeholder="Optional"
+                                @input="convertDonatorNameToHindi"
                             />
                         </div>
                         <div>
@@ -1917,6 +2022,7 @@ function selectApplication(id) {
                             <TextInput
                                 v-model="createForm.donator_address"
                                 placeholder="Optional"
+                                @input="convertDonatorAddressToHindi"
                             />
                         </div>
                         <div>
