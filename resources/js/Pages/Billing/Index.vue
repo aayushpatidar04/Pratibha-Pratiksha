@@ -8,7 +8,7 @@ import InputError from "@/Components/InputError.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 import Badge from "@/Components/Badge.vue";
 import { Head, useForm, router, Link, usePage } from "@inertiajs/vue3";
-import { ref, reactive, computed, watch } from "vue";
+import { onBeforeUnmount, ref, reactive, computed, watch } from "vue";
 import {
     Receipt,
     Plus,
@@ -77,7 +77,96 @@ const filters = reactive({
     deleted: props.filters?.deleted || "active",
 });
 
-const applyFilters = () =>
+const hindiSearch = ref(false);
+
+let searchConvertTimer = null;
+
+const convertFilterSearchToHindi = async () => {
+    const textToConvert = filters.search.trim();
+
+    if (!textToConvert) {
+        return;
+    }
+
+    const parts = textToConvert.split(",");
+
+    const convertedParts = await Promise.all(
+        parts.map(async (part) => {
+            const trimmedPart = part.trim();
+
+            if (
+                !trimmedPart ||
+                /^\d+$/.test(trimmedPart) ||
+                !/[a-zA-Z]/.test(trimmedPart)
+            ) {
+                return part;
+            }
+
+            try {
+                const response = await fetch(
+                    `https://inputtools.google.com/request?text=${encodeURIComponent(
+                        trimmedPart,
+                    )}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                );
+
+                const data = await response.json();
+
+                if (data?.[0] === "SUCCESS") {
+                    const hindi = data?.[1]?.[0]?.[1]?.[0];
+
+                    if (hindi) {
+                        return hindi;
+                    }
+                }
+            } catch (error) {
+                console.error("Hindi conversion failed:", error);
+            }
+
+            return part;
+        }),
+    );
+
+    if (filters.search.trim() !== textToConvert) {
+        return;
+    }
+
+    filters.search = convertedParts
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .join(", ");
+};
+
+const convertSearchToHindi = () => {
+    if (!hindiSearch.value) {
+        return;
+    }
+
+    clearTimeout(searchConvertTimer);
+
+    searchConvertTimer = setTimeout(convertFilterSearchToHindi, 300);
+};
+
+const toggleHindiSearch = () => {
+    hindiSearch.value = !hindiSearch.value;
+
+    if (hindiSearch.value) {
+        convertSearchToHindi();
+    } else {
+        clearTimeout(searchConvertTimer);
+    }
+};
+
+onBeforeUnmount(() => {
+    clearTimeout(searchConvertTimer);
+});
+
+const applyFilters = async () => {
+    if (hindiSearch.value) {
+        clearTimeout(searchConvertTimer);
+
+        await convertFilterSearchToHindi();
+    }
+
     router.get(
         "/billing",
         {
@@ -92,6 +181,7 @@ const applyFilters = () =>
         },
         { preserveState: true, preserveScroll: true, replace: true },
     );
+};
 
 const clearSearch = () => {
     filters.search = "";
@@ -742,17 +832,22 @@ function selectApplication(id) {
             <!-- Search and Filters -->
             <div class="space-y-3">
                 <!-- Search Bar -->
-                <div class="relative">
-                    <TextInput
-                        v-model="filters.search"
-                        @keyup.enter="applyFilters"
-                        type="text"
-                        placeholder="Search by resident name, invoice number, code..."
-                        class="flex-1 text-sm outline-none bg-transparent"
-                        :icon="Search"
-                    />
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 min-w-0">
+                        <TextInput
+                            v-model="filters.search"
+                            type="text"
+                            placeholder="Search by resident name, invoice number, code..."
+                            class="flex-1 text-sm outline-none bg-transparent"
+                            :icon="Search"
+                            @input="convertSearchToHindi"
+                            @keyup.enter="applyFilters"
+                        />
+                    </div>
+
                     <button
                         v-if="filters.search"
+                        type="button"
                         @click="clearSearch"
                         class="p-3 text-clay-400 hover:text-clay-600"
                         title="Clear search"
@@ -760,10 +855,26 @@ function selectApplication(id) {
                         <X class="h-4 w-4" />
                     </button>
 
-                    <p class="text-xs text-clay-500 mt-1">
-                        Press Enter to search or use the filters below
-                    </p>
+                    <button
+                        type="button"
+                        @click="toggleHindiSearch"
+                        class="inline-flex items-center gap-1.5 rounded-clay-lg px-3 py-2.5 text-xs font-bold transition"
+                        :class="
+                            hindiSearch
+                                ? 'clay-btn-primary'
+                                : 'clay-btn-secondary text-clay-600'
+                        "
+                        :aria-pressed="hindiSearch"
+                        title="Toggle Hindi search"
+                    >
+                        <Languages class="h-4 w-4" />
+                        {{ hindiSearch ? "हिंदी" : "EN" }}
+                    </button>
                 </div>
+
+                <p class="text-xs text-clay-500 mt-1">
+                    Press Enter to search or use the filters below
+                </p>
 
                 <!-- Filters -->
                 <div class="flex flex-col sm:flex-row gap-3">
