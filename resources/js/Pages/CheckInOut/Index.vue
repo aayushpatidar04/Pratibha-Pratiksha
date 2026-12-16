@@ -7,7 +7,7 @@ import TextInput from "@/Components/TextInput.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 
 import { Head, router, useForm, Link } from "@inertiajs/vue3";
-import { computed, ref, watch } from "vue";
+import { computed, ref, watch, onBeforeUnmount } from "vue";
 
 import {
     AlertTriangle,
@@ -84,6 +84,98 @@ const filteredCheckedIn = computed(() =>
         matchesStaySearch(stay, checkedInSearch.value),
     ),
 );
+
+// Always transliterate typed English to Hindi (Devanagari) via Google Input
+// Tools — same convertToHindi approach used in Pages/Residents/Past.vue.
+// Resident names are stored in Devanagari, so converting each section's
+// search text makes English typing match them. Filtering is client-side
+// (computed above), so mutating the search ref re-filters automatically.
+// Timers are kept per search box so converting one section's search does
+// not cancel a pending conversion in another. The template passes only a
+// string key: refs accessed in template expressions are auto-unwrapped,
+// so passing the ref itself would hand convertToHindi the string value
+// instead of the ref object.
+const searchRefs = {
+    unassigned: unassignedSearch,
+    awaiting: awaitingSearch,
+    checkedIn: checkedInSearch,
+};
+
+const convertTimers = {
+    unassigned: null,
+    awaiting: null,
+    checkedIn: null,
+};
+
+const convertToHindi = (timerKey) => {
+    const targetRef = searchRefs[timerKey];
+
+    clearTimeout(convertTimers[timerKey]);
+
+    convertTimers[timerKey] = setTimeout(async () => {
+        const textToConvert = targetRef.value;
+
+        if (!textToConvert || !textToConvert.trim()) return;
+
+        try {
+            // Split search by comma
+            const parts = textToConvert.split(",");
+
+            const convertedParts = await Promise.all(
+                parts.map(async (part) => {
+                    const trimmedPart = part.trim();
+
+                    // Numeric, or already Hindi (no Latin letters):
+                    // don't convert
+                    if (
+                        /^\d+$/.test(trimmedPart) ||
+                        !/[a-zA-Z]/.test(trimmedPart)
+                    ) {
+                        return trimmedPart;
+                    }
+
+                    // Otherwise convert the part to Hindi
+                    try {
+                        const response = await fetch(
+                            `https://inputtools.google.com/request?text=${encodeURIComponent(trimmedPart)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                        );
+
+                        const data = await response.json();
+
+                        if (
+                            data &&
+                            data[0] === "SUCCESS" &&
+                            data[1]?.[0]?.[1]?.[0]
+                        ) {
+                            return data[1][0][1][0];
+                        }
+                    } catch (error) {
+                        console.error(
+                            `Failed to transliterate "${trimmedPart}":`,
+                            error,
+                        );
+                    }
+
+                    // If API fails, keep original text
+                    return trimmedPart;
+                }),
+            );
+
+            // Skip if the user kept typing while the request was in
+            // flight (their next keystroke triggers a fresh conversion)
+            if (targetRef.value !== textToConvert) return;
+
+            // Join all parts back with comma + space
+            targetRef.value = convertedParts.join(", ");
+        } catch (error) {
+            console.error("Transliteration failed:", error);
+        }
+    }, 500);
+};
+
+onBeforeUnmount(() => {
+    Object.values(convertTimers).forEach(clearTimeout);
+});
 
 const allotmentOpen = ref(false);
 const allottingResident = ref(null);
@@ -682,6 +774,7 @@ const residentPhotoUrl = (value) => {
                             />
                             <input
                                 v-model="unassignedSearch"
+                                @input="convertToHindi('unassigned')"
                                 type="search"
                                 placeholder="Search residents..."
                                 class="w-full clay-input pl-9"
@@ -788,6 +881,7 @@ const residentPhotoUrl = (value) => {
                             />
                             <input
                                 v-model="awaitingSearch"
+                                @input="convertToHindi('awaiting')"
                                 type="search"
                                 placeholder="Search allotted residents..."
                                 class="w-full clay-input pl-9"
@@ -943,6 +1037,7 @@ const residentPhotoUrl = (value) => {
                             />
                             <input
                                 v-model="checkedInSearch"
+                                @input="convertToHindi('checkedIn')"
                                 type="search"
                                 placeholder="Search checked-in residents..."
                                 class="w-full clay-input pl-9"
