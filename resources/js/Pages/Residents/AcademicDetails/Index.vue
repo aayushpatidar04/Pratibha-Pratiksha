@@ -5,7 +5,7 @@ import InputLabel from "@/Components/InputLabel.vue";
 import TextInput from "@/Components/TextInput.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 import { Head, useForm, router, Link } from "@inertiajs/vue3";
-import { ref, reactive } from "vue";
+import { ref, reactive, onBeforeUnmount } from "vue";
 import { GraduationCap, Search, Pencil } from "lucide-vue-next";
 
 const props = defineProps({
@@ -30,6 +30,96 @@ const applyFilters = (debounce = false) => {
         );
     debounce ? (t = setTimeout(fn, 400)) : fn();
 };
+
+// Always transliterate typed English to Hindi (Devanagari) via Google Input
+// Tools — same convertToHindi approach used in Pages/Residents/Past.vue and
+// Pages/Residents/Index.vue. Resident names are stored in Devanagari, so
+// converting the search text makes English typing match them.
+let convertTimer = null;
+
+const convertToHindi = () => {
+    clearTimeout(convertTimer);
+
+    // 300ms so the conversion settles before the 400ms applyFilters timer
+    // fires — the server then receives Hindi text directly.
+    convertTimer = setTimeout(async () => {
+        const textToConvert = filters.search;
+
+        if (!textToConvert || !textToConvert.trim()) return;
+
+        try {
+            // Split search by comma
+            const parts = textToConvert.split(",");
+
+            const convertedParts = await Promise.all(
+                parts.map(async (part) => {
+                    const trimmedPart = part.trim();
+
+                    // Numeric, or already Hindi (no Latin letters):
+                    // don't convert
+                    if (
+                        /^\d+$/.test(trimmedPart) ||
+                        !/[a-zA-Z]/.test(trimmedPart)
+                    ) {
+                        return trimmedPart;
+                    }
+
+                    // Otherwise convert the part to Hindi
+                    try {
+                        const response = await fetch(
+                            `https://inputtools.google.com/request?text=${encodeURIComponent(trimmedPart)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                        );
+
+                        const data = await response.json();
+
+                        if (
+                            data &&
+                            data[0] === "SUCCESS" &&
+                            data[1]?.[0]?.[1]?.[0]
+                        ) {
+                            return data[1][0][1][0];
+                        }
+                    } catch (error) {
+                        console.error(
+                            `Failed to transliterate "${trimmedPart}":`,
+                            error,
+                        );
+                    }
+
+                    // If API fails, keep original text
+                    return trimmedPart;
+                }),
+            );
+
+            // Skip if the user kept typing while the request was in
+            // flight (their next keystroke triggers a fresh conversion)
+            if (filters.search !== textToConvert) return;
+
+            // Join all parts back with comma + space
+            filters.search = convertedParts.join(", ");
+        } catch (error) {
+            console.error("Transliteration failed:", error);
+        }
+
+        // filters.search changed programmatically, so @input will not
+        // re-fire — re-trigger the (debounced) search with the converted
+        // text. This also resets the pending applyFilters timer if the
+        // conversion finished after it had already fired.
+        applyFilters(true);
+    }, 300);
+};
+
+// Single @input handler (duplicate @input attributes are not allowed):
+// schedule the search and the Hindi conversion together.
+const onSearchInput = () => {
+    applyFilters(true);
+    convertToHindi();
+};
+
+onBeforeUnmount(() => {
+    clearTimeout(convertTimer);
+    clearTimeout(t);
+});
 
 const editOpen = ref(false);
 const editForm = useForm({
@@ -83,8 +173,8 @@ const submitEdit = () =>
                     />
                     <input
                         v-model="filters.search"
-                        @input="applyFilters(true)"
-                        placeholder="Search by name or roll no..."
+                        @input="onSearchInput"
+                        placeholder="Search by name..."
                         class="w-full pl-9 rounded-clay-sm border-clay-200 text-sm clay-input"
                     />
                 </div>
