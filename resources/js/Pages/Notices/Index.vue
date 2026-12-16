@@ -32,7 +32,7 @@ import {
     Users,
     X,
 } from "lucide-vue-next";
-import { computed, reactive, ref, watch } from "vue";
+import { onBeforeUnmount, computed, reactive, ref, watch } from "vue";
 
 const props = defineProps({
     notices: {
@@ -83,6 +83,72 @@ const filters = reactive({
 });
 
 let searchTimer = null;
+
+let residentConvertTimer = null;
+
+const convertResidentSearchToHindi = () => {
+    clearTimeout(residentConvertTimer);
+
+    residentConvertTimer = setTimeout(async () => {
+        const textToConvert = residentSearch.value.trim();
+
+        if (!textToConvert) {
+            return;
+        }
+
+        const parts = textToConvert.split(",");
+
+        const convertedParts = await Promise.all(
+            parts.map(async (part) => {
+                const trimmedPart = part.trim();
+
+                if (
+                    !trimmedPart ||
+                    /^\d+$/.test(trimmedPart) ||
+                    !/[a-zA-Z]/.test(trimmedPart)
+                ) {
+                    return part;
+                }
+
+                try {
+                    const response = await fetch(
+                        `https://inputtools.google.com/request?text=${encodeURIComponent(
+                            trimmedPart,
+                        )}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                    );
+
+                    const data = await response.json();
+
+                    if (data?.[0] === "SUCCESS") {
+                        const hindi = data?.[1]?.[0]?.[1]?.[0];
+
+                        if (hindi) {
+                            return hindi;
+                        }
+                    }
+                } catch (error) {
+                    console.error("Hindi conversion failed:", error);
+                }
+
+                return part;
+            }),
+        );
+
+        if (residentSearch.value.trim() !== textToConvert) {
+            return;
+        }
+
+        residentSearch.value = convertedParts
+            .map((part) => part.trim())
+            .filter(Boolean)
+            .join(", ");
+    }, 300);
+};
+
+onBeforeUnmount(() => {
+    clearTimeout(searchTimer);
+    clearTimeout(residentConvertTimer);
+});
 
 const categories = [
     {
@@ -1356,6 +1422,7 @@ const fileSize = (bytes) => {
                             type="text"
                             class="mt-4 w-full rounded-xl border-gray-300 text-sm"
                             placeholder="Search resident name or code"
+                            @input="convertResidentSearchToHindi"
                         />
 
                         <div
