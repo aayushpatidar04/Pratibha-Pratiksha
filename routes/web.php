@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AcademicDetailsController;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\BankStatementController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BuildingController;
 use App\Http\Controllers\CheckInOutController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\RoomController;
 use App\Http\Controllers\SecurityDepositRefundController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\VoucherController;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\WardenCheckoutRequestController;
 use App\Http\Controllers\WhatsappController;
@@ -228,6 +230,23 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         // Auto generate
         Route::get('/config/{config}/preview', [BillingController::class, 'autoGenerate'])->name('billing.config.preview')->middleware('permission:billing,create');
         Route::post('/config/{config}/generate', [BillingController::class, 'confirmGenerate'])->name('billing.config.confirm-generate')->middleware('permission:billing,create');
+    });
+
+    // Bank Statements & Vouchers
+    Route::prefix('bank-statements')->name('bank-statements.')->group(function () {
+        Route::get('/', [BankStatementController::class, 'index'])->name('index')->middleware('permission:bank_statements,view');
+        Route::post('/', [BankStatementController::class, 'store'])->name('store')->middleware('permission:bank_statements,create');
+        Route::get('/{bankStatement}', [BankStatementController::class, 'show'])->name('show')->middleware('permission:bank_statements,view');
+    });
+
+    Route::prefix('vouchers')->name('vouchers.')->group(function () {
+        Route::get('/', [VoucherController::class, 'index'])->name('index')->middleware('permission:vouchers,view');
+        Route::get('/create', [VoucherController::class, 'index'])->name('create')->middleware('permission:vouchers,create');
+        Route::get('/{voucher}/edit', [VoucherController::class, 'edit'])->name('edit')->middleware('permission:vouchers,edit');
+        Route::post('/', [VoucherController::class, 'store'])->name('store')->middleware('permission:vouchers,create');
+        Route::post('/from-withdrawal/{withdrawalEntry}', [VoucherController::class, 'createFromWithdrawal'])->name('from-withdrawal')->middleware('permission:vouchers,create');
+        Route::put('/{voucher}', [VoucherController::class, 'update'])->name('update')->middleware('permission:vouchers,edit');
+        Route::delete('/{voucher}', [VoucherController::class, 'destroy'])->name('destroy')->middleware('permission:vouchers,delete');
     });
 
     Route::prefix('residents')->group(function () {

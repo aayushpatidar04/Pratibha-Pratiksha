@@ -131,6 +131,18 @@ return [
             ],
         ],
 
+        // Finance
+        [
+            'key' => 'bank_statements',
+            'label' => 'Finance: Bank Statements',
+            'actions' => ['view', 'create'],
+        ],
+        [
+            'key' => 'vouchers',
+            'label' => 'Finance: Vouchers',
+            'actions' => ['view', 'create', 'edit', 'delete'],
+        ],
+
         // Communication
         [
             'key' => 'whatsapp',

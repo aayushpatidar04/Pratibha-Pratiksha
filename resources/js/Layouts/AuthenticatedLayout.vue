@@ -50,6 +50,7 @@ import {
     ChevronLeft,
     Trash2,
     RotateCcw,
+    CreditCard,
 } from "lucide-vue-next";
 
 const page = usePage();
@@ -179,6 +180,24 @@ const rawNav = [
         module: "mess",
     },
     { label: "Billing", icon: Receipt, path: "/billing", module: "billing" },
+    {
+        label: "Finance",
+        icon: CreditCard,
+        children: [
+            {
+                label: "Bank Statements",
+                path: "/bank-statements",
+                icon: FileText,
+                module: "bank_statements",
+            },
+            {
+                label: "Vouchers",
+                path: "/vouchers",
+                icon: CreditCard,
+                module: "vouchers",
+            },
+        ],
+    },
     {
         label: "WhatsApp",
         icon: MessageCircle,
