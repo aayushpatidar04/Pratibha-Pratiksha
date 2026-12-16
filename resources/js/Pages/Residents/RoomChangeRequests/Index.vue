@@ -474,11 +474,8 @@ const submitReview = () => {
         </div>
 
         <!-- New request -->
-        <Modal :show="createOpen" @close="createOpen = false" maxWidth="lg">
+        <Modal :show="createOpen" @close="createOpen = false" maxWidth="lg" title="New Room Change Request">
             <form @submit.prevent="submitCreate" class="p-2 space-y-3">
-                <h2 class="text-lg font-semibold text-gray-900">
-                    New Room Change Request
-                </h2>
                 <div>
                     <InputLabel value="Resident *" />
                     <div class="relative">
