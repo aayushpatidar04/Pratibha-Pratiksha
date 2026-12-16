@@ -6,8 +6,8 @@ import TextInput from "@/Components/TextInput.vue";
 import PrimaryButton from "@/Components/PrimaryButton.vue";
 import Badge from "@/Components/Badge.vue";
 import { Head, useForm, router, Link } from "@inertiajs/vue3";
-import { ref, reactive } from "vue";
-import { Bike, Plus, Trash2, Pencil } from "lucide-vue-next";
+import { ref, reactive, onBeforeUnmount } from "vue";
+import { Bike, Plus, Trash2, Pencil, Languages } from "lucide-vue-next";
 import ResidentSelect from "@/Components/ResidentSelect.vue";
 
 const props = defineProps({
@@ -38,6 +38,116 @@ const applyFilters = (debounce = false) => {
         );
     debounce ? (t = setTimeout(fn, 400)) : fn();
 };
+
+// Hindi search toggle: when ON, typed English is transliterated to Hindi
+// (Devanagari) via Google Input Tools — same approach as the residents
+// search in Pages/Residents/Index.vue. Resident names are stored in
+// Devanagari, so converting the search text lets the user find residents
+// by typing in English. When OFF, no conversion runs.
+const hindiSearch = ref(false);
+let convertTimer = null;
+
+const convertToHindi = () => {
+    if (!hindiSearch.value) return;
+
+    clearTimeout(convertTimer);
+
+    // 300ms so the conversion settles before the 400ms applyFilters timer
+    // fires — the server then receives the Hindi text directly.
+    convertTimer = setTimeout(async () => {
+        if (!hindiSearch.value) return;
+
+        const textToConvert = filters.search;
+
+        if (!textToConvert || !textToConvert.trim()) return;
+
+        try {
+            // Split search by comma
+            const parts = textToConvert.split(",");
+
+            const convertedParts = await Promise.all(
+                parts.map(async (part) => {
+                    const trimmedPart = part.trim();
+
+                    // Numeric, or already Hindi (no Latin letters):
+                    // don't convert
+                    if (
+                        /^\d+$/.test(trimmedPart) ||
+                        !/[a-zA-Z]/.test(trimmedPart)
+                    ) {
+                        return trimmedPart;
+                    }
+
+                    // Otherwise convert the part to Hindi
+                    try {
+                        const response = await fetch(
+                            `https://inputtools.google.com/request?text=${encodeURIComponent(trimmedPart)}&itc=hi-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=test`,
+                        );
+
+                        const data = await response.json();
+
+                        if (
+                            data &&
+                            data[0] === "SUCCESS" &&
+                            data[1]?.[0]?.[1]?.[0]
+                        ) {
+                            return data[1][0][1][0];
+                        }
+                    } catch (error) {
+                        console.error(
+                            `Failed to transliterate "${trimmedPart}":`,
+                            error,
+                        );
+                    }
+
+                    // If API fails, keep original text
+                    return trimmedPart;
+                }),
+            );
+
+            // Skip if the user toggled back to English, or kept typing,
+            // while the request was in flight (the next keystroke will
+            // trigger a fresh conversion)
+            if (!hindiSearch.value || filters.search !== textToConvert)
+                return;
+
+            // Join all parts back with comma + space
+            filters.search = convertedParts.join(", ");
+        } catch (error) {
+            console.error("Transliteration failed:", error);
+        }
+
+        // Re-trigger the search with the converted text — filters.search
+        // changed programmatically, so @input will not re-fire. This also
+        // resets the pending applyFilters timer if the conversion
+        // finished after it had already fired with the English text.
+        applyFilters(true);
+    }, 300);
+};
+
+const toggleHindiSearch = () => {
+    hindiSearch.value = !hindiSearch.value;
+
+    if (!hindiSearch.value) {
+        // Cancel any pending conversion when switching back to English
+        clearTimeout(convertTimer);
+    } else {
+        // Convert any text already typed in the search box
+        convertToHindi();
+    }
+};
+
+// Single @input handler (duplicate @input attributes are not allowed):
+// schedule the search and the Hindi conversion together.
+const onSearchInput = () => {
+    applyFilters(true);
+    convertToHindi();
+};
+
+onBeforeUnmount(() => {
+    clearTimeout(convertTimer);
+    clearTimeout(t);
+});
 
 const createOpen = ref(false);
 const createForm = useForm({
@@ -105,12 +215,33 @@ const destroy = (v) => {
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
-                <input
-                    v-model="filters.search"
-                    @input="applyFilters(true)"
-                    placeholder="Search by number or resident..."
-                    class="rounded-clay-sm border-clay-200 text-sm flex-1 min-w-[220px] clay-input"
-                />
+                <div class="flex flex-1 min-w-[220px] items-center gap-2">
+                    <input
+                        v-model="filters.search"
+                        @input="onSearchInput"
+                        placeholder="Search by number or resident..."
+                        class="rounded-clay-sm border-clay-200 text-sm flex-1 min-w-0 clay-input"
+                    />
+                    <button
+                        type="button"
+                        class="shrink-0 px-3 py-2.5 text-md flex items-center gap-1.5"
+                        :class="
+                            hindiSearch
+                                ? 'clay-btn-primary'
+                                : 'clay-btn-secondary'
+                        "
+                        :aria-pressed="hindiSearch"
+                        :title="
+                            hindiSearch
+                                ? 'Hindi search ON — typed text is converted to Hindi. Click to switch to English search.'
+                                : 'English search — click to convert typed text to Hindi (हिंदी)'
+                        "
+                        @click="toggleHindiSearch"
+                    >
+                        <Languages class="h-4 w-4" />
+                        {{ hindiSearch ? "हिंदी" : "EN" }}
+                    </button>
+                </div>
                 <select
                     v-model="filters.vehicle_type"
                     @change="applyFilters()"
