@@ -243,6 +243,7 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::get('/', [VoucherController::class, 'index'])->name('index')->middleware('permission:vouchers,view');
         Route::get('/create', [VoucherController::class, 'index'])->name('create')->middleware('permission:vouchers,create');
         Route::get('/{voucher}/edit', [VoucherController::class, 'edit'])->name('edit')->middleware('permission:vouchers,edit');
+        Route::get('/{voucher}/slip', [VoucherController::class, 'slip'])->name('slip')->middleware('permission:vouchers,view');
         Route::post('/', [VoucherController::class, 'store'])->name('store')->middleware('permission:vouchers,create');
         Route::post('/from-withdrawal/{withdrawalEntry}', [VoucherController::class, 'createFromWithdrawal'])->name('from-withdrawal')->middleware('permission:vouchers,create');
         Route::put('/{voucher}', [VoucherController::class, 'update'])->name('update')->middleware('permission:vouchers,edit');

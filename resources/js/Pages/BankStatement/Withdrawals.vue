@@ -135,20 +135,15 @@ const createVoucher = (withdrawal) => {
                                     </span>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <span
-                                        v-if="w.voucher_id"
-                                        class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                                        :class="
-                                            w.voucher.status === 'draft'
-                                                ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                        "
+                                    <Link
+                                        v-if="w.voucher"
+                                        :href="route('vouchers.slip', { voucher: w.voucher.id })"
+                                        target="_blank"
+                                        class="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-100"
                                     >
-                                        {{ w.voucher.voucher_number }}
-                                        <span class="text-[8px] uppercase">
-                                            {{ w.voucher.status }}
-                                        </span>
-                                    </span>
+                                        <FileText class="h-3.5 w-3.5" />
+                                        Preview
+                                    </Link>
                                     <span v-else class="text-xs text-clay-400">—</span>
                                 </td>
                                 <td class="px-4 py-3">
@@ -163,7 +158,7 @@ const createVoucher = (withdrawal) => {
                                     </button>
                                     <Link
                                         v-else
-                                        :href="route('vouchers.update', { voucher: w.voucher.id })"
+                                        :href="route('vouchers.edit', { voucher: w.voucher.id })"
                                         class="inline-flex items-center gap-1.5 rounded-lg bg-clay-100 px-3 py-1.5 text-xs font-medium text-clay-700 hover:bg-clay-200"
                                     >
                                         <FileText class="h-3.5 w-3.5" />

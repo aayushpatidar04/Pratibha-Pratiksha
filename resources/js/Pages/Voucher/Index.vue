@@ -108,9 +108,9 @@ const typeLabel = {
                                 <th class="text-left px-4 py-3">Date</th>
                                 <th class="text-left px-4 py-3">Account</th>
                                 <th class="text-left px-4 py-3">On Account Of</th>
-                                <th class="text-right px-4 py-3">Amount</th>
-                                <th class="text-left px-4 py-3">Status</th>
-                                <th class="text-left px-4 py-3">Actions</th>
+                                 <th class="text-right px-4 py-3">Amount</th>
+                                 <th class="text-left px-4 py-3">Preview</th>
+                                 <th class="text-left px-4 py-3">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
@@ -150,16 +150,14 @@ const typeLabel = {
                                     </span>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <span
-                                        class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold"
-                                        :class="
-                                            v.status === 'draft'
-                                                ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                                                : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                        "
+                                    <Link
+                                        :href="route('vouchers.slip', { voucher: v.id })"
+                                        target="_blank"
+                                        class="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-100"
                                     >
-                                        {{ v.status }}
-                                    </span>
+                                        <FileText class="h-3.5 w-3.5" />
+                                        Preview
+                                    </Link>
                                 </td>
                                 <td class="px-4 py-3">
                                     <Link

@@ -45,7 +45,6 @@ class VoucherController extends Controller
             'description' => 'nullable|string',
             'receiver_signature' => 'nullable|string',
             'authorised_signatory' => 'nullable|string',
-            'status' => 'required|in:draft,posted',
         ]);
 
         $withdrawalEntry = WithdrawalEntry::find($validated['withdrawal_entry_id']);
@@ -62,7 +61,6 @@ class VoucherController extends Controller
             'description' => $validated['description'] ?? $withdrawalEntry->narration,
             'receiver_signature' => $validated['receiver_signature'] ?? null,
             'authorised_signatory' => $validated['authorised_signatory'] ?? null,
-            'status' => $validated['status'],
             'withdrawal_entry_id' => $validated['withdrawal_entry_id'],
             'created_by' => $request->user()?->id,
         ]);
@@ -84,7 +82,6 @@ class VoucherController extends Controller
             'description' => 'sometimes|nullable|string',
             'receiver_signature' => 'sometimes|nullable|string',
             'authorised_signatory' => 'sometimes|nullable|string',
-            'status' => 'sometimes|required|in:draft,posted',
         ]);
 
         $voucher->update($validated);
@@ -110,25 +107,41 @@ class VoucherController extends Controller
         $nextNumber = $lastVoucher ? (int) preg_replace('/\D/', '', $lastVoucher->voucher_number) + 1 : 1;
         $voucherNumber = 'VCH-' . str_pad($nextNumber, 6, '0', STR_PAD_LEFT);
 
-        Voucher::create([
+        // Parse account/particulars from narration: text after the last '-'
+        $narration = trim((string) $withdrawalEntry->narration);
+        $account = null;
+        if ($narration !== '' && str_contains($narration, '-')) {
+            $parts = explode('-', $narration);
+            $account = trim(end($parts));
+        }
+
+        $voucher = Voucher::create([
             'voucher_number' => $voucherNumber,
             'voucher_type' => 'Payment',
-            'account' => null,
+            'account' => $account,
             'through' => null,
-            'on_account_of' => $withdrawalEntry->narration,
+            'on_account_of' => $narration,
             'date' => $withdrawalEntry->transaction_date,
             'amount' => $withdrawalEntry->withdrawal_amount,
             'amount_in_words' => null,
-            'description' => $withdrawalEntry->narration,
+            'description' => $narration,
             'receiver_signature' => null,
             'authorised_signatory' => null,
-            'status' => 'draft',
             'withdrawal_entry_id' => $withdrawalEntry->id,
             'created_by' => $request->user()?->id,
         ]);
 
-        $withdrawalEntry->update(['voucher_description' => $withdrawalEntry->narration]);
+        $withdrawalEntry->update(['voucher_description' => $narration]);
 
         return back()->with('success', "Voucher {$voucherNumber} created from withdrawal entry.");
+    }
+
+    public function slip(Voucher $voucher)
+    {
+        $voucher->load('withdrawalEntry.bankStatement', 'creator');
+
+        return view('pdf.vouchers.slip', [
+            'voucher' => $voucher,
+        ]);
     }
 }

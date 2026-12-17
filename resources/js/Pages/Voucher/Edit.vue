@@ -9,19 +9,28 @@ const props = defineProps({
     voucher: Object,
 });
 
+const formatDateInput = (value) => {
+    if (!value) return "";
+    const d = new Date(value);
+    // yyyy-MM-dd in local time (avoids timezone offset shifting the day)
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
+
 const form = useForm({
     voucher_number: props.voucher.voucher_number,
     voucher_type: props.voucher.voucher_type || "Payment",
     account: props.voucher.account || "",
     through: props.voucher.through || "",
     on_account_of: props.voucher.on_account_of || "",
-    date: props.voucher.date,
+    date: formatDateInput(props.voucher.date),
     amount: props.voucher.amount,
     amount_in_words: props.voucher.amount_in_words || "",
     description: props.voucher.description || "",
     receiver_signature: props.voucher.receiver_signature || "",
     authorised_signatory: props.voucher.authorised_signatory || "",
-    status: props.voucher.status,
 });
 
 const submitEdit = () => {
@@ -236,20 +245,6 @@ const typeLabel = {
                             class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm clay-input"
                             placeholder="Authorised signatory name"
                         />
-                    </div>
-
-                    <!-- Status -->
-                    <div>
-                        <label class="text-sm font-semibold text-clay-700 block mb-1">
-                            Status *
-                        </label>
-                        <select
-                            v-model="form.status"
-                            class="mt-1 w-full rounded-xl border-clay-300 bg-white text-sm clay-input"
-                        >
-                            <option value="draft">Draft</option>
-                            <option value="posted">Posted</option>
-                        </select>
                     </div>
                 </div>
 
