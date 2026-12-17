@@ -107,12 +107,14 @@ class VoucherController extends Controller
         $nextNumber = $lastVoucher ? (int) preg_replace('/\D/', '', $lastVoucher->voucher_number) + 1 : 1;
         $voucherNumber = 'VCH-' . str_pad($nextNumber, 6, '0', STR_PAD_LEFT);
 
-        // Parse account/particulars from narration: text after the last '-'
+        // Parse the account and particulars from the final two narration segments.
         $narration = trim((string) $withdrawalEntry->narration);
+        $parts = array_map('trim', explode('-', $narration));
         $account = null;
-        if ($narration !== '' && str_contains($narration, '-')) {
-            $parts = explode('-', $narration);
-            $account = trim(end($parts));
+        $onAccountOf = $narration;
+        if (count($parts) > 1) {
+            $account = array_pop($parts);
+            $onAccountOf = implode('-', $parts);
         }
 
         $voucher = Voucher::create([
@@ -120,7 +122,7 @@ class VoucherController extends Controller
             'voucher_type' => 'Payment',
             'account' => $account,
             'through' => null,
-            'on_account_of' => $narration,
+            'on_account_of' => $onAccountOf,
             'date' => $withdrawalEntry->transaction_date,
             'amount' => $withdrawalEntry->withdrawal_amount,
             'amount_in_words' => null,
