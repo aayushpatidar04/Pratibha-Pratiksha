@@ -237,6 +237,7 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::get('/', [BankStatementController::class, 'index'])->name('index')->middleware('permission:bank_statements,view');
         Route::post('/', [BankStatementController::class, 'store'])->name('store')->middleware('permission:bank_statements,create');
         Route::get('/{bankStatement}', [BankStatementController::class, 'show'])->name('show')->middleware('permission:bank_statements,view');
+        Route::delete('/{bankStatement}', [BankStatementController::class, 'destroy'])->name('destroy')->middleware('permission:bank_statements,delete');
     });
 
     Route::prefix('vouchers')->name('vouchers.')->group(function () {

@@ -148,7 +148,7 @@ const createVoucher = (withdrawal) => {
                                 </td>
                                 <td class="px-4 py-3">
                                     <button
-                                        v-if="!w.voucher_id"
+                                        v-if="!w.voucher"
                                         type="button"
                                         @click="createVoucher(w)"
                                         class="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue-50 px-3 py-1.5 text-xs font-medium text-brand-blue-700 hover:bg-brand-blue-100"

@@ -5,7 +5,7 @@ import PrimaryButton from "@/Components/PrimaryButton.vue";
 import Badge from "@/Components/Badge.vue";
 import { Head, Link, router } from "@inertiajs/vue3";
 import { ref } from "vue";
-import { Upload, FileText, Clock, Plus } from "lucide-vue-next";
+import { Upload, FileText, Clock, Plus, Trash2 } from "lucide-vue-next";
 
 defineProps({
     statements: Object,
@@ -14,6 +14,7 @@ defineProps({
 const uploadOpen = ref(false);
 const fileInput = ref(null);
 const uploading = ref(false);
+const deletingStatementId = ref(null);
 
 const uploadStatement = async () => {
     const file = fileInput.value?.files?.[0];
@@ -42,6 +43,27 @@ const uploadStatement = async () => {
     } catch (e) {
         uploading.value = false;
     }
+};
+
+const deleteStatement = (statement) => {
+    if (
+        !window.confirm(
+            `Delete "${statement.filename}" and all linked withdrawals and vouchers? This action cannot be reversed.`
+        )
+    ) {
+        return;
+    }
+
+    deletingStatementId.value = statement.id;
+    router.delete(
+        route("bank-statements.destroy", { bankStatement: statement.id }),
+        {
+            preserveScroll: true,
+            onFinish: () => {
+                deletingStatementId.value = null;
+            },
+        }
+    );
 };
 
 const formatCurrency = (amount) =>
@@ -187,13 +209,24 @@ const formatDate = (value) => {
                                     </p>
                                 </td>
                                 <td class="px-4 py-3">
-                                    <Link
-                                        :href="route('bank-statements.show', { bankStatement: stmt.id })"
-                                        class="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue-50 px-3 py-1.5 text-xs font-medium text-brand-blue-700 hover:bg-brand-blue-100"
-                                    >
-                                        <FileText class="h-3.5 w-3.5" />
-                                        View Withdrawals
-                                    </Link>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <Link
+                                            :href="route('bank-statements.show', { bankStatement: stmt.id })"
+                                            class="inline-flex items-center gap-1.5 rounded-lg bg-brand-blue-50 px-3 py-1.5 text-xs font-medium text-brand-blue-700 hover:bg-brand-blue-100"
+                                        >
+                                            <FileText class="h-3.5 w-3.5" />
+                                            View Withdrawals
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            :disabled="deletingStatementId === stmt.id"
+                                            @click="deleteStatement(stmt)"
+                                            class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+                                        >
+                                            <Trash2 class="h-3.5 w-3.5" />
+                                            {{ deletingStatementId === stmt.id ? "Deleting..." : "Delete" }}
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         </tbody>

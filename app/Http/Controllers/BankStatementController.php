@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\BankStatement;
+use App\Models\Voucher;
 use App\Models\WithdrawalEntry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
@@ -96,12 +98,40 @@ class BankStatementController extends Controller
     {
         $bankStatement->load(['withdrawalEntries' => function ($query) {
             $query->orderBy('transaction_date');
-        }, 'uploadUser']);
+        }, 'withdrawalEntries.voucher', 'uploadUser']);
 
         return \Inertia\Inertia::render('BankStatement/Withdrawals', [
             'statement' => $bankStatement,
             'withdrawals' => $bankStatement->withdrawalEntries,
         ]);
+    }
+
+    public function destroy(BankStatement $bankStatement): RedirectResponse
+    {
+        $storedPath = $bankStatement->stored_path;
+
+        DB::transaction(function () use ($bankStatement): void {
+            $withdrawals = $bankStatement->withdrawalEntries()->get(['id', 'voucher_id']);
+            $withdrawalIds = $withdrawals->modelKeys();
+            $voucherIds = $withdrawals->pluck('voucher_id')->filter()->unique();
+
+            Voucher::query()
+                ->whereIn('withdrawal_entry_id', $withdrawalIds)
+                ->orWhereIn('id', $voucherIds)
+                ->delete();
+
+            $bankStatement->withdrawalEntries()->delete();
+            $bankStatement->delete();
+        });
+
+        $disk = Storage::disk('public');
+        if ($disk->exists($storedPath) && ! $disk->delete($storedPath)) {
+            throw new \RuntimeException("Unable to delete bank statement file [{$storedPath}].");
+        }
+
+        return redirect()
+            ->route('bank-statements.index')
+            ->with('success', 'Bank statement, withdrawals, and linked vouchers deleted.');
     }
 
     private function parseStatementRows(array $rows): array
