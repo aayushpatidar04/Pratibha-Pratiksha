@@ -23,6 +23,13 @@ return new class extends Migration
             $table->index('date');
             $table->index('status');
         });
+
+        Schema::table('withdrawal_entries', function (Blueprint $table) {
+            $table->foreign('voucher_id')
+                ->references('id')
+                ->on('vouchers')
+                ->onDelete('set null');
+        });
     }
 
     public function down(): void

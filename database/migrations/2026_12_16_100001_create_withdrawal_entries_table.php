@@ -17,7 +17,8 @@ return new class extends Migration
             $table->date('value_date')->nullable();
             $table->decimal('withdrawal_amount', 15, 2);
             $table->decimal('closing_balance', 15, 2)->nullable();
-            $table->foreignId('voucher_id')->nullable()->constrained('vouchers')->onDelete('set null');
+            $table->unsignedBigInteger('voucher_id')->nullable(); // No ->constrained() yet
+            // $table->foreignId('voucher_id')->nullable()->constrained('vouchers')->onDelete('set null');
             $table->text('voucher_description')->nullable(); // editable voucher description
             $table->timestamps();
 
